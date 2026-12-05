@@ -1,0 +1,24 @@
+[project]
+name = "so101-antioch"
+version = "0.1.0"
+description = "Isaac SO-101 blocks scene and pick-and-place gate suite on Antioch"
+requires-python = ">=3.12,<3.13"
+dependencies = ["antioch-sim[isaac-sim]==0.6.21", "numpy>=1.26", "pillow>=10"]
+
+[project.optional-dependencies]
+# Relay from the Antioch sim to the team VLA server (LeRobot 0.7 remote inference over Zenoh).
+relay = ["lerobot[remote]==0.7.0"]
+
+[dependency-groups]
+dev = ["pytest>=8,<10"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[[tool.uv.index]]
+name = "antioch"
+url = "https://packages.antioch.com/simple/"

@@ -1,0 +1,53 @@
+schema_version: 6
+id: so101-REPLACE-WITH-UNIQUE-ID
+name: SO-101 blocks gate
+organization_id: org_HnzN6KJUhcYpReO2
+scenario_paths: [sim]
+services:
+  sim:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    resources:
+      gpu: rtx-pro-6000
+    sync:
+      - source: so101_antioch
+        target: /workspace/project/so101_antioch
+      - source: sim
+        target: /workspace/project/sim
+    ports:
+      # Observation/action server for relay mode and the free sim arm (so101_antioch/protocol.py).
+      # On your machine: antioch service ports --bind sim.arm=127.0.0.1:56322 --serve
+      - name: arm
+        port: 56322
+        protocol: tcp
+        direction: client-to-service
+suites:
+  scene:
+    description: Both cameras render, FK matches the Isaac asset, blocks settle
+    select:
+      - scenarios: [so101_scene_check]
+  gate10:
+    description: Pick-and-place gate, 10 fixed layouts (7 seen, 3 held out), scripted oracle policy
+    select:
+      - scenarios: [so101_pick_place]
+        all_cases: true
+        set: {policy_endpoint: scripted}
+  gate10_random:
+    description: Same 10 layouts, random-walk policy (lower reference, expect 0/10)
+    select:
+      - scenarios: [so101_pick_place]
+        all_cases: true
+        set: {policy_endpoint: random}
+  gate10_relay:
+    description: Same 10 layouts, actions from the VLA server through so101_antioch.relay
+    select:
+      - scenarios: [so101_pick_place]
+        all_cases: true
+        set: {policy_endpoint: relay}
+  held_out:
+    description: Only the 3 held-out layouts (7-9), scripted policy
+    select:
+      - scenarios: [so101_pick_place]
+        cases: [layout-7, layout-8, layout-9]
+        set: {policy_endpoint: scripted}
