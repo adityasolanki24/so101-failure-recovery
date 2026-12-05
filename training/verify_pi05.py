@@ -28,7 +28,7 @@ def strict_base(config, path):
     model.load_state_dict(params, strict=True)
     for name in ("model.action_out_proj.weight", "model.action_in_proj.weight"):
         tensor = dict(model.named_parameters())[name].detach()
-        torch.testing.assert_close(tensor, params[name].to(tensor.dtype), rtol=0, atol=0)
+        torch.testing.assert_close(tensor.cpu(), params[name].to(tensor.dtype), rtol=0, atol=0)
     return model
 
 
