@@ -1,4 +1,7 @@
-"""Run the Singapore GR00T deployment on SO-101 MuJoCo observations.
+"""Run learned SO-101 deployments with explicit simulation or hardware coordinates.
+
+Simulator radians remain the default. Hardware mode uses modern degrees/percent
+at the client boundary; a reviewed physical calibration map is applied by hardware.py.
 
 With LeRobot 0.7.0 and its remote extra, connect directly to Zenoh. For a sim
 environment without LeRobot, set VOLO_VLA_CLIENT_COMMAND to a JSON argv array
@@ -76,6 +79,14 @@ def to_model_units(radians, *, profile=LEGACY_PROFILE):
 
 
 def to_sim_units(model, *, profile=LEGACY_PROFILE):
+    modern = model_to_modern_units(model, profile=profile)
+    radians = np.deg2rad(modern)
+    radians[..., 5] = GRIPPER_MIN + np.clip(modern[..., 5], 0, 100) * GRIPPER_SPAN / 100
+    return radians
+
+
+def model_to_modern_units(model, *, profile=LEGACY_PROFILE):
+    """Decode degrees/percent without hiding an invalid physical gripper target."""
     if profile not in _PROFILES:
         raise ValueError(f"Unknown SO-101 unit profile {profile!r}")
     model = np.asarray(model, dtype=np.float32)
@@ -83,9 +94,7 @@ def to_sim_units(model, *, profile=LEGACY_PROFILE):
         raise ValueError("Expected six finite model joints per sample")
     signs, offsets = _PROFILES[profile]
     modern = (model - np.asarray(offsets, np.float32)) * np.asarray(signs, np.float32)
-    radians = np.deg2rad(modern)
-    radians[..., 5] = GRIPPER_MIN + np.clip(modern[..., 5], 0, 100) * GRIPPER_SPAN / 100
-    return radians
+    return modern
 
 
 def _frame(obs, key):
@@ -97,11 +106,14 @@ def _frame(obs, key):
 
 class _RemotePolicy:
     def __init__(self, endpoint, deployment, expected_artifact, unit_profile, action_timeout_s=5.0,
-                 state_names=None, state_semantics=None):
+                 state_names=None, state_semantics=None, coordinate_space="simulation"):
+        if coordinate_space not in {"simulation", "hardware"}:
+            raise ValueError("coordinate_space must be simulation or hardware")
         from lerobot.inference import FeatureSpec, RemoteInferenceConfig
         from lerobot.remote_inference import RemoteClient
 
         self.profile = unit_profile
+        self.coordinate_space = coordinate_space
         self.state_names = tuple(state_names or JOINTS)
         self.last_model_state = None
         profile_info = unit_profile_metadata(unit_profile)
@@ -124,6 +136,7 @@ class _RemotePolicy:
                 "semantics": SEMANTICS, **profile_info,
                 "model_cameras": list(SERVER_CAMERAS),
                 "client_software": self.client.descriptor.get("software"),
+                "coordinate_space": coordinate_space,
             }
         except BaseException:
             self.client.close()
@@ -137,7 +150,8 @@ class _RemotePolicy:
         from lerobot.inference import ChunkRequest, ExecutionMode, ObservationSnapshot
         from lerobot.policies import QueueSnapshot
 
-        state = (to_model_units(obs[STATE], profile=self.profile) if model_state is None
+        encode = modern_to_model_units if self.coordinate_space == "hardware" else to_model_units
+        state = (encode(obs[STATE], profile=self.profile) if model_state is None
                  else np.asarray(model_state, dtype=np.float32))
         if state.shape != (len(self.state_names),) or not np.isfinite(state).all():
             raise ValueError("Observation state differs from the admitted wire contract")
@@ -150,19 +164,22 @@ class _RemotePolicy:
                               canonical_actions=None, provenance=())
         chunk = self.client.infer(ChunkRequest(frame, queue, request_id, generation, ExecutionMode.CHUNK, 0, now))
         self.last_model_state = frame.features[STATE].copy()
-        return to_sim_units(chunk.canonical_actions.detach().cpu().numpy(), profile=self.profile)
+        decode = model_to_modern_units if self.coordinate_space == "hardware" else to_sim_units
+        return decode(chunk.canonical_actions.detach().cpu().numpy(), profile=self.profile)
 
     def close(self):
         self.client.close()
 
 
 class LearnedPolicyClient:
-    """Action source for the real GR00T policy. Inputs and outputs use MuJoCo radians."""
+    """GR00T source: simulator radians by default; explicit hardware mode uses degrees/percent."""
     name = "groot_lerobot_remote"
     needs_images = True
 
     def __init__(self, endpoint=None, deployment=None, *, expected_artifact=None, unit_profile=None,
-                 action_timeout_s=5.0, state_names=None, state_semantics=None):
+                 action_timeout_s=5.0, state_names=None, state_semantics=None, coordinate_space="simulation"):
+        if coordinate_space not in {"simulation", "hardware"}:
+            raise ValueError("coordinate_space must be simulation or hardware")
         deployment = deployment or os.getenv("VOLO_VLA_DEPLOYMENT", "groot")
         unit_profile = unit_profile or os.getenv("VOLO_VLA_UNIT_PROFILE")
         if unit_profile is None:
@@ -175,6 +192,8 @@ class LearnedPolicyClient:
                     expected_artifact=expected_artifact or os.getenv("VOLO_VLA_EXPECTED_ARTIFACT"))
         if action_timeout_s != 5.0:
             opts["action_timeout_s"] = action_timeout_s
+        if coordinate_space != "simulation":
+            opts["coordinate_space"] = coordinate_space
         if state_names is not None:
             opts.update(state_names=list(state_names), state_semantics=state_semantics)
         self.last_model_state = None
@@ -189,6 +208,8 @@ class LearnedPolicyClient:
                 self.metadata = self._exchange({"operation": "open", **opts})
                 if self.metadata.get("unit_profile_sha256") != profile_info["unit_profile_sha256"]:
                     raise ValueError("The stdio worker's calibration profile differs from the local client")
+                if coordinate_space == "hardware" and self.metadata.get("coordinate_space") != "hardware":
+                    raise ValueError("The stdio worker does not support physical degrees/percent")
             except BaseException:
                 self.close()
                 raise

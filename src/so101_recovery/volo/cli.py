@@ -2,7 +2,7 @@
 
   run-sim    one VoLo episode in MuJoCo with the fake VLA (optionally failing on purpose)
   eval       every fault x N seeds + clean episodes -> confusion table; pushes to the (local) Alloy store
-  run-arm    VoLo on the real SO-101 (cloud VLA or scripted policy, robot MCP rescue)   [untested on hardware]
+  run-arm    bounded physical VLA session through so101_interface (operator must arm)
   push       upload episode folders to Alloy (real if ALLOY_API_KEY is set, else the local stand-in)
   failures   list failure records from the store
   approve / reject   record a training decision for an episode
@@ -111,24 +111,8 @@ def cmd_eval(args):
 
 
 def cmd_run_arm(args):
-    from .backend import LeRobotRemoteVLA, MCPSkills, SO101Arm, SO101PolicyBackend
-    from .judge import VLMJudge
-    from .planner import plan
-    from .runner import VoLoRunner
-
-    arm = SO101Arm(args.port)
-    source = LeRobotRemoteVLA() if args.vla == "remote" else None
-    rescuer = MCPSkills(args.mcp_cmd, args.mcp_arg or [])
-    if source is None:
-        raise SystemExit("--vla remote is the only policy source on the arm so far (scripted runs via the MCP)")
-    objects = args.objects.split(",")
-    judge = VLMJudge(arm.frames, objects)
-    runner = VoLoRunner(arm, SO101PolicyBackend(source), rescuer, judge,
-                        lambda i, o: plan(i, o, use_llm=args.llm_plan), args.out,
-                        args.run_id or time.strftime("arm-%Y%m%d-%H%M%S"))
-    meta = runner.run_episode(args.instruction, objects, args.episode or time.strftime("ep-%H%M%S"))
-    print(json.dumps({k: meta[k] for k in ("episode_id", "outcome", "failure_classes", "goal_reason")}, indent=1))
-    arm.close()
+    from .hardware_cli import cmd_run_arm as run_hardware
+    return run_hardware(args)
 
 
 def cmd_push(args):
@@ -189,16 +173,18 @@ def main(argv=None):
     p.set_defaults(func=cmd_eval)
 
     p = sub.add_parser("run-arm")
-    p.add_argument("--instruction", required=True)
-    p.add_argument("--objects", required=True, help="comma list, e.g. red_block,blue_block,green_block")
-    p.add_argument("--port")
-    p.add_argument("--vla", default="remote", choices=["remote"])
-    p.add_argument("--mcp-cmd", required=True, help="command that starts the robot MCP server (stdio)")
-    p.add_argument("--mcp-arg", action="append")
-    p.add_argument("--llm-plan", action="store_true")
-    p.add_argument("--out", default=str(OUT / "episodes"))
+    p.add_argument("--hardware-config", required=True, help="so101-hardware config/robot.json")
+    p.add_argument("--check-only", action="store_true", help="Read-only readiness; no VLA connection or arming")
+    p.add_argument("--policy-map", help="Reviewed calibration/checkpoint/camera mapping JSON")
+    p.add_argument("--instruction")
+    p.add_argument("--vla", default="groot", choices=["groot", "smolvla", "pi05"])
+    p.add_argument("--endpoint", help="Zenoh endpoint; falls back to VOLO_VLA_ENDPOINT")
+    p.add_argument("--deployment", help="Cloud policy deployment name")
+    p.add_argument("--model-contract", help="Frozen SmolVLA or PI0.5 receipt")
+    p.add_argument("--duration", type=float, default=30, help="Maximum armed run duration in seconds (<=300)")
+    p.add_argument("--max-action-age", type=float, default=0.5, help="Maximum observation/action age in seconds")
+    p.add_argument("--out", default=str(OUT / "hardware"))
     p.add_argument("--run-id")
-    p.add_argument("--episode")
     p.set_defaults(func=cmd_run_arm)
 
     p = sub.add_parser("push")

@@ -4,6 +4,8 @@ VoLo watches a fast vision-language-action policy attempt a task, identifies a f
 
 [Architecture diagram and team responsibilities](docs/architecture.md) · [Verified cloud pick and 14-second replay](docs/cloud-pick.md)
 
+[Physical VLA control through the generic SO-101 interface](docs/hardware-vla.md)
+
 [Real GR00T student, ASPIRE demonstrations and teacher-off experiment](docs/learned-pick.md)
 
 [How the VLA learns from complete picks and corrections](docs/vla-training-design.md)

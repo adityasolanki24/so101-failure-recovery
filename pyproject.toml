@@ -13,6 +13,7 @@ dependencies = ["mcap==1.7.0", "numpy>=1.26,<3"]
 sim = ["physical-ai-hackathon==0.1.0"]
 dev = ["pytest>=8.4,<9"]
 arm = ["lerobot[feetech,remote]==0.7.0", "openai>=2,<3", "mcp>=1.2,<2", "opencv-python-headless>=4.10,<5"]
+hardware = ["so101-hardware-interface==0.1.0", "lerobot[feetech,remote]==0.7.0"]
 alloy = ["alloy-sdk==0.1.5", "keyring==25.7.0"]
 
 [project.scripts]

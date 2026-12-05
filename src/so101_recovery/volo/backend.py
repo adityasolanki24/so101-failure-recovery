@@ -15,8 +15,8 @@ Observation keys shared across the hackathon sessions (one dict per control step
   observation.images.wrist     uint8[H,W,3] RGB
   task                         str, the current step's instruction
 Actions: float32[n, 6] absolute joint targets in the same order and units as observation.state.
-Units are the robot's own: rad in MuJoCo; on the real arm, LeRobot so101_follower values (degrees with
-use_degrees=True, gripper 0-100), i.e. whatever the VLA's training dataset used. The monitor converts.
+These backend/runner observations use simulator radians. Physical control uses the separate
+hardware loop and an explicit calibration mapping, with degrees/percent at the interface boundary.
 
 Nothing here needs a secret. Server addresses come from env vars (VOLO_VLA_ENDPOINT, VOLO_VLA_DEPLOYMENT).
 """
@@ -180,61 +180,5 @@ class MCPSkills:
         self._call("place", {"object": name, "target": target}, tick)
 
 
-class SO101Arm:
-    """Real-arm robot adapter for the runner: telemetry(), step(action), frames(), observation(), hz.
-
-    UNTESTED on hardware. Uses LeRobot's SO-101 follower; load is the Feetech Present_Load register
-    (signed, ~0.1 % units, scaled to -1..1) and aperture is the gripper position scaled by the calibrated range.
-    Thresholds in MonitorConfig were tuned in sim: expect to re-tune empty_aperture and collision_load on the arm.
-    """
-
-    def __init__(self, port=None, *, cameras=None, hz=25.0, gripper_open=None, gripper_closed=None):
-        from lerobot.robots.so_follower import SOFollower, SOFollowerRobotConfig
-
-        cfg = SOFollowerRobotConfig(port=port or os.environ.get("SO101_PORT", "/dev/ttyACM0"),
-                                    cameras=cameras or {})
-        self.robot = SOFollower(cfg)
-        self.robot.connect()
-        self.hz, self.t0, self.last_cmd = hz, time.monotonic(), None
-        self.open = gripper_open if gripper_open is not None else float(os.environ.get("SO101_GRIPPER_OPEN", 60))
-        self.closed = gripper_closed if gripper_closed is not None else float(os.environ.get("SO101_GRIPPER_CLOSED", 0))
-        self._prev = None
-
-    def _read(self, register):
-        bus = self.robot.bus
-        vals = bus.sync_read(register)
-        return np.array([vals[f"{j}"] for j in JOINTS], dtype=float)
-
-    def telemetry(self):
-        t = time.monotonic() - self.t0
-        q = self._read("Present_Position")
-        load = np.clip(self._read("Present_Load") / 1000.0, -1, 1)
-        qd = np.zeros(6) if self._prev is None else (q - self._prev[1]) / max(1e-3, t - self._prev[0])
-        self._prev = (t, q)
-        cmd = q if self.last_cmd is None else self.last_cmd
-        span = self.open - self.closed
-        return {"t": t, "q": np.deg2rad(q), "qd": np.deg2rad(qd), "cmd": np.deg2rad(cmd), "load": load,
-                "aperture": float(np.clip((q[5] - self.closed) / span, 0, 1)),
-                "cmd_aperture": float(np.clip((cmd[5] - self.closed) / span, 0, 1))}
-
-    def step(self, action):
-        a = np.asarray(action, dtype=float)       # LeRobot units, straight from the VLA or the agent
-        self.robot.send_action({f"{j}.pos": float(v) for j, v in zip(JOINTS, a)})
-        self.last_cmd = a
-        time.sleep(1.0 / self.hz)
-
-    def frames(self):
-        obs = self.robot.get_observation()
-        return {k: v for k, v in obs.items() if isinstance(v, np.ndarray) and v.ndim == 3}
-
-    def observation(self, images=True):
-        obs = self.robot.get_observation()
-        out = {STATE_KEY: np.array([obs[f"{j}.pos"] for j in JOINTS], dtype=np.float32)}
-        if images:
-            for cam in ("overhead", "wrist"):
-                if cam in obs:
-                    out[f"observation.images.{cam}"] = obs[cam]
-        return out
-
-    def close(self):
-        self.robot.disconnect()
+# The physical adapter delegates every write to the guarded generic interface.
+from .hardware import SO101Arm  # noqa: E402,F401

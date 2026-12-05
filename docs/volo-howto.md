@@ -42,53 +42,21 @@ is the local stand-in in `outputs/volo/alloy/`.
 
 ## 2. Run it on the arm
 
-> Untested on hardware so far. Everything below runs in sim. The arm adapter (`backend.SO101Arm`), the cloud VLA
-> client (`backend.LeRobotRemoteVLA`) and the robot MCP rescuer (`backend.MCPSkills`) are written against
-> LeRobot 0.7.0 and the shapes in section 5, but nobody has run them on the real arm yet.
-
-On the Windows laptop with the arm (PowerShell). You need Python 3.11–3.13 and git, and the laptop must be on
-the tailnet so it can reach the VLA server.
+The physical `run-arm` command uses the separately installed `so101_interface`
+package, which owns arming, calibration, motor writes, rate limits and stopping.
+See [the physical VLA guide](hardware-vla.md) for installation, reviewed joint and
+camera mappings, pinned GR00T/SmolVLA/PI0.5 clients and a bounded interactive run.
 
 ```powershell
-git clone --recurse-submodules https://github.com/adityasolanki24/so101-failure-recovery.git
-cd so101-failure-recovery
-py -3.12 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -e ".[arm]"
+python -m so101_recovery.volo run-arm --hardware-config ../so101-hardware/config/robot.json --check-only
 ```
 
-Find the arm's COM port in Device Manager under "Ports (COM & LPT)", or run `lerobot-find-port`. Then set the
-env vars for this PowerShell window. Get the values from the VLA server setup and the team; never commit them.
-
-```powershell
-$env:SO101_PORT = "COM5"                                   # the follower arm's port
-$env:VOLO_VLA_ENDPOINT = "tcp/<vla-server tailnet name>:7447"   # LeRobot remote inference (Zenoh)
-$env:VOLO_VLA_DEPLOYMENT = "<deployment name>"
-$env:OPENAI_API_KEY = "<key>"                              # the VLM camera check and goal check (and --llm-plan)
-```
-
-Run it:
-
-```powershell
-python -m so101_recovery.volo run-arm `
-  --instruction "put the red block and the blue block in the bowl" `
-  --objects red_block,blue_block,green_block `
-  --mcp-cmd python --mcp-arg=-m --mcp-arg $env:ROBOT_MCP_MODULE
-```
-
-Episodes land in `outputs\volo\episodes\<run_id>\`. To push them to Alloy, see section 4.
-
-On Linux, the same steps apply with `export` instead of `$env:` and `SO101_PORT=/dev/ttyACM0`.
-
-On the arm, the camera check uses a VLM (`judge.VLMJudge`, model `VOLO_VLM_MODEL`, default gpt-4.1-mini). It
-compares the before and after overhead frames and the after wrist frame. In sim, a ground-truth judge stands in
-for it.
-
-Thresholds to re-tune on the arm (`monitor.MonitorConfig`):
-- `empty_aperture`: the gripper opening when it closes on nothing. Read it once with the gripper closed and
-  empty, and add a margin.
-- `collision_load` and `collision_err`: Present_Load on a gentle push into the table.
-- `settle_ticks`: raise it if the gripper lags the command by more than 6 ticks (240 ms).
+This readiness command is read-only. A movement session also requires a reviewed
+`--policy-map`, a compatible low-latency VLA and terminal movement confirmation.
+It records requested and sent setpoints, and keeps task success unknown. The old
+unvalidated physical MCP rescue command is replaced: a second server cannot own
+the same serial port. Physical recovery, MCAP camera recording and Alloy upload
+remain separate work; the monitored simulated workflow below is unchanged.
 
 ## 3. Read failures
 
@@ -196,9 +164,8 @@ Observation, one dict per control step: these keys are shared with the VLA serve
 | `observation.images.wrist` | uint8[H,W,3] RGB | |
 | `task` | str | the current step's instruction, e.g. "pick up the red block" |
 
-- Actions are float32[n, 6]: absolute joint targets in the same order and units as `observation.state`. On the
-  real arm that means LeRobot so101_follower units, i.e. whatever the training dataset used. In MuJoCo it is
-  radians.
+- Sim actions are float32[n, 6] absolute joint targets in radians. The separate physical loop explicitly
+  converts the reviewed checkpoint frame into five LeRobot degrees and gripper percent; units are never inferred.
 - VoLo sends one instruction per step ("pick up the red block", then "place the red block in the bowl"), not the
   whole task. If the VLA was trained on whole-task prompts, change `make_steps` in `planner.py`.
 
@@ -228,7 +195,7 @@ added on top of that.
 
 ## 7. Known gaps
 
-- The physical arm, live VLA and coding-agent rescue still need a combined hardware test. Configure both real cameras for the arm adapter before attempting it; the current hardware CLI constructs the follower with an empty camera map.
+- The physical VLA bridge is implemented through the generic interface and tested offline. A live physical trial and a shared-session recovery handoff remain unvalidated; see [the hardware guide](hardware-vla.md).
 - The separate [Antioch project](antioch-howto.md) provides an Isaac scene, arm server and relay. The VoLo CLI's `run-sim` command uses MuJoCo.
 - The scripted rescue fails on dropped and missed_target blocks in sim: the re-pick loses the block (fix in
   progress).
