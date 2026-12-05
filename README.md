@@ -2,6 +2,8 @@
 
 VoLo watches a fast vision-language-action policy attempt a task, identifies a failed step, and hands the same scene to a recovery agent. Alloy holds the original attempt and the evidence for reviewing the correction. The team's learning objective is to improve the VLA's first-attempt success on unseen layouts with the teacher switched off.
 
+[Architecture diagram and team responsibilities](docs/architecture.md)
+
 ## Reproduce the first miss
 
 Clone the repo with both pinned dependencies. The simulator is private and shared with the four teammates. The NVIDIA VoLoAgent fork is public.
@@ -41,9 +43,20 @@ Set `PHYSICAL_AI_TEST_RENDER=1` to include the MCAP/camera regression test. The 
 | Entry point | Implementation | What it exercises |
 | --- | --- | --- |
 | `so101-recovery run-sim` | Aryan’s SO-101 runner, maintained in [the team package](src/so101_recovery/volo/) | MuJoCo, a simulated VLA, step monitoring, a scripted rescue and the episode recorder. |
+| `python -m so101_recovery.volo.proxy_pick` | The SO-101 runner connected over WebSocket to Aryan’s pinned NVIDIA `OrchestratorProxy` | Direct, passthrough and supervised trials from the same seed. The supervisor dispatches the teacher using the proxy’s grasp-tool interface. |
 | `vlm-orchestrator` | [Aryan’s fork of NVIDIA VoLoAgent](https://github.com/AryanRai/VoLoAgent/tree/a082e528c188a92119a5b1fefcc9a21170232844), pinned under `upstream/volo-agent` | The upstream proxy between an evaluation client and a policy server. This revision includes Aryan’s Azure Astra changes and Molmo2 decoder offload. |
 
-The two entry points run independently. The SO-101 arm client speaks LeRobot remote inference and uses six joint targets. To use the upstream proxy in that live control path, the team still needs to connect the protocols, verify the camera fields, joint order and units, and test with the actual policy endpoint. [SO-101 client](src/so101_recovery/volo/backend.py) · [Proxy protocols](https://github.com/AryanRai/VoLoAgent/tree/a082e528c188a92119a5b1fefcc9a21170232844/vlm_orchestrator/protocols)
+The integrated MuJoCo trial sends overhead RGB, wrist RGB, five arm-joint positions and one gripper position through the proxy. It executes six absolute joint targets in radians. The simulated student deliberately misses the red block. The SO-101 monitor reports the miss, a deterministic team strategy inside the NVIDIA proxy decides the handoff, and its grasp tool returns the scripted teacher's movements. The student resumes to place the block. The physical LeRobot policy endpoint is a separate integration. [SO-101 proxy bridge](src/so101_recovery/volo/proxy_pick.py) · [Proxy protocols](https://github.com/AryanRai/VoLoAgent/tree/a082e528c188a92119a5b1fefcc9a21170232844/vlm_orchestrator/protocols)
+
+Run the comparison from an activated simulation environment. Use a fresh run ID. On a headless CPU worker set `MUJOCO_GL=osmesa`.
+
+```sh
+python -m so101_recovery.volo.proxy_pick --seed 0 --run-id my-first-proxy-pick
+python examples/render_proxy_pick.py outputs/proxy-pick/my-first-proxy-pick/my-first-proxy-pick-supervised/episode.mcap outputs/proxy-pick/my-first-proxy-pick/episode.mp4
+python examples/export_proxy_rescue.py outputs/proxy-pick/my-first-proxy-pick/my-first-proxy-pick-supervised outputs/proxy-pick/my-first-proxy-pick/teacher-segment
+```
+
+`summary.json` checks the unrounded commands, joint positions and block positions across all three trials at each tick, the final bowl placement, and the measured lift during recovery. The supervised MCAP includes one pair of cameras per control tick, the teacher interval and the proxy handoff event. The episode's `outcome=failure` describes the original student attempt. `goal_ok` reports whether the scene reached the goal after recovery. The export selects the verified teacher interval and pairs each executed command with both RGB images and joint state from the preceding tick. It produces a NumPy dataset and a review manifest linked to the original MCAP by SHA-256.
 
 For an existing checkout, pull the latest commit and run these commands from the activated project environment. The proxy tests run entirely on loopback with test models.
 

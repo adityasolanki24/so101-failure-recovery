@@ -113,6 +113,10 @@ def pick_segments(p, approach=.057):
             (p + [0, 0, .065], CLOSED, 40)]
 
 
+def home_segments(p):
+    return [(np.array([p[0], p[1], .09]), JAW, 25), (np.array([.2, 0, .1]), JAW, 30)]
+
+
 def place_segments(t):
     return [(t + [0, 0, .065], CLOSED, 45), (t + [0, 0, .018], CLOSED, 30), (t + [0, 0, .018], JAW, 18),
             (t + [0, 0, .07], JAW, 30)]
@@ -234,8 +238,7 @@ class SimSkills:
             tick()
 
     def home(self, tick):
-        p = self.sim.tool_pos()
-        self._run([(np.array([p[0], p[1], .09]), JAW, 25), (np.array([.2, 0, .1]), JAW, 30)], tick)
+        self._run(home_segments(self.sim.tool_pos()), tick)
 
     def release(self, tick):
         p = self.sim.tool_pos()

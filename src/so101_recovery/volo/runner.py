@@ -35,11 +35,13 @@ def segment_summary(samples, policy, step, ok):
 
 
 class VoLoRunner:
-    def __init__(self, robot, backend, rescuer, judge, planner, out_root, run_id, cfg=None, frame_every=5):
+    def __init__(self, robot, backend, rescuer, judge, planner, out_root, run_id, cfg=None, frame_every=5,
+                 rescue_decision=None):
         self.robot, self.backend, self.rescuer, self.judge, self.planner = robot, backend, rescuer, judge, planner
         self.out_root, self.run_id = Path(out_root), run_id
         self.cfg = cfg or MonitorConfig(hz=robot.hz)
         self.frame_every = frame_every
+        self.rescue_decision = rescue_decision
 
     # ------------------------------------------------------------------ helpers
     def _tick(self, policy, step, watch=None, samples=None):
@@ -148,6 +150,14 @@ class VoLoRunner:
             if verdict.ok:
                 continue
             rec = self._record(step, verdict, "vla", {"before": snap_before, "after": snap_after}, check)
+            if self.rescue_decision is not None:
+                decision = self.rescue_decision(rec)
+                self.log.event("/volo/step", t, {**step.to_dict(), "status": "handoff", **decision})
+                if decision["route"] != "teacher":
+                    rec.rescue = {"ok": False, "reason": decision["reason"]}
+                    self.log.event("/volo/failure", rec.t, rec.to_dict())
+                    aborted = True
+                    break
             ok, rv = self._rescue(step, verdict)
             rec.rescue = {"ok": ok, "class": None if rv.ok else rv.failure.value, "reason": rv.reason}
             if not ok and verdict.failure in SKILL_FAILS + (F.WRONG_OBJECT,) and rv.failure in SKILL_FAILS:
