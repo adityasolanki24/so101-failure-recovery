@@ -8,3 +8,7 @@ __pycache__/
 logs/
 datasets/
 .ruff_cache/
+runs/
+.uploads/
+*.mcap
+*.partial

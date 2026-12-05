@@ -2,6 +2,7 @@ import argparse
 import json
 
 from harness.runner import DEFAULT_TASK, run
+
 from .config import load_local_env
 
 
@@ -51,6 +52,13 @@ def main():
     p.add_argument("--max-calls", type=int, default=60)
     p.add_argument("--max-steps", type=int, default=18000)
     p.add_argument(
+        "--no-upload",
+        action="store_true",
+        help="Record locally without uploading to Alloy",
+    )
+    p.add_argument("--telemetry-hz", type=float, default=30)
+    p.add_argument("--camera-hz", type=float, default=5)
+    p.add_argument(
         "--live",
         action="store_true",
         help="Open MuJoCo 3D and a panel with live code, cameras and tool calls",
@@ -62,6 +70,12 @@ def main():
         help="Playback speed with --live, from 0.25 to 2 (default: 1)",
     )
     a = p.parse_args()
+    import math
+
+    if not math.isfinite(a.telemetry_hz) or not 0 < a.telemetry_hz <= 60:
+        p.error("--telemetry-hz must be finite and in (0,60]")
+    if not math.isfinite(a.camera_hz) or not 0 <= a.camera_hz <= 30:
+        p.error("--camera-hz must be finite and in [0,30]")
     if not 1 <= a.max_attempts <= 10:
         p.error("--max-attempts must be in [1,10]")
     if (
@@ -94,6 +108,7 @@ def main():
                 "evidence": summary["run_dir"],
                 "dataset_status": summary.get("dataset_status"),
                 "datasets": summary.get("datasets", []),
+                "alloy": summary.get("alloy"),
             },
             indent=2,
         )

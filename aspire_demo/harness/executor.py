@@ -1,15 +1,20 @@
 import json
-from pathlib import Path
 import selectors
 import subprocess
 import sys
 import tempfile
 import time
+from pathlib import Path
 
 from .sandbox_worker import Interpreter
 
 
 def execute(code, tools, timeout=90, max_steps=18000):
+    if sys.platform == "win32":
+        return {
+            "completed": False,
+            "error": "Recovery executor requires Linux/WSL resource limits and POSIX pipes",
+        }
     # Validate the whole tree before the first tool call (no partial side effects on syntax rejection).
     try:
         Interpreter(code, None)
@@ -52,6 +57,17 @@ def execute(code, tools, timeout=90, max_steps=18000):
                     }
                 try:
                     live = getattr(tools.world, "live", None)
+                    telemetry = getattr(tools.world, "telemetry", None)
+                    if telemetry is not None:
+                        telemetry.event(
+                            "executing",
+                            {
+                                "line": message.get("line"),
+                                "tool": message["tool"],
+                                "args": message["args"],
+                                "kwargs": message["kwargs"],
+                            },
+                        )
                     if live is not None:
                         live.emit(
                             "executing",

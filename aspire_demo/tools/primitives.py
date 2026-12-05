@@ -1,15 +1,14 @@
 """Five public capabilities. Object localization uses rendered RGB-D, never object state."""
 
-import json
-from pathlib import Path
 import time
+from pathlib import Path
 
+# env initializes the chosen rendering backend before importing MuJoCo.
 from env.world import write_json
 
+# isort: split
 import mujoco as mj
 import numpy as np
-from PIL import Image
-
 
 CONTRACT = """Only these five tool functions exist:
 observe(cameras=["top", "wrist"]) -> camera names and image metadata; harness records RGB images.
@@ -32,6 +31,10 @@ class RobotTools:
             write_json(self.log_dir / "trace.json", [])
 
     def call(self, name, args, kwargs):
+        telemetry = getattr(self.world, "telemetry", None)
+        call_id = telemetry.new_call_id() if telemetry is not None else None
+        if telemetry is not None:
+            telemetry.tool("tool_call", name, call_id, {"args": args, "kwargs": kwargs})
         if name not in [
             "observe",
             "localize_object",
@@ -39,9 +42,17 @@ class RobotTools:
             "set_gripper",
             "get_robot_state",
         ]:
+            if telemetry is not None:
+                telemetry.tool(
+                    "tool_error", name, call_id, {"error": "unavailable_tool"}
+                )
             raise ValueError("unavailable_tool")
         self.calls += 1
         if self.calls > self.max_calls:
+            if telemetry is not None:
+                telemetry.tool(
+                    "tool_error", name, call_id, {"error": "tool_call_budget_exceeded"}
+                )
             raise RuntimeError("tool_call_budget_exceeded")
         before = self.world.robot_state()
         item = {
@@ -76,6 +87,8 @@ class RobotTools:
                     self.log_dir / f"call_{self.calls:03d}", "after_"
                 )
             self.trace.append(item)
+            if telemetry is not None:
+                telemetry.tool("tool_result", name, call_id, item)
             if self.log_dir:
                 write_json(self.log_dir / "trace.json", self.trace)
 

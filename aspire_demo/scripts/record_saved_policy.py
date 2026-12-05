@@ -5,11 +5,11 @@ The resulting trajectory is a new simulation replay, not the historical trace.
 """
 
 import argparse
-from datetime import datetime, timezone
 import json
-from pathlib import Path
 import shutil
 import sys
+from datetime import datetime, timezone
+from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
@@ -18,6 +18,7 @@ from env.world import write_json
 from harness.dataset import dataset_class, export_recordings
 from harness.recording import sha256
 from harness.runner import held_out, run_attempt
+from telemetry.session import RecoverySession
 
 
 def main():
@@ -29,6 +30,9 @@ def main():
     )
     parser.add_argument("--output", type=Path, default=Path("logs/policy_replays"))
     parser.add_argument("--dataset-dir", type=Path, default=Path("datasets"))
+    parser.add_argument("--no-upload", action="store_true")
+    parser.add_argument("--telemetry-hz", type=float, default=30)
+    parser.add_argument("--camera-hz", type=float, default=5)
     parser.add_argument(
         "--test-seeds",
         type=int,
@@ -77,9 +81,44 @@ def main():
         "start.json",
     ):
         shutil.copy2(source / name, source_archive / name)
-    world = World(progress=print)
+    args.manual = False
+    args.task, args.failure, args.seed = (
+        metadata["task"],
+        metadata["failure"],
+        metadata["seed"],
+    )
+    args.model = response.get("model")
+    args.timeout, args.max_calls, args.max_steps = 90, 60, 18000
+    telemetry = RecoverySession(args, run_dir)
+    telemetry.metadata.update(
+        controller="saved_llm_policy_replay",
+        source_response_sha256=sha256(source / "llm_response.json"),
+        api_calls=0,
+    )
+    world = None
+    result = None
+    run_summary = {
+        "run_dir": str(run_dir),
+        "seed": metadata["seed"],
+        "snapshot_fingerprint": metadata["fingerprint"],
+        "attempts": [],
+        "status": "running",
+        "api_calls": 0,
+    }
     replays = []
     try:
+        world = World(progress=print)
+        world.telemetry = telemetry
+        telemetry.event(
+            "saved_policy_replay",
+            {
+                "source_attempt": str(source),
+                "code": code,
+                "diagnosis": candidate.get("diagnosis"),
+                "source_response_sha256": sha256(source / "llm_response.json"),
+                "api_calls": 0,
+            },
+        )
         result, _ = run_attempt(
             world,
             run_dir / "failed_state",
@@ -89,14 +128,43 @@ def main():
             dataset_split="train",
         )
         if result["success"] and args.test_seeds:
-            args.manual = False
-            args.task, args.failure = metadata["task"], metadata["failure"]
-            args.timeout, args.max_calls, args.max_steps = 90, 60, 18000
             replays = held_out(
                 world, code, args.test_seeds, args, run_dir / "skill_new_states"
             )
+        run_summary.update(
+            status="replay_verified" if result["success"] else "replay_failed",
+            attempts=[result],
+            new_state_replays=replays,
+        )
+    except BaseException as error:
+        run_summary.update(
+            status="interrupted"
+            if isinstance(error, KeyboardInterrupt)
+            else "replay_failed",
+            error=str(error),
+            attempts=[result] if result is not None else [],
+        )
+        raise
     finally:
-        world.close()
+        try:
+            if world is not None:
+                world.telemetry = None
+            try:
+                telemetry.finish(run_summary)
+            except Exception as error:
+                run_summary["alloy"] = {
+                    "state": "recording_failed",
+                    "error": telemetry.producer.sanitizer.text(str(error)),
+                    "folder": str(telemetry.folder),
+                }
+        finally:
+            try:
+                if world is not None:
+                    world.close()
+            finally:
+                if run_summary.get("alloy", {}).get("state") != "recording_failed":
+                    telemetry.upload(run_summary)
+                write_json(run_dir / "summary.json", run_summary)
     summary = {
         "collection_method": "new_simulation_replay_of_saved_llm_policy",
         "source_attempt": str(source),
@@ -106,6 +174,7 @@ def main():
         "run_dir": str(run_dir),
         "api_calls": 0,
         "new_state_replays": replays,
+        "alloy": run_summary.get("alloy"),
     }
     write_json(run_dir / "summary.json", summary)
     if not result["success"]:

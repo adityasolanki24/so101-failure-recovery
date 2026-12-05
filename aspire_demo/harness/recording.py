@@ -59,7 +59,7 @@ class TrajectoryRecorder:
         for camera in ("top", "wrist"):
             path = self.directory / camera / f"frame_{len(self.starts) - 1:06d}.png"
             Image.fromarray(world.render(camera)).save(path, compress_level=1)
-            hashes[str(path.relative_to(self.directory))] = sha256(path)
+            hashes[path.relative_to(self.directory).as_posix()] = sha256(path)
         self.image_hashes.append(hashes)
 
     def after_step(self, world):
