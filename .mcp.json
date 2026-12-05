@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "alloy": {
+      "type": "http",
+      "url": "https://aus.usealloy.ai/mcp"
+    }
+  }
+}
