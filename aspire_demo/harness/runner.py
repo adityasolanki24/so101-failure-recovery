@@ -266,38 +266,13 @@ def held_out(world, code, seeds, args, parent):
 def export_datasets(args, summary, groups):
     if not getattr(args, "dataset_dir", None):
         return True
-    from .dataset import export_recordings
+    from .dataset_admission import queue_datasets
 
-    summary["datasets"] = []
-    try:
-        for split, results in groups.items():
-            recordings = [
-                r["trajectory"] for r in results if r["success"] and r.get("trajectory")
-            ]
-            if not recordings:
-                continue
-            output = Path(args.dataset_dir) / Path(summary["run_dir"]).name / split
-            print(
-                f"Exporting verified {split} demonstrations to LeRobot v3: {output}",
-                flush=True,
-            )
-            summary["datasets"].append(
-                export_recordings(recordings, output, split=split)
-            )
-        summary["dataset_status"] = (
-            "exported" if summary["datasets"] else "no_verified_demonstrations"
-        )
-        return True
-    except Exception as exc:
-        summary["dataset_status"] = "failed"
-        summary["dataset_export_error"] = f"{type(exc).__name__}: {exc}"
-        summary["error"] = (
-            "Physical results were preserved, but LeRobot export failed: " + str(exc)
-        )
-        return False
+    queue_datasets(args, summary, groups)
+    return True
 
 
-def run(args, live=None):
+def _run(args, live=None):
     validate_task(args.task)
     tag = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
     run_dir = Path(args.output).resolve() / tag
@@ -615,4 +590,15 @@ def run(args, live=None):
                     and summary.get("alloy", {}).get("state") != "recording_failed"
                 ):
                     telemetry.upload(summary)
+                if summary.get("dataset_request"):
+                    from .dataset_admission import admit_datasets
+
+                    admit_datasets(summary)
                 write_json(run_dir / "summary.json", summary)
+
+
+def run(args, live=None):
+    summary, code = _run(args, live=live)
+    if code == 0 and summary.get("dataset_status") in {"awaiting_alloy", "failed"}:
+        code = 4
+    return summary, code

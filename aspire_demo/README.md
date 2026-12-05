@@ -218,7 +218,7 @@ Generated logs and datasets are excluded from Git. This checkout ships no genera
 
 ## LeRobot demonstrations for future VLA fine-tuning
 
-Every normal CLI run records control-rate transitions and automatically exports verified episodes through the official `LeRobotDataset` writer in **LeRobot v3.0** format. Files include Parquet data, lossless embedded RGB images, episode/task metadata and feature statistics. The exporter finalizes the writer, reopens the saved dataset and checks **every** decoded image, state, command, task and timestamp against the recording before publishing the local directory. This is a local export; nothing is uploaded to the Hub.
+Every normal CLI run records control-rate transitions, uploads the diagnostic MCAP to Alloy after simulation closes, verifies the indexed success events, and then exports successful trajectories through the official `LeRobotDataset` writer in **LeRobot v3.0** format. Files include Parquet data, lossless embedded RGB images, episode/task metadata and feature statistics. The exporter finalizes the writer, reopens the saved dataset and checks **every** decoded image, state, command, task and timestamp against the recording before publishing the local directory. This is a local dataset export; nothing is uploaded to the Hub.
 
 ```text
 datasets/<run UTC timestamp>/
@@ -227,7 +227,7 @@ datasets/<run UTC timestamp>/
   manual/      # Manual runs only; never mixed into LLM training data
 ```
 
-Use `--dataset-dir /path/to/datasets` to choose another output root. `summary.json` and the CLI output list the resulting datasets. An export failure preserves physical results and raw transitions, reports `dataset_status: failed` and returns exit code 4.
+Use `--dataset-dir /path/to/datasets` to choose another output root. `summary.json` and the CLI output list the resulting datasets. If Alloy has not finished indexing, export remains `awaiting_alloy` and the CLI returns exit code 4. Retry without rerunning the model or simulation using `.venv/bin/python -m telemetry.upload admit logs/<run>`. A failed verification or export preserves physical results and raw transitions.
 
 Each frame contains:
 
@@ -240,12 +240,10 @@ Primitive interpolation now runs at **20 Hz**, with ten 5 ms physics substeps pe
 
 Only completed, physically successful, perception-based LLM recoveries enter `train/`. Failed attempts retain raw evidence but are excluded from the training export. Successful replay episodes remain in `validation/`; failed replays are not exported as successful demonstrations. Manual episodes have their own source label and `training_eligible: false`. The exporter rejects attempts to mix these splits.
 
-Each dataset includes `meta/recovery_sources.json` with policy/source hashes, snapshot fingerprints, seed, joint units, action semantics, split and simulation provenance. Individual raw attempts retain `trajectory/transitions.npz`, lossless camera PNGs and `trajectory/manifest.json`, allowing an interrupted export to be retried:
+Each dataset includes `meta/recovery_sources.json` with policy/source hashes, snapshot fingerprints, seed, joint units, action semantics, split, simulation provenance and the Alloy admission receipt. Individual raw attempts retain `trajectory/transitions.npz`, lossless camera PNGs and `trajectory/manifest.json`. Retry a pending export through the saved run request:
 
 ```bash
-.venv/bin/python -m harness.dataset \
-  logs/<run>/attempt_01/trajectory \
-  --output datasets/recovered-export/train --split train
+.venv/bin/python -m telemetry.upload admit logs/<run>
 ```
 
 The output directory must be new; existing datasets are never overwritten. Load the result with the official reader:

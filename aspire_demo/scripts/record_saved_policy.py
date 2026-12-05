@@ -15,7 +15,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from env import World
 from env.world import write_json
-from harness.dataset import dataset_class, export_recordings
+from harness.dataset import dataset_class
+from harness.dataset_admission import admit_datasets, queue_datasets
 from harness.recording import sha256
 from harness.runner import held_out, run_attempt
 from telemetry.session import RecoverySession
@@ -99,6 +100,10 @@ def main():
     result = None
     run_summary = {
         "run_dir": str(run_dir),
+        "collection_method": "new_simulation_replay_of_saved_llm_policy",
+        "source_attempt": str(source),
+        "source_response_sha256": sha256(source / "llm_response.json"),
+        "provider_model": response.get("model"),
         "seed": metadata["seed"],
         "snapshot_fingerprint": metadata["fingerprint"],
         "attempts": [],
@@ -136,6 +141,25 @@ def main():
             attempts=[result],
             new_state_replays=replays,
         )
+        if result["success"]:
+            trajectory = Path(result["trajectory"])
+            manifest = json.loads((trajectory / "manifest.json").read_text())
+            manifest.update(
+                {
+                    key: run_summary[key]
+                    for key in (
+                        "collection_method",
+                        "source_attempt",
+                        "source_response_sha256",
+                        "provider_model",
+                        "api_calls",
+                    )
+                }
+            )
+            write_json(trajectory / "manifest.json", manifest)
+            queue_datasets(
+                args, run_summary, {"train": [result], "validation": replays}
+            )
     except BaseException as error:
         run_summary.update(
             status="interrupted"
@@ -164,56 +188,23 @@ def main():
             finally:
                 if run_summary.get("alloy", {}).get("state") != "recording_failed":
                     telemetry.upload(run_summary)
+                if run_summary.get("dataset_request"):
+                    admit_datasets(run_summary)
                 write_json(run_dir / "summary.json", run_summary)
-    summary = {
-        "collection_method": "new_simulation_replay_of_saved_llm_policy",
-        "source_attempt": str(source),
-        "source_response_sha256": sha256(source / "llm_response.json"),
-        "provider_model": response.get("model"),
-        "result": result,
-        "run_dir": str(run_dir),
-        "api_calls": 0,
-        "new_state_replays": replays,
-        "alloy": run_summary.get("alloy"),
-    }
-    write_json(run_dir / "summary.json", summary)
     if not result["success"]:
         raise SystemExit(
             "Replay failed physical verification; no training dataset exported"
         )
-    trajectory = Path(result["trajectory"])
-    manifest = json.loads((trajectory / "manifest.json").read_text())
-    manifest.update(
-        {
-            k: v
-            for k, v in summary.items()
-            if k
-            in (
-                "collection_method",
-                "source_attempt",
-                "source_response_sha256",
-                "provider_model",
-                "api_calls",
-            )
-        }
-    )
-    write_json(trajectory / "manifest.json", manifest)
-    summary["dataset"] = export_recordings(
-        [trajectory], args.dataset_dir / tag / "train", split="train"
-    )
-    successful = [
-        r["trajectory"] for r in replays if r["success"] and r.get("trajectory")
-    ]
-    if successful:
-        summary["validation_dataset"] = export_recordings(
-            successful, args.dataset_dir / tag / "validation", split="validation"
+    if run_summary.get("dataset_status") != "exported":
+        raise SystemExit(
+            "Dataset awaits Alloy confirmation; resume with python -m telemetry.upload admit "
+            + str(run_dir)
         )
-    write_json(run_dir / "summary.json", summary)
     print(
         json.dumps(
             {
-                "train": summary["dataset"],
-                "validation": summary.get("validation_dataset"),
+                "datasets": run_summary["datasets"],
+                "alloy": run_summary["alloy"].get("dataset_receipt"),
             },
             indent=2,
         )

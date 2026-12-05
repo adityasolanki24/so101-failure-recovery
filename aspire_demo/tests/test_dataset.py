@@ -130,6 +130,11 @@ def test_failed_candidate_cannot_be_exported(recording):
         read_recording(directory, "manual")
 
 
+def test_training_export_requires_alloy_admission(recording, tmp_path):
+    with pytest.raises(ValueError, match="Alloy admission"):
+        export_recordings([recording[0]], tmp_path / "unverified-train", split="train")
+
+
 def test_modified_camera_frame_is_rejected(recording):
     directory, _ = recording
     (directory / "top/frame_000000.png").write_bytes(b"changed")

@@ -5,8 +5,11 @@ See [executed checks, uploaded runs and remaining limits](ALLOY_VALIDATION.md).
 Normal `python -m demo` / `run_demo.sh` runs record diagnostic MCAPs and upload
 after simulation and rendering stop. Each UUID folder groups setup, failed
 candidates, recovery, verification and replay tests into one run. Interrupted and
-blocked runs are retained. Existing LeRobot exports keep their separate training,
-validation and manual eligibility rules.
+blocked runs are retained. A successful trajectory enters a LeRobot dataset only
+after the finalized MCAP passes remote byte comparison, Alloy ingestion and an
+indexed `/task/events` success check for that same attempt. The physical success
+rule and trajectory integrity checks remain in the local simulator and exporter.
+Train, validation and manual trajectories stay in separate datasets.
 
 `scripts/record_saved_policy.py` also records and uploads each replay invocation,
 including its new-state trials. It identifies the saved policy's original model
@@ -90,6 +93,7 @@ From the prepared environment:
 .venv/bin/python -m telemetry.upload flush
 .venv/bin/python -m telemetry.upload upload runs/EPISODE_UUID
 .venv/bin/python -m telemetry.upload verify runs/EPISODE_UUID
+.venv/bin/python -m telemetry.upload admit logs/RUN_TIMESTAMP
 ```
 
 On Windows use `.venv\Scripts\python`. Network failure retains local data and uses
@@ -109,13 +113,21 @@ No second upload or separate Mission API call occurs. Existing uploads are not
 assumed to be backfilled.
 
 `verify` checks actual Storage ingestion and decoded topic counts through this
-account's SQL catalog. Upload, ingestion, Mission creation and browser Replay are
+account's SQL catalog. For a pending dataset it also reads the indexed
+`attempt_result` and `run_end` events; the selected attempt must have completed
+its program and passed the local physical verifier. `admit` resumes a pending
+upload or ingestion check and exports only successful control trajectories without
+rerunning MuJoCo or the model. `--no-upload` leaves datasets pending until an
+explicit `admit` uploads the saved episode. The LeRobot provenance file records
+the Alloy episode ID, file ID, storage key and source hashes. Upload, ingestion,
+Mission creation and browser Replay are
 separate checks. This API connection has no Mission table, so
 `mission_verified: false` means unverified, not proof of absence.
 
 The older VoLo CLI and `examples/alloy_storage.py` retain their existing entry
-points. Automatic uploads here cover the standalone ASPIRE demo, not legacy
-simulation entry points or LeRobot datasets.
+points. Automatic uploads and dataset admission here cover the standalone ASPIRE
+demo, not legacy simulation entry points. Alloy stores the diagnostic episode;
+the LeRobot dataset contains only the accepted trajectory.
 
 References: [Alloy uploads](https://docs.usealloy.ai/docs/storage/sdk/uploads),
 [automatic Missions](https://docs.usealloy.ai/docs/storage/overview).

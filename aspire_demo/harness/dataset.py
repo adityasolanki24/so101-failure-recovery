@@ -9,6 +9,7 @@ import numpy as np
 from PIL import Image
 
 from env.world import CONTROL_FPS, JOINTS, write_json
+
 from .library import grounded_motion_sources
 from .recording import sha256
 
@@ -119,8 +120,20 @@ def frame_at(directory, manifest, arrays, i):
 
 
 def export_recordings(
-    recordings, output, *, split, repo_id="local/so101-aspire-recovery"
+    recordings,
+    output,
+    *,
+    split,
+    repo_id="local/so101-aspire-recovery",
+    alloy_receipt=None,
 ):
+    if split == "train" and (
+        not isinstance(alloy_receipt, dict)
+        or alloy_receipt.get("schema") != "so101.alloy_ingestion_receipt.v1"
+        or not alloy_receipt.get("file_id")
+        or not alloy_receipt.get("recording_sha256")
+    ):
+        raise ValueError("Training export requires a verified Alloy admission receipt")
     output = Path(output).resolve()
     if output.exists():
         raise FileExistsError(f"Dataset already exists; choose a new output: {output}")
@@ -197,6 +210,7 @@ def export_recordings(
                 "action_semantics": sources[0][1]["action_semantics"],
                 "joint_order": JOINTS,
                 "fps": CONTROL_FPS,
+                "alloy_receipt": alloy_receipt,
                 "sources": [
                     {
                         "episode_index": i,

@@ -46,7 +46,7 @@ def main():
     p.add_argument(
         "--dataset-dir",
         default="datasets",
-        help="Save verified LeRobot v3 demonstrations here; keep train, validation and manual episodes separate",
+        help="Export successful LeRobot v3 trajectories here after Alloy confirms the episode",
     )
     p.add_argument("--timeout", type=float, default=90)
     p.add_argument("--max-calls", type=int, default=60)
@@ -54,7 +54,7 @@ def main():
     p.add_argument(
         "--no-upload",
         action="store_true",
-        help="Record locally without uploading to Alloy",
+        help="Record locally without Alloy; leave any dataset export pending",
     )
     p.add_argument("--telemetry-hz", type=float, default=30)
     p.add_argument("--camera-hz", type=float, default=5)

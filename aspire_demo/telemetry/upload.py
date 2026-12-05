@@ -197,6 +197,10 @@ def main() -> int:
         "verify", help="Check Alloy ingestion and actual decoded topic counts"
     )
     verify.add_argument("episode_folder", type=Path)
+    admit = sub.add_parser(
+        "admit", help="Resume Alloy verification and export a pending LeRobot dataset"
+    )
+    admit.add_argument("run_directory", type=Path)
     sub.add_parser("flush")
     sub.add_parser("status")
     args = parser.parse_args()
@@ -207,6 +211,21 @@ def main() -> int:
         result = verify_ingestion(args.episode_folder)
         print(json.dumps(result, indent=2))
         return 0 if result.get("ingestion_verified") else 2
+    if args.command == "admit":
+        from harness.dataset_admission import resume
+
+        summary = resume(args.run_directory)
+        print(
+            json.dumps(
+                {
+                    "dataset_status": summary.get("dataset_status"),
+                    "datasets": summary.get("datasets", []),
+                    "error": summary.get("dataset_admission_error"),
+                },
+                indent=2,
+            )
+        )
+        return 0 if summary.get("dataset_status") == "exported" else 2
     for path in sorted((ROOT / ".uploads").glob("*.json")):
         manifest = json.loads(path.read_text())
         if args.command == "flush" and manifest["state"] not in {
@@ -231,7 +250,7 @@ def verify_ingestion(folder: Path):
     """The installed account uses Alloy's documented Source Registry SQL catalog."""
     from alloy import sql
 
-    metadata, _ = expected_files(folder)
+    metadata, checksums = expected_files(folder)
     identifier = metadata["episode_id"]
     url, key = configuration()
     manifest_path = ROOT / ".uploads" / f"{identifier}.json"
@@ -239,9 +258,19 @@ def verify_ingestion(folder: Path):
     mcap_key = f"uploads/sdk-uploads/{manifest['path']}/recording.mcap"
     result = {
         "ingestion_verified": False,
+        "outcome_verified": False,
         "camera_replay_verified": False,
         "mission_verified": False,
     }
+    if (
+        manifest.get("state") != "uploaded"
+        or not manifest.get("remote_sha256_verified")
+        or manifest.get("sha256") != checksums
+    ):
+        result["verification_error"] = (
+            "The uploaded Alloy episode has not passed remote byte verification"
+        )
+        return result
     try:
         with sql.connect(base_url=url, api_key=key, timeout=30) as db:
             rows = db.fetch(
@@ -273,6 +302,64 @@ def verify_ingestion(folder: Path):
                         actual.get(topic) == stats["messages"]
                         for topic, stats in expected.items()
                     )
+                    if result["ingestion_verified"] and metadata.get("summary", {}).get(
+                        "dataset_request"
+                    ):
+                        events = db.fetch(
+                            "SELECT data FROM alloy.mesh.messages "
+                            "WHERE file_id = $file AND topic = '/task/events' ORDER BY log_time",
+                            params={"file": sql.param.utf8(row["file_id"])},
+                        )
+                        run_ends = []
+                        attempts = {}
+                        for item in events:
+                            data = item["data"]
+                            if hasattr(data, "as_py"):
+                                data = data.as_py()
+                            if isinstance(data, str):
+                                data = json.loads(data)
+                            payload = data["payload"]
+                            if hasattr(payload, "as_py"):
+                                payload = payload.as_py()
+                            if isinstance(payload, str):
+                                payload = json.loads(payload)
+                            if data["event"] == "run_end":
+                                run_ends.append(payload.get("success"))
+                            elif data["event"] == "attempt_result":
+                                passed = (
+                                    payload.get("success") is True
+                                    and payload.get("execution", {}).get("completed")
+                                    is True
+                                    and payload.get("physical_result", {}).get(
+                                        "success"
+                                    )
+                                    is True
+                                )
+                                attempts.setdefault(payload.get("stage"), []).append(
+                                    passed
+                                )
+                        required = [
+                            entry["stage"]
+                            for entries in metadata["summary"]["dataset_request"][
+                                "groups"
+                            ].values()
+                            for entry in entries
+                        ]
+                        result["successful_stages"] = sorted(
+                            stage
+                            for stage, decisions in attempts.items()
+                            if stage is not None and decisions == [True]
+                        )
+                        result["outcome_verified"] = (
+                            metadata.get("recording_complete") is True
+                            and metadata.get("success") is True
+                            and run_ends == [True]
+                            and len(required) == len(set(required))
+                            and set(required) <= set(result["successful_stages"])
+                        )
+                        result["storage_key"] = mcap_key
+                        result["recording_sha256"] = checksums["recording.mcap"]
+                        result["metadata_sha256"] = checksums["metadata.json"]
     except Exception as error:
         result["verification_error"] = Sanitizer().text(
             f"{type(error).__name__}: {error}"
