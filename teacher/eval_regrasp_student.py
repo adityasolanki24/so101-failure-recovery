@@ -157,13 +157,21 @@ if __name__=="__main__":
     parser.add_argument("output",type=Path)
     parser.add_argument("--original-takeover",action="store_true",
                         help="Run three V6 trials from the previously measured V3 3.570 s miss")
+    parser.add_argument("--execute-steps", type=int, choices=(8, 40), default=40,
+                        help="Number of commands to execute before reobserving at the original takeover")
     args=parser.parse_args()
+    if args.execute_steps != 40 and not args.original_takeover:
+        parser.error("--execute-steps 8 requires --original-takeover")
     if args.original_takeover:
         if args.arm != "v6" or args.pin in (RECIPE["parent"],live_teacher_off.V3):
             raise ValueError("The original takeover has published V3 and V5 baselines")
         live_teacher_off.OUTPUT=args.output
         live_teacher_off.PROTOCOL={**PROTOCOL,"schema":"so101.v6_original_takeover.v1",
                                    "arms":["v6"],"recipe_sha256":digest(RECIPE),"checkpoint_pins":{"v6":args.pin}}
+        if args.execute_steps == 8:
+            followup = json.loads((ROOT / "training/groot_v6_reobserve_protocol.json").read_bytes())
+            live_teacher_off.PROTOCOL.update(schema=followup["schema"], execute_steps=8,
+                                            discarded_per_complete_query=32, followup_sha256=digest(followup))
         live_teacher_off.run("v6",args.pin)
     else:
         evaluate(args.arm,args.pin,args.output)

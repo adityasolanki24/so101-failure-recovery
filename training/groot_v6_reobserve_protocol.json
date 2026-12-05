@@ -1,0 +1,8 @@
+{
+  "schema": "so101.v6_short_horizon_comparison.v1",
+  "parent": "V5 recorded in docs/evidence/groot-v3-v5-prefix8-comparison.json",
+  "student": "The frozen result of training/groot_onpolicy_experiment.json, contingent on completing verified V6 training.",
+  "state": "Previous native V3 failure on development layout 2 at time 3.570 s. Use the identical source as the full-chunk comparison.",
+  "test": "Three fresh V6 trials with independent policy resets. Each native query produces 40 commands. Execute the first eight, then reobserve. Retain the same horizon, physics, judge, preprocessing and weights.",
+  "outcome": "Report every slot, native query count, peak lift, longest qualifying hold and number of picks. Compare with the three published V5 trials using eight commands and with the three new V6 trials using forty. One development state repeated; no wider transfer claim."
+}
