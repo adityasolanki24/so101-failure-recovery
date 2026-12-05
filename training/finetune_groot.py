@@ -8,6 +8,7 @@ import sys
 import time
 
 from prepare_groot_base import WEIGHTS_SHA256
+from package_groot import package
 
 
 def sha256(path):
@@ -55,6 +56,7 @@ def train(model, dataset, output, steps, batch_size):
                "source_manifest_sha256": sha256(dataset / "meta" / "teaching_sources.json"),
                "route": "LeRobot GR00T supervised action-projection fine-tuning"}
     (output / "training_receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
+    package(model, output)
     return checkpoint
 
 
