@@ -1,0 +1,183 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 1222" width="1680" height="1222" role="img" aria-labelledby="title description">
+  <title id="title">SO-101 failure recovery and VLA training</title>
+  <desc id="description">System architecture showing live student and ASPIRE control, execution and recording, Alloy review, LeRobot export, cloud training, teacher-off evaluation and gated deployment. Filled circles indicate the verified simulation path. Hollow diamonds indicate target integrations.</desc>
+  <rect x="0" y="0" width="1680" height="1222" rx="0" fill="#FBFCFA" stroke="none" stroke-width="1.5" />
+  <text x="68" y="41" fill="#0A7060" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start">ROBOTICS SYSTEM ARCHITECTURE</text>
+  <text x="1612" y="41" fill="#526974" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="end">5 DECEMBER 2026</text>
+  <text x="66" y="92" fill="#122F3B" font-family="Segoe UI, Arial, sans-serif" font-size="44" font-weight="700" text-anchor="start">SO-101 failure recovery and VLA training</text>
+  <text x="68" y="128" fill="#304852" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="start">Deployment and data flow for a vision-language-action (VLA) policy on the SO-101 arm.</text>
+  <circle cx="1147" cy="75" r="4.5" fill="#0A7060" />
+  <text x="1160" y="81" fill="#122F3B" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">Verified in the seeded MuJoCo demo</text>
+  <path d="M1147,96.5 l5.5,5.5 -5.5,5.5 -5.5,-5.5 z" fill="white" stroke="#65548C" stroke-width="1.7" />
+  <text x="1160" y="108" fill="#122F3B" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">Target integration or release step</text>
+  <text x="1140" y="133" fill="#526974" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start">Arrows show the direction of the labeled exchange.</text>
+  <rect x="68" y="155" width="1544" height="1" rx="0" fill="#CDDBDA" stroke="none" stroke-width="1.5" />
+  <text x="68" y="199" fill="#122F3B" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="700" text-anchor="start">Live task execution</text>
+  <text x="68" y="224" fill="#526974" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">VoLo ran on the cloud MuJoCo worker. The Windows laptop owns physical robot I/O.</text>
+  <rect x="68" y="259" width="361" height="188" rx="9" fill="#F2F7F6" stroke="#7FA79F" stroke-width="1.5" />
+  <text x="87" y="286" fill="#526974" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start">INFERENCE SERVICE  /  ARYAN</text>
+  <text x="86" y="319" fill="#122F3B" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700" text-anchor="start">Student VLA</text>
+  <circle cx="91" cy="343" r="4.5" fill="#0A7060" />
+  <text x="104" y="348" fill="#304852" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">Demo uses a scripted student policy.</text>
+  <path d="M91,362.5 l5.5,5.5 -5.5,5.5 -5.5,-5.5 z" fill="white" stroke="#65548C" stroke-width="1.7" />
+  <text x="104" y="373" fill="#304852" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">Learned policy on a Singapore GPU.</text>
+  <text x="87" y="398" fill="#304852" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">LeRobot remote inference over Zenoh</text>
+  <text x="87" y="423" fill="#304852" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">via the team’s Tailscale network.</text>
+  <rect x="636" y="259" width="408" height="188" rx="9" fill="#F2F7F6" stroke="#7FA79F" stroke-width="1.5" />
+  <text x="655" y="286" fill="#526974" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start">ORCHESTRATOR  /  ADITYA + ARYAN</text>
+  <text x="654" y="319" fill="#122F3B" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700" text-anchor="start">VoLo planner and monitor</text>
+  <circle cx="659" cy="343" r="4.5" fill="#0A7060" />
+  <text x="672" y="348" fill="#304852" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">Aryan’s NVIDIA proxy · OpenPI WebSocket</text>
+  <text x="655" y="373" fill="#304852" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">Plans subgoals and selects the controller.</text>
+  <text x="655" y="398" fill="#304852" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">Pass → advance or resume the student.</text>
+  <text x="655" y="423" fill="#304852" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">Miss → pause the student and hand off.</text>
+  <rect x="1251" y="259" width="361" height="188" rx="9" fill="#F5F2F9" stroke="#A398B9" stroke-width="1.5" />
+  <text x="1270" y="286" fill="#526974" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start">RECOVERY SERVICE  /  LEO + ANIELA</text>
+  <text x="1269" y="319" fill="#122F3B" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700" text-anchor="start">ASPIRE coding agent</text>
+  <path d="M1274,337.5 l5.5,5.5 -5.5,5.5 -5.5,-5.5 z" fill="white" stroke="#65548C" stroke-width="1.7" />
+  <text x="1287" y="348" fill="#304852" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">Builds a program for the failed subgoal.</text>
+  <text x="1270" y="373" fill="#304852" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">Revises within a retry budget or stops.</text>
+  <text x="1270" y="398" fill="#304852" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">Runs robot tools in the current scene.</text>
+  <circle cx="1274" cy="418" r="4.5" fill="#0A7060" />
+  <text x="1287" y="423" fill="#304852" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">Demo used a scripted IK teacher.</text>
+  <rect x="68" y="588" width="361" height="180" rx="9" fill="#F2F7F6" stroke="#7FA79F" stroke-width="1.5" />
+  <text x="87" y="615" fill="#526974" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start">RECORDER  /  ADITYA</text>
+  <text x="86" y="648" fill="#122F3B" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700" text-anchor="start">Episode recorder</text>
+  <circle cx="91" cy="672" r="4.5" fill="#0A7060" />
+  <text x="104" y="677" fill="#304852" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">Logs from the first student attempt.</text>
+  <text x="87" y="702" fill="#304852" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">Aligns both cameras, joints, commands,</text>
+  <text x="87" y="727" fill="#304852" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">controller and events by timestamp.</text>
+  <text x="87" y="752" fill="#304852" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">MuJoCo worker or physical-arm laptop.</text>
+  <rect x="636" y="588" width="408" height="180" rx="9" fill="#F2F7F6" stroke="#7FA79F" stroke-width="1.5" />
+  <text x="655" y="615" fill="#526974" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start">EXECUTION HOST  /  SIMULATOR OR LAPTOP</text>
+  <text x="654" y="648" fill="#122F3B" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700" text-anchor="start">Robot I/O and execution</text>
+  <circle cx="659" cy="672" r="4.5" fill="#0A7060" />
+  <text x="672" y="677" fill="#304852" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">Singapore CPU worker running MuJoCo.</text>
+  <path d="M659,691.5 l5.5,5.5 -5.5,5.5 -5.5,-5.5 z" fill="white" stroke="#65548C" stroke-width="1.7" />
+  <text x="672" y="702" fill="#304852" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">Windows laptop, USB SO-101 and cameras.</text>
+  <text x="655" y="727" fill="#304852" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">Applies the active controller’s commands.</text>
+  <text x="655" y="752" fill="#304852" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">Sim adds object state for VoLo’s check.</text>
+  <rect x="1251" y="588" width="361" height="180" rx="9" fill="#F5F2F9" stroke="#A398B9" stroke-width="1.5" />
+  <text x="1270" y="615" fill="#526974" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start">SKILL STORE  /  ASPIRE</text>
+  <text x="1269" y="648" fill="#122F3B" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700" text-anchor="start">Reusable recovery skills</text>
+  <path d="M1274,666.5 l5.5,5.5 -5.5,5.5 -5.5,-5.5 z" fill="white" stroke="#65548C" stroke-width="1.7" />
+  <text x="1287" y="677" fill="#304852" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">Stores successful recovery programs.</text>
+  <text x="1270" y="702" fill="#304852" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">ASPIRE retrieves relevant code and</text>
+  <text x="1270" y="727" fill="#304852" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">saves a skill after the outcome check.</text>
+  <rect x="68" y="803" width="254" height="1" rx="0" fill="#CDDBDA" stroke="none" stroke-width="1.5" />
+  <rect x="409" y="803" width="1203" height="1" rx="0" fill="#CDDBDA" stroke="none" stroke-width="1.5" />
+  <text x="68" y="849" fill="#122F3B" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="700" text-anchor="start">Offline learning</text>
+  <text x="68" y="875" fill="#526974" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">Review, train and evaluate.</text>
+  <rect x="68" y="907" width="312" height="184" rx="9" fill="#EDF3F7" stroke="#87A3B1" stroke-width="1.5" />
+  <text x="87" y="934" fill="#526974" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start">EVIDENCE STORE  /  ADITYA</text>
+  <text x="86" y="967" fill="#122F3B" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700" text-anchor="start">Alloy</text>
+  <circle cx="91" cy="991" r="4.5" fill="#0A7060" />
+  <text x="104" y="996" fill="#304852" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">Stores the full episode and verdict.</text>
+  <text x="87" y="1021" fill="#304852" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">Replay the miss and the recovery.</text>
+  <text x="87" y="1046" fill="#304852" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">Query the selected interval in SQL.</text>
+  <rect x="482" y="907" width="305" height="184" rx="9" fill="#EDF3F7" stroke="#87A3B1" stroke-width="1.5" />
+  <text x="501" y="934" fill="#526974" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start">REVIEW + DATASET EXPORT</text>
+  <text x="500" y="967" fill="#122F3B" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700" text-anchor="start">LeRobot episodes</text>
+  <circle cx="505" cy="991" r="4.5" fill="#0A7060" />
+  <text x="518" y="996" fill="#304852" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">A rule verified the teacher interval.</text>
+  <text x="501" y="1021" fill="#304852" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">Pair each observation with the next</text>
+  <text x="501" y="1046" fill="#304852" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">applied teacher action. Preserve</text>
+  <text x="501" y="1071" fill="#304852" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">episode ID, time range and units.</text>
+  <rect x="891" y="907" width="303" height="184" rx="9" fill="#F4F2F8" stroke="#A398B9" stroke-width="1.5" />
+  <text x="910" y="934" fill="#526974" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start">CLOUD GPU JOB  /  OWNER UNASSIGNED</text>
+  <text x="909" y="967" fill="#122F3B" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700" text-anchor="start">VLA fine-tuning</text>
+  <path d="M914,985.5 l5.5,5.5 -5.5,5.5 -5.5,-5.5 z" fill="white" stroke="#65548C" stroke-width="1.7" />
+  <text x="927" y="996" fill="#304852" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">Mix accepted teacher segments</text>
+  <text x="910" y="1021" fill="#304852" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">with prior successful demonstrations.</text>
+  <text x="910" y="1046" fill="#304852" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">Train from the base checkpoint and</text>
+  <text x="910" y="1071" fill="#304852" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">save a versioned candidate.</text>
+  <rect x="1296" y="907" width="316" height="184" rx="9" fill="#F4F2F8" stroke="#A398B9" stroke-width="1.5" />
+  <text x="1315" y="934" fill="#526974" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start">RELEASE GATE  /  TEACHER OFF</text>
+  <text x="1314" y="967" fill="#122F3B" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700" text-anchor="start">Checkpoint evaluation</text>
+  <path d="M1319,985.5 l5.5,5.5 -5.5,5.5 -5.5,-5.5 z" fill="white" stroke="#65548C" stroke-width="1.7" />
+  <text x="1332" y="996" fill="#304852" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">Run old and new VLAs on the same</text>
+  <text x="1315" y="1021" fill="#304852" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">held-out layouts with rescue disabled.</text>
+  <text x="1315" y="1046" fill="#304852" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">Compare first-attempt pick and final</text>
+  <text x="1315" y="1071" fill="#304852" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">placement success before promotion.</text>
+  <polyline points="841,215 841,259" fill="none" stroke="#536D78" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" />
+  <polygon points="841,259 845.0,249.0 837.0,249.0" fill="#536D78" />
+  <text x="860" y="237" fill="#526974" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start">Operator supplies a task</text>
+  <polyline points="636,318 429,318" fill="none" stroke="#536D78" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" />
+  <polygon points="429,318 439.0,322.0 439.0,314.0" fill="#536D78" />
+  <rect x="457.62890625" y="278.5" width="148.7421875" height="21" rx="0" fill="#FBFCFA" stroke="none" stroke-width="1.5" />
+  <text x="532" y="294" fill="#526974" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="middle">Subgoal, RGB + joints</text>
+  <polyline points="429,383 636,383" fill="none" stroke="#536D78" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" />
+  <polygon points="636,383 626.0,379.0 626.0,387.0" fill="#536D78" />
+  <rect x="459.12890625" y="347.5" width="145.7421875" height="21" rx="0" fill="#FBFCFA" stroke="none" stroke-width="1.5" />
+  <text x="532" y="363" fill="#526974" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="middle">Student action chunk</text>
+  <polyline points="1044,328 1251,328" fill="none" stroke="#536D78" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" />
+  <polygon points="1251,328 1241.0,324.0 1241.0,332.0" fill="#536D78" />
+  <rect x="1077.626953125" y="276.5" width="138.74609375" height="39" rx="0" fill="#FBFCFA" stroke="none" stroke-width="1.5" />
+  <text x="1147" y="292" fill="#526974" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="middle">Failed subgoal,</text>
+  <text x="1147" y="310" fill="#526974" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="middle">scene + recent trace</text>
+  <polyline points="1044,376 1251,376" fill="none" stroke="#536D78" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" />
+  <polygon points="1251,376 1241.0,372.0 1241.0,380.0" fill="#536D78" />
+  <rect x="1089.251953125" y="346.5" width="115.49609375" height="21" rx="0" fill="#FBFCFA" stroke="none" stroke-width="1.5" />
+  <text x="1147" y="362" fill="#526974" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="middle">Recovery verdict</text>
+  <polyline points="1251,404 1148,404 1148,653 1044,653" fill="none" stroke="#536D78" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" />
+  <polygon points="1044,653 1054.0,657.0 1054.0,649.0" fill="#536D78" />
+  <rect x="1079.75390625" y="509.5" width="136.4921875" height="39" rx="0" fill="#FBFCFA" stroke="none" stroke-width="1.5" />
+  <text x="1148" y="525" fill="#526974" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="middle">Execute recovery</text>
+  <text x="1148" y="543" fill="#526974" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="middle">through robot tools</text>
+  <polyline points="742,447 742,588" fill="none" stroke="#536D78" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" />
+  <polygon points="742,588 746.0,578.0 738.0,578.0" fill="#536D78" />
+  <rect x="675.5" y="501.5" width="133.0" height="39" rx="0" fill="#FBFCFA" stroke="none" stroke-width="1.5" />
+  <text x="742" y="517" fill="#526974" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="middle">Apply selected</text>
+  <text x="742" y="535" fill="#526974" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="middle">student commands</text>
+  <polyline points="942,588 942,447" fill="none" stroke="#536D78" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" />
+  <polygon points="942,447 938.0,457.0 946.0,457.0" fill="#536D78" />
+  <rect x="864.626953125" y="501.5" width="154.74609375" height="39" rx="0" fill="#FBFCFA" stroke="none" stroke-width="1.5" />
+  <text x="942" y="517" fill="#526974" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="middle">Fresh observations</text>
+  <text x="942" y="535" fill="#526974" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="middle">and outcome evidence</text>
+  <polyline points="659,447 659,478 263,478 263,588" fill="none" stroke="#536D78" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" />
+  <polygon points="263,588 267.0,578.0 259.0,578.0" fill="#536D78" />
+  <rect x="358.005859375" y="466.5" width="203.98828125" height="21" rx="0" fill="#FBFCFA" stroke="none" stroke-width="1.5" />
+  <text x="460" y="482" fill="#526974" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="middle">Subgoal, controller and verdict</text>
+  <polyline points="636,684 429,684" fill="none" stroke="#536D78" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" />
+  <polygon points="429,684 439.0,688.0 439.0,680.0" fill="#536D78" />
+  <rect x="456.626953125" y="635.5" width="150.74609375" height="39" rx="0" fill="#FBFCFA" stroke="none" stroke-width="1.5" />
+  <text x="532" y="651" fill="#526974" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="middle">Both RGB views, joints</text>
+  <text x="532" y="669" fill="#526974" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="middle">and applied actions</text>
+  <polyline points="1360,447 1360,588" fill="none" stroke="#536D78" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" />
+  <polygon points="1360,588 1364.0,578.0 1356.0,578.0" fill="#536D78" />
+  <rect x="1302.123046875" y="501.5" width="115.75390625" height="39" rx="0" fill="#FBFCFA" stroke="none" stroke-width="1.5" />
+  <text x="1360" y="517" fill="#526974" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="middle">Save after</text>
+  <text x="1360" y="535" fill="#526974" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="middle">verified recovery</text>
+  <polyline points="1521,588 1521,447" fill="none" stroke="#536D78" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" />
+  <polygon points="1521,447 1517.0,457.0 1525.0,457.0" fill="#536D78" />
+  <rect x="1472.62890625" y="501.5" width="96.7421875" height="39" rx="0" fill="#FBFCFA" stroke="none" stroke-width="1.5" />
+  <text x="1521" y="517" fill="#526974" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="middle">Retrieve</text>
+  <text x="1521" y="535" fill="#526974" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="middle">relevant skills</text>
+  <polyline points="360,768 360,907" fill="none" stroke="#536D78" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" />
+  <polygon points="360,907 364.0,897.0 356.0,897.0" fill="#536D78" />
+  <text x="379" y="842" fill="#122F3B" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start">Upload full episode</text>
+  <text x="379" y="865" fill="#526974" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start">MCAP + JSON metadata</text>
+  <polyline points="380,1014 482,1014" fill="none" stroke="#536D78" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" />
+  <polygon points="482,1014 472.0,1010.0 472.0,1018.0" fill="#536D78" />
+  <rect x="393.125" y="968.5" width="75.75" height="39" rx="0" fill="#FBFCFA" stroke="none" stroke-width="1.5" />
+  <text x="431" y="984" fill="#526974" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="middle">Episode +</text>
+  <text x="431" y="1002" fill="#526974" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="middle">verdict</text>
+  <polyline points="787,1014 891,1014" fill="none" stroke="#536D78" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" />
+  <polygon points="891,1014 881.0,1010.0 881.0,1018.0" fill="#536D78" />
+  <rect x="804.625" y="968.5" width="68.75" height="39" rx="0" fill="#FBFCFA" stroke="none" stroke-width="1.5" />
+  <text x="839" y="984" fill="#526974" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="middle">Verified</text>
+  <text x="839" y="1002" fill="#526974" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="middle">episodes</text>
+  <polyline points="1194,1014 1296,1014" fill="none" stroke="#536D78" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" />
+  <polygon points="1296,1014 1286.0,1010.0 1286.0,1018.0" fill="#536D78" />
+  <rect x="1204.0" y="968.5" width="82.0" height="39" rx="0" fill="#FBFCFA" stroke="none" stroke-width="1.5" />
+  <text x="1245" y="984" fill="#526974" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="middle">Candidate</text>
+  <text x="1245" y="1002" fill="#526974" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="middle">checkpoint</text>
+  <polyline points="1455,1091 1455,1124 31,1124 31,365 68,365" fill="none" stroke="#65548C" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" />
+  <polygon points="68,365 58.0,361.0 58.0,369.0" fill="#65548C" />
+  <rect x="514.75" y="1113.5" width="364.5" height="21" rx="0" fill="#FBFCFA" stroke="none" stroke-width="1.5" />
+  <text x="697" y="1129" fill="#65548C" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="middle">Promote an accepted checkpoint to the inference service</text>
+  <rect x="68" y="1155" width="1544" height="1" rx="0" fill="#CDDBDA" stroke="none" stroke-width="1.5" />
+  <text x="68" y="1190" fill="#0A7060" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start">VERIFIED CLOUD RUN</text>
+  <text x="246" y="1190" fill="#122F3B" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start">Seed 0  ·  352 control ticks at 25 Hz  ·  57.13 mm peak lift  ·  180 teacher actions exported to LeRobot</text>
+</svg>

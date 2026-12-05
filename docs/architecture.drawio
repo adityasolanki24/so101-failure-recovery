@@ -1,0 +1,509 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="so101-system" name="SO-101 system architecture">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageScale="1" pageWidth="1680" pageHeight="1222" background="#FBFCFA" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="text2" value="ROBOTICS SYSTEM ARCHITECTURE" style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=15;fontColor=#0A7060;fontStyle=1;spacing=0;pointerEvents=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="66" y="25.25" width="252.98046875" height="21.75" />
+        </mxCell>
+        <mxCell id="text4" value="5 DECEMBER 2026" style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=14;fontColor=#526974;fontStyle=1;spacing=0;pointerEvents=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="1489.25" y="26.299999999999997" width="125.75" height="20.3" />
+        </mxCell>
+        <mxCell id="text6" value="SO-101 failure recovery and VLA training" style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=44;fontColor=#122F3B;fontStyle=1;spacing=0;pointerEvents=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="64" y="45.8" width="853.02734375" height="63.8" />
+        </mxCell>
+        <mxCell id="text8" value="Deployment and data flow for a vision-language-action (VLA) policy on the SO-101 arm." style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=19;fontColor=#304852;fontStyle=0;spacing=0;pointerEvents=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="66" y="108.05" width="743.7578125" height="27.55" />
+        </mxCell>
+        <mxCell id="verified9" value="" style="ellipse;fillColor=#0A7060;strokeColor=none;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="1142.5" y="70.5" width="9" height="9" />
+        </mxCell>
+        <mxCell id="text11" value="Verified in the seeded MuJoCo demo" style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=16;fontColor=#122F3B;fontStyle=0;spacing=0;pointerEvents=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="1158" y="64.2" width="267.234375" height="23.2" />
+        </mxCell>
+        <mxCell id="target12" value="" style="rhombus;fillColor=#FFFFFF;strokeColor=#65548C;strokeWidth=1.7;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="1141.5" y="96.5" width="11" height="11" />
+        </mxCell>
+        <mxCell id="text14" value="Target integration or release step" style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=16;fontColor=#122F3B;fontStyle=0;spacing=0;pointerEvents=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="1158" y="91.2" width="240.71484375" height="23.2" />
+        </mxCell>
+        <mxCell id="text16" value="Arrows show the direction of the labeled exchange." style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=14;fontColor=#526974;fontStyle=0;spacing=0;pointerEvents=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="1138" y="118.3" width="320.98828125" height="20.3" />
+        </mxCell>
+        <mxCell id="rule17" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;whiteSpace=wrap;html=0;fillColor=#CDDBDA;strokeColor=none;strokeWidth=1.5;container=0;recursiveResize=0;collapsible=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="68" y="155" width="1544" height="1" />
+        </mxCell>
+        <mxCell id="text19" value="Live task execution" style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=26;fontColor=#122F3B;fontStyle=1;spacing=0;pointerEvents=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="66" y="171.7" width="237.98828125" height="37.699999999999996" />
+        </mxCell>
+        <mxCell id="text21" value="VoLo ran on the cloud MuJoCo worker. The Windows laptop owns physical robot I/O." style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=16;fontColor=#526974;fontStyle=0;spacing=0;pointerEvents=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="66" y="207.2" width="609.4453125" height="23.2" />
+        </mxCell>
+        <mxCell id="vla" value="" style="rounded=1;absoluteArcSize=1;arcSize=18;whiteSpace=wrap;html=0;fillColor=#F2F7F6;strokeColor=#7FA79F;strokeWidth=1.5;container=1;recursiveResize=0;collapsible=0;" vertex="1" parent="1" connectable="1">
+          <mxGeometry as="geometry" x="68" y="259" width="361" height="188" />
+        </mxCell>
+        <mxCell id="text23" value="INFERENCE SERVICE  /  ARYAN" style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=13;fontColor=#526974;fontStyle=1;spacing=0;pointerEvents=0;" vertex="1" parent="vla" connectable="0">
+          <mxGeometry as="geometry" x="17" y="13.350000000000023" width="192.73046875" height="18.849999999999998" />
+        </mxCell>
+        <mxCell id="text25" value="Student VLA" style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=25;fontColor=#122F3B;fontStyle=1;spacing=0;pointerEvents=0;" vertex="1" parent="vla" connectable="0">
+          <mxGeometry as="geometry" x="16" y="33.75" width="152.0" height="36.25" />
+        </mxCell>
+        <mxCell id="verified26" value="" style="ellipse;fillColor=#0A7060;strokeColor=none;" vertex="1" parent="vla" connectable="0">
+          <mxGeometry as="geometry" x="18.5" y="79.5" width="9" height="9" />
+        </mxCell>
+        <mxCell id="text28" value="Demo uses a scripted student policy." style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=16;fontColor=#304852;fontStyle=0;spacing=0;pointerEvents=0;" vertex="1" parent="vla" connectable="0">
+          <mxGeometry as="geometry" x="34" y="72.19999999999999" width="264.984375" height="23.2" />
+        </mxCell>
+        <mxCell id="target29" value="" style="rhombus;fillColor=#FFFFFF;strokeColor=#65548C;strokeWidth=1.7;" vertex="1" parent="vla" connectable="0">
+          <mxGeometry as="geometry" x="17.5" y="103.5" width="11" height="11" />
+        </mxCell>
+        <mxCell id="text31" value="Learned policy on a Singapore GPU." style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=16;fontColor=#304852;fontStyle=0;spacing=0;pointerEvents=0;" vertex="1" parent="vla" connectable="0">
+          <mxGeometry as="geometry" x="34" y="97.19999999999999" width="259.24609375" height="23.2" />
+        </mxCell>
+        <mxCell id="text33" value="LeRobot remote inference over Zenoh" style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=16;fontColor=#304852;fontStyle=0;spacing=0;pointerEvents=0;" vertex="1" parent="vla" connectable="0">
+          <mxGeometry as="geometry" x="17" y="122.19999999999999" width="273.734375" height="23.2" />
+        </mxCell>
+        <mxCell id="text35" value="via the team’s Tailscale network." style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=16;fontColor=#304852;fontStyle=0;spacing=0;pointerEvents=0;" vertex="1" parent="vla" connectable="0">
+          <mxGeometry as="geometry" x="17" y="147.2" width="232.21875" height="23.2" />
+        </mxCell>
+        <mxCell id="volo" value="" style="rounded=1;absoluteArcSize=1;arcSize=18;whiteSpace=wrap;html=0;fillColor=#F2F7F6;strokeColor=#7FA79F;strokeWidth=1.5;container=1;recursiveResize=0;collapsible=0;" vertex="1" parent="1" connectable="1">
+          <mxGeometry as="geometry" x="636" y="259" width="408" height="188" />
+        </mxCell>
+        <mxCell id="text37" value="ORCHESTRATOR  /  ADITYA + ARYAN" style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=13;fontColor=#526974;fontStyle=1;spacing=0;pointerEvents=0;" vertex="1" parent="volo" connectable="0">
+          <mxGeometry as="geometry" x="17" y="13.350000000000023" width="235.19140625" height="18.849999999999998" />
+        </mxCell>
+        <mxCell id="text39" value="VoLo planner and monitor" style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=25;fontColor=#122F3B;fontStyle=1;spacing=0;pointerEvents=0;" vertex="1" parent="volo" connectable="0">
+          <mxGeometry as="geometry" x="16" y="33.75" width="315.7265625" height="36.25" />
+        </mxCell>
+        <mxCell id="verified40" value="" style="ellipse;fillColor=#0A7060;strokeColor=none;" vertex="1" parent="volo" connectable="0">
+          <mxGeometry as="geometry" x="18.5" y="79.5" width="9" height="9" />
+        </mxCell>
+        <mxCell id="text42" value="Aryan’s NVIDIA proxy · OpenPI WebSocket" style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=16;fontColor=#304852;fontStyle=0;spacing=0;pointerEvents=0;" vertex="1" parent="volo" connectable="0">
+          <mxGeometry as="geometry" x="34" y="72.19999999999999" width="305.7265625" height="23.2" />
+        </mxCell>
+        <mxCell id="text44" value="Plans subgoals and selects the controller." style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=16;fontColor=#304852;fontStyle=0;spacing=0;pointerEvents=0;" vertex="1" parent="volo" connectable="0">
+          <mxGeometry as="geometry" x="17" y="97.19999999999999" width="295.97265625" height="23.2" />
+        </mxCell>
+        <mxCell id="text46" value="Pass → advance or resume the student." style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=16;fontColor=#304852;fontStyle=0;spacing=0;pointerEvents=0;" vertex="1" parent="volo" connectable="0">
+          <mxGeometry as="geometry" x="17" y="122.19999999999999" width="281.234375" height="23.2" />
+        </mxCell>
+        <mxCell id="text48" value="Miss → pause the student and hand off." style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=16;fontColor=#304852;fontStyle=0;spacing=0;pointerEvents=0;" vertex="1" parent="volo" connectable="0">
+          <mxGeometry as="geometry" x="17" y="147.2" width="285.4765625" height="23.2" />
+        </mxCell>
+        <mxCell id="aspire" value="" style="rounded=1;absoluteArcSize=1;arcSize=18;whiteSpace=wrap;html=0;fillColor=#F5F2F9;strokeColor=#A398B9;strokeWidth=1.5;container=1;recursiveResize=0;collapsible=0;" vertex="1" parent="1" connectable="1">
+          <mxGeometry as="geometry" x="1251" y="259" width="361" height="188" />
+        </mxCell>
+        <mxCell id="text50" value="RECOVERY SERVICE  /  LEO + ANIELA" style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=13;fontColor=#526974;fontStyle=1;spacing=0;pointerEvents=0;" vertex="1" parent="aspire" connectable="0">
+          <mxGeometry as="geometry" x="17" y="13.350000000000023" width="230.49609375" height="18.849999999999998" />
+        </mxCell>
+        <mxCell id="text52" value="ASPIRE coding agent" style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=25;fontColor=#122F3B;fontStyle=1;spacing=0;pointerEvents=0;" vertex="1" parent="aspire" connectable="0">
+          <mxGeometry as="geometry" x="16" y="33.75" width="251.25" height="36.25" />
+        </mxCell>
+        <mxCell id="target53" value="" style="rhombus;fillColor=#FFFFFF;strokeColor=#65548C;strokeWidth=1.7;" vertex="1" parent="aspire" connectable="0">
+          <mxGeometry as="geometry" x="17.5" y="78.5" width="11" height="11" />
+        </mxCell>
+        <mxCell id="text55" value="Builds a program for the failed subgoal." style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=16;fontColor=#304852;fontStyle=0;spacing=0;pointerEvents=0;" vertex="1" parent="aspire" connectable="0">
+          <mxGeometry as="geometry" x="34" y="72.19999999999999" width="285.9921875" height="23.2" />
+        </mxCell>
+        <mxCell id="text57" value="Revises within a retry budget or stops." style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=16;fontColor=#304852;fontStyle=0;spacing=0;pointerEvents=0;" vertex="1" parent="aspire" connectable="0">
+          <mxGeometry as="geometry" x="17" y="97.19999999999999" width="274.75" height="23.2" />
+        </mxCell>
+        <mxCell id="text59" value="Runs robot tools in the current scene." style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=16;fontColor=#304852;fontStyle=0;spacing=0;pointerEvents=0;" vertex="1" parent="aspire" connectable="0">
+          <mxGeometry as="geometry" x="17" y="122.19999999999999" width="270.2421875" height="23.2" />
+        </mxCell>
+        <mxCell id="verified60" value="" style="ellipse;fillColor=#0A7060;strokeColor=none;" vertex="1" parent="aspire" connectable="0">
+          <mxGeometry as="geometry" x="18.5" y="154.5" width="9" height="9" />
+        </mxCell>
+        <mxCell id="text62" value="Demo used a scripted IK teacher." style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=16;fontColor=#304852;fontStyle=0;spacing=0;pointerEvents=0;" vertex="1" parent="aspire" connectable="0">
+          <mxGeometry as="geometry" x="34" y="147.2" width="237.73046875" height="23.2" />
+        </mxCell>
+        <mxCell id="recorder" value="" style="rounded=1;absoluteArcSize=1;arcSize=18;whiteSpace=wrap;html=0;fillColor=#F2F7F6;strokeColor=#7FA79F;strokeWidth=1.5;container=1;recursiveResize=0;collapsible=0;" vertex="1" parent="1" connectable="1">
+          <mxGeometry as="geometry" x="68" y="588" width="361" height="180" />
+        </mxCell>
+        <mxCell id="text64" value="RECORDER  /  ADITYA" style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=13;fontColor=#526974;fontStyle=1;spacing=0;pointerEvents=0;" vertex="1" parent="recorder" connectable="0">
+          <mxGeometry as="geometry" x="17" y="13.350000000000023" width="138.984375" height="18.849999999999998" />
+        </mxCell>
+        <mxCell id="text66" value="Episode recorder" style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=25;fontColor=#122F3B;fontStyle=1;spacing=0;pointerEvents=0;" vertex="1" parent="recorder" connectable="0">
+          <mxGeometry as="geometry" x="16" y="33.75" width="202.75" height="36.25" />
+        </mxCell>
+        <mxCell id="verified67" value="" style="ellipse;fillColor=#0A7060;strokeColor=none;" vertex="1" parent="recorder" connectable="0">
+          <mxGeometry as="geometry" x="18.5" y="79.5" width="9" height="9" />
+        </mxCell>
+        <mxCell id="text69" value="Logs from the first student attempt." style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=16;fontColor=#304852;fontStyle=0;spacing=0;pointerEvents=0;" vertex="1" parent="recorder" connectable="0">
+          <mxGeometry as="geometry" x="34" y="72.20000000000005" width="257.24609375" height="23.2" />
+        </mxCell>
+        <mxCell id="text71" value="Aligns both cameras, joints, commands," style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=16;fontColor=#304852;fontStyle=0;spacing=0;pointerEvents=0;" vertex="1" parent="recorder" connectable="0">
+          <mxGeometry as="geometry" x="17" y="97.20000000000005" width="285.5" height="23.2" />
+        </mxCell>
+        <mxCell id="text73" value="controller and events by timestamp." style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=16;fontColor=#304852;fontStyle=0;spacing=0;pointerEvents=0;" vertex="1" parent="recorder" connectable="0">
+          <mxGeometry as="geometry" x="17" y="122.20000000000005" width="259.49609375" height="23.2" />
+        </mxCell>
+        <mxCell id="text75" value="MuJoCo worker or physical-arm laptop." style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=16;fontColor=#304852;fontStyle=0;spacing=0;pointerEvents=0;" vertex="1" parent="recorder" connectable="0">
+          <mxGeometry as="geometry" x="17" y="147.20000000000005" width="284.74609375" height="23.2" />
+        </mxCell>
+        <mxCell id="executor" value="" style="rounded=1;absoluteArcSize=1;arcSize=18;whiteSpace=wrap;html=0;fillColor=#F2F7F6;strokeColor=#7FA79F;strokeWidth=1.5;container=1;recursiveResize=0;collapsible=0;" vertex="1" parent="1" connectable="1">
+          <mxGeometry as="geometry" x="636" y="588" width="408" height="180" />
+        </mxCell>
+        <mxCell id="text77" value="EXECUTION HOST  /  SIMULATOR OR LAPTOP" style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=13;fontColor=#526974;fontStyle=1;spacing=0;pointerEvents=0;" vertex="1" parent="executor" connectable="0">
+          <mxGeometry as="geometry" x="17" y="13.350000000000023" width="283.73046875" height="18.849999999999998" />
+        </mxCell>
+        <mxCell id="text79" value="Robot I/O and execution" style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=25;fontColor=#122F3B;fontStyle=1;spacing=0;pointerEvents=0;" vertex="1" parent="executor" connectable="0">
+          <mxGeometry as="geometry" x="16" y="33.75" width="295.484375" height="36.25" />
+        </mxCell>
+        <mxCell id="verified80" value="" style="ellipse;fillColor=#0A7060;strokeColor=none;" vertex="1" parent="executor" connectable="0">
+          <mxGeometry as="geometry" x="18.5" y="79.5" width="9" height="9" />
+        </mxCell>
+        <mxCell id="text82" value="Singapore CPU worker running MuJoCo." style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=16;fontColor=#304852;fontStyle=0;spacing=0;pointerEvents=0;" vertex="1" parent="executor" connectable="0">
+          <mxGeometry as="geometry" x="34" y="72.20000000000005" width="289.7421875" height="23.2" />
+        </mxCell>
+        <mxCell id="target83" value="" style="rhombus;fillColor=#FFFFFF;strokeColor=#65548C;strokeWidth=1.7;" vertex="1" parent="executor" connectable="0">
+          <mxGeometry as="geometry" x="17.5" y="103.5" width="11" height="11" />
+        </mxCell>
+        <mxCell id="text85" value="Windows laptop, USB SO-101 and cameras." style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=16;fontColor=#304852;fontStyle=0;spacing=0;pointerEvents=0;" vertex="1" parent="executor" connectable="0">
+          <mxGeometry as="geometry" x="34" y="97.20000000000005" width="313.0" height="23.2" />
+        </mxCell>
+        <mxCell id="text87" value="Applies the active controller’s commands." style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=16;fontColor=#304852;fontStyle=0;spacing=0;pointerEvents=0;" vertex="1" parent="executor" connectable="0">
+          <mxGeometry as="geometry" x="17" y="122.20000000000005" width="299.49609375" height="23.2" />
+        </mxCell>
+        <mxCell id="text89" value="Sim adds object state for VoLo’s check." style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=16;fontColor=#304852;fontStyle=0;spacing=0;pointerEvents=0;" vertex="1" parent="executor" connectable="0">
+          <mxGeometry as="geometry" x="17" y="147.20000000000005" width="281.46484375" height="23.2" />
+        </mxCell>
+        <mxCell id="skills" value="" style="rounded=1;absoluteArcSize=1;arcSize=18;whiteSpace=wrap;html=0;fillColor=#F5F2F9;strokeColor=#A398B9;strokeWidth=1.5;container=1;recursiveResize=0;collapsible=0;" vertex="1" parent="1" connectable="1">
+          <mxGeometry as="geometry" x="1251" y="588" width="361" height="180" />
+        </mxCell>
+        <mxCell id="text91" value="SKILL STORE  /  ASPIRE" style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=13;fontColor=#526974;fontStyle=1;spacing=0;pointerEvents=0;" vertex="1" parent="skills" connectable="0">
+          <mxGeometry as="geometry" x="17" y="13.350000000000023" width="145.4921875" height="18.849999999999998" />
+        </mxCell>
+        <mxCell id="text93" value="Reusable recovery skills" style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=25;fontColor=#122F3B;fontStyle=1;spacing=0;pointerEvents=0;" vertex="1" parent="skills" connectable="0">
+          <mxGeometry as="geometry" x="16" y="33.75" width="282.75390625" height="36.25" />
+        </mxCell>
+        <mxCell id="target94" value="" style="rhombus;fillColor=#FFFFFF;strokeColor=#65548C;strokeWidth=1.7;" vertex="1" parent="skills" connectable="0">
+          <mxGeometry as="geometry" x="17.5" y="78.5" width="11" height="11" />
+        </mxCell>
+        <mxCell id="text96" value="Stores successful recovery programs." style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=16;fontColor=#304852;fontStyle=0;spacing=0;pointerEvents=0;" vertex="1" parent="skills" connectable="0">
+          <mxGeometry as="geometry" x="34" y="72.20000000000005" width="264.7421875" height="23.2" />
+        </mxCell>
+        <mxCell id="text98" value="ASPIRE retrieves relevant code and" style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=16;fontColor=#304852;fontStyle=0;spacing=0;pointerEvents=0;" vertex="1" parent="skills" connectable="0">
+          <mxGeometry as="geometry" x="17" y="97.20000000000005" width="250.23828125" height="23.2" />
+        </mxCell>
+        <mxCell id="text100" value="saves a skill after the outcome check." style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=16;fontColor=#304852;fontStyle=0;spacing=0;pointerEvents=0;" vertex="1" parent="skills" connectable="0">
+          <mxGeometry as="geometry" x="17" y="122.20000000000005" width="266.76171875" height="23.2" />
+        </mxCell>
+        <mxCell id="rule101" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;whiteSpace=wrap;html=0;fillColor=#CDDBDA;strokeColor=none;strokeWidth=1.5;container=0;recursiveResize=0;collapsible=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="68" y="803" width="254" height="1" />
+        </mxCell>
+        <mxCell id="rule102" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;whiteSpace=wrap;html=0;fillColor=#CDDBDA;strokeColor=none;strokeWidth=1.5;container=0;recursiveResize=0;collapsible=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="409" y="803" width="1203" height="1" />
+        </mxCell>
+        <mxCell id="text104" value="Offline learning" style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=26;fontColor=#122F3B;fontStyle=1;spacing=0;pointerEvents=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="66" y="821.7" width="197.50390625" height="37.699999999999996" />
+        </mxCell>
+        <mxCell id="text106" value="Review, train and evaluate." style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=16;fontColor=#526974;fontStyle=0;spacing=0;pointerEvents=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="66" y="858.2" width="192.9765625" height="23.2" />
+        </mxCell>
+        <mxCell id="alloy" value="" style="rounded=1;absoluteArcSize=1;arcSize=18;whiteSpace=wrap;html=0;fillColor=#EDF3F7;strokeColor=#87A3B1;strokeWidth=1.5;container=1;recursiveResize=0;collapsible=0;" vertex="1" parent="1" connectable="1">
+          <mxGeometry as="geometry" x="68" y="907" width="312" height="184" />
+        </mxCell>
+        <mxCell id="text108" value="EVIDENCE STORE  /  ADITYA" style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=13;fontColor=#526974;fontStyle=1;spacing=0;pointerEvents=0;" vertex="1" parent="alloy" connectable="0">
+          <mxGeometry as="geometry" x="17" y="13.350000000000023" width="177.23046875" height="18.849999999999998" />
+        </mxCell>
+        <mxCell id="text110" value="Alloy" style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=25;fontColor=#122F3B;fontStyle=1;spacing=0;pointerEvents=0;" vertex="1" parent="alloy" connectable="0">
+          <mxGeometry as="geometry" x="16" y="33.75" width="65.25" height="36.25" />
+        </mxCell>
+        <mxCell id="verified111" value="" style="ellipse;fillColor=#0A7060;strokeColor=none;" vertex="1" parent="alloy" connectable="0">
+          <mxGeometry as="geometry" x="18.5" y="79.5" width="9" height="9" />
+        </mxCell>
+        <mxCell id="text113" value="Stores the full episode and verdict." style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=16;fontColor=#304852;fontStyle=0;spacing=0;pointerEvents=0;" vertex="1" parent="alloy" connectable="0">
+          <mxGeometry as="geometry" x="34" y="72.20000000000005" width="250.234375" height="23.2" />
+        </mxCell>
+        <mxCell id="text115" value="Replay the miss and the recovery." style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=16;fontColor=#304852;fontStyle=0;spacing=0;pointerEvents=0;" vertex="1" parent="alloy" connectable="0">
+          <mxGeometry as="geometry" x="17" y="97.20000000000005" width="241.734375" height="23.2" />
+        </mxCell>
+        <mxCell id="text117" value="Query the selected interval in SQL." style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=16;fontColor=#304852;fontStyle=0;spacing=0;pointerEvents=0;" vertex="1" parent="alloy" connectable="0">
+          <mxGeometry as="geometry" x="17" y="122.20000000000005" width="247.51953125" height="23.2" />
+        </mxCell>
+        <mxCell id="dataset" value="" style="rounded=1;absoluteArcSize=1;arcSize=18;whiteSpace=wrap;html=0;fillColor=#EDF3F7;strokeColor=#87A3B1;strokeWidth=1.5;container=1;recursiveResize=0;collapsible=0;" vertex="1" parent="1" connectable="1">
+          <mxGeometry as="geometry" x="482" y="907" width="305" height="184" />
+        </mxCell>
+        <mxCell id="text119" value="REVIEW + DATASET EXPORT" style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=13;fontColor=#526974;fontStyle=1;spacing=0;pointerEvents=0;" vertex="1" parent="dataset" connectable="0">
+          <mxGeometry as="geometry" x="17" y="13.350000000000023" width="179.46875" height="18.849999999999998" />
+        </mxCell>
+        <mxCell id="text121" value="LeRobot episodes" style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=25;fontColor=#122F3B;fontStyle=1;spacing=0;pointerEvents=0;" vertex="1" parent="dataset" connectable="0">
+          <mxGeometry as="geometry" x="16" y="33.75" width="212.4921875" height="36.25" />
+        </mxCell>
+        <mxCell id="verified122" value="" style="ellipse;fillColor=#0A7060;strokeColor=none;" vertex="1" parent="dataset" connectable="0">
+          <mxGeometry as="geometry" x="18.5" y="79.5" width="9" height="9" />
+        </mxCell>
+        <mxCell id="text124" value="A rule verified the teacher interval." style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=16;fontColor=#304852;fontStyle=0;spacing=0;pointerEvents=0;" vertex="1" parent="dataset" connectable="0">
+          <mxGeometry as="geometry" x="34" y="72.20000000000005" width="247.5078125" height="23.2" />
+        </mxCell>
+        <mxCell id="text126" value="Pair each observation with the next" style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=16;fontColor=#304852;fontStyle=0;spacing=0;pointerEvents=0;" vertex="1" parent="dataset" connectable="0">
+          <mxGeometry as="geometry" x="17" y="97.20000000000005" width="253.5" height="23.2" />
+        </mxCell>
+        <mxCell id="text128" value="applied teacher action. Preserve" style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=16;fontColor=#304852;fontStyle=0;spacing=0;pointerEvents=0;" vertex="1" parent="dataset" connectable="0">
+          <mxGeometry as="geometry" x="17" y="122.20000000000005" width="230.2578125" height="23.2" />
+        </mxCell>
+        <mxCell id="text130" value="episode ID, time range and units." style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=16;fontColor=#304852;fontStyle=0;spacing=0;pointerEvents=0;" vertex="1" parent="dataset" connectable="0">
+          <mxGeometry as="geometry" x="17" y="147.20000000000005" width="238.734375" height="23.2" />
+        </mxCell>
+        <mxCell id="training" value="" style="rounded=1;absoluteArcSize=1;arcSize=18;whiteSpace=wrap;html=0;fillColor=#F4F2F8;strokeColor=#A398B9;strokeWidth=1.5;container=1;recursiveResize=0;collapsible=0;" vertex="1" parent="1" connectable="1">
+          <mxGeometry as="geometry" x="891" y="907" width="303" height="184" />
+        </mxCell>
+        <mxCell id="text132" value="CLOUD GPU JOB  /  OWNER UNASSIGNED" style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=13;fontColor=#526974;fontStyle=1;spacing=0;pointerEvents=0;" vertex="1" parent="training" connectable="0">
+          <mxGeometry as="geometry" x="17" y="13.350000000000023" width="261.24609375" height="18.849999999999998" />
+        </mxCell>
+        <mxCell id="text134" value="VLA fine-tuning" style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=25;fontColor=#122F3B;fontStyle=1;spacing=0;pointerEvents=0;" vertex="1" parent="training" connectable="0">
+          <mxGeometry as="geometry" x="16" y="33.75" width="192.2578125" height="36.25" />
+        </mxCell>
+        <mxCell id="target135" value="" style="rhombus;fillColor=#FFFFFF;strokeColor=#65548C;strokeWidth=1.7;" vertex="1" parent="training" connectable="0">
+          <mxGeometry as="geometry" x="17.5" y="78.5" width="11" height="11" />
+        </mxCell>
+        <mxCell id="text137" value="Mix accepted teacher segments" style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=16;fontColor=#304852;fontStyle=0;spacing=0;pointerEvents=0;" vertex="1" parent="training" connectable="0">
+          <mxGeometry as="geometry" x="34" y="72.20000000000005" width="228.25" height="23.2" />
+        </mxCell>
+        <mxCell id="text139" value="with prior successful demonstrations." style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=16;fontColor=#304852;fontStyle=0;spacing=0;pointerEvents=0;" vertex="1" parent="training" connectable="0">
+          <mxGeometry as="geometry" x="17" y="97.20000000000005" width="267.25" height="23.2" />
+        </mxCell>
+        <mxCell id="text141" value="Train from the base checkpoint and" style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=16;fontColor=#304852;fontStyle=0;spacing=0;pointerEvents=0;" vertex="1" parent="training" connectable="0">
+          <mxGeometry as="geometry" x="17" y="122.20000000000005" width="256.46875" height="23.2" />
+        </mxCell>
+        <mxCell id="text143" value="save a versioned candidate." style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=16;fontColor=#304852;fontStyle=0;spacing=0;pointerEvents=0;" vertex="1" parent="training" connectable="0">
+          <mxGeometry as="geometry" x="17" y="147.20000000000005" width="199.5" height="23.2" />
+        </mxCell>
+        <mxCell id="eval" value="" style="rounded=1;absoluteArcSize=1;arcSize=18;whiteSpace=wrap;html=0;fillColor=#F4F2F8;strokeColor=#A398B9;strokeWidth=1.5;container=1;recursiveResize=0;collapsible=0;" vertex="1" parent="1" connectable="1">
+          <mxGeometry as="geometry" x="1296" y="907" width="316" height="184" />
+        </mxCell>
+        <mxCell id="text145" value="RELEASE GATE  /  TEACHER OFF" style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=13;fontColor=#526974;fontStyle=1;spacing=0;pointerEvents=0;" vertex="1" parent="eval" connectable="0">
+          <mxGeometry as="geometry" x="17" y="13.350000000000023" width="197.98828125" height="18.849999999999998" />
+        </mxCell>
+        <mxCell id="text147" value="Checkpoint evaluation" style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=25;fontColor=#122F3B;fontStyle=1;spacing=0;pointerEvents=0;" vertex="1" parent="eval" connectable="0">
+          <mxGeometry as="geometry" x="16" y="33.75" width="268.2421875" height="36.25" />
+        </mxCell>
+        <mxCell id="target148" value="" style="rhombus;fillColor=#FFFFFF;strokeColor=#65548C;strokeWidth=1.7;" vertex="1" parent="eval" connectable="0">
+          <mxGeometry as="geometry" x="17.5" y="78.5" width="11" height="11" />
+        </mxCell>
+        <mxCell id="text150" value="Run old and new VLAs on the same" style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=16;fontColor=#304852;fontStyle=0;spacing=0;pointerEvents=0;" vertex="1" parent="eval" connectable="0">
+          <mxGeometry as="geometry" x="34" y="72.20000000000005" width="255.2578125" height="23.2" />
+        </mxCell>
+        <mxCell id="text152" value="held-out layouts with rescue disabled." style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=16;fontColor=#304852;fontStyle=0;spacing=0;pointerEvents=0;" vertex="1" parent="eval" connectable="0">
+          <mxGeometry as="geometry" x="17" y="97.20000000000005" width="273.49609375" height="23.2" />
+        </mxCell>
+        <mxCell id="text154" value="Compare first-attempt pick and final" style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=16;fontColor=#304852;fontStyle=0;spacing=0;pointerEvents=0;" vertex="1" parent="eval" connectable="0">
+          <mxGeometry as="geometry" x="17" y="122.20000000000005" width="263.2265625" height="23.2" />
+        </mxCell>
+        <mxCell id="text156" value="placement success before promotion." style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=16;fontColor=#304852;fontStyle=0;spacing=0;pointerEvents=0;" vertex="1" parent="eval" connectable="0">
+          <mxGeometry as="geometry" x="17" y="147.20000000000005" width="270.2421875" height="23.2" />
+        </mxCell>
+        <mxCell style="edgeStyle=none;rounded=0;orthogonalLoop=1;html=0;endArrow=block;endFill=1;strokeColor=#536D78;strokeWidth=1.8;entryX=0.50245;entryY=0.00000;entryDx=0;entryDy=0;entryPerimeter=0;" id="operator_task" edge="1" parent="1" target="volo">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="841" y="215" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="text158" value="Operator supplies a task" style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=15;fontColor=#526974;fontStyle=0;spacing=0;pointerEvents=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="858" y="221.25" width="164.75" height="21.75" />
+        </mxCell>
+        <mxCell style="edgeStyle=none;rounded=0;orthogonalLoop=1;html=0;endArrow=block;endFill=1;strokeColor=#536D78;strokeWidth=1.8;exitX=0.00000;exitY=0.31383;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1.00000;entryY=0.31383;entryDx=0;entryDy=0;entryPerimeter=0;" id="infer" edge="1" parent="1" source="volo" target="vla">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="label_bg159" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;whiteSpace=wrap;html=0;fillColor=#FBFCFA;strokeColor=none;strokeWidth=1.5;container=0;recursiveResize=0;collapsible=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="457.62890625" y="278.5" width="148.7421875" height="21" />
+        </mxCell>
+        <mxCell id="text161" value="Subgoal, RGB + joints" style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=14;fontColor=#526974;fontStyle=0;spacing=0;pointerEvents=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="462.62890625" y="279.3" width="139.7421875" height="20.3" />
+        </mxCell>
+        <mxCell style="edgeStyle=none;rounded=0;orthogonalLoop=1;html=0;endArrow=block;endFill=1;strokeColor=#536D78;strokeWidth=1.8;exitX=1.00000;exitY=0.65957;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.00000;entryY=0.65957;entryDx=0;entryDy=0;entryPerimeter=0;" id="chunk" edge="1" parent="1" source="vla" target="volo">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="label_bg162" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;whiteSpace=wrap;html=0;fillColor=#FBFCFA;strokeColor=none;strokeWidth=1.5;container=0;recursiveResize=0;collapsible=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="459.12890625" y="347.5" width="145.7421875" height="21" />
+        </mxCell>
+        <mxCell id="text164" value="Student action chunk" style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=14;fontColor=#526974;fontStyle=0;spacing=0;pointerEvents=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="464.12890625" y="348.3" width="136.7421875" height="20.3" />
+        </mxCell>
+        <mxCell style="edgeStyle=none;rounded=0;orthogonalLoop=1;html=0;endArrow=block;endFill=1;strokeColor=#536D78;strokeWidth=1.8;exitX=1.00000;exitY=0.36702;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.00000;entryY=0.36702;entryDx=0;entryDy=0;entryPerimeter=0;" id="handoff" edge="1" parent="1" source="volo" target="aspire">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="label_bg165" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;whiteSpace=wrap;html=0;fillColor=#FBFCFA;strokeColor=none;strokeWidth=1.5;container=0;recursiveResize=0;collapsible=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="1077.626953125" y="276.5" width="138.74609375" height="39" />
+        </mxCell>
+        <mxCell id="text167" value="Failed subgoal," style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=14;fontColor=#526974;fontStyle=0;spacing=0;pointerEvents=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="1098.630859375" y="277.3" width="97.73828125" height="20.3" />
+        </mxCell>
+        <mxCell id="text169" value="scene + recent trace" style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=14;fontColor=#526974;fontStyle=0;spacing=0;pointerEvents=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="1082.626953125" y="295.3" width="129.74609375" height="20.3" />
+        </mxCell>
+        <mxCell style="edgeStyle=none;rounded=0;orthogonalLoop=1;html=0;endArrow=block;endFill=1;strokeColor=#536D78;strokeWidth=1.8;exitX=1.00000;exitY=0.62234;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.00000;entryY=0.62234;entryDx=0;entryDy=0;entryPerimeter=0;" id="recovery_verdict" edge="1" parent="1" source="volo" target="aspire">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="label_bg170" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;whiteSpace=wrap;html=0;fillColor=#FBFCFA;strokeColor=none;strokeWidth=1.5;container=0;recursiveResize=0;collapsible=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="1089.251953125" y="346.5" width="115.49609375" height="21" />
+        </mxCell>
+        <mxCell id="text172" value="Recovery verdict" style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=14;fontColor=#526974;fontStyle=0;spacing=0;pointerEvents=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="1094.251953125" y="347.3" width="106.49609375" height="20.3" />
+        </mxCell>
+        <mxCell style="edgeStyle=none;rounded=0;orthogonalLoop=1;html=0;endArrow=block;endFill=1;strokeColor=#536D78;strokeWidth=1.8;exitX=0.00000;exitY=0.77128;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1.00000;entryY=0.36111;entryDx=0;entryDy=0;entryPerimeter=0;" id="teacher_call" edge="1" parent="1" source="aspire" target="executor">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1148" y="404" />
+              <mxPoint x="1148" y="653" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="label_bg173" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;whiteSpace=wrap;html=0;fillColor=#FBFCFA;strokeColor=none;strokeWidth=1.5;container=0;recursiveResize=0;collapsible=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="1079.75390625" y="509.5" width="136.4921875" height="39" />
+        </mxCell>
+        <mxCell id="text175" value="Execute recovery" style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=14;fontColor=#526974;fontStyle=0;spacing=0;pointerEvents=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="1094.373046875" y="510.3" width="108.25390625" height="20.3" />
+        </mxCell>
+        <mxCell id="text177" value="through robot tools" style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=14;fontColor=#526974;fontStyle=0;spacing=0;pointerEvents=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="1084.75390625" y="528.3" width="127.4921875" height="20.3" />
+        </mxCell>
+        <mxCell style="edgeStyle=none;rounded=0;orthogonalLoop=1;html=0;endArrow=block;endFill=1;strokeColor=#536D78;strokeWidth=1.8;exitX=0.25980;exitY=1.00000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.25980;entryY=0.00000;entryDx=0;entryDy=0;entryPerimeter=0;" id="student_cmd" edge="1" parent="1" source="volo" target="executor">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="label_bg178" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;whiteSpace=wrap;html=0;fillColor=#FBFCFA;strokeColor=none;strokeWidth=1.5;container=0;recursiveResize=0;collapsible=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="675.5" y="501.5" width="133.0" height="39" />
+        </mxCell>
+        <mxCell id="text180" value="Apply selected" style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=14;fontColor=#526974;fontStyle=0;spacing=0;pointerEvents=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="694.875" y="502.3" width="95.25" height="20.3" />
+        </mxCell>
+        <mxCell id="text182" value="student commands" style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=14;fontColor=#526974;fontStyle=0;spacing=0;pointerEvents=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="680.5" y="520.3" width="124.0" height="20.3" />
+        </mxCell>
+        <mxCell style="edgeStyle=none;rounded=0;orthogonalLoop=1;html=0;endArrow=block;endFill=1;strokeColor=#536D78;strokeWidth=1.8;exitX=0.75000;exitY=0.00000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.75000;entryY=1.00000;entryDx=0;entryDy=0;entryPerimeter=0;" id="observations" edge="1" parent="1" source="executor" target="volo">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="label_bg183" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;whiteSpace=wrap;html=0;fillColor=#FBFCFA;strokeColor=none;strokeWidth=1.5;container=0;recursiveResize=0;collapsible=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="864.626953125" y="501.5" width="154.74609375" height="39" />
+        </mxCell>
+        <mxCell id="text185" value="Fresh observations" style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=14;fontColor=#526974;fontStyle=0;spacing=0;pointerEvents=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="882.25" y="502.3" width="120.5" height="20.3" />
+        </mxCell>
+        <mxCell id="text187" value="and outcome evidence" style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=14;fontColor=#526974;fontStyle=0;spacing=0;pointerEvents=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="869.626953125" y="520.3" width="145.74609375" height="20.3" />
+        </mxCell>
+        <mxCell style="edgeStyle=none;rounded=0;orthogonalLoop=1;html=0;endArrow=block;endFill=1;strokeColor=#536D78;strokeWidth=1.8;exitX=0.05637;exitY=1.00000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.54017;entryY=0.00000;entryDx=0;entryDy=0;entryPerimeter=0;" id="decision_log" edge="1" parent="1" source="volo" target="recorder">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="659" y="478" />
+              <mxPoint x="263" y="478" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="label_bg188" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;whiteSpace=wrap;html=0;fillColor=#FBFCFA;strokeColor=none;strokeWidth=1.5;container=0;recursiveResize=0;collapsible=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="358.005859375" y="466.5" width="203.98828125" height="21" />
+        </mxCell>
+        <mxCell id="text190" value="Subgoal, controller and verdict" style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=14;fontColor=#526974;fontStyle=0;spacing=0;pointerEvents=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="363.005859375" y="467.3" width="194.98828125" height="20.3" />
+        </mxCell>
+        <mxCell style="edgeStyle=none;rounded=0;orthogonalLoop=1;html=0;endArrow=block;endFill=1;strokeColor=#536D78;strokeWidth=1.8;exitX=0.00000;exitY=0.53333;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1.00000;entryY=0.53333;entryDx=0;entryDy=0;entryPerimeter=0;" id="telemetry" edge="1" parent="1" source="executor" target="recorder">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="label_bg191" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;whiteSpace=wrap;html=0;fillColor=#FBFCFA;strokeColor=none;strokeWidth=1.5;container=0;recursiveResize=0;collapsible=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="456.626953125" y="635.5" width="150.74609375" height="39" />
+        </mxCell>
+        <mxCell id="text193" value="Both RGB views, joints" style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=14;fontColor=#526974;fontStyle=0;spacing=0;pointerEvents=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="461.626953125" y="636.3" width="141.74609375" height="20.3" />
+        </mxCell>
+        <mxCell id="text195" value="and applied actions" style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=14;fontColor=#526974;fontStyle=0;spacing=0;pointerEvents=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="469.25" y="654.3" width="126.5" height="20.3" />
+        </mxCell>
+        <mxCell style="edgeStyle=none;rounded=0;orthogonalLoop=1;html=0;endArrow=block;endFill=1;strokeColor=#536D78;strokeWidth=1.8;exitX=0.30194;exitY=1.00000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.30194;entryY=0.00000;entryDx=0;entryDy=0;entryPerimeter=0;" id="save_skill" edge="1" parent="1" source="aspire" target="skills">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="label_bg196" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;whiteSpace=wrap;html=0;fillColor=#FBFCFA;strokeColor=none;strokeWidth=1.5;container=0;recursiveResize=0;collapsible=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="1302.123046875" y="501.5" width="115.75390625" height="39" />
+        </mxCell>
+        <mxCell id="text198" value="Save after" style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=14;fontColor=#526974;fontStyle=0;spacing=0;pointerEvents=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="1327.498046875" y="502.3" width="66.00390625" height="20.3" />
+        </mxCell>
+        <mxCell id="text200" value="verified recovery" style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=14;fontColor=#526974;fontStyle=0;spacing=0;pointerEvents=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="1307.123046875" y="520.3" width="106.75390625" height="20.3" />
+        </mxCell>
+        <mxCell style="edgeStyle=none;rounded=0;orthogonalLoop=1;html=0;endArrow=block;endFill=1;strokeColor=#536D78;strokeWidth=1.8;exitX=0.74792;exitY=0.00000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.74792;entryY=1.00000;entryDx=0;entryDy=0;entryPerimeter=0;" id="reuse_skill" edge="1" parent="1" source="skills" target="aspire">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="label_bg201" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;whiteSpace=wrap;html=0;fillColor=#FBFCFA;strokeColor=none;strokeWidth=1.5;container=0;recursiveResize=0;collapsible=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="1472.62890625" y="501.5" width="96.7421875" height="39" />
+        </mxCell>
+        <mxCell id="text203" value="Retrieve" style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=14;fontColor=#526974;fontStyle=0;spacing=0;pointerEvents=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="1494.00390625" y="502.3" width="54.9921875" height="20.3" />
+        </mxCell>
+        <mxCell id="text205" value="relevant skills" style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=14;fontColor=#526974;fontStyle=0;spacing=0;pointerEvents=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="1477.62890625" y="520.3" width="87.7421875" height="20.3" />
+        </mxCell>
+        <mxCell style="edgeStyle=none;rounded=0;orthogonalLoop=1;html=0;endArrow=block;endFill=1;strokeColor=#536D78;strokeWidth=1.8;exitX=0.80886;exitY=1.00000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.93590;entryY=0.00000;entryDx=0;entryDy=0;entryPerimeter=0;" id="whole_run" edge="1" parent="1" source="recorder" target="alloy">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="text207" value="Upload full episode" style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=16;fontColor=#122F3B;fontStyle=1;spacing=0;pointerEvents=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="377" y="825.2" width="151.99609375" height="23.2" />
+        </mxCell>
+        <mxCell id="text209" value="MCAP + JSON metadata" style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=15;fontColor=#526974;fontStyle=0;spacing=0;pointerEvents=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="377" y="849.25" width="166.75" height="21.75" />
+        </mxCell>
+        <mxCell style="edgeStyle=none;rounded=0;orthogonalLoop=1;html=0;endArrow=block;endFill=1;strokeColor=#536D78;strokeWidth=1.8;exitX=1.00000;exitY=0.58152;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.00000;entryY=0.58152;entryDx=0;entryDy=0;entryPerimeter=0;" id="review_data" edge="1" parent="1" source="alloy" target="dataset">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="label_bg210" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;whiteSpace=wrap;html=0;fillColor=#FBFCFA;strokeColor=none;strokeWidth=1.5;container=0;recursiveResize=0;collapsible=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="393.125" y="968.5" width="75.75" height="39" />
+        </mxCell>
+        <mxCell id="text212" value="Episode +" style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=14;fontColor=#526974;fontStyle=0;spacing=0;pointerEvents=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="398.125" y="969.3" width="66.75" height="20.3" />
+        </mxCell>
+        <mxCell id="text214" value="verdict" style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=14;fontColor=#526974;fontStyle=0;spacing=0;pointerEvents=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="408.126953125" y="987.3" width="46.74609375" height="20.3" />
+        </mxCell>
+        <mxCell style="edgeStyle=none;rounded=0;orthogonalLoop=1;html=0;endArrow=block;endFill=1;strokeColor=#536D78;strokeWidth=1.8;exitX=1.00000;exitY=0.58152;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.00000;entryY=0.58152;entryDx=0;entryDy=0;entryPerimeter=0;" id="train_data" edge="1" parent="1" source="dataset" target="training">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="label_bg215" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;whiteSpace=wrap;html=0;fillColor=#FBFCFA;strokeColor=none;strokeWidth=1.5;container=0;recursiveResize=0;collapsible=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="804.625" y="968.5" width="68.75" height="39" />
+        </mxCell>
+        <mxCell id="text217" value="Verified" style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=14;fontColor=#526974;fontStyle=0;spacing=0;pointerEvents=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="813.1328125" y="969.3" width="52.734375" height="20.3" />
+        </mxCell>
+        <mxCell id="text219" value="episodes" style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=14;fontColor=#526974;fontStyle=0;spacing=0;pointerEvents=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="809.625" y="987.3" width="59.75" height="20.3" />
+        </mxCell>
+        <mxCell style="edgeStyle=none;rounded=0;orthogonalLoop=1;html=0;endArrow=block;endFill=1;strokeColor=#536D78;strokeWidth=1.8;exitX=1.00000;exitY=0.58152;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.00000;entryY=0.58152;entryDx=0;entryDy=0;entryPerimeter=0;" id="evaluate" edge="1" parent="1" source="training" target="eval">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="label_bg220" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;whiteSpace=wrap;html=0;fillColor=#FBFCFA;strokeColor=none;strokeWidth=1.5;container=0;recursiveResize=0;collapsible=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="1204.0" y="968.5" width="82.0" height="39" />
+        </mxCell>
+        <mxCell id="text222" value="Candidate" style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=14;fontColor=#526974;fontStyle=0;spacing=0;pointerEvents=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="1211.375" y="969.3" width="68.25" height="20.3" />
+        </mxCell>
+        <mxCell id="text224" value="checkpoint" style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=14;fontColor=#526974;fontStyle=0;spacing=0;pointerEvents=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="1209.0" y="987.3" width="73.0" height="20.3" />
+        </mxCell>
+        <mxCell style="edgeStyle=none;rounded=0;orthogonalLoop=1;html=0;endArrow=block;endFill=1;strokeColor=#65548C;strokeWidth=1.8;exitX=0.50316;exitY=1.00000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.00000;entryY=0.56383;entryDx=0;entryDy=0;entryPerimeter=0;" id="release" edge="1" parent="1" source="eval" target="vla">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1455" y="1124" />
+              <mxPoint x="31" y="1124" />
+              <mxPoint x="31" y="365" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="label_bg225" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;whiteSpace=wrap;html=0;fillColor=#FBFCFA;strokeColor=none;strokeWidth=1.5;container=0;recursiveResize=0;collapsible=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="514.75" y="1113.5" width="364.5" height="21" />
+        </mxCell>
+        <mxCell id="text227" value="Promote an accepted checkpoint to the inference service" style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=14;fontColor=#65548C;fontStyle=0;spacing=0;pointerEvents=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="519.75" y="1114.3" width="355.5" height="20.3" />
+        </mxCell>
+        <mxCell id="rule228" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;whiteSpace=wrap;html=0;fillColor=#CDDBDA;strokeColor=none;strokeWidth=1.5;container=0;recursiveResize=0;collapsible=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="68" y="1155" width="1544" height="1" />
+        </mxCell>
+        <mxCell id="text230" value="VERIFIED CLOUD RUN" style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=14;fontColor=#0A7060;fontStyle=1;spacing=0;pointerEvents=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="66" y="1175.3" width="149.99609375" height="20.3" />
+        </mxCell>
+        <mxCell id="text232" value="Seed 0  ·  352 control ticks at 25 Hz  ·  57.13 mm peak lift  ·  180 teacher actions exported to LeRobot" style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=17;fontColor=#122F3B;fontStyle=0;spacing=0;pointerEvents=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="244" y="1172.15" width="760.98828125" height="24.65" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
