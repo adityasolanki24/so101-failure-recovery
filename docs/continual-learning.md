@@ -28,6 +28,10 @@ The original threshold sometimes found no blue pixels on a visible block. On a n
 
 Individual picks rose from 75/96 to 92/96. The unit for inference is the layout. The paired two-sided exact test on the all-three outcome gives *p* = 0.00052. Four layouts still missed blue. The different baseline counts in rounds one and two come from independent draws of 32 layouts. The experiment covers three color words, one camera configuration and one simulated grasp. It uses privileged rendering when teaching the detector. [192 matched attempts](evidence/grounded-calibration-fresh32.json)
 
+### Independent replication on 64 more layouts
+
+We froze both published checkpoints and the next 64 seeds before running this comparison. On the new layouts, successful red/green/blue picks changed from **63/39/40 to 63/58/62**. The student went from 142/192 to 183/192 individual picks. All three targets succeeded on **24/64 layouts before calibration and 55/64 afterward**. Thirty-three layouts gained the all-three outcome and two lost it (paired two-sided exact *p* = 3.67 × 10⁻⁸). The larger sample includes one red miss in both arms. [Registration](../training/grounded_pick_replication_protocol.json) · [384 rollouts and per-layout outcomes](evidence/grounded-replication-64.json)
+
 ## Recovery after a native GR00T miss
 
 On the original wider set, native GR00T V3 missed all 32 first attempts. Starting from those actual end states, the visual student trained on 96 demonstrations recovered **30/32** with the teacher off and up to eight additional seconds. We replayed the recorded native commands and fallback commands from home in one continuous scene. Every original and recovery physics sample matched, as did the images at every fallback policy query. These layouts had already been evaluated during the earlier study. [Continuous replay audit](evidence/groot-two-stage-replay.json)
@@ -46,6 +50,9 @@ python teacher/audit_continual_picks.py grounding outputs/my-words outputs/my-wo
 python teacher/calibrate_grounding.py fit outputs/my-colors --parent outputs/my-words/after-blue.json
 python teacher/calibrate_grounding.py evaluate outputs/my-colors
 python teacher/calibrate_grounding.py audit outputs/my-colors --receipt outputs/my-colors-summary.json
+
+# Load both released checkpoints directly and run the independent 64-layout comparison.
+python teacher/calibrate_grounding.py replicate outputs/my-replication
 ```
 
 The recovery comparison also requires the archived native source trials and V5 teaching captures at the paths used in the [recovery runner](../teacher/recovery_transfer.py).
@@ -56,4 +63,10 @@ python teacher/audit_continual_picks.py recovery outputs/my-recoveries outputs/m
 python teacher/verify_two_stage_replay.py outputs/teacher-off/blind32-v3 outputs/my-recoveries outputs/my-continuous-replay.json
 ```
 
-The public release includes the [motor weights](evidence/visual-imitation-student.npz), [word checkpoints](evidence/grounded-pick-checkpoints.json), [RGB head](evidence/grounded-pick-rgb-head.npz) and trial-level results. The full local rollouts have separate [private archive receipts](evidence/continual-research-archives.json) with generation identifiers and checksums.
+The public release includes the [motor weights](evidence/visual-imitation-student.npz), [word checkpoints](evidence/grounded-pick-checkpoints.json), [RGB head](evidence/grounded-pick-rgb-head.npz), [raw rollout downloads](https://github.com/adityasolanki24/so101-failure-recovery/releases/tag/continual-picks-v1) and [archive checksums](evidence/continual-research-archives.json).
+
+With Python 3.11+ and NumPy, you can verify the published counts directly from the downloaded ZIPs without installing the simulator. The [standalone scorer](../examples/audit_released_picks.py) checks the archive and trace hashes and recomputes each pick from jaw contact, lift and elapsed time.
+
+```sh
+python examples/audit_released_picks.py continual-grounding-1.zip grounded-calibration-2.zip grounded-replication-64.zip recovery-transfer-1.zip
+```

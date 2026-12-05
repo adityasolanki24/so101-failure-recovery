@@ -1,5 +1,5 @@
 {
-  "access": "Private raw rollout archives. Public per-trial verdicts and model heads accompany this file.",
+  "access": "Download the ZIPs from the public release. The gs:// URIs identify matching private archive objects.",
   "archives": [
     {
       "run": "continual-grounding-1",
@@ -7,7 +7,8 @@
       "generation": "1796474193848274",
       "bytes": 13233025,
       "sha256": "8eb4ac70d56b909c5a6f6e7633ffafe68e6be584a8dc7c5af2ec2850aeb01dd7",
-      "md5_base64": "VzfF3tdDNPX1CNbnvO1ZHw=="
+      "md5_base64": "VzfF3tdDNPX1CNbnvO1ZHw==",
+      "public_url": "https://github.com/adityasolanki24/so101-failure-recovery/releases/download/continual-picks-v1/continual-grounding-1.zip"
     },
     {
       "run": "grounded-calibration-2",
@@ -15,7 +16,17 @@
       "generation": "1796474502090374",
       "bytes": 5731099,
       "sha256": "635035b81a3f5472168bb5fb87a1794a19e6395134c7b7cc92d221c2c950fbd1",
-      "md5_base64": "zyA38VAd8YmKmV8T0TB10Q=="
+      "md5_base64": "zyA38VAd8YmKmV8T0TB10Q==",
+      "public_url": "https://github.com/adityasolanki24/so101-failure-recovery/releases/download/continual-picks-v1/grounded-calibration-2.zip"
+    },
+    {
+      "run": "grounded-replication-64",
+      "uri": "gs://alloy-hack-so101-data/runs/so101-teach-20261205/continual-posthack/grounded-replication-64-2e0e4b50f15a.zip",
+      "generation": "1796475452948299",
+      "bytes": 8894363,
+      "sha256": "2e0e4b50f15acfc110f692f83e5108f097a0451b04d5268131a3617e4d964782",
+      "md5_base64": "HI0KOBWz45TVDx/We4tMxw==",
+      "public_url": "https://github.com/adityasolanki24/so101-failure-recovery/releases/download/continual-picks-v1/grounded-replication-64.zip"
     },
     {
       "run": "recovery-transfer-1",
@@ -23,7 +34,8 @@
       "generation": "1796474182178248",
       "bytes": 1639091,
       "sha256": "591a1fd3ba0d86ea3112b886143dc5dc7cfa8729603fb35f20094bba012f4bd8",
-      "md5_base64": "+oVVWk6hKSy5t4Z7XErJHw=="
+      "md5_base64": "+oVVWk6hKSy5t4Z7XErJHw==",
+      "public_url": "https://github.com/adityasolanki24/so101-failure-recovery/releases/download/continual-picks-v1/recovery-transfer-1.zip"
     }
   ]
 }

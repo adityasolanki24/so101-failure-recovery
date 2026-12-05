@@ -8,6 +8,8 @@ Can a robot learn from the pick it just missed? On a simulated SO-101 arm, GR00T
 
 On **32 fresh simulated layouts**, training a color detector from 20 failed picks increased the number of layouts where the arm could pick all three requested colors from **14/32 to 28/32**. The same robot went from **75/96 to 92/96** individual picks. An earlier round taught green and then blue while retaining red. These experiments used a task-specific visual student with a fixed motor decoder. [Study, checkpoints and reproduction](docs/continual-learning.md) · [Paired trial results](docs/evidence/grounded-calibration-fresh32.json) · [Replay](https://adityasolanki24.github.io/so101-failure-recovery/evidence/continual-grounding-three-targets.mp4)
 
+The two frozen checkpoints repeated the comparison on a further **64 new layouts**. All-three successes went from **24/64 to 55/64**, and individual picks from **142/192 to 183/192**. [Independent replication](docs/evidence/grounded-replication-64.json) · [Raw rollout downloads](https://github.com/adityasolanki24/so101-failure-recovery/releases/tag/continual-picks-v1)
+
 On the original wide GR00T test, a visual fallback recovered **30/32** native V3 misses from their actual end states with eight additional seconds per attempt. A three-lesson recovery adapter scored **28/32** on the same misses. [Continuous replay audit](docs/evidence/groot-two-stage-replay.json) · [Recovery comparison](docs/evidence/recovery-transfer.json)
 
 ## Native VLA results

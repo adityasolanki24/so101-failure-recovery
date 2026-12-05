@@ -12,7 +12,7 @@ Each row links an experimental question to its recorded outcomes. The videos sho
 | Learn color masks from 20 misses and test on another 32 unseen layouts | All three colors correct on 14/32 layouts before training and 28/32 after. Total picks rose from 75/96 to 92/96. | [192 trials](grounded-calibration-fresh32.json) · [RGB head](grounded-pick-rgb-head.npz) · [Checkpoints](grounded-pick-checkpoints.json) |
 | Recover from 32 recorded V3 misses with up to eight extra seconds | 30/32 with the released visual fallback. The three-lesson adapter recovered 28/32. | [Continuous replay](groot-two-stage-replay.json) · [Paired trials](recovery-transfer.json) · [Adapter](recovery-transfer-adapter.npz) |
 
-[Study and reproduction](../continual-learning.md) · [Private raw archive receipts](continual-research-archives.json)
+The frozen color checkpoints replicated on a fresh 64-layout cohort. All-three successes rose from 24/64 to 55/64, and individual picks rose from 142/192 to 183/192. [Paired outcomes](grounded-replication-64.json) · [Study and reproduction](../continual-learning.md) · [Public raw archives](https://github.com/adityasolanki24/so101-failure-recovery/releases/tag/continual-picks-v1) · [Checksums](continual-research-archives.json)
 
 ## GR00T with the teacher switched off
 
