@@ -108,6 +108,33 @@ def test_pi05_accepts_its_masked_third_slot_and_pilot_only_quantiles_on_developm
         alternative.manifest({**p, "model_contract":{**m, "source_episode_indices":[8, 8]}}, alternative.PI05_DEV)
 
 
+def test_registered_smol_prefix10_preserves_all_fifty_and_reobserves_at_ten(tmp_path):
+    selected = alternative.prefix10_protocol()
+    p = policy_metadata("9")
+    public = Path(__file__).resolve().parents[1] / "docs/evidence/smolvla-base112-dev.json"
+    p.update(artifact_identity=selected["artifacts"]["base"], model_contract=json.loads(public.read_text())["model_contract"])
+    with pytest.raises(ValueError, match="frozen base/500"):
+        alternative.manifest(p, alternative.PREFIX10_DEV)
+    with pytest.raises(ValueError, match="matching CUDA"):
+        alternative.manifest(p, alternative.PREFIX10_DEV, selected)
+    p["execution_device"] = "cuda"
+    settings = alternative.manifest(p, alternative.PREFIX10_DEV, selected)["contract"]
+    assert settings["native_horizon"] == 50 and settings["execute_steps"] == 10
+    class Fixture:
+        def reset(self, seed):
+            self.calls = 0
+        def act(self, obs, instruction):
+            self.calls += 1
+            a = np.tile(obs["observation.state"], (50, 1))
+            a[:, 5] = -.13 if self.calls == 1 else .75
+            return a
+    r = PickTrial(0, tmp_path, native_horizon=50, execute_steps=10).execute(Fixture())
+    path = tmp_path / "episode.mcap"
+    audit_recording(path, r)
+    assert r["control_ticks"] == 11 and r["model_queries"] == 2 and r["execute_steps"] == 10
+    assert [(q["tick"], len(q["actions_rad"])) for _, _, q in read_mcap(path, ["/so101/learned_chunk"])] == [(0, 50), (10, 50)]
+
+
 def test_real_proxy_executes_and_audits_exact_fifty_action_horizon(tmp_path):
     class Fixture:
         def reset(self, seed):

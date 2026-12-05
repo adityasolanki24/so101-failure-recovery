@@ -1,0 +1,26 @@
+{
+  "schema": "so101.smolvla_prefix10_development.v1",
+  "artifacts": {
+    "base": "sha256:953a8fb7f144bd574fd74a178720cc6d7ed8707b5e02836e179ecd7a96af2828",
+    "tuned": "sha256:89ecaad9f557095c77a04f783140cec979c7b05a185e0e0a85a83c8ed7e81f14"
+  },
+  "optimizer_updates": 500,
+  "execution_device": "cuda",
+  "model_contract_sha256": "f4f35abe3e8af7d827b97cf651eacb80b4449fe7e9c8c8adbecfe13dd1c42c2f",
+  "gate_sha256": "fe1291e85b6143763e60bce6fe792bcf16299ad5ee8d186b81b61a15fc2e45fa",
+  "scorer_sha256": "149b7537a237a03b7815474e96a2b6708deb2b337a9e69079fcbcf67b36eb111",
+  "control_hz": 30,
+  "native_horizon": 50,
+  "execute_steps": 10,
+  "layouts": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "treatment": "Re-observe and replan after ten unmodified predictions. Store all 50. Use the same two RGB inputs, physical gate and first-reopen stop.",
+  "analysis": "Paired first-attempt counts, gained and lost layouts, height, hold and per-layout recording hashes. These seven familiar development layouts are independent of the native model-ranking protocol. A transfer claim requires a separately frozen cohort and the same execution mode for both policies."
+}

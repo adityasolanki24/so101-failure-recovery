@@ -28,9 +28,12 @@ RUN_SCHEMA = "so101.alternative_first_attempt.v1"
 BLIND = "alternative_blind32"
 SPATIAL_DEV = "spatial_development"
 PI05_DEV = "pi05_development"
+PREFIX10_DEV = "smolvla_prefix10_development"
+STEP500_PIN = "sha256:89ecaad9f557095c77a04f783140cec979c7b05a185e0e0a85a83c8ed7e81f14"
+NATIVE_MODEL_CONTRACT_SHA = "f4f35abe3e8af7d827b97cf651eacb80b4449fe7e9c8c8adbecfe13dd1c42c2f"
 PI05_SOURCE_SHA = "f7933e0dee20706b49b4ba52cb4d23cd195a2f8e6e24fbb706a5ab17c636ed81"
 PI05_SOURCE_INDICES = [16, 17, 18, 19, 24, 25, 26, 27, 32, 33, 34, 35, 40, 41, 42, 43]
-PROFILES = ("development", "original_ten", BLIND, SPATIAL_DEV, PI05_DEV)
+PROFILES = ("development", "original_ten", BLIND, SPATIAL_DEV, PI05_DEV, PREFIX10_DEV)
 SAMPLER_SHA = "1b31f91383cb55091cfcc43fa88c9bebc3abf7978c66ec262552ebb6c764d245"
 ANALYSIS = "Paired successes, gains and losses across all 32 fixed layouts; per-arm exact binomial 95% intervals."
 SELECTION_PROTOCOL = Path(__file__).resolve().parents[1] / "training/smolvla_experiment.json"
@@ -96,6 +99,19 @@ def registered_ranking():
     return raw
 
 
+def prefix10_protocol():
+    cfg = contract()
+    return {"schema": "so101.smolvla_prefix10_development.v1",
+            "artifacts": {"base": registered_ranking()["base_served_artifact"], "tuned": STEP500_PIN},
+            "optimizer_updates": 500, "execution_device": "cuda", "model_contract_sha256": NATIVE_MODEL_CONTRACT_SHA,
+            "gate_sha256": cfg["gate_sha256"], "scorer_sha256": cfg["scorer_sha256"], "control_hz": 30,
+            "native_horizon": 50, "execute_steps": 10, "layouts": list(range(7)), "treatment": "Re-observe and replan "
+            "after ten unmodified predictions. Store all 50. Use the same two RGB inputs, physical gate and first-reopen stop.",
+            "analysis": "Paired first-attempt counts, gained and lost layouts, height, hold and per-layout recording hashes. "
+                        "These seven familiar development layouts are independent of the native model-ranking protocol. "
+                        "A transfer claim requires a separately frozen cohort and the same execution mode for both policies."}
+
+
 def winner(scores):
     if ([r["optimizer_updates"] for r in scores] != list(MILESTONES)
             or len({artifact_pin(r["artifact_identity"]) for r in scores}) != len(MILESTONES)
@@ -142,6 +158,14 @@ def selection(base_run, milestone_runs):
 
 
 def layouts_for(cohort, chosen, policy, settings):
+    if cohort == PREFIX10_DEV:
+        if chosen != prefix10_protocol() or policy["artifact_identity"] not in chosen["artifacts"].values():
+            raise ValueError("Prefix-10 requires the frozen base/500 pair")
+        if (policy.get("execution_device") != chosen["execution_device"]
+                or digest(settings["model_contract"]) != chosen["model_contract_sha256"]
+                or (policy["artifact_identity"] == STEP500_PIN and policy.get("optimizer_updates") != 500)):
+            raise ValueError("Prefix-10 requires matching CUDA deployment, native model contract and update provenance")
+        return [row for row in GATE["layouts"] if row["id"] in chosen["layouts"]]
     if cohort == BLIND:
         seeds = verified_manifest()
         if (not isinstance(chosen, dict) or chosen.get("schema") != "so101.alternative_selection.v1"
@@ -168,6 +192,8 @@ def layouts_for(cohort, chosen, policy, settings):
 
 def manifest(policy, cohort, chosen=None):
     settings = model_settings(policy, spatial=cohort == SPATIAL_DEV, pi05=cohort == PI05_DEV)
+    if cohort == PREFIX10_DEV:
+        settings.update(execute_steps=10, chunk_execution="apply first 10 returned actions before re-observing")
     if policy.get("execution_device") not in {"cpu", "cuda"}:
         raise ValueError("Model receipt must declare the execution device")
     layouts = layouts_for(cohort, chosen, policy, settings)
@@ -230,7 +256,7 @@ def run(output, policy, cohort, chosen=None, reference=None):
                                   or any(reference["policy"][k] != policy.metadata[k] for k in ("artifact_identity", "execution_device"))):
         raise ValueError("Reproduction differs from the reference run")
     with registered_ids(r) as ids:
-        rows = evaluate_layout_set(output, ids, policy, r, execute_steps=r["contract"]["native_horizon"])
+        rows = evaluate_layout_set(output, ids, policy, r, execute_steps=r["contract"].get("execute_steps", r["contract"]["native_horizon"]))
     return {"successes": sum(row["success"] for row in rows), "trials": len(rows)}
 
 
@@ -241,7 +267,7 @@ def compare(before, after):
     if (pins[0] == pins[1] or reference_shape(left) != reference_shape(right)
             or left["policy"]["execution_device"] != right["policy"]["execution_device"]):
         raise ValueError("Comparison requires distinct artifacts on identical scenes and model contracts")
-    if left["cohort"] == BLIND and pins != [left["selection"]["artifacts"][k] for k in ("base", "tuned")]:
+    if left["cohort"] in (BLIND, PREFIX10_DEV) and pins != [left["selection"]["artifacts"][k] for k in ("base", "tuned")]:
         raise ValueError("Expected selected base and tuned runs in that order")
     trials = []
     with registered_ids(left) as ids:
@@ -289,6 +315,7 @@ def main():
     run_p.add_argument("--cohort", required=True, choices=PROFILES)
     run_p.add_argument("--selection", type=Path)
     freeze = ops.add_parser("freeze")
+    freeze_prefix = ops.add_parser("freeze-prefix")
     freeze.add_argument("--base-run", required=True, type=Path)
     for step in MILESTONES:
         freeze.add_argument(f"--updates-{step}", required=True, type=Path)
@@ -299,11 +326,12 @@ def main():
     paired = ops.add_parser("compare")
     paired.add_argument("base", type=Path)
     paired.add_argument("tuned", type=Path)
-    for op in (run_p, freeze, replay, paired, verify):
+    for op in (run_p, freeze, freeze_prefix, replay, paired, verify):
         op.add_argument("--out", required=True, type=Path)
     args = p.parse_args()
-    if args.operation == "freeze":
-        chosen = selection(args.base_run, {s: getattr(args, f"updates_{s}") for s in MILESTONES})
+    if args.operation in ("freeze", "freeze-prefix"):
+        chosen = (prefix10_protocol() if args.operation == "freeze-prefix"
+                  else selection(args.base_run, {s: getattr(args, f"updates_{s}") for s in MILESTONES}))
         args.out.parent.mkdir(parents=True, exist_ok=True)
         with args.out.open("x", encoding="utf8", newline="\n") as stream:
             stream.write(json.dumps(chosen, indent=2) + "\n")

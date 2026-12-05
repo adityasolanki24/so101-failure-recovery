@@ -26,6 +26,8 @@ python teacher/eval_alternative.py compare outputs/smol-base-dev outputs/smol-tu
 
 ## Freeze and grade the independent cohort
 
+The separate prefix-10 development experiment uses the calibrated base and the 500-update candidate. Both CUDA policies return 50 commands, and the simulator applies ten before updating both camera views and all six joint readings. Run `teacher/eval_alternative.py run --cohort smolvla_prefix10_development --selection docs/evidence/smolvla-prefix10-selection.json --artifact "$PIN" --out "$OUTPUT"` once per served artifact. The native full-50 selection below uses its original CPU development trials. [Frozen prefix-10 protocol](evidence/smolvla-prefix10-selection.json) · [SmolVLA execution-length ablation, Table 13](https://arxiv.org/html/2506.01844v1#S4.T13)
+
 The seed registration reserves 32 fresh layouts on the same stratified 4 × 8 grid. The evaluator checks for collisions with the ten original scene seeds, all 96 registered auxiliary training seeds and the previous 32 blind seeds. Run the 500-, 1500- and 3000-update candidates on CPU development once each. The freeze command audits all 28 MCAPs across base and candidates, selects the highest qualifying-pick count and resolves ties in favor of fewer optimizer updates. Both blind arms use the matched CUDA backend. Preserve the selection and use the selected tuned pin before requesting any blind prediction. [Seed assignments](../teacher/alternative_split.json) · [Registered model selection rule](../training/smolvla_experiment.json)
 
 ```sh
