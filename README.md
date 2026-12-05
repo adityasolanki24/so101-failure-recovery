@@ -8,7 +8,7 @@ VoLo watches a fast vision-language-action policy attempt a task, identifies a f
 
 ## Standalone ASPIRE-inspired recovery demo
 
-[The standalone demo](aspire_demo/README.md) generates a restricted Python recovery program with one vision-capable LLM, restores the same failed-state snapshot for every candidate, verifies the physical outcome and saves successful perception-based skills. It includes a native MuJoCo viewer, streamed code, top/wrist cameras, an architecture flowchart and automatic LeRobot v3 export of verified recovery demonstrations at 20 Hz. Training, held-out replay and manual episodes remain separate. Its configuration and dependencies are isolated in `aspire_demo/`.
+[The standalone demo](aspire_demo/README.md) generates a restricted Python recovery program with one vision-capable LLM, restores the same failed-state snapshot for every candidate, verifies the physical outcome and saves successful perception-based skills. It includes a native MuJoCo viewer, streamed code, top/wrist cameras, an architecture flowchart and automatic LeRobot v3 export of verified recovery demonstrations at 20 Hz. Training, held-out replay and manual episodes remain separate. Its configuration and dependencies are isolated in `aspire_demo/`. Normal demo runs now also record MCAP telemetry and upload to Alloy automatically; see [ASPIRE Alloy integration](aspire_demo/ALLOY.md).
 
 ```sh
 cd aspire_demo

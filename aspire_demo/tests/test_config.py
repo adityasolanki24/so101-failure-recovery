@@ -46,7 +46,7 @@ def test_path_is_project_relative_not_working_directory(monkeypatch, tmp_path):
 
 def test_file_is_data_without_interpolation_or_shell_execution(tmp_path):
     marker = tmp_path / "should-not-exist"
-    value = "${UNDEFINED_FIXTURE_VAR}-$(touch " + str(marker) + ")"
+    value = "${UNDEFINED_FIXTURE_VAR}-$(touch " + marker.as_posix() + ")"
     file = tmp_path / ".env"
     file.write_text('OPENAI_API_KEY="' + value + '"\n')
     load_local_env(file)

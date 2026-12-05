@@ -79,6 +79,8 @@ Every attempt retains the program, diagnosis, diff and trace with images before 
 
 ## Watch the agent and MuJoCo live
 
+Normal demo runs record MCAP telemetry and upload it to Alloy after simulation ends, including failed/interrupted attempts. Configure `ALLOY_API_KEY` and `ALLOY_DATA_URL` in this directory's private `.env`. Add `--no-upload` for local recording only. See [Alloy data, Missions and retries](ALLOY.md).
+
 ```bash
 ./run_demo.sh --live --seed 7 --max-attempts 3
 ```
@@ -289,4 +291,4 @@ The official [lerobot/so101-tabletop-mujoco scene](https://huggingface.co/lerobo
 
 The model comes from MuJoCo Menagerie revision `0059d4335f8156206f63a35662313385f7ad6d74`, derived from [TheRobotStudio/SO-ARM100](https://github.com/TheRobotStudio/SO-ARM100), which also documents SO-101. Original licenses and notices are preserved alongside the assets and in [NOTICE](NOTICE).
 
-The conceptual reference is [NVlabs/ASPIRE](https://github.com/NVlabs/ASPIRE/tree/fa00f0ef2bc1d91d594b9aa502c22133c9f538f7), revision `fa00f0ef2bc1d91d594b9aa502c22133c9f538f7`. This implementation adapts its observation, program generation, diagnosis and library pattern. It does not invoke the upstream harness or attribute this demo's manual results to ASPIRE. LeRobot is used only to write and validate datasets. VoLo, VLA execution, Alloy and fine-tuning are outside this demo's scope.
+The conceptual reference is [NVlabs/ASPIRE](https://github.com/NVlabs/ASPIRE/tree/fa00f0ef2bc1d91d594b9aa502c22133c9f538f7), revision `fa00f0ef2bc1d91d594b9aa502c22133c9f538f7`. This implementation adapts its observation, program generation, diagnosis and library pattern. It does not invoke the upstream harness or attribute this demo's manual results to ASPIRE. LeRobot is used only to write and validate datasets. VoLo, VLA execution and fine-tuning are outside this demo's scope. Alloy records diagnostic telemetry and uploads it after each run.

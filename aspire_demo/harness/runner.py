@@ -1,19 +1,23 @@
 """Every policy begins at failed_state, including candidate one and every revision."""
 
-from datetime import datetime, timezone
 import difflib
-import json
-from pathlib import Path
 import time
+from datetime import datetime, timezone
+from pathlib import Path
 
+# Configure the rendering backend before MuJoCo chooses its GLContext.
 from env import World
+
+# isort: split
 import mujoco
 from PIL import Image
+
 from env.scenarios import missed_grasp
 from env.world import write_json
 from tools import RobotTools
+
 from .executor import execute
-from .library import retrieve, promote
+from .library import promote, retrieve
 from .llm import LLM
 from .recording import TrajectoryRecorder
 
@@ -44,6 +48,25 @@ def run_attempt(
 ):
     directory = Path(directory)
     directory.mkdir(parents=True, exist_ok=True)
+    telemetry = getattr(world, "telemetry", None)
+    if telemetry is not None:
+        telemetry.phase(
+            str(directory.relative_to(telemetry.run_directory)),
+            policy_filename=policy_filename,
+        )
+        telemetry.event(
+            "policy",
+            {
+                "code": code,
+                "provenance": recording_provenance
+                or (
+                    "manual"
+                    if telemetry.metadata["controller"] == "manual"
+                    else "llm_generated"
+                ),
+                "dataset_split": dataset_split,
+            },
+        )
     print(f"Restoring failed-state snapshot: {directory.name}", flush=True)
     if world.live is not None:
         world.live.emit(
@@ -64,7 +87,7 @@ def run_attempt(
         },
     )
     world.images(directory, "start_")
-    (directory / policy_filename).write_text(code)
+    (directory / policy_filename).write_text(code, encoding="utf-8", newline="\n")
     frames = []
 
     def capture(w):
@@ -97,6 +120,8 @@ def run_attempt(
             # Judge-only stability steps are never recorded as policy demonstrations.
             world.transition_recorder = None
         try:
+            if telemetry is not None:
+                telemetry.event("verification_start")
             if world.live is not None:
                 world.live.emit(
                     "phase", text="Checking the red cube, release and stability…"
@@ -116,6 +141,8 @@ def run_attempt(
         if recorder is not None:
             result["trajectory"] = str(recorder.directory.resolve())
         write_json(directory / "result.json", result)
+        if telemetry is not None:
+            telemetry.event("attempt_result", result)
         if recorder is not None:
             recorder.save(directory / "result.json")
         if world.live is not None:
@@ -192,6 +219,10 @@ def held_out(world, code, seeds, args, parent):
         try:
             world.deadline = float("inf")
             world.frame_callback = None
+            if world.telemetry is not None:
+                world.telemetry.phase(
+                    f"{path.relative_to(world.telemetry.run_directory)}/scenario"
+                )
             report = missed_grasp(world, seed, path / "scenario_trace")
             snapshot = path / "failed_state"
             world.save_snapshot(
@@ -281,13 +312,17 @@ def run(args, live=None):
         "live_view": live is not None,
         "limitations": [
             "Simulation only",
-            "No VLA, VoLo, Alloy or fine-tuning; LeRobot is used only for dataset export",
+            "No VLA, VoLo or fine-tuning in this demo; LeRobot is used only for dataset export",
             "Local adaptation inspired by ASPIRE; not upstream ASPIRE benchmark harness",
         ],
     }
     write_json(run_dir / "summary.json", summary)
     world = None
+    telemetry = None
     try:
+        from telemetry.session import RecoverySession
+
+        telemetry = RecoverySession(args, run_dir)
         if getattr(args, "dataset_dir", None):
             from .dataset import dataset_class
 
@@ -301,6 +336,8 @@ def run(args, live=None):
                 live.emit("phase", text=message)
 
         world = World(progress=progress)
+        world.telemetry = telemetry
+        telemetry.phase("scenario_creation")
         if live is not None:
             world.live = live
             live.bind(world)
@@ -363,6 +400,7 @@ def run(args, live=None):
             return summary, (0 if result["success"] else 3) if exported else 4
         try:
             llm = LLM(args.model, args.base_url, args.api_key_env)
+            llm.telemetry = telemetry
         except Exception as e:
             summary.update(status="llm_configuration_blocked", error=str(e), skill=None)
             return summary, 2
@@ -375,6 +413,11 @@ def run(args, live=None):
         summary["retrieved_skills"] = [s["skill"] for s in skills]
         context = {
             "task": args.task,
+            "execution_limits": {
+                "wall_clock_seconds": args.timeout,
+                "max_tool_calls": args.max_calls,
+                "max_simulation_steps": args.max_steps,
+            },
             "failure_description": args.failure,
             "attempted_action": meta["attempted_action"],
             "observed_failure": meta["observed_failure"],
@@ -390,6 +433,7 @@ def run(args, live=None):
         for attempt in range(1, args.max_attempts + 1):
             directory = run_dir / f"attempt_{attempt:02d}"
             directory.mkdir()
+            telemetry.phase(f"attempt_{attempt:02d}/generation", attempt=attempt)
             try:
                 if live is not None:
                     live.emit("generation", attempt=attempt, model=llm.model)
@@ -402,6 +446,7 @@ def run(args, live=None):
                 else:
                     candidate = llm.generate(context, images, directory)
             except Exception as e:
+                telemetry.event("generation_error", {"error": str(e)})
                 write_json(directory / "generation_error.json", {"error": str(e)})
                 summary.update(
                     status="llm_generation_blocked", error=str(e), skill=None
@@ -547,6 +592,27 @@ def run(args, live=None):
         )
         return summary, 3
     finally:
-        if world is not None:
-            world.close()
-        write_json(run_dir / "summary.json", summary)
+        try:
+            if world is not None:
+                world.telemetry = None
+            if telemetry is not None:
+                try:
+                    telemetry.finish(summary)
+                except Exception as error:
+                    summary["alloy"] = {
+                        "state": "recording_failed",
+                        "error": telemetry.producer.sanitizer.text(str(error)),
+                        "folder": str(telemetry.folder),
+                    }
+        finally:
+            try:
+                if world is not None:
+                    world.close()
+            finally:
+                # Network access begins only after all simulation/rendering has stopped.
+                if (
+                    telemetry is not None
+                    and summary.get("alloy", {}).get("state") != "recording_failed"
+                ):
+                    telemetry.upload(summary)
+                write_json(run_dir / "summary.json", summary)

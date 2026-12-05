@@ -8,7 +8,6 @@ import ast
 import json
 import math
 import operator
-import resource
 import sys
 
 TOOLS = {"observe", "localize_object", "move_to_pose", "set_gripper", "get_robot_state"}
@@ -219,6 +218,8 @@ class Interpreter:
 
 
 def main():
+    import resource
+
     resource.setrlimit(resource.RLIMIT_CPU, (10, 10))
     resource.setrlimit(resource.RLIMIT_AS, (192 * 1024 * 1024, 192 * 1024 * 1024))
     resource.setrlimit(resource.RLIMIT_FSIZE, (0, 0))

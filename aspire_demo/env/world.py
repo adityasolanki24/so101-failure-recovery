@@ -1,13 +1,13 @@
 """Official SO-101 MJCF assets; snapshots are integration state + complete binary model."""
 
-from datetime import datetime, timezone
 import hashlib
 import json
+from datetime import datetime, timezone
 from pathlib import Path
 
 import mujoco as mj
-from mujoco import gl_context
 import numpy as np
+from mujoco import gl_context
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parent / "assets"
@@ -70,6 +70,7 @@ class World:
         self.events = []
         self.frame_callback = None
         self.transition_recorder = None
+        self.telemetry = None
         self.live = None
         self.deadline = float("inf")
 
@@ -134,6 +135,8 @@ class World:
         mj.mj_forward(self.model, self.data)
         if self.live is not None:
             self.live.bind(self)
+        if self.telemetry is not None:
+            self.telemetry.model_changed(self, "scene_reset")
         self.advance(150)
         return self.robot_state()
 
@@ -147,10 +150,14 @@ class World:
                 raise TimeoutError("execution_wall_time_exceeded")
             if self.transition_recorder is not None:
                 self.transition_recorder.before_step(self)
+            if self.telemetry is not None:
+                self.telemetry.before_step(self)
             mj.mj_step(self.model, self.data)
             self.steps += 1
             if self.transition_recorder is not None:
                 self.transition_recorder.after_step(self)
+            if self.telemetry is not None:
+                self.telemetry.after_step(self)
             for c in self.data.contact:
                 if c.dist < -0.001:
                     ids = (int(c.geom1), int(c.geom2))
@@ -324,6 +331,10 @@ class World:
             raise ValueError("snapshot_state_integrity_mismatch")
         if self.live is not None:
             self.live.bind(self)
+        if self.telemetry is not None:
+            self.telemetry.model_changed(
+                self, "snapshot_restored", fingerprint=meta["fingerprint"]
+            )
         return meta
 
     def verify_task_success(self, stable_steps=160):

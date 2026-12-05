@@ -21,7 +21,7 @@ def recording(tmp_path):
     attempt = tmp_path / "attempt"
     attempt.mkdir()
     code = "observe()\n"
-    (attempt / "manual_policy.py").write_text(code)
+    (attempt / "manual_policy.py").write_text(code, newline="\n")
     world = SimpleNamespace(
         control_steps=10,
         height=6,
