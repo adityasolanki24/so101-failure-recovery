@@ -21,6 +21,14 @@ The standalone LeRobot episode contains 217 synchronized observations and applie
 
 ## Run the experiment again
 
+To collect a fresh lesson automatically, run the command below in the simulation environment, with the pinned ASPIRE checkout, authenticated Codex CLI and the two indicated Python environments. Supply the team’s authenticated V3 inference endpoint through the [learned client](../src/so101_recovery/volo/learned_client.py). The workstation asks V3 to pick from home through Aryan’s VoLo proxy. If the pick passes, collection ends. On a miss, it restores the observed terminal state, asks GPT-6.2 Astra for a recovery program, executes it in ASPIRE and checks the hosted Alloy verdict. Rejected attempts feed back into the next model call. An approved attempt produces a verified LeRobot dataset for cloud fine-tuning.
+
+```sh
+python teacher/collect_live_lesson.py outputs/my-collection --skill outputs/aspire-source --dataset-python PATH_TO_LEROBOT_044_PYTHON --alloy-python PATH_TO_ALLOY_SDK_PYTHON --alloy-prefix so101/reviews/YOUR-UNIQUE-COLLECTION
+```
+
+Add `--source outputs/teacher-off/groot-native-v3` to start from the actual previously recorded V3 failure. On a second collection from that recording, a fresh model call lifted the cube 5.32 mm and a revision lifted it 45.96 mm with 0.4 seconds of bilateral support. Hosted Alloy verified both programs and outcomes. The runner exported 211 aligned training frames, including 40 measured hold controls. The gate fired 20 ms into the final teacher action. While the same held joint target continued, MuJoCo reproduced the genuine observation on the 30 Hz grid; the exporter checked the original physics, camera bytes and joint readings. This second collection has its own dataset identity and was gathered after V5 training started. [Collection receipt](../docs/evidence/aspire-live-repeat.json) · [Inspect the second collection in Alloy](https://aus.usealloy.ai/storage/data?modal=inspect&files=sdk-uploads%252Fso101%252Freviews%252Fso101-teach-20261205%252Flive-pipeline-repeat%252Fattempt-2%252Freview.mcap&size=44383608)
+
 From the simulation environment, `python teacher/replay_live_lesson.py` reproduces both published teacher attempts from the original V3 commands, source programs and camera views. Supply `--archive PATH` to run offline. The archived programs, simulator and judge are deterministic on the original software stack, including MuJoCo 4.1.0. [Pinned source archive](https://console.cloud.google.com/storage/browser/_details/alloy-hack-so101-data/runs/so101-teach-20261205/calibrated/live-aspire-v3-layout2/source.zip?project=alloy-hack-so101)
 
 For fresh model proposals, use an authenticated Codex CLI and the pinned ASPIRE skill checkout. Substitute the V3 run directory containing the verified layout-2 miss for `SOURCE`. Each invocation receives new or revised image evidence. Keep every outcome. Export a lesson when its independent physics check passes.

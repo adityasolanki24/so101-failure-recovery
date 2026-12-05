@@ -1,0 +1,46 @@
+{
+  "schema": "so101.repeated_live_lesson.v1",
+  "source_student": "GR00T V3, development layout 2, previously recorded genuine model rollout",
+  "source_mcap_sha256": "fab0d4986b2d3b9848e52b6298156f6af3b79709ed9c57caf5e9102803c64f51",
+  "teacher": "Fresh GPT-6.2 Astra CLI invocations and NVIDIA ASPIRE executor",
+  "attempts": [
+    {
+      "model": "gpt-6.2-astra",
+      "verdict": {
+        "success": false,
+        "reason": "program_finished_without_hold",
+        "lift_m": 0.005315056981226057,
+        "hold_s": 0.0
+      },
+      "alloy": "https://aus.usealloy.ai/storage/data?modal=inspect&files=sdk-uploads%252Fso101%252Freviews%252Fso101-teach-20261205%252Flive-pipeline-repeat%252Fattempt-1%252Freview.mcap&size=47044505",
+      "program_sha256": "673aa68243fb6a728327531d82bd1fdacbd43fe1ed7272c7d43eb3610b0d4381"
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "verdict": {
+        "success": true,
+        "reason": "lifted_and_held",
+        "lift_m": 0.04596271629749673,
+        "hold_s": 0.40000000000006253
+      },
+      "alloy": "https://aus.usealloy.ai/storage/data?modal=inspect&files=sdk-uploads%252Fso101%252Freviews%252Fso101-teach-20261205%252Flive-pipeline-repeat%252Fattempt-2%252Freview.mcap&size=44383608",
+      "program_sha256": "2a4a78382b5649a575bfc46e988cb89b8f21bc21c6ceebdeca47151ccb8a3ae1"
+    }
+  ],
+  "dataset": {
+    "id": "local/so101-live-aspire-layout2-2a4a78382b5649a5",
+    "frames": 211,
+    "raw_expert_controls": 172,
+    "hold_frames": 40,
+    "model_program_sha256": "2a4a78382b5649a575bfc46e988cb89b8f21bc21c6ceebdeca47151ccb8a3ae1",
+    "sha256": "5b4c1a0f4d478cfc34945b8f005e5a0b75eb28d6bd3c202a0087b790cb4c1ce7",
+    "teaching_sources_sha256": "d3a2baf620d70f8919efafd0a1cdcc0372c9235df3493932cc3b9d2dca1219fb",
+    "measured_grid_boundary": {
+      "training_frame": 171,
+      "time_s": 9.33500000000006,
+      "manifest_sha256": "8fa90e73c9f3d07faa97178f8cf2b4ecae213d6f17c72d22415a55c98539d16d"
+    }
+  },
+  "archive_sha256": "2f7a9e5e44999f1623208a57b61d63702cd29708ce36f6a96e94933461b248a2",
+  "included_in_v5": false
+}

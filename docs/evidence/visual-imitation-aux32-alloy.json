@@ -1,0 +1,678 @@
+{
+  "policy": "sha256:8c60cf7fd8ecb158061337ff20581de56eb44031fab3a43726d3315fe818c227",
+  "run_sha256": "d9f1c172871032aa5b970c5857769f67a0a3ed4c1836172c1c772de1ab7f8511",
+  "layouts": [
+    {
+      "layout": 20000,
+      "sha256": "d33983da44fea1d1c42a074303f2d15b67a1e87de1332d6470f851bb4974ea52",
+      "storage_key": "uploads/sdk-uploads/so101/teacher-off/so101-teach-20261205/visual-imitation-aux32/layout-20000/episode.mcap",
+      "inspect": "https://aus.usealloy.ai/storage/data?modal=inspect&files=sdk-uploads%252Fso101%252Fteacher-off%252Fso101-teach-20261205%252Fvisual-imitation-aux32%252Flayout-20000%252Fepisode.mcap&size=2736051",
+      "file_id": "c3038ec543dca66f",
+      "verdict": {
+        "success": true,
+        "reason": "lifted_and_held",
+        "teacher_actions": 0,
+        "max_lift_m": 0.05562469821723435,
+        "longest_hold_s": 0.3999999999999915
+      },
+      "topic_counts": {
+        "/camera/overhead": 13,
+        "/camera/wrist": 13,
+        "/so101/control": 128,
+        "/so101/learned_chunk": 13,
+        "/so101/pick_outcome": 1
+      }
+    },
+    {
+      "layout": 20001,
+      "sha256": "102767d221a26a7b1192bc7a5c9175c3416da5d00e66a8bb162c1fc8a9c58820",
+      "storage_key": "uploads/sdk-uploads/so101/teacher-off/so101-teach-20261205/visual-imitation-aux32/layout-20001/episode.mcap",
+      "inspect": "https://aus.usealloy.ai/storage/data?modal=inspect&files=sdk-uploads%252Fso101%252Fteacher-off%252Fso101-teach-20261205%252Fvisual-imitation-aux32%252Flayout-20001%252Fepisode.mcap&size=3357704",
+      "file_id": "2f179bb590239bc9",
+      "verdict": {
+        "success": true,
+        "reason": "lifted_and_held",
+        "teacher_actions": 0,
+        "max_lift_m": 0.05281149813661597,
+        "longest_hold_s": 0.3999999999999915
+      },
+      "topic_counts": {
+        "/camera/overhead": 16,
+        "/camera/wrist": 16,
+        "/so101/control": 157,
+        "/so101/learned_chunk": 16,
+        "/so101/pick_outcome": 1
+      }
+    },
+    {
+      "layout": 20002,
+      "sha256": "1caab8b24c0481d4a5656b6b7b1048a9185abbdf6ae44872ef9a2518700e7a79",
+      "storage_key": "uploads/sdk-uploads/so101/teacher-off/so101-teach-20261205/visual-imitation-aux32/layout-20002/episode.mcap",
+      "inspect": "https://aus.usealloy.ai/storage/data?modal=inspect&files=sdk-uploads%252Fso101%252Fteacher-off%252Fso101-teach-20261205%252Fvisual-imitation-aux32%252Flayout-20002%252Fepisode.mcap&size=3982015",
+      "file_id": "e24314f1f10dc76f",
+      "verdict": {
+        "success": true,
+        "reason": "lifted_and_held",
+        "teacher_actions": 0,
+        "max_lift_m": 0.05320560835442893,
+        "longest_hold_s": 0.3999999999999915
+      },
+      "topic_counts": {
+        "/camera/overhead": 16,
+        "/camera/wrist": 16,
+        "/so101/control": 157,
+        "/so101/learned_chunk": 16,
+        "/so101/pick_outcome": 1
+      }
+    },
+    {
+      "layout": 20003,
+      "sha256": "b78e672c1caa9edcbeda5852d32442772ded73138b25976f0ab87f44166bb24d",
+      "storage_key": "uploads/sdk-uploads/so101/teacher-off/so101-teach-20261205/visual-imitation-aux32/layout-20003/episode.mcap",
+      "inspect": "https://aus.usealloy.ai/storage/data?modal=inspect&files=sdk-uploads%252Fso101%252Fteacher-off%252Fso101-teach-20261205%252Fvisual-imitation-aux32%252Flayout-20003%252Fepisode.mcap&size=2845774",
+      "file_id": "0cd78a5aec02f7e9",
+      "verdict": {
+        "success": true,
+        "reason": "lifted_and_held",
+        "teacher_actions": 0,
+        "max_lift_m": 0.05297961820473854,
+        "longest_hold_s": 0.3999999999999915
+      },
+      "topic_counts": {
+        "/camera/overhead": 13,
+        "/camera/wrist": 13,
+        "/so101/control": 127,
+        "/so101/learned_chunk": 13,
+        "/so101/pick_outcome": 1
+      }
+    },
+    {
+      "layout": 20004,
+      "sha256": "623966b2cbcd4ac788a68285300a9cb10cf3b5d7601b2dd6dc2bd416ad2d21c4",
+      "storage_key": "uploads/sdk-uploads/so101/teacher-off/so101-teach-20261205/visual-imitation-aux32/layout-20004/episode.mcap",
+      "inspect": "https://aus.usealloy.ai/storage/data?modal=inspect&files=sdk-uploads%252Fso101%252Fteacher-off%252Fso101-teach-20261205%252Fvisual-imitation-aux32%252Flayout-20004%252Fepisode.mcap&size=2741322",
+      "file_id": "303cc71098c5e055",
+      "verdict": {
+        "success": true,
+        "reason": "lifted_and_held",
+        "teacher_actions": 0,
+        "max_lift_m": 0.05314190090907078,
+        "longest_hold_s": 0.3999999999999915
+      },
+      "topic_counts": {
+        "/camera/overhead": 13,
+        "/camera/wrist": 13,
+        "/so101/control": 127,
+        "/so101/learned_chunk": 13,
+        "/so101/pick_outcome": 1
+      }
+    },
+    {
+      "layout": 20005,
+      "sha256": "784232d1ccf46f5d484d996ab34981e273628138cf48f4603e4be4976cfcd44d",
+      "storage_key": "uploads/sdk-uploads/so101/teacher-off/so101-teach-20261205/visual-imitation-aux32/layout-20005/episode.mcap",
+      "inspect": "https://aus.usealloy.ai/storage/data?modal=inspect&files=sdk-uploads%252Fso101%252Fteacher-off%252Fso101-teach-20261205%252Fvisual-imitation-aux32%252Flayout-20005%252Fepisode.mcap&size=3401724",
+      "file_id": "83cb85080649fd4e",
+      "verdict": {
+        "success": true,
+        "reason": "lifted_and_held",
+        "teacher_actions": 0,
+        "max_lift_m": 0.05376881084809329,
+        "longest_hold_s": 0.3999999999999915
+      },
+      "topic_counts": {
+        "/camera/overhead": 16,
+        "/camera/wrist": 16,
+        "/so101/control": 158,
+        "/so101/learned_chunk": 16,
+        "/so101/pick_outcome": 1
+      }
+    },
+    {
+      "layout": 20006,
+      "sha256": "f23d53b332040c11f27b0b700d104217eb03a2fdd3c4da823270fcd481219632",
+      "storage_key": "uploads/sdk-uploads/so101/teacher-off/so101-teach-20261205/visual-imitation-aux32/layout-20006/episode.mcap",
+      "inspect": "https://aus.usealloy.ai/storage/data?modal=inspect&files=sdk-uploads%252Fso101%252Fteacher-off%252Fso101-teach-20261205%252Fvisual-imitation-aux32%252Flayout-20006%252Fepisode.mcap&size=3173327",
+      "file_id": "a999903c6e30a764",
+      "verdict": {
+        "success": true,
+        "reason": "lifted_and_held",
+        "teacher_actions": 0,
+        "max_lift_m": 0.05331772876493865,
+        "longest_hold_s": 0.3999999999999915
+      },
+      "topic_counts": {
+        "/camera/overhead": 13,
+        "/camera/wrist": 13,
+        "/so101/control": 127,
+        "/so101/learned_chunk": 13,
+        "/so101/pick_outcome": 1
+      }
+    },
+    {
+      "layout": 20007,
+      "sha256": "bb1f5ea66c89f6d9fe18c79f53d3baeeb625ed82871440a1fe0d0d4338eb15ec",
+      "storage_key": "uploads/sdk-uploads/so101/teacher-off/so101-teach-20261205/visual-imitation-aux32/layout-20007/episode.mcap",
+      "inspect": "https://aus.usealloy.ai/storage/data?modal=inspect&files=sdk-uploads%252Fso101%252Fteacher-off%252Fso101-teach-20261205%252Fvisual-imitation-aux32%252Flayout-20007%252Fepisode.mcap&size=2895749",
+      "file_id": "3493a7b0103cecbe",
+      "verdict": {
+        "success": true,
+        "reason": "lifted_and_held",
+        "teacher_actions": 0,
+        "max_lift_m": 0.05274089093090489,
+        "longest_hold_s": 0.3999999999999915
+      },
+      "topic_counts": {
+        "/camera/overhead": 13,
+        "/camera/wrist": 13,
+        "/so101/control": 127,
+        "/so101/learned_chunk": 13,
+        "/so101/pick_outcome": 1
+      }
+    },
+    {
+      "layout": 20008,
+      "sha256": "03bf053328ca3f7d9bdb169640114fe4172d2b853d63c792d7d547767d422c99",
+      "storage_key": "uploads/sdk-uploads/so101/teacher-off/so101-teach-20261205/visual-imitation-aux32/layout-20008/episode.mcap",
+      "inspect": "https://aus.usealloy.ai/storage/data?modal=inspect&files=sdk-uploads%252Fso101%252Fteacher-off%252Fso101-teach-20261205%252Fvisual-imitation-aux32%252Flayout-20008%252Fepisode.mcap&size=2664138",
+      "file_id": "62942cb52522782f",
+      "verdict": {
+        "success": true,
+        "reason": "lifted_and_held",
+        "teacher_actions": 0,
+        "max_lift_m": 0.053570066362411614,
+        "longest_hold_s": 0.3999999999999915
+      },
+      "topic_counts": {
+        "/camera/overhead": 13,
+        "/camera/wrist": 13,
+        "/so101/control": 128,
+        "/so101/learned_chunk": 13,
+        "/so101/pick_outcome": 1
+      }
+    },
+    {
+      "layout": 20009,
+      "sha256": "a4fada43a4f89dca46bc913716db287bd0b63a77dc010154c7f58c883b072c02",
+      "storage_key": "uploads/sdk-uploads/so101/teacher-off/so101-teach-20261205/visual-imitation-aux32/layout-20009/episode.mcap",
+      "inspect": "https://aus.usealloy.ai/storage/data?modal=inspect&files=sdk-uploads%252Fso101%252Fteacher-off%252Fso101-teach-20261205%252Fvisual-imitation-aux32%252Flayout-20009%252Fepisode.mcap&size=3670730",
+      "file_id": "973a08da438bde9f",
+      "verdict": {
+        "success": true,
+        "reason": "lifted_and_held",
+        "teacher_actions": 0,
+        "max_lift_m": 0.05405590651427092,
+        "longest_hold_s": 0.3999999999999915
+      },
+      "topic_counts": {
+        "/camera/overhead": 16,
+        "/camera/wrist": 16,
+        "/so101/control": 157,
+        "/so101/learned_chunk": 16,
+        "/so101/pick_outcome": 1
+      }
+    },
+    {
+      "layout": 20010,
+      "sha256": "584d35be904f12e7ace65f64cc1992fe692bb0e489bb52a75d194a1368f700d8",
+      "storage_key": "uploads/sdk-uploads/so101/teacher-off/so101-teach-20261205/visual-imitation-aux32/layout-20010/episode.mcap",
+      "inspect": "https://aus.usealloy.ai/storage/data?modal=inspect&files=sdk-uploads%252Fso101%252Fteacher-off%252Fso101-teach-20261205%252Fvisual-imitation-aux32%252Flayout-20010%252Fepisode.mcap&size=2899907",
+      "file_id": "e021e88f1203e9d2",
+      "verdict": {
+        "success": true,
+        "reason": "lifted_and_held",
+        "teacher_actions": 0,
+        "max_lift_m": 0.05438264822860677,
+        "longest_hold_s": 0.3999999999999915
+      },
+      "topic_counts": {
+        "/camera/overhead": 13,
+        "/camera/wrist": 13,
+        "/so101/control": 127,
+        "/so101/learned_chunk": 13,
+        "/so101/pick_outcome": 1
+      }
+    },
+    {
+      "layout": 20011,
+      "sha256": "1c755f6b33b1d4a6ebe55ebb756c8d57fb36bce74708ef348211c3fa7b2403d8",
+      "storage_key": "uploads/sdk-uploads/so101/teacher-off/so101-teach-20261205/visual-imitation-aux32/layout-20011/episode.mcap",
+      "inspect": "https://aus.usealloy.ai/storage/data?modal=inspect&files=sdk-uploads%252Fso101%252Fteacher-off%252Fso101-teach-20261205%252Fvisual-imitation-aux32%252Flayout-20011%252Fepisode.mcap&size=3470650",
+      "file_id": "d1a18ecb8db90696",
+      "verdict": {
+        "success": true,
+        "reason": "lifted_and_held",
+        "teacher_actions": 0,
+        "max_lift_m": 0.05334944235828522,
+        "longest_hold_s": 0.3999999999999915
+      },
+      "topic_counts": {
+        "/camera/overhead": 16,
+        "/camera/wrist": 16,
+        "/so101/control": 157,
+        "/so101/learned_chunk": 16,
+        "/so101/pick_outcome": 1
+      }
+    },
+    {
+      "layout": 20012,
+      "sha256": "a57e7082303a874eb64bde20b25d7f4a79ec0d21ff12affc9a59dab184648c11",
+      "storage_key": "uploads/sdk-uploads/so101/teacher-off/so101-teach-20261205/visual-imitation-aux32/layout-20012/episode.mcap",
+      "inspect": "https://aus.usealloy.ai/storage/data?modal=inspect&files=sdk-uploads%252Fso101%252Fteacher-off%252Fso101-teach-20261205%252Fvisual-imitation-aux32%252Flayout-20012%252Fepisode.mcap&size=3471013",
+      "file_id": "92c388c9819f9d7d",
+      "verdict": {
+        "success": true,
+        "reason": "lifted_and_held",
+        "teacher_actions": 0,
+        "max_lift_m": 0.052935409721274446,
+        "longest_hold_s": 0.3999999999999915
+      },
+      "topic_counts": {
+        "/camera/overhead": 16,
+        "/camera/wrist": 16,
+        "/so101/control": 155,
+        "/so101/learned_chunk": 16,
+        "/so101/pick_outcome": 1
+      }
+    },
+    {
+      "layout": 20013,
+      "sha256": "9d5c5d6b444e4589bd2fb2434db4f4fe211b05682f6f06c33ded063ef2cc8701",
+      "storage_key": "uploads/sdk-uploads/so101/teacher-off/so101-teach-20261205/visual-imitation-aux32/layout-20013/episode.mcap",
+      "inspect": "https://aus.usealloy.ai/storage/data?modal=inspect&files=sdk-uploads%252Fso101%252Fteacher-off%252Fso101-teach-20261205%252Fvisual-imitation-aux32%252Flayout-20013%252Fepisode.mcap&size=3798342",
+      "file_id": "b39ab7f06a3ea6ef",
+      "verdict": {
+        "success": true,
+        "reason": "lifted_and_held",
+        "teacher_actions": 0,
+        "max_lift_m": 0.05391694021533859,
+        "longest_hold_s": 0.3999999999999915
+      },
+      "topic_counts": {
+        "/camera/overhead": 16,
+        "/camera/wrist": 16,
+        "/so101/control": 158,
+        "/so101/learned_chunk": 16,
+        "/so101/pick_outcome": 1
+      }
+    },
+    {
+      "layout": 20014,
+      "sha256": "fc61d2b07ee44bf486bc8e9c55e90e4c948c88c2a389cee52e6245071a2b4b25",
+      "storage_key": "uploads/sdk-uploads/so101/teacher-off/so101-teach-20261205/visual-imitation-aux32/layout-20014/episode.mcap",
+      "inspect": "https://aus.usealloy.ai/storage/data?modal=inspect&files=sdk-uploads%252Fso101%252Fteacher-off%252Fso101-teach-20261205%252Fvisual-imitation-aux32%252Flayout-20014%252Fepisode.mcap&size=3514892",
+      "file_id": "04c3a94df292256e",
+      "verdict": {
+        "success": true,
+        "reason": "lifted_and_held",
+        "teacher_actions": 0,
+        "max_lift_m": 0.05365983006548952,
+        "longest_hold_s": 0.3999999999999915
+      },
+      "topic_counts": {
+        "/camera/overhead": 16,
+        "/camera/wrist": 16,
+        "/so101/control": 157,
+        "/so101/learned_chunk": 16,
+        "/so101/pick_outcome": 1
+      }
+    },
+    {
+      "layout": 20015,
+      "sha256": "e576b9c96b10498b9676f913c64cd2243422daf506214ecd225bdef560fee194",
+      "storage_key": "uploads/sdk-uploads/so101/teacher-off/so101-teach-20261205/visual-imitation-aux32/layout-20015/episode.mcap",
+      "inspect": "https://aus.usealloy.ai/storage/data?modal=inspect&files=sdk-uploads%252Fso101%252Fteacher-off%252Fso101-teach-20261205%252Fvisual-imitation-aux32%252Flayout-20015%252Fepisode.mcap&size=2908215",
+      "file_id": "a0d88eaec9884af0",
+      "verdict": {
+        "success": true,
+        "reason": "lifted_and_held",
+        "teacher_actions": 0,
+        "max_lift_m": 0.05318126006905067,
+        "longest_hold_s": 0.3999999999999915
+      },
+      "topic_counts": {
+        "/camera/overhead": 13,
+        "/camera/wrist": 13,
+        "/so101/control": 127,
+        "/so101/learned_chunk": 13,
+        "/so101/pick_outcome": 1
+      }
+    },
+    {
+      "layout": 20016,
+      "sha256": "8dd3a4864a03bcd6bfc365a909de768139016c65d9fa1573b8d91266e282b945",
+      "storage_key": "uploads/sdk-uploads/so101/teacher-off/so101-teach-20261205/visual-imitation-aux32/layout-20016/episode.mcap",
+      "inspect": "https://aus.usealloy.ai/storage/data?modal=inspect&files=sdk-uploads%252Fso101%252Fteacher-off%252Fso101-teach-20261205%252Fvisual-imitation-aux32%252Flayout-20016%252Fepisode.mcap&size=3406021",
+      "file_id": "c98e9bbcfddbf18b",
+      "verdict": {
+        "success": true,
+        "reason": "lifted_and_held",
+        "teacher_actions": 0,
+        "max_lift_m": 0.053483523913315206,
+        "longest_hold_s": 0.3999999999999915
+      },
+      "topic_counts": {
+        "/camera/overhead": 16,
+        "/camera/wrist": 16,
+        "/so101/control": 158,
+        "/so101/learned_chunk": 16,
+        "/so101/pick_outcome": 1
+      }
+    },
+    {
+      "layout": 20017,
+      "sha256": "82d1e452cd53dc66e4bcc6bf687c281f2bcd4bb78cd8faf95416a746373a964e",
+      "storage_key": "uploads/sdk-uploads/so101/teacher-off/so101-teach-20261205/visual-imitation-aux32/layout-20017/episode.mcap",
+      "inspect": "https://aus.usealloy.ai/storage/data?modal=inspect&files=sdk-uploads%252Fso101%252Fteacher-off%252Fso101-teach-20261205%252Fvisual-imitation-aux32%252Flayout-20017%252Fepisode.mcap&size=3196253",
+      "file_id": "3c5efc4630311d31",
+      "verdict": {
+        "success": true,
+        "reason": "lifted_and_held",
+        "teacher_actions": 0,
+        "max_lift_m": 0.05349149822636029,
+        "longest_hold_s": 0.3999999999999915
+      },
+      "topic_counts": {
+        "/camera/overhead": 13,
+        "/camera/wrist": 13,
+        "/so101/control": 127,
+        "/so101/learned_chunk": 13,
+        "/so101/pick_outcome": 1
+      }
+    },
+    {
+      "layout": 20018,
+      "sha256": "b14d84d6a503957aa3c77aa3c27b1078a96dd1f308bcf4bcf99df25d749e4352",
+      "storage_key": "uploads/sdk-uploads/so101/teacher-off/so101-teach-20261205/visual-imitation-aux32/layout-20018/episode.mcap",
+      "inspect": "https://aus.usealloy.ai/storage/data?modal=inspect&files=sdk-uploads%252Fso101%252Fteacher-off%252Fso101-teach-20261205%252Fvisual-imitation-aux32%252Flayout-20018%252Fepisode.mcap&size=2785061",
+      "file_id": "ebca1e2a47ec4c77",
+      "verdict": {
+        "success": true,
+        "reason": "lifted_and_held",
+        "teacher_actions": 0,
+        "max_lift_m": 0.05345614071459938,
+        "longest_hold_s": 0.3999999999999915
+      },
+      "topic_counts": {
+        "/camera/overhead": 13,
+        "/camera/wrist": 13,
+        "/so101/control": 127,
+        "/so101/learned_chunk": 13,
+        "/so101/pick_outcome": 1
+      }
+    },
+    {
+      "layout": 20019,
+      "sha256": "fafa2696e0887a8a0be1cc25b349e3f325bdcaf506482dfdbb4d681859410a06",
+      "storage_key": "uploads/sdk-uploads/so101/teacher-off/so101-teach-20261205/visual-imitation-aux32/layout-20019/episode.mcap",
+      "inspect": "https://aus.usealloy.ai/storage/data?modal=inspect&files=sdk-uploads%252Fso101%252Fteacher-off%252Fso101-teach-20261205%252Fvisual-imitation-aux32%252Flayout-20019%252Fepisode.mcap&size=2922097",
+      "file_id": "53bfbdc47dc5a85f",
+      "verdict": {
+        "success": true,
+        "reason": "lifted_and_held",
+        "teacher_actions": 0,
+        "max_lift_m": 0.05299941017801919,
+        "longest_hold_s": 0.3999999999999915
+      },
+      "topic_counts": {
+        "/camera/overhead": 13,
+        "/camera/wrist": 13,
+        "/so101/control": 127,
+        "/so101/learned_chunk": 13,
+        "/so101/pick_outcome": 1
+      }
+    },
+    {
+      "layout": 20020,
+      "sha256": "192474e2838faf1baad7da9b712cb7e4aef961e0e11b585f79d2fbf412ff6717",
+      "storage_key": "uploads/sdk-uploads/so101/teacher-off/so101-teach-20261205/visual-imitation-aux32/layout-20020/episode.mcap",
+      "inspect": "https://aus.usealloy.ai/storage/data?modal=inspect&files=sdk-uploads%252Fso101%252Fteacher-off%252Fso101-teach-20261205%252Fvisual-imitation-aux32%252Flayout-20020%252Fepisode.mcap&size=3571570",
+      "file_id": "dd51e1eaf36b335a",
+      "verdict": {
+        "success": true,
+        "reason": "lifted_and_held",
+        "teacher_actions": 0,
+        "max_lift_m": 0.05339408480273208,
+        "longest_hold_s": 0.3999999999999915
+      },
+      "topic_counts": {
+        "/camera/overhead": 16,
+        "/camera/wrist": 16,
+        "/so101/control": 157,
+        "/so101/learned_chunk": 16,
+        "/so101/pick_outcome": 1
+      }
+    },
+    {
+      "layout": 20021,
+      "sha256": "4e52cd83f705c5873cc1d7efb4a30d37ff9bbef11d65e6a9b1e72273e0d4fed4",
+      "storage_key": "uploads/sdk-uploads/so101/teacher-off/so101-teach-20261205/visual-imitation-aux32/layout-20021/episode.mcap",
+      "inspect": "https://aus.usealloy.ai/storage/data?modal=inspect&files=sdk-uploads%252Fso101%252Fteacher-off%252Fso101-teach-20261205%252Fvisual-imitation-aux32%252Flayout-20021%252Fepisode.mcap&size=2812737",
+      "file_id": "025275906fb7e071",
+      "verdict": {
+        "success": true,
+        "reason": "lifted_and_held",
+        "teacher_actions": 0,
+        "max_lift_m": 0.05421256806550963,
+        "longest_hold_s": 0.3999999999999915
+      },
+      "topic_counts": {
+        "/camera/overhead": 13,
+        "/camera/wrist": 13,
+        "/so101/control": 128,
+        "/so101/learned_chunk": 13,
+        "/so101/pick_outcome": 1
+      }
+    },
+    {
+      "layout": 20022,
+      "sha256": "469adab7c0d55fba0654041e5fb946686ed4be72c2ce814357a3f9654a456d6b",
+      "storage_key": "uploads/sdk-uploads/so101/teacher-off/so101-teach-20261205/visual-imitation-aux32/layout-20022/episode.mcap",
+      "inspect": "https://aus.usealloy.ai/storage/data?modal=inspect&files=sdk-uploads%252Fso101%252Fteacher-off%252Fso101-teach-20261205%252Fvisual-imitation-aux32%252Flayout-20022%252Fepisode.mcap&size=2759693",
+      "file_id": "29626ba2e82a3b58",
+      "verdict": {
+        "success": true,
+        "reason": "lifted_and_held",
+        "teacher_actions": 0,
+        "max_lift_m": 0.05339975305087663,
+        "longest_hold_s": 0.3999999999999915
+      },
+      "topic_counts": {
+        "/camera/overhead": 13,
+        "/camera/wrist": 13,
+        "/so101/control": 127,
+        "/so101/learned_chunk": 13,
+        "/so101/pick_outcome": 1
+      }
+    },
+    {
+      "layout": 20023,
+      "sha256": "959981b7a59a5efc0ed5381abe091a369cbae5a0c808fbd52db4bf8913eec46a",
+      "storage_key": "uploads/sdk-uploads/so101/teacher-off/so101-teach-20261205/visual-imitation-aux32/layout-20023/episode.mcap",
+      "inspect": "https://aus.usealloy.ai/storage/data?modal=inspect&files=sdk-uploads%252Fso101%252Fteacher-off%252Fso101-teach-20261205%252Fvisual-imitation-aux32%252Flayout-20023%252Fepisode.mcap&size=3095393",
+      "file_id": "686cb39f098f1878",
+      "verdict": {
+        "success": true,
+        "reason": "lifted_and_held",
+        "teacher_actions": 0,
+        "max_lift_m": 0.05374875181039232,
+        "longest_hold_s": 0.3999999999999915
+      },
+      "topic_counts": {
+        "/camera/overhead": 13,
+        "/camera/wrist": 13,
+        "/so101/control": 126,
+        "/so101/learned_chunk": 13,
+        "/so101/pick_outcome": 1
+      }
+    },
+    {
+      "layout": 20024,
+      "sha256": "d5509d6a9f67febaec98bcad2f5be407a4de9126627be0e5e7bb86edc9ebbb69",
+      "storage_key": "uploads/sdk-uploads/so101/teacher-off/so101-teach-20261205/visual-imitation-aux32/layout-20024/episode.mcap",
+      "inspect": "https://aus.usealloy.ai/storage/data?modal=inspect&files=sdk-uploads%252Fso101%252Fteacher-off%252Fso101-teach-20261205%252Fvisual-imitation-aux32%252Flayout-20024%252Fepisode.mcap&size=3583158",
+      "file_id": "232fda74a0f9d103",
+      "verdict": {
+        "success": true,
+        "reason": "lifted_and_held",
+        "teacher_actions": 0,
+        "max_lift_m": 0.053588288361982456,
+        "longest_hold_s": 0.3999999999999915
+      },
+      "topic_counts": {
+        "/camera/overhead": 16,
+        "/camera/wrist": 16,
+        "/so101/control": 158,
+        "/so101/learned_chunk": 16,
+        "/so101/pick_outcome": 1
+      }
+    },
+    {
+      "layout": 20025,
+      "sha256": "b24dc01d83582c6cee35bd19e4f5567c123bebcc3dad9229e12aa4fdc4d9f291",
+      "storage_key": "uploads/sdk-uploads/so101/teacher-off/so101-teach-20261205/visual-imitation-aux32/layout-20025/episode.mcap",
+      "inspect": "https://aus.usealloy.ai/storage/data?modal=inspect&files=sdk-uploads%252Fso101%252Fteacher-off%252Fso101-teach-20261205%252Fvisual-imitation-aux32%252Flayout-20025%252Fepisode.mcap&size=2812383",
+      "file_id": "f2581e168cd1604d",
+      "verdict": {
+        "success": true,
+        "reason": "lifted_and_held",
+        "teacher_actions": 0,
+        "max_lift_m": 0.05340607938872596,
+        "longest_hold_s": 0.3999999999999915
+      },
+      "topic_counts": {
+        "/camera/overhead": 13,
+        "/camera/wrist": 13,
+        "/so101/control": 127,
+        "/so101/learned_chunk": 13,
+        "/so101/pick_outcome": 1
+      }
+    },
+    {
+      "layout": 20026,
+      "sha256": "8ffa676abf051d6c5bdd36815e8acc54cd4a99c45640d6a9f85c1387c5ccef70",
+      "storage_key": "uploads/sdk-uploads/so101/teacher-off/so101-teach-20261205/visual-imitation-aux32/layout-20026/episode.mcap",
+      "inspect": "https://aus.usealloy.ai/storage/data?modal=inspect&files=sdk-uploads%252Fso101%252Fteacher-off%252Fso101-teach-20261205%252Fvisual-imitation-aux32%252Flayout-20026%252Fepisode.mcap&size=3475789",
+      "file_id": "b0ac7e4026d49772",
+      "verdict": {
+        "success": true,
+        "reason": "lifted_and_held",
+        "teacher_actions": 0,
+        "max_lift_m": 0.05373851451456002,
+        "longest_hold_s": 0.3999999999999915
+      },
+      "topic_counts": {
+        "/camera/overhead": 16,
+        "/camera/wrist": 16,
+        "/so101/control": 158,
+        "/so101/learned_chunk": 16,
+        "/so101/pick_outcome": 1
+      }
+    },
+    {
+      "layout": 20027,
+      "sha256": "83c0a3abb809a4e0b99bd9736a2c42f49e08331e9f43c2249a1f200cd6916235",
+      "storage_key": "uploads/sdk-uploads/so101/teacher-off/so101-teach-20261205/visual-imitation-aux32/layout-20027/episode.mcap",
+      "inspect": "https://aus.usealloy.ai/storage/data?modal=inspect&files=sdk-uploads%252Fso101%252Fteacher-off%252Fso101-teach-20261205%252Fvisual-imitation-aux32%252Flayout-20027%252Fepisode.mcap&size=3156290",
+      "file_id": "ca7700abf48fcc4c",
+      "verdict": {
+        "success": true,
+        "reason": "lifted_and_held",
+        "teacher_actions": 0,
+        "max_lift_m": 0.05316139058931871,
+        "longest_hold_s": 0.3999999999999915
+      },
+      "topic_counts": {
+        "/camera/overhead": 13,
+        "/camera/wrist": 13,
+        "/so101/control": 127,
+        "/so101/learned_chunk": 13,
+        "/so101/pick_outcome": 1
+      }
+    },
+    {
+      "layout": 20028,
+      "sha256": "1e7c9421646e222389310aa3d04d11150b33acda3fcec6171ce8a9600ede3824",
+      "storage_key": "uploads/sdk-uploads/so101/teacher-off/so101-teach-20261205/visual-imitation-aux32/layout-20028/episode.mcap",
+      "inspect": "https://aus.usealloy.ai/storage/data?modal=inspect&files=sdk-uploads%252Fso101%252Fteacher-off%252Fso101-teach-20261205%252Fvisual-imitation-aux32%252Flayout-20028%252Fepisode.mcap&size=3440896",
+      "file_id": "358ab69a720c6076",
+      "verdict": {
+        "success": true,
+        "reason": "lifted_and_held",
+        "teacher_actions": 0,
+        "max_lift_m": 0.053710097496935866,
+        "longest_hold_s": 0.3999999999999915
+      },
+      "topic_counts": {
+        "/camera/overhead": 16,
+        "/camera/wrist": 16,
+        "/so101/control": 158,
+        "/so101/learned_chunk": 16,
+        "/so101/pick_outcome": 1
+      }
+    },
+    {
+      "layout": 20029,
+      "sha256": "abb07a9c5ad352b6aecb192097369e81ebc6376ea82458948e67e4d3310efe1a",
+      "storage_key": "uploads/sdk-uploads/so101/teacher-off/so101-teach-20261205/visual-imitation-aux32/layout-20029/episode.mcap",
+      "inspect": "https://aus.usealloy.ai/storage/data?modal=inspect&files=sdk-uploads%252Fso101%252Fteacher-off%252Fso101-teach-20261205%252Fvisual-imitation-aux32%252Flayout-20029%252Fepisode.mcap&size=3401624",
+      "file_id": "041b8f3e0fa77442",
+      "verdict": {
+        "success": true,
+        "reason": "lifted_and_held",
+        "teacher_actions": 0,
+        "max_lift_m": 0.05150287691182902,
+        "longest_hold_s": 0.3999999999999915
+      },
+      "topic_counts": {
+        "/camera/overhead": 16,
+        "/camera/wrist": 16,
+        "/so101/control": 159,
+        "/so101/learned_chunk": 16,
+        "/so101/pick_outcome": 1
+      }
+    },
+    {
+      "layout": 20030,
+      "sha256": "f6dad3e5ce448027b025e4913375241d8d6e54dddbf6a9966005f7dd3fdae30d",
+      "storage_key": "uploads/sdk-uploads/so101/teacher-off/so101-teach-20261205/visual-imitation-aux32/layout-20030/episode.mcap",
+      "inspect": "https://aus.usealloy.ai/storage/data?modal=inspect&files=sdk-uploads%252Fso101%252Fteacher-off%252Fso101-teach-20261205%252Fvisual-imitation-aux32%252Flayout-20030%252Fepisode.mcap&size=3029781",
+      "file_id": "8feb9e02aa7a244e",
+      "verdict": {
+        "success": true,
+        "reason": "lifted_and_held",
+        "teacher_actions": 0,
+        "max_lift_m": 0.05401707575532935,
+        "longest_hold_s": 0.3999999999999915
+      },
+      "topic_counts": {
+        "/camera/overhead": 13,
+        "/camera/wrist": 13,
+        "/so101/control": 127,
+        "/so101/learned_chunk": 13,
+        "/so101/pick_outcome": 1
+      }
+    },
+    {
+      "layout": 20031,
+      "sha256": "de5afe1e01ea1c6b20fb50dbd75a64701a097e3a5338b7c4498ce6517320a111",
+      "storage_key": "uploads/sdk-uploads/so101/teacher-off/so101-teach-20261205/visual-imitation-aux32/layout-20031/episode.mcap",
+      "inspect": "https://aus.usealloy.ai/storage/data?modal=inspect&files=sdk-uploads%252Fso101%252Fteacher-off%252Fso101-teach-20261205%252Fvisual-imitation-aux32%252Flayout-20031%252Fepisode.mcap&size=2938784",
+      "file_id": "e97ca3a1f8f20033",
+      "verdict": {
+        "success": true,
+        "reason": "lifted_and_held",
+        "teacher_actions": 0,
+        "max_lift_m": 0.054469902560295894,
+        "longest_hold_s": 0.3999999999999915
+      },
+      "topic_counts": {
+        "/camera/overhead": 13,
+        "/camera/wrist": 13,
+        "/so101/control": 127,
+        "/so101/learned_chunk": 13,
+        "/so101/pick_outcome": 1
+      }
+    }
+  ]
+}

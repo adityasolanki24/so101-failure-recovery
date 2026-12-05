@@ -4,6 +4,8 @@ The original student is GR00T N1.7, served in Singapore by LeRobot 0.7.0 under t
 
 ## Teacher-off results
 
+**Latest matched GR00T results.** The calibrated original, V3 and V4 each scored 0/32 on the same unseen first-attempt layouts. A separate experiment tested whether V3 could learn one successful GPT-6.2 Astra/ASPIRE recovery at its own layout-2 failure. After 1,600 cloud updates on that lesson, V5 scored 0/3 from the saved failure state. Its V3 parent also scored 0/3 there. These recovery trials are distinct from first attempts from home. [Matched unseen GR00T trials](evidence/groot-blind32-comparison.json) · [V5 training receipt](evidence/groot-v5-training.json) · [Exact recovery protocol](evidence/groot-live-lesson-protocol.json)
+
 | Checkpoint | First-attempt development picks | Held-out picks | Best development lift |
 | --- | ---: | ---: | ---: |
 | Original GR00T, calibrated | 0/7 | 0/3 | 0 mm |

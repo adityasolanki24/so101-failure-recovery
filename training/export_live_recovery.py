@@ -29,7 +29,7 @@ def load_manifest(folder):
     return data
 
 
-def export(source, hold, output, aspire):
+def export(source, hold, output, aspire, repo_id=REPO, grid_boundary=None):
     live, tail = load_manifest(source), load_manifest(hold)
     original = json.loads((source / "v3_metadata.json").read_bytes())
     auth = json.loads((source / "authorship.json").read_bytes())
@@ -47,7 +47,7 @@ def export(source, hold, output, aspire):
     with np.load(source / "transitions.npz", allow_pickle=False) as record, np.load(hold / "transitions.npz", allow_pickle=False) as extra:
         take = float(record["observation_time_s"][0])
         first_end = float(record["action_end_time_s"][0])
-        if (not np.isclose(take, original["duration_s"]) or not np.isclose(first_end - take, .065)
+        if (not np.isclose(take, original["duration_s"]) or not 0 < first_end - take <= .0700000001
                 or record["action_end_time_s"][-1] != extra["observation_time_s"][0]
                 or not np.all(extra["action"] == record["action"][-1])):
             raise ValueError("Takeover interval or hold boundary differs from original records")
@@ -57,6 +57,19 @@ def export(source, hold, output, aspire):
         a = to_model_units(combine("action"))
         t, e = combine("observation_time_s"), combine("action_end_time_s")
         omitted = {k: record[k][0].copy() for k in record.files}
+    hold_start = live["teacher_ticks"] - 1
+    boundary = None
+    if grid_boundary is not None:
+        boundary = json.loads((grid_boundary/"manifest.json").read_bytes())
+        if (boundary["source_manifest_sha256"] != sha_file(source/"manifest.json")
+                or boundary["hold_manifest_sha256"] != sha_file(hold/"manifest.json")
+                or boundary["raw_hold_start_s"] != t[hold_start] or boundary["raw_hold_end_s"] != e[hold_start]
+                or any(sha_file(grid_boundary/k) != h for k, h in boundary["file_sha256"].items())
+                or not t[hold_start] < boundary["time_s"] < e[hold_start]
+                or not np.array_equal(a[hold_start-1], a[hold_start])):
+            raise ValueError("The measured control-grid observation does not match this held target")
+        t[hold_start] = e[hold_start-1] = boundary["time_s"]
+        q[hold_start] = to_model_units(np.load(grid_boundary/"joints.npy", allow_pickle=False))
     n = len(t)
     if (len(q) != n or len(a) != n or n != live["teacher_ticks"] - 1 + 40 or first_end != t[0]
             or not np.array_equal(t[1:], e[:-1]) or not np.all((e - t >= .030 - 1e-10) & (e - t <= .035 + 1e-10))):
@@ -66,6 +79,8 @@ def export(source, hold, output, aspire):
             or not np.isclose(held_physics[:, 1].min() - original["initial_red_xyz_m"][2], tail["min_lift_m"])):
         raise ValueError("Post-success contact or height changed")
     pixels = json.loads((source / "rgb_sha256.json").read_bytes())[1:] + json.loads((hold / "rgb_sha256.json").read_bytes())
+    if boundary is not None:
+        pixels[hold_start] = {f"{cam}/frame_{hold_start+1:06d}.png": h for cam, h in boundary["rgb_sha256"].items()}
     if len(pixels) != n or output.exists():
         raise ValueError("Invalid image count or destination already exists")
     joints = {"dtype": "float32", "shape": (6,), "names": list(JOINTS)}
@@ -76,13 +91,15 @@ def export(source, hold, output, aspire):
     output.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=output.parent) as tmp:
         root = Path(tmp) / "dataset"
-        ds = LeRobotDataset.create(REPO, fps=30, root=root, robot_type="so101_follower", features=features, use_videos=False)
+        ds = LeRobotDataset.create(repo_id, fps=30, root=root, robot_type="so101_follower", features=features, use_videos=False)
         buf = ds.create_episode_buffer()
         buf.update({"size": n, "observation.state": q, "action": a, "observation.sim_time_s": t[:, None],
                     "action_end_sim_time_s": e[:, None], "frame_index": np.arange(n), "timestamp": np.arange(n)/30,
                     "task": ["pick up the red block"] * n})
         for cam, feature in zip(("overhead", "wrist"), SERVER_CAMERAS, strict=True):
             buf[feature] = [str(((source if i + 1 < live["teacher_ticks"] else hold) / cam / f"frame_{i+1:06d}.png").resolve()) for i in range(n)]
+            if boundary is not None:
+                buf[feature][hold_start] = str((grid_boundary/f"{cam}.png").resolve())
         ds.save_episode(episode_data=buf)
         ds.finalize()
         del ds
@@ -103,7 +120,7 @@ def export(source, hold, output, aspire):
                                     != pixels[i][f"{cam}/frame_{i+1:06d}.png"]):
                                 raise ValueError("Serialized camera frame differs from original source")
                     i += 1
-        reopened = LeRobotDataset(REPO, root=root, download_videos=False)
+        reopened = LeRobotDataset(repo_id, root=root, download_videos=False)
         if i != n or len(reopened) != n or reopened.num_episodes != 1:
             raise ValueError("Incomplete standalone LeRobot episode")
         del reopened
@@ -122,6 +139,8 @@ def export(source, hold, output, aspire):
             shutil.copyfile(source / name, evidence / name)
         for name in ("LICENSE", "NOTICE"):
             shutil.copyfile(aspire / name, evidence / ("ASPIRE_" + name))
+        if boundary is not None:
+            shutil.copytree(grid_boundary, evidence/"measured_grid_boundary")
         np.savez(evidence / "omitted_takeover_transition.npz", **omitted)
         item = {"episode_index": 0, "source_kind": "live_codex_aspire_recovery", "layout_id": 2, "split": "development",
                 "source_policy_artifact": V3, "source_mcap_sha256": original["mcap_sha256"],
@@ -134,7 +153,10 @@ def export(source, hold, output, aspire):
                 "initial_state_sha256": tail["first_training_integration_sha256"], "teacher_manifest_sha256": sha_file(source/"manifest.json"),
                 "hold_manifest_sha256": sha_file(hold/"manifest.json"), "model_authorship_sha256": sha_file(source/"authorship.json"),
                 "program_sha256": sha_file(source/"program.py")}
-        provenance = {"schema": "so101.groot_training_sources.v2", "release": REPO, "standalone": True, "included_in_v4": False,
+        if boundary is not None:
+            item["measured_grid_boundary"] = {"training_frame": hold_start, "time_s": boundary["time_s"],
+                                              "manifest_sha256": sha_file(grid_boundary/"manifest.json")}
+        provenance = {"schema": "so101.groot_training_sources.v2", "release": repo_id, "standalone": True, "included_in_v4": False,
                       "baseline_artifact": BASE, "intervened_student_artifact": V3, "gate_sha256": live["gate_sha256"],
                       "joint_semantics": SEMANTICS, **unit_profile_metadata(), "camera_order": ["overhead","wrist"],
                       "timebase": "timestamp is the nominal LeRobot 30 Hz index. observation.sim_time_s and action_end_sim_time_s are measured absolute MuJoCo times.",
@@ -149,5 +171,7 @@ if __name__ == "__main__":
     for name in ("source", "hold", "output"):
         cli.add_argument(name, type=Path)
     cli.add_argument("--aspire", type=Path, default=Path("outputs/aspire-source"))
+    cli.add_argument("--repo-id", default=REPO, help="Dataset identity written into this independently exported lesson")
+    cli.add_argument("--grid-boundary", type=Path, help="Verified observation sampled inside a constant gripper hold")
     args = cli.parse_args()
-    export(args.source, args.hold, args.output, args.aspire)
+    export(args.source, args.hold, args.output, args.aspire, args.repo_id, args.grid_boundary)

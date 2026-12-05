@@ -1,0 +1,107 @@
+{
+  "question": "Can a copy of the student learn the model-authored recovery that solved its own recorded miss?",
+  "training": {
+    "steps": 1600,
+    "batch_size": 4,
+    "seed": 4100,
+    "wall_s": 812.0,
+    "original_weights_sha256": "9ef04e1949fa2a2283a10d1dfaf2981c6c981bb634ccc96f61bdbfa7b446c3b4",
+    "parent_weights_sha256": "9de2b282469d38d934a2ae8a9652a95fd8bf95dc2a7c9f3c22d414035cb81422",
+    "candidate_weights_sha256": "049003b8c8d365df087ead3994a5ca82d11724a73435d9364c7eb40a96fabd15",
+    "source_manifest_sha256": "1a412867e52f4e4752f194713eb8997d04b983b5658ed9e97bdd3b79de0c589c",
+    "learning_rate": 5e-05,
+    "tune_projector": true,
+    "tune_diffusion_model": true,
+    "route": "LeRobot GR00T supervised fine-tuning",
+    "train_layout_filter": null,
+    "training_episode_indices": [
+      0
+    ],
+    "training_episode_frames": 217
+  },
+  "serving": {
+    "weights_sha256": "049003b8c8d365df087ead3994a5ca82d11724a73435d9364c7eb40a96fabd15",
+    "upstream": "nvidia/GR00T-N1.7-3B",
+    "upstream_revision": "373d34e2723d928870157d07dc216a19a624b5bb",
+    "visual_processor_assets": {
+      "chat_template.jinja": "3636d0f0bd6bef02654cdffdc447b79cb2cef8ab02cc75267345946291a489e4",
+      "processor_config.json": "d89ef49ce9cd37fbf510158e13c1ef063d9286411c1ec9049932dbe0487143b1",
+      "tokenizer.json": "79cb3c783570f1b8fe73b9ed530ae50cae9ce4b6344c0b5edefc50478847eaa4",
+      "tokenizer_config.json": "fd42a0b35a8d13cd473e88e310b50cbf1bccaa9eb60ed0fd873af5f8f0c59307"
+    },
+    "processor_sha256": "56a556d34b75a1d32e0210ba2ba25c76a64c26c1ae49d261ab2e3be9af8e5fcd",
+    "config_sha256": "2896c12eba0012a743e6ed3854d927e34fd8838b6bd774a7df95f251f1372aac"
+  },
+  "parameters": {
+    "_groot_model.action_head.state_encoder.layer1.W": {
+      "values": 4325376,
+      "changed": 4325376,
+      "mean_abs_change": 6.633928023802582e-06,
+      "max_abs_change": 0.002212326042354107
+    },
+    "_groot_model.action_head.action_encoder.W1.W": {
+      "values": 6488064,
+      "changed": 6488063,
+      "mean_abs_change": 1.0578644833003636e-05,
+      "max_abs_change": 0.002204194664955139
+    },
+    "_groot_model.action_head.action_decoder.layer1.W": {
+      "values": 33554432,
+      "changed": 33554426,
+      "mean_abs_change": 1.6422740372945555e-05,
+      "max_abs_change": 0.0035678683780133724
+    },
+    "_groot_model.action_head.model.proj_out_1.weight": {
+      "values": 4718592,
+      "changed": 4718591,
+      "mean_abs_change": 0.0005023356061428785,
+      "max_abs_change": 0.0053280917927622795
+    },
+    "_groot_model.backbone.model.model.language_model.layers.0.input_layernorm.weight": {
+      "values": 2048,
+      "changed": 0,
+      "mean_abs_change": 0.0,
+      "max_abs_change": 0.0
+    },
+    "_groot_model.backbone.model.model.visual.blocks.0.attn.proj.weight": {
+      "values": 1048576,
+      "changed": 0,
+      "mean_abs_change": 0.0,
+      "max_abs_change": 0.0
+    }
+  },
+  "gcs": {
+    "crc32c_hash": "gLGTAA==",
+    "generation": "1796449398849838",
+    "name": "runs/so101-teach-20261205/calibrated/training/candidate-v5/pretrained_model/model.safetensors",
+    "size": 12576215312
+  },
+  "episode": {
+    "episode_index": 0,
+    "source_kind": "live_codex_aspire_recovery",
+    "layout_id": 2,
+    "split": "development",
+    "source_policy_artifact": "sha256:539008dd5a7d2a9fe2a2277c62557e58d3288af1aaa6847b789777213b6fb2b2",
+    "source_mcap_sha256": "fab0d4986b2d3b9848e52b6298156f6af3b79709ed9c57caf5e9102803c64f51",
+    "source_takeover_snapshot_sha256": "a0c5b374ae7233eb1bab4fca0fed9f2933c0b6c82beca938f50993b77ae7aa8f",
+    "offset_s": 3.6349999999999447,
+    "failed_policy_takeover_s": 3.569999999999946,
+    "source_tick_offset": 1,
+    "frames": 217,
+    "approved_raw_controls": 178,
+    "omitted_takeover_controls": 1,
+    "omitted_duration_s": 0.06499999999999861,
+    "approved_recovery_training_controls": 177,
+    "frames_before_hold": 177,
+    "measured_hold_controls": 40,
+    "full_40_action_anchors": 178,
+    "end_s": 10.865000000000299,
+    "hold_min_lift_m": 0.046371964746362536,
+    "initial_state_sha256": "e4ef946596248a01304997e272dc61ff73403ea030162fb3b12f83b2294ec59a",
+    "teacher_manifest_sha256": "f7cc40b3665ab3976c99dd6475c3e75a818130233c2f533dd4cbb70dba1d8023",
+    "hold_manifest_sha256": "567009658ce60c77bae5d5d99a4a6227ea7a476f3b3e190f39ce1ed67bd069cb",
+    "model_authorship_sha256": "c2e492eb2d4b0986bceaba4448f7d16184a97ea7f75a0a70929b2212fc1a842e",
+    "program_sha256": "4e519ec81af895b9bf8d0c00ddf7ce8483e842bf2ab9b3e4c074388dbf12c931"
+  },
+  "protocol": "groot-live-lesson-protocol.json"
+}
