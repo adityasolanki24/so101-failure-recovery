@@ -1,0 +1,19 @@
+{
+  "schema": "so101.groot_onpolicy_v6.v1",
+  "parent": "sha256:b9e3285787df2da04e976b7b5d59b1f205f647ce6725e47dc8875592f7c1970f",
+  "parent_weights_sha256": "049003b8c8d365df087ead3994a5ca82d11724a73435d9364c7eb40a96fabd15",
+  "teaching_sources_sha256": "99c6b1966565c8bc842d4fa337a873cc19b05c57d19284011475ad8bbc7ca3c1",
+  "episodes": 3,
+  "frames": 528,
+  "optimizer_updates": 800,
+  "batch_size": 4,
+  "learning_rate": 0.000025,
+  "seed": 4100,
+  "method": "Continue the verified V5 GR00T action head with the native trainer on the three camera-guided regrasp episodes. Keep the native action representation and visual/language backbone.",
+  "release": "Run after an exclusive training slot opens on the existing A100. Preserve the primary SmolVLA and pi0.5 evaluations.",
+  "tests": [
+    "One fresh teacher-off trial per checkpoint from each of the three training takeovers. Reset policy state independently. Native 40-target chunks, 30 Hz control, eight seconds from takeover, same 30 mm rise and 0.4 s contact requirement.",
+    "Three fresh V6 trials from the earlier V3 3.570 s miss, compared with the published three V5 full-40 trials from that identical state."
+  ],
+  "scope": "Known development scene and learner-visited training states. Report every slot, including misses. These trials do not measure unseen-layout generalization."
+}
