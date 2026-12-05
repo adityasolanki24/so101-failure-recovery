@@ -52,7 +52,7 @@ flowchart TB
 
 For the physical SO-101, the laptop owns the cameras, USB connection, control and recording. It can send observations to VoLo and the VLA over the network. The MuJoCo experiment checks block height and contact directly. A physical deployment needs its own measured success check. The simulator judge computes the verdict and Alloy stores it alongside the recorded evidence. Offline training runs on the cloud A100.
 
-## Seeded cloud run and broader deployment design
+## Deployment diagram and component ownership
 
 [How GR00T learns from ASPIRE, which data to collect and how to test the next checkpoint](vla-training-design.md)
 
@@ -60,7 +60,7 @@ For the physical SO-101, the laptop owns the cameras, USB connection, control an
 
 [Zoomable vector diagram](architecture.svg) · [Editable diagrams.net source](architecture.drawio) · [Full-resolution PNG](architecture.png)
 
-This earlier system view follows C4 labeling conventions. A filled circle identifies behavior exercised in the seeded cloud run. A hollow diamond identifies a target at the time of that run. The release arrow returns an accepted checkpoint to the student inference service. [C4 diagram notation](https://c4model.com/diagrams/notation) · [Current learned-policy experiment](learned-pick.md)
+This view follows C4 labeling conventions. A filled circle identifies a component exercised in the learned-policy simulation. A hollow diamond marks a planned integration. The release arrow shows the path for promoting an accepted checkpoint. [C4 diagram notation](https://c4model.com/diagrams/notation) · [Learned-policy experiment](learned-pick.md)
 
 ## During a task
 
