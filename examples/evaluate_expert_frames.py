@@ -42,11 +42,18 @@ def evaluate(teacher, client, expected_artifact):
                     obs[key] = rgb
                 client.reset(split["seed"])
                 prediction = client.act(obs, GATE["instruction"])
+                if np.shape(prediction) != (40, 6) or not np.isfinite(prediction).all():
+                    raise ValueError("Expected a finite native 40-action chunk")
                 target = z["action"][tick:tick + len(prediction)]
-                error = np.abs(to_model_units(prediction[:len(target)]) - to_model_units(target))
+                predicted_native = to_model_units(prediction[:len(target)])
+                target_native = to_model_units(target)
+                error = np.abs(predicted_native - target_native)
                 rows.append({"layout": layout, "phase": phase, "tick": tick, "valid_future_actions": len(target),
                              "teacher_manifest_sha256": sha(folder / "manifest.json"),
                              "arm_mae_deg": float(error[:, :5].mean()), "gripper_mae_percentage_points": float(error[:, 5].mean()),
+                             "observed_joints": to_model_units(obs[STATE]).tolist(),
+                             "predicted_last_action": predicted_native[-1].tolist(),
+                             "demonstrated_last_action": target_native[-1].tolist(),
                              "mae_by_joint": error.mean(axis=0).tolist()})
     return {"scope": "Open-loop on exact teacher observations, seven development layouts, one diffusion draw per observation",
             "policy": client.metadata, "joint_order": JOINTS, "gate_sha256": GATE_SHA,
