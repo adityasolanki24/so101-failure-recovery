@@ -28,6 +28,7 @@ def test_spatial_trace_uses_returned_worker_state(change_echo):
     if change_echo:
         with pytest.raises(RuntimeError, match="trace differs"):
             source.act(obs, "pick")
+        assert source.last_model_state is None
     else:
         assert source.act(obs, "pick").shape == (50, 6)
         np.testing.assert_array_equal(source.last_model_state, actual)

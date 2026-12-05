@@ -226,9 +226,10 @@ class LearnedPolicyClient:
             request["model_state"] = np.asarray(model_state, dtype=np.float32).tolist()
         reply = self._exchange(request)
         if model_state is not None:
-            self.last_model_state = np.asarray(reply["model_state"], dtype=np.float32)
-            if not np.array_equal(self.last_model_state, model_state):
+            returned_state = np.asarray(reply["model_state"], dtype=np.float32)
+            if not np.array_equal(returned_state, model_state):
                 raise RuntimeError("Returned policy-input trace differs from the submitted model state")
+            self.last_model_state = returned_state
             reply = reply["actions"]
         return np.asarray(reply, dtype=np.float32)
 
