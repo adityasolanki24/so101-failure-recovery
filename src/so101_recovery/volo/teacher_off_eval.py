@@ -232,12 +232,16 @@ def validate_admission(meta):
 
 
 def run(directory, layout_ids, source, *, execute_steps=CHUNK):
-    if len(set(layout_ids)) != len(layout_ids):
-        raise ValueError("Each layout must be evaluated exactly once per run")
     meta = source.metadata
     validate_admission(meta)
-    directory.mkdir(parents=True, exist_ok=True)
     settings = {"schema": "so101.teacher_off_run.v1", "gate": GATE, "contract": contract(execute_steps), "policy": meta}
+    return evaluate_layout_set(directory, layout_ids, source, settings, execute_steps=execute_steps)
+
+
+def evaluate_layout_set(directory, layout_ids, source, settings, *, execute_steps=CHUNK):
+    if len(set(layout_ids)) != len(layout_ids):
+        raise ValueError("Each layout must be evaluated exactly once per run")
+    directory.mkdir(parents=True, exist_ok=True)
     manifest = directory / "run.json"
     if manifest.exists() and json.loads(manifest.read_text()) != settings:
         raise ValueError("Cannot mix different checkpoints or contracts in an existing run")
@@ -251,8 +255,8 @@ def run(directory, layout_ids, source, *, execute_steps=CHUNK):
                 stage = Path(tmp) / target.name
                 stage.mkdir()
                 outcome = PickTrial(id_, stage, execute_steps=execute_steps).execute(source)
-                outcome.update({"run_sha256": digest(settings), "unit_profile": meta["unit_profile"],
-                                "unit_profile_sha256": meta["unit_profile_sha256"], "wall_s": time.monotonic() - t0,
+                outcome.update({"run_sha256": digest(settings), "unit_profile": source.metadata["unit_profile"],
+                                "unit_profile_sha256": source.metadata["unit_profile_sha256"], "wall_s": time.monotonic() - t0,
                                 "mcap_sha256": sha(stage / "episode.mcap"), "final_state_sha256": sha(stage / "final_state.npz")})
                 write_json(stage / "metadata.json", outcome)
                 stage.rename(target)
