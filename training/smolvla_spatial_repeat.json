@@ -1,0 +1,22 @@
+{
+  "schema": "so101.spatial_smolvla_full_development_repeat.v1",
+  "selection": "Selected the 1500-update model after observing its successful development layout 3 pick. Retest the entire seven-layout development cohort.",
+  "arms": {
+    "original": "sha256:a99e89186a140aad18f1401575eedfa384250f66aadbae2b1adcdb8ebd16ec9d",
+    "tuned": "sha256:32b7ec4596ffe9f3bf9bb4dc496da6ce8592b45c503910f26061613b13f192a6"
+  },
+  "layouts": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "trials_per_arm_per_layout": 1,
+  "horizon": 50,
+  "execution_device": "cpu",
+  "gate_sha256": "fe1291e85b6143763e60bce6fe792bcf16299ad5ee8d186b81b61a15fc2e45fa",
+  "comparison": "Both arms on the same restarted GCE VM using CPU inference, the same two cameras and nine observation channels. Independent policy resets. Keep every trial regardless of outcome. Report this fresh repeat separately from the first development runs."
+}
