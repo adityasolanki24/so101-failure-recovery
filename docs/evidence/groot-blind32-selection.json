@@ -1,0 +1,13 @@
+{
+  "schema": "so101.blind_selection.v1",
+  "layout_set_sha256": "2d178f319e0f16f12171f1f7ddb7184d9513bc6f8e5f4188a9b230d113de8272",
+  "split_sha256": "19179da97aa1418ed4d6c7565657228458f07bfaaa2c6c80d25b66d97b58ddf2",
+  "artifacts": {
+    "original": "sha256:04a1e21e24989cd7a80ba978dc6203462c37c0b8074dd815ec5d8a3e8f7bd3e2",
+    "v3": "sha256:539008dd5a7d2a9fe2a2277c62557e58d3288af1aaa6847b789777213b6fb2b2",
+    "v4": "sha256:3a87c982caa8e81dbd7f1df0052fbcc3381c4d106519cfb0ba2030e1d80edcc0"
+  },
+  "recipe": "v4 starts from the same v2 parent with the v3 optimizer schedule and adds the 32 auxiliary training scenes",
+  "protocol": "one full-chunk teacher-off pick attempt per checkpoint per seed; no retries after a scored attempt",
+  "analysis": "paired gains/losses on identical seeds; per-policy exact binomial 95% intervals"
+}
