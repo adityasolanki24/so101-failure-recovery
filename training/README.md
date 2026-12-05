@@ -17,6 +17,14 @@ python training/prepare_groot_base.py models
 python training/finetune_groot.py models/groot-so101-2cam dataset-calibrated-v1 candidate-v1 --steps 300 --batch-size 4
 ```
 
+For the second experiment, add the verified pre-contact corrections, train the action diffusion transformer as well as the projections, and use the full 40-action policy horizon. The 12 episodes comprise 1,993 frames. [Pre-contact collection and export](../teacher/extra_precontact.md)
+
+```sh
+python training/finetune_groot.py models/groot-so101-2cam dataset-calibrated-v2 candidate-v2 --steps 1800 --batch-size 4 --learning-rate 0.0001 --tune-diffusion
+```
+
+GR00T’s training sampler needs 40 consecutive actions starting at each observation. The last 39 frames of an episode can supply action targets but the sampler skips them as starting observations. For a dataset that covers the final lift, `teacher/record_hold_tail.py` replays the verified pick and records 40 further observations while the robot maintains its final applied joint targets. Each new frame has fresh RGB images and a measured joint state. The recorder checks both jaw forces and block height on every 5 ms physics step. Pass these continuations to the mixed dataset exporter with `--hold-tails`. The original pick verdict and time remain linked to the recording.
+
 ## Earlier scripted recovery example
 
 For the seeded simulated pick, [export_proxy_rescue.py](../examples/export_proxy_rescue.py) creates a teacher-only NumPy dataset and a machine-verified simulation manifest. It checks the proxy handoff, contiguous teacher ticks, final lift, bowl placement and synchronized cameras. The [integrated pick command](../README.md#which-volo-is-running) reproduces the source episode.
