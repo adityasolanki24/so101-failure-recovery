@@ -1,0 +1,178 @@
+{
+  "schema": "so101.v5_grasp_diagnostic.v1",
+  "source_checkpoint": "sha256:b9e3285787df2da04e976b7b5d59b1f205f647ce6725e47dc8875592f7c1970f",
+  "gate_sha256": "fe1291e85b6143763e60bce6fe792bcf16299ad5ee8d186b81b61a15fc2e45fa",
+  "split": "development",
+  "layout": 2,
+  "training_examples": 0,
+  "trials": [
+    {
+      "slot": 1,
+      "origin": {
+        "rule": "first simultaneous force-bearing jaw contact",
+        "source_mcap_sha256": "7756ffad2e38c9e564d4e7e200e68c634c8a43f50ab17edc59937e55f8042023",
+        "source_control_tick": 210,
+        "takeover_physics_sample": [
+          7.019999999999873,
+          0.009617492699030004,
+          true,
+          true,
+          0.014786935665390714
+        ],
+        "integration_sha256": "7ee03d4fa25641387020532bc8af4a7fc90e71d01a4b09b4b0a49506f1bef2b8"
+      },
+      "branches": {
+        "direct_lift": {
+          "success": false,
+          "reason": "program_finished_without_hold",
+          "error": null,
+          "rise_m": 0.007732308034933069,
+          "hold_s": 0.0,
+          "controls": 69,
+          "final_integration_sha256": "747f6f3fac58b0e5fbfec887713735de93d85fcc56f55858a90a04c52bf6a43e",
+          "rgbd_localizations": [],
+          "program_sha256": "415c59598efb4cc4d561c7b8381e4441c9bf15108b42011de02e9430affbc9d2",
+          "trace_sha256": "752ae538e7d58a3200ab2ae0004d7d3ce0c825284dd4dd4c2489018a4bb553b9"
+        },
+        "camera_regrasp": {
+          "success": true,
+          "reason": "lifted_and_held",
+          "error": null,
+          "rise_m": 0.04757979836739146,
+          "hold_s": 0.40000000000006253,
+          "controls": 178,
+          "final_integration_sha256": "06e3257525ff3eb041bbf8344e24745fe2456aea25a084d9bca171d1c38cae91",
+          "rgbd_localizations": [
+            {
+              "time_s": 8.834999999999981,
+              "top_center_m": [
+                0.24298594124622663,
+                0.18202688700562641,
+                0.019890184402465816
+              ],
+              "visible_extent_xy_m": [
+                0.025473150368134273,
+                0.0254731503681343
+              ],
+              "pixels": 374
+            }
+          ],
+          "program_sha256": "4e519ec81af895b9bf8d0c00ddf7ce8483e842bf2ab9b3e4c074388dbf12c931",
+          "trace_sha256": "940fc3f426bf0aa758e2786521f18b3fcbbd02e9efd942983ba7f2caedf379cc"
+        }
+      }
+    },
+    {
+      "slot": 2,
+      "origin": {
+        "rule": "first closure command in trial without bilateral contact",
+        "source_mcap_sha256": "2e615c4b52bec6694f60dc6e1974f38dcd9684430af14a7aa636974d9bfb11b6",
+        "source_control_tick": 290,
+        "takeover_physics_sample": [
+          9.670000000000112,
+          0.009873117548890885,
+          false,
+          false,
+          0.04826313934542917
+        ],
+        "integration_sha256": "60df04ac724253e374d3eb3d16f052ccfc8cadc173c48462289c787c24f15c32"
+      },
+      "branches": {
+        "direct_lift": {
+          "success": false,
+          "reason": "program_finished_without_hold",
+          "error": null,
+          "rise_m": 0.0,
+          "hold_s": 0.0,
+          "controls": 69,
+          "final_integration_sha256": "0da07f0c38f4e0ca67066d09f09c94657eded58de4395d1ee1bd50ace7cf18dc",
+          "rgbd_localizations": [],
+          "program_sha256": "415c59598efb4cc4d561c7b8381e4441c9bf15108b42011de02e9430affbc9d2",
+          "trace_sha256": "c410bf4c7780cb3856588d3788a22771bcca1142e754d912221f7398335e2d0f"
+        },
+        "camera_regrasp": {
+          "success": true,
+          "reason": "lifted_and_held",
+          "error": null,
+          "rise_m": 0.049787815333955515,
+          "hold_s": 0.40000000000006253,
+          "controls": 175,
+          "final_integration_sha256": "b3d0d1d40805fbe88401e50b71e513bb7c5cabae647137356356865b6f1c8797",
+          "rgbd_localizations": [
+            {
+              "time_s": 11.500000000000398,
+              "top_center_m": [
+                0.27270461667571666,
+                0.15761511790283106,
+                0.019890184402465816
+              ],
+              "visible_extent_xy_m": [
+                0.023350387837456466,
+                0.023350387837456438
+              ],
+              "pixels": 363
+            }
+          ],
+          "program_sha256": "4e519ec81af895b9bf8d0c00ddf7ce8483e842bf2ab9b3e4c074388dbf12c931",
+          "trace_sha256": "de3e67b92c49f885ee54ab01bcc1b6594e51c3df7b9fee66c5a7ca81dca0ea1b"
+        }
+      }
+    },
+    {
+      "slot": 3,
+      "origin": {
+        "rule": "first simultaneous force-bearing jaw contact",
+        "source_mcap_sha256": "b63592ed716dae1aa39ffba7a93e64084947bd476c9e175db1ea08269a055c7c",
+        "source_control_tick": 213,
+        "takeover_physics_sample": [
+          7.13499999999987,
+          0.0058204011316558375,
+          true,
+          true,
+          0.0
+        ],
+        "integration_sha256": "d22b0430a7262fc03639d22090bed713bd1ee6de77a9c4da6e4c5d27e4010928"
+      },
+      "branches": {
+        "direct_lift": {
+          "success": false,
+          "reason": "program_finished_without_hold",
+          "error": null,
+          "rise_m": 0.006003498162521619,
+          "hold_s": 0.0,
+          "controls": 69,
+          "final_integration_sha256": "391f0f37c340b9fcbfc35ebc4aacd75d356ea1dd94b31846b45e720ffea4e530",
+          "rgbd_localizations": [],
+          "program_sha256": "415c59598efb4cc4d561c7b8381e4441c9bf15108b42011de02e9430affbc9d2",
+          "trace_sha256": "268e89cd2ce06fd38e881aaa9ac05d1baa427673a4d447a216e3332cafd96645"
+        },
+        "camera_regrasp": {
+          "success": true,
+          "reason": "lifted_and_held",
+          "error": null,
+          "rise_m": 0.04705047663891937,
+          "hold_s": 0.40000000000006253,
+          "controls": 178,
+          "final_integration_sha256": "c531c64dfdf6e5cff7b7483d6329f0f74a7806b7273809ad5a94b9aed0327603",
+          "rgbd_localizations": [
+            {
+              "time_s": 8.934999999999997,
+              "top_center_m": [
+                0.26957742165849263,
+                0.13957163639206926,
+                0.019890184402465816
+              ],
+              "visible_extent_xy_m": [
+                0.02441176910279541,
+                0.024278612200334004
+              ],
+              "pixels": 368
+            }
+          ],
+          "program_sha256": "4e519ec81af895b9bf8d0c00ddf7ce8483e842bf2ab9b3e4c074388dbf12c931",
+          "trace_sha256": "913bdab7b9ff65652632731ac7001a24da109628f99676c3e589d8c4617949a9"
+        }
+      }
+    }
+  ]
+}
