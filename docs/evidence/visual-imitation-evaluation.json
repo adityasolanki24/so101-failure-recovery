@@ -1,0 +1,683 @@
+{
+  "schema": "so101.single_task_visual_imitation.v1",
+  "algorithm": "Cubic ridge regression from the target RGB centroid to demonstrated joint trajectories, with a demonstrated camera-clearing motion and interpolated approach. Deterministic single-task student.",
+  "support": "One fixed red-cube instruction, simulated station, camera geometry and lighting; no VLA backbone or language adaptation.",
+  "frozen_commit": "a6f8f19",
+  "model_sha256": "8c60cf7fd8ecb158061337ff20581de56eb44031fab3a43726d3315fe818c227",
+  "training_episodes": 96,
+  "training_archive_sha256": "f892217a04509a4831afe9716cfb3f79ee4e80df2dccdf67af7ac03fcb63fb59",
+  "video_sha256": "c96b757d3492768e803624b899c8471baaf150dbc0d010d08409440664e3f450",
+  "development": [
+    {
+      "layout_id": 0,
+      "seed": 4100,
+      "initial_state_sha256": "4c17a8cad070fa721c594efb1406e556debf7fe9df887a02a32e8220bea9bbff",
+      "mcap_sha256": "2d0c34f9613cc2b7c193cd8b8fa346d5c079db4f194e2d6b723be098eb62fc81",
+      "success": true,
+      "reason": "lifted_and_held",
+      "max_lift_m": 0.05392621427177052,
+      "longest_hold_s": 0.3999999999999915,
+      "teacher_actions": 0,
+      "control_ticks": 158,
+      "model_queries": 16
+    },
+    {
+      "layout_id": 1,
+      "seed": 4101,
+      "initial_state_sha256": "907a1e18814373e5e4a63b4ed6df68ec8a43414ce95bc95ec89a9618f6ac333d",
+      "mcap_sha256": "a8a9e58447bf18e48da431b1211be300249f984e8e52534b52bc8646ad81ff43",
+      "success": true,
+      "reason": "lifted_and_held",
+      "max_lift_m": 0.05319625987858537,
+      "longest_hold_s": 0.3999999999999915,
+      "teacher_actions": 0,
+      "control_ticks": 127,
+      "model_queries": 13
+    },
+    {
+      "layout_id": 2,
+      "seed": 4102,
+      "initial_state_sha256": "99190aa1376cb5959c6384a79f513c56e2350c4a92e15b7786a58d5cf64bf5a5",
+      "mcap_sha256": "594663b0c1785cbe1efbfb51f3bc03aa9a645378818b431449655393228ac559",
+      "success": false,
+      "reason": "timeout",
+      "max_lift_m": 0.00683797160986205,
+      "longest_hold_s": 0.0,
+      "teacher_actions": 0,
+      "control_ticks": 240,
+      "model_queries": 24
+    },
+    {
+      "layout_id": 3,
+      "seed": 4103,
+      "initial_state_sha256": "2e359ef2e19456120c84f4b99e7bd82b63436dc110f63b89ca69a8c57fdebc24",
+      "mcap_sha256": "63058a33dba311149bf69611266134665898bdc2134cef084b1cc5d5be209759",
+      "success": true,
+      "reason": "lifted_and_held",
+      "max_lift_m": 0.05421721866193939,
+      "longest_hold_s": 0.3999999999999915,
+      "teacher_actions": 0,
+      "control_ticks": 157,
+      "model_queries": 16
+    },
+    {
+      "layout_id": 4,
+      "seed": 4104,
+      "initial_state_sha256": "ae953644c099840e9ee856bf93519040cbb085d2fc59070d4ee187490e58fd5d",
+      "mcap_sha256": "39b0fec5bcf7628ceb041b3fc7593367c03d9aa4f0b61a173141f468d8b1b24b",
+      "success": true,
+      "reason": "lifted_and_held",
+      "max_lift_m": 0.053041609571273116,
+      "longest_hold_s": 0.3999999999999915,
+      "teacher_actions": 0,
+      "control_ticks": 127,
+      "model_queries": 13
+    },
+    {
+      "layout_id": 5,
+      "seed": 4105,
+      "initial_state_sha256": "c12dbc709a2ce08bb45b1401482bd62db3c4262a98dd56430821e6df009ab373",
+      "mcap_sha256": "7660688ec1fffb04c0b8207815c59fe468e9b6474ab2dbd12e19b79192c524ef",
+      "success": true,
+      "reason": "lifted_and_held",
+      "max_lift_m": 0.05397528747346461,
+      "longest_hold_s": 0.3999999999999915,
+      "teacher_actions": 0,
+      "control_ticks": 122,
+      "model_queries": 13
+    },
+    {
+      "layout_id": 6,
+      "seed": 4106,
+      "initial_state_sha256": "2f8a24f05555751b81c4a42e7489be3e6cda4a50991e8b7e3d04e12fea14eeda",
+      "mcap_sha256": "a5f8f255570b47caa5e9fac84adae494bbd6a3b9e17f57e7f97a6034cf3bf3e3",
+      "success": true,
+      "reason": "lifted_and_held",
+      "max_lift_m": 0.053622351416673625,
+      "longest_hold_s": 0.3999999999999915,
+      "teacher_actions": 0,
+      "control_ticks": 126,
+      "model_queries": 13
+    }
+  ],
+  "auxiliary_evaluation": [
+    {
+      "layout_id": 20000,
+      "seed": 2431028122,
+      "initial_state_sha256": "72d3c23269a50597e2e9db1ecdd526d4ecf0db17c41649a7e8e2954d50f6ea09",
+      "mcap_sha256": "d33983da44fea1d1c42a074303f2d15b67a1e87de1332d6470f851bb4974ea52",
+      "success": true,
+      "reason": "lifted_and_held",
+      "max_lift_m": 0.055624698217234356,
+      "longest_hold_s": 0.3999999999999915,
+      "teacher_actions": 0,
+      "control_ticks": 128,
+      "model_queries": 13,
+      "matched_groot_success": {
+        "original": false,
+        "v3": false,
+        "v4": false
+      }
+    },
+    {
+      "layout_id": 20001,
+      "seed": 2754081100,
+      "initial_state_sha256": "b74df9c5a8709e1d9d4ff5ea74dc2e36e87a899570ed4bf19df93d251e6c2d0c",
+      "mcap_sha256": "102767d221a26a7b1192bc7a5c9175c3416da5d00e66a8bb162c1fc8a9c58820",
+      "success": true,
+      "reason": "lifted_and_held",
+      "max_lift_m": 0.05281149813661597,
+      "longest_hold_s": 0.3999999999999915,
+      "teacher_actions": 0,
+      "control_ticks": 157,
+      "model_queries": 16,
+      "matched_groot_success": {
+        "original": false,
+        "v3": false,
+        "v4": false
+      }
+    },
+    {
+      "layout_id": 20002,
+      "seed": 1890724369,
+      "initial_state_sha256": "461e06a5e847af5a535219f294fa61a9b81efb35c8d6e4898ad0bc8cf06f271a",
+      "mcap_sha256": "1caab8b24c0481d4a5656b6b7b1048a9185abbdf6ae44872ef9a2518700e7a79",
+      "success": true,
+      "reason": "lifted_and_held",
+      "max_lift_m": 0.05320560835442893,
+      "longest_hold_s": 0.3999999999999915,
+      "teacher_actions": 0,
+      "control_ticks": 157,
+      "model_queries": 16,
+      "matched_groot_success": {
+        "original": false,
+        "v3": false,
+        "v4": false
+      }
+    },
+    {
+      "layout_id": 20003,
+      "seed": 1016314663,
+      "initial_state_sha256": "81d7b9694d45312587bd0310a1aef66724b0aaaac8e86b8c535a0700afc6eb11",
+      "mcap_sha256": "b78e672c1caa9edcbeda5852d32442772ded73138b25976f0ab87f44166bb24d",
+      "success": true,
+      "reason": "lifted_and_held",
+      "max_lift_m": 0.05297961820473854,
+      "longest_hold_s": 0.3999999999999915,
+      "teacher_actions": 0,
+      "control_ticks": 127,
+      "model_queries": 13,
+      "matched_groot_success": {
+        "original": false,
+        "v3": false,
+        "v4": false
+      }
+    },
+    {
+      "layout_id": 20004,
+      "seed": 2089710441,
+      "initial_state_sha256": "204fae5f06a3075004e7ef283c5b49eb79a62ddc9e77db3a5d310da765fb1bb8",
+      "mcap_sha256": "623966b2cbcd4ac788a68285300a9cb10cf3b5d7601b2dd6dc2bd416ad2d21c4",
+      "success": true,
+      "reason": "lifted_and_held",
+      "max_lift_m": 0.05314190090907078,
+      "longest_hold_s": 0.3999999999999915,
+      "teacher_actions": 0,
+      "control_ticks": 127,
+      "model_queries": 13,
+      "matched_groot_success": {
+        "original": false,
+        "v3": false,
+        "v4": false
+      }
+    },
+    {
+      "layout_id": 20005,
+      "seed": 542822755,
+      "initial_state_sha256": "90defcad27c473fdaaf66df0d90cb272e855885d980518b5b83203bc91dc4609",
+      "mcap_sha256": "784232d1ccf46f5d484d996ab34981e273628138cf48f4603e4be4976cfcd44d",
+      "success": true,
+      "reason": "lifted_and_held",
+      "max_lift_m": 0.05376881084809329,
+      "longest_hold_s": 0.3999999999999915,
+      "teacher_actions": 0,
+      "control_ticks": 158,
+      "model_queries": 16,
+      "matched_groot_success": {
+        "original": false,
+        "v3": false,
+        "v4": false
+      }
+    },
+    {
+      "layout_id": 20006,
+      "seed": 3578179648,
+      "initial_state_sha256": "ba58ca0c4a71107dfcbbe58872bba695bad6cc768a0cda3036a919b746c671d3",
+      "mcap_sha256": "f23d53b332040c11f27b0b700d104217eb03a2fdd3c4da823270fcd481219632",
+      "success": true,
+      "reason": "lifted_and_held",
+      "max_lift_m": 0.05331772876493865,
+      "longest_hold_s": 0.3999999999999915,
+      "teacher_actions": 0,
+      "control_ticks": 127,
+      "model_queries": 13,
+      "matched_groot_success": {
+        "original": false,
+        "v3": false,
+        "v4": false
+      }
+    },
+    {
+      "layout_id": 20007,
+      "seed": 738871577,
+      "initial_state_sha256": "049d8947ac3bce3f2dfaa156acf057a6df0901db54264ceca3f05c027371b0a3",
+      "mcap_sha256": "bb1f5ea66c89f6d9fe18c79f53d3baeeb625ed82871440a1fe0d0d4338eb15ec",
+      "success": true,
+      "reason": "lifted_and_held",
+      "max_lift_m": 0.05274089093090489,
+      "longest_hold_s": 0.3999999999999915,
+      "teacher_actions": 0,
+      "control_ticks": 127,
+      "model_queries": 13,
+      "matched_groot_success": {
+        "original": false,
+        "v3": false,
+        "v4": false
+      }
+    },
+    {
+      "layout_id": 20008,
+      "seed": 3957296157,
+      "initial_state_sha256": "3071a0cf59af792709c9932afbec08ff0eda8cc13ecc11267e06711309ac1227",
+      "mcap_sha256": "03bf053328ca3f7d9bdb169640114fe4172d2b853d63c792d7d547767d422c99",
+      "success": true,
+      "reason": "lifted_and_held",
+      "max_lift_m": 0.053570066362411614,
+      "longest_hold_s": 0.3999999999999915,
+      "teacher_actions": 0,
+      "control_ticks": 128,
+      "model_queries": 13,
+      "matched_groot_success": {
+        "original": false,
+        "v3": false,
+        "v4": false
+      }
+    },
+    {
+      "layout_id": 20009,
+      "seed": 1973733913,
+      "initial_state_sha256": "6457eac845b12b48b2107ea01aaf19941a6d93d5b27f2fe503862b1b0fe2faa0",
+      "mcap_sha256": "a4fada43a4f89dca46bc913716db287bd0b63a77dc010154c7f58c883b072c02",
+      "success": true,
+      "reason": "lifted_and_held",
+      "max_lift_m": 0.05405590651427092,
+      "longest_hold_s": 0.3999999999999915,
+      "teacher_actions": 0,
+      "control_ticks": 157,
+      "model_queries": 16,
+      "matched_groot_success": {
+        "original": false,
+        "v3": false,
+        "v4": false
+      }
+    },
+    {
+      "layout_id": 20010,
+      "seed": 3336314544,
+      "initial_state_sha256": "9b92a68684b72349aa0dee906f1efc6fd249995ea58bad8a9d8e68d537449767",
+      "mcap_sha256": "584d35be904f12e7ace65f64cc1992fe692bb0e489bb52a75d194a1368f700d8",
+      "success": true,
+      "reason": "lifted_and_held",
+      "max_lift_m": 0.054382648228606764,
+      "longest_hold_s": 0.3999999999999915,
+      "teacher_actions": 0,
+      "control_ticks": 127,
+      "model_queries": 13,
+      "matched_groot_success": {
+        "original": false,
+        "v3": false,
+        "v4": false
+      }
+    },
+    {
+      "layout_id": 20011,
+      "seed": 729691868,
+      "initial_state_sha256": "fbf728473696c12d413e457441563859351ff00b9516f72411e8abac1e059453",
+      "mcap_sha256": "1c755f6b33b1d4a6ebe55ebb756c8d57fb36bce74708ef348211c3fa7b2403d8",
+      "success": true,
+      "reason": "lifted_and_held",
+      "max_lift_m": 0.05334944235828522,
+      "longest_hold_s": 0.3999999999999915,
+      "teacher_actions": 0,
+      "control_ticks": 157,
+      "model_queries": 16,
+      "matched_groot_success": {
+        "original": false,
+        "v3": false,
+        "v4": false
+      }
+    },
+    {
+      "layout_id": 20012,
+      "seed": 610476303,
+      "initial_state_sha256": "76ef0e3ddcd52583215478a9a6f83ce712f4f0ed6d0ddbf71311a0a739b6dc12",
+      "mcap_sha256": "a57e7082303a874eb64bde20b25d7f4a79ec0d21ff12affc9a59dab184648c11",
+      "success": true,
+      "reason": "lifted_and_held",
+      "max_lift_m": 0.052935409721274446,
+      "longest_hold_s": 0.3999999999999915,
+      "teacher_actions": 0,
+      "control_ticks": 155,
+      "model_queries": 16,
+      "matched_groot_success": {
+        "original": false,
+        "v3": false,
+        "v4": false
+      }
+    },
+    {
+      "layout_id": 20013,
+      "seed": 709102666,
+      "initial_state_sha256": "ed584d3d5d00d1ca017237b6c75bccafdc2212dba4dc9181bb19d84954a48ad6",
+      "mcap_sha256": "9d5c5d6b444e4589bd2fb2434db4f4fe211b05682f6f06c33ded063ef2cc8701",
+      "success": true,
+      "reason": "lifted_and_held",
+      "max_lift_m": 0.05391694021533859,
+      "longest_hold_s": 0.3999999999999915,
+      "teacher_actions": 0,
+      "control_ticks": 158,
+      "model_queries": 16,
+      "matched_groot_success": {
+        "original": false,
+        "v3": false,
+        "v4": false
+      }
+    },
+    {
+      "layout_id": 20014,
+      "seed": 2747673484,
+      "initial_state_sha256": "57b2d44db498d34f56a1dc3509074ff3912fd26458920cca8ec116a605ed4d64",
+      "mcap_sha256": "fc61d2b07ee44bf486bc8e9c55e90e4c948c88c2a389cee52e6245071a2b4b25",
+      "success": true,
+      "reason": "lifted_and_held",
+      "max_lift_m": 0.05365983006548952,
+      "longest_hold_s": 0.3999999999999915,
+      "teacher_actions": 0,
+      "control_ticks": 157,
+      "model_queries": 16,
+      "matched_groot_success": {
+        "original": false,
+        "v3": false,
+        "v4": false
+      }
+    },
+    {
+      "layout_id": 20015,
+      "seed": 383360405,
+      "initial_state_sha256": "61b90e60bcbaa7656f896579b9d14117ece55bbdf0a568e5940b62b4ed4d2d4d",
+      "mcap_sha256": "e576b9c96b10498b9676f913c64cd2243422daf506214ecd225bdef560fee194",
+      "success": true,
+      "reason": "lifted_and_held",
+      "max_lift_m": 0.053181260069050676,
+      "longest_hold_s": 0.3999999999999915,
+      "teacher_actions": 0,
+      "control_ticks": 127,
+      "model_queries": 13,
+      "matched_groot_success": {
+        "original": false,
+        "v3": false,
+        "v4": false
+      }
+    },
+    {
+      "layout_id": 20016,
+      "seed": 3909959909,
+      "initial_state_sha256": "d23b38cd0f2af54182944a3a24593bf4004c3790f6fbdfe19ee70ee6413ee2bf",
+      "mcap_sha256": "8dd3a4864a03bcd6bfc365a909de768139016c65d9fa1573b8d91266e282b945",
+      "success": true,
+      "reason": "lifted_and_held",
+      "max_lift_m": 0.053483523913315206,
+      "longest_hold_s": 0.3999999999999915,
+      "teacher_actions": 0,
+      "control_ticks": 158,
+      "model_queries": 16,
+      "matched_groot_success": {
+        "original": false,
+        "v3": false,
+        "v4": false
+      }
+    },
+    {
+      "layout_id": 20017,
+      "seed": 1365488941,
+      "initial_state_sha256": "aed92bdcf4a15a5a70c84cf947414ce6cfb91c861a6516f4ee8f38855e0c185f",
+      "mcap_sha256": "82d1e452cd53dc66e4bcc6bf687c281f2bcd4bb78cd8faf95416a746373a964e",
+      "success": true,
+      "reason": "lifted_and_held",
+      "max_lift_m": 0.05349149822636029,
+      "longest_hold_s": 0.3999999999999915,
+      "teacher_actions": 0,
+      "control_ticks": 127,
+      "model_queries": 13,
+      "matched_groot_success": {
+        "original": false,
+        "v3": false,
+        "v4": false
+      }
+    },
+    {
+      "layout_id": 20018,
+      "seed": 1253232557,
+      "initial_state_sha256": "7b4ac80af317a88c24e14670c3426d7eda17150848dfb6685fb1e7c6d9a10234",
+      "mcap_sha256": "b14d84d6a503957aa3c77aa3c27b1078a96dd1f308bcf4bcf99df25d749e4352",
+      "success": true,
+      "reason": "lifted_and_held",
+      "max_lift_m": 0.05345614071459938,
+      "longest_hold_s": 0.3999999999999915,
+      "teacher_actions": 0,
+      "control_ticks": 127,
+      "model_queries": 13,
+      "matched_groot_success": {
+        "original": false,
+        "v3": false,
+        "v4": false
+      }
+    },
+    {
+      "layout_id": 20019,
+      "seed": 2482008474,
+      "initial_state_sha256": "84ee83606ceee5dbd17dfae95d2cb066e1d406facbce9a3a86645453d35a89f2",
+      "mcap_sha256": "fafa2696e0887a8a0be1cc25b349e3f325bdcaf506482dfdbb4d681859410a06",
+      "success": true,
+      "reason": "lifted_and_held",
+      "max_lift_m": 0.05299941017801919,
+      "longest_hold_s": 0.3999999999999915,
+      "teacher_actions": 0,
+      "control_ticks": 127,
+      "model_queries": 13,
+      "matched_groot_success": {
+        "original": false,
+        "v3": false,
+        "v4": false
+      }
+    },
+    {
+      "layout_id": 20020,
+      "seed": 3442000230,
+      "initial_state_sha256": "aafc4883ec866c552265b939c42ec42b3da1ffa4823ec8256a85933fe63223c0",
+      "mcap_sha256": "192474e2838faf1baad7da9b712cb7e4aef961e0e11b585f79d2fbf412ff6717",
+      "success": true,
+      "reason": "lifted_and_held",
+      "max_lift_m": 0.053394084802732084,
+      "longest_hold_s": 0.3999999999999915,
+      "teacher_actions": 0,
+      "control_ticks": 157,
+      "model_queries": 16,
+      "matched_groot_success": {
+        "original": false,
+        "v3": false,
+        "v4": false
+      }
+    },
+    {
+      "layout_id": 20021,
+      "seed": 3738252434,
+      "initial_state_sha256": "c9b6db1dd28051924f6433cd94fff004f31b7a5fc18ee547afa9b4ee2288d2b9",
+      "mcap_sha256": "4e52cd83f705c5873cc1d7efb4a30d37ff9bbef11d65e6a9b1e72273e0d4fed4",
+      "success": true,
+      "reason": "lifted_and_held",
+      "max_lift_m": 0.05421256806550963,
+      "longest_hold_s": 0.3999999999999915,
+      "teacher_actions": 0,
+      "control_ticks": 128,
+      "model_queries": 13,
+      "matched_groot_success": {
+        "original": false,
+        "v3": false,
+        "v4": false
+      }
+    },
+    {
+      "layout_id": 20022,
+      "seed": 131415680,
+      "initial_state_sha256": "d863dc1fef46315b0d54a6946429dc1ab3b500d36bbd711d91fde9a1093dafa3",
+      "mcap_sha256": "469adab7c0d55fba0654041e5fb946686ed4be72c2ce814357a3f9654a456d6b",
+      "success": true,
+      "reason": "lifted_and_held",
+      "max_lift_m": 0.05339975305087663,
+      "longest_hold_s": 0.3999999999999915,
+      "teacher_actions": 0,
+      "control_ticks": 127,
+      "model_queries": 13,
+      "matched_groot_success": {
+        "original": false,
+        "v3": false,
+        "v4": false
+      }
+    },
+    {
+      "layout_id": 20023,
+      "seed": 1203100227,
+      "initial_state_sha256": "6228926c877505edc25f1c57686b61ac5faef5213f60883872fc6e08b99c1022",
+      "mcap_sha256": "959981b7a59a5efc0ed5381abe091a369cbae5a0c808fbd52db4bf8913eec46a",
+      "success": true,
+      "reason": "lifted_and_held",
+      "max_lift_m": 0.05374875181039232,
+      "longest_hold_s": 0.3999999999999915,
+      "teacher_actions": 0,
+      "control_ticks": 126,
+      "model_queries": 13,
+      "matched_groot_success": {
+        "original": false,
+        "v3": false,
+        "v4": false
+      }
+    },
+    {
+      "layout_id": 20024,
+      "seed": 2693332554,
+      "initial_state_sha256": "d15b5c5768ccbed526474ceeb8b1ca2cf17b461d911a1efb6b7f4486f9b85134",
+      "mcap_sha256": "d5509d6a9f67febaec98bcad2f5be407a4de9126627be0e5e7bb86edc9ebbb69",
+      "success": true,
+      "reason": "lifted_and_held",
+      "max_lift_m": 0.053588288361982456,
+      "longest_hold_s": 0.3999999999999915,
+      "teacher_actions": 0,
+      "control_ticks": 158,
+      "model_queries": 16,
+      "matched_groot_success": {
+        "original": false,
+        "v3": false,
+        "v4": false
+      }
+    },
+    {
+      "layout_id": 20025,
+      "seed": 2594061975,
+      "initial_state_sha256": "b01115428151f7b70001f574f56b34b9641b53f0c760393eedacf39af063cfe5",
+      "mcap_sha256": "b24dc01d83582c6cee35bd19e4f5567c123bebcc3dad9229e12aa4fdc4d9f291",
+      "success": true,
+      "reason": "lifted_and_held",
+      "max_lift_m": 0.05340607938872596,
+      "longest_hold_s": 0.3999999999999915,
+      "teacher_actions": 0,
+      "control_ticks": 127,
+      "model_queries": 13,
+      "matched_groot_success": {
+        "original": false,
+        "v3": false,
+        "v4": false
+      }
+    },
+    {
+      "layout_id": 20026,
+      "seed": 3196088712,
+      "initial_state_sha256": "aaa4586c24c3606b89a42ae532e1cf838b16d6711816961b187d048e8898394b",
+      "mcap_sha256": "8ffa676abf051d6c5bdd36815e8acc54cd4a99c45640d6a9f85c1387c5ccef70",
+      "success": true,
+      "reason": "lifted_and_held",
+      "max_lift_m": 0.05373851451456002,
+      "longest_hold_s": 0.3999999999999915,
+      "teacher_actions": 0,
+      "control_ticks": 158,
+      "model_queries": 16,
+      "matched_groot_success": {
+        "original": false,
+        "v3": false,
+        "v4": false
+      }
+    },
+    {
+      "layout_id": 20027,
+      "seed": 2929095919,
+      "initial_state_sha256": "231c363d0c6474a0b668db85d99dfd4877ec074f7252c541355f5c1e25ac4ff1",
+      "mcap_sha256": "83c0a3abb809a4e0b99bd9736a2c42f49e08331e9f43c2249a1f200cd6916235",
+      "success": true,
+      "reason": "lifted_and_held",
+      "max_lift_m": 0.05316139058931871,
+      "longest_hold_s": 0.3999999999999915,
+      "teacher_actions": 0,
+      "control_ticks": 127,
+      "model_queries": 13,
+      "matched_groot_success": {
+        "original": false,
+        "v3": false,
+        "v4": false
+      }
+    },
+    {
+      "layout_id": 20028,
+      "seed": 641749623,
+      "initial_state_sha256": "8a46ec3823a6076aa04a507b4f98810c6d6994d063ed934a6c11bf63365cdc0e",
+      "mcap_sha256": "1e7c9421646e222389310aa3d04d11150b33acda3fcec6171ce8a9600ede3824",
+      "success": true,
+      "reason": "lifted_and_held",
+      "max_lift_m": 0.053710097496935866,
+      "longest_hold_s": 0.3999999999999915,
+      "teacher_actions": 0,
+      "control_ticks": 158,
+      "model_queries": 16,
+      "matched_groot_success": {
+        "original": false,
+        "v3": false,
+        "v4": false
+      }
+    },
+    {
+      "layout_id": 20029,
+      "seed": 2210811864,
+      "initial_state_sha256": "628aae4f999c0402ed7a8a711cdc412769014c425b11ae75e9ef6ee0a5642c70",
+      "mcap_sha256": "abb07a9c5ad352b6aecb192097369e81ebc6376ea82458948e67e4d3310efe1a",
+      "success": true,
+      "reason": "lifted_and_held",
+      "max_lift_m": 0.05150287691182902,
+      "longest_hold_s": 0.3999999999999915,
+      "teacher_actions": 0,
+      "control_ticks": 159,
+      "model_queries": 16,
+      "matched_groot_success": {
+        "original": false,
+        "v3": false,
+        "v4": false
+      }
+    },
+    {
+      "layout_id": 20030,
+      "seed": 3782560883,
+      "initial_state_sha256": "ed5e53e6f5a0fe701c801812ec73333dcafd752f3708c4fc757a7081a33bb72a",
+      "mcap_sha256": "f6dad3e5ce448027b025e4913375241d8d6e54dddbf6a9966005f7dd3fdae30d",
+      "success": true,
+      "reason": "lifted_and_held",
+      "max_lift_m": 0.05401707575532935,
+      "longest_hold_s": 0.3999999999999915,
+      "teacher_actions": 0,
+      "control_ticks": 127,
+      "model_queries": 13,
+      "matched_groot_success": {
+        "original": false,
+        "v3": false,
+        "v4": false
+      }
+    },
+    {
+      "layout_id": 20031,
+      "seed": 1634720332,
+      "initial_state_sha256": "d476093c504ac1bb30ed8ec854d91787a1d42be2e75f82b1ef8499644fdaac62",
+      "mcap_sha256": "de5afe1e01ea1c6b20fb50dbd75a64701a097e3a5338b7c4498ce6517320a111",
+      "success": true,
+      "reason": "lifted_and_held",
+      "max_lift_m": 0.054469902560295894,
+      "longest_hold_s": 0.3999999999999915,
+      "teacher_actions": 0,
+      "control_ticks": 127,
+      "model_queries": 13,
+      "matched_groot_success": {
+        "original": false,
+        "v3": false,
+        "v4": false
+      }
+    }
+  ],
+  "development_successes": 6,
+  "auxiliary_evaluation_successes": 32
+}

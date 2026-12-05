@@ -34,7 +34,9 @@ def publish(root, prefix):
             for name in ("started.json", "reset.json", "final_state.npz", "episode.mcap"):
                 if metadata["sha256"][name] != file_digest(folder / name):
                     raise ValueError(f"Changed local {folder / name}")
-                key = put(store, folder / name, remote)
+            for name in ("started.json", "reset.json"):
+                put(store, folder / name, remote)
+            key = put(store, folder / "episode.mcap", remote)
             put(store, folder / "metadata.json", remote)
             indexed = verify_index(config, key, scored)
             encoded = quote(quote(key.removeprefix("uploads/"), safe=""), safe="")

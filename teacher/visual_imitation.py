@@ -32,7 +32,7 @@ def basis(pixels):
     return np.stack([np.ones_like(x), x, y, x*x, x*y, y*y, x**3, x*x*y, x*y*y, y**3], axis=-1)
 
 
-def fit(sources, out):
+def fit(sources, out, *, shuffle_labels=False):
     centers, labels, clear, parents = [], [], [], []
     for folder in sorted((p for root in sources for p in root.glob("scene-*")), key=lambda p: p.name):
         manifest = json.loads((folder / "manifest.json").read_bytes())
@@ -62,6 +62,14 @@ def fit(sources, out):
         parents.append(sha(folder / "manifest.json"))
     if len(parents) != 96 or not clear:
         raise ValueError("Expected all 96 training episodes and a demonstrated camera-clearing motion")
+    audit = {}
+    if shuffle_labels:
+        rng = np.random.default_rng(4100)
+        order = rng.permutation(len(labels))
+        while (order == np.arange(len(labels))).any():
+            order = rng.permutation(len(labels))
+        labels = np.asarray(labels)[order]
+        audit["shuffled_action_episode_indices"] = order
     center, scale = np.mean(centers, axis=0), np.std(centers, axis=0)
     features = basis((centers-center)/scale)
     matrix = features.T @ features + 0.001*np.eye(features.shape[1])
@@ -69,7 +77,7 @@ def fit(sources, out):
     out.parent.mkdir(parents=True, exist_ok=True)
     with out.open("xb") as stream:
         np.savez_compressed(stream, coef=coef, center=center, scale=scale, clear=np.median(clear, axis=0),
-                            source_manifest_hashes=parents)
+                            source_manifest_hashes=parents, **audit)
     print(f"Fitted six joint targets at each time offset from {len(parents)} expert picks. SHA-256 {sha(out)}.")
 
 
@@ -77,9 +85,12 @@ class VisualPolicy:
     def __init__(self, path):
         with np.load(path) as fit:
             self.coef, self.center, self.scale, self.clear = (fit[k] for k in ("coef", "center", "scale", "clear"))
+            shuffled = "shuffled_action_episode_indices" in fit.files
         self.metadata = {"family": "single-task RGB cubic ridge imitation", "artifact_identity": "sha256:"+sha(path),
                          "action_hz": 30, "horizon": CHUNK, "unit_profile": "simulator-absolute-radians",
                          "unit_profile_sha256": digest({"ordered_targets": "SO101 six MuJoCo actuators, radians"})}
+        if shuffled:
+            self.metadata["pairing"] = "Each training RGB view paired with another episode's joint trajectory (PCG64 seed 4100)"
 
     def reset(self, seed=None):
         self.actions = []
@@ -129,13 +140,14 @@ if __name__ == "__main__":
     train = modes.add_parser("fit")
     train.add_argument("model", type=Path)
     train.add_argument("sources", type=Path, nargs="+")
+    train.add_argument("--shuffle-labels", action="store_true", help="Negative control that breaks only the RGB/action correspondence")
     run = modes.add_parser("evaluate")
     run.add_argument("model", type=Path)
     run.add_argument("out", type=Path)
     run.add_argument("benchmark", choices=("development", "auxiliary32"))
     args = parser.parse_args()
     if args.mode == "fit":
-        fit(args.sources, args.model)
+        fit(args.sources, args.model, shuffle_labels=args.shuffle_labels)
     else:
         rows = evaluate(args.model, args.out, args.benchmark)
         report = {"model": sha(args.model), "successes": sum(r["success"] for r in rows), "trials": len(rows),

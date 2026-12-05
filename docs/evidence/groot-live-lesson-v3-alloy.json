@@ -1,0 +1,68 @@
+{
+  "arm": "v3",
+  "policy": "sha256:539008dd5a7d2a9fe2a2277c62557e58d3288af1aaa6847b789777213b6fb2b2",
+  "protocol_sha256": "b72e0a2f1c73a8664ca868f37efc0a0c77313d1813cb2b1a9e7955ffb4fe32cc",
+  "successes": 0,
+  "trials": [
+    {
+      "slot": 1,
+      "file_id": "60962395a34b4254",
+      "verdict": {
+        "success": false,
+        "reason": "reopened_before_hold",
+        "teacher_actions": 0,
+        "max_lift_m": 0.00842981447257025,
+        "longest_hold_s": 0.0
+      },
+      "topic_counts": {
+        "/camera/overhead": 2,
+        "/camera/wrist": 2,
+        "/so101/control": 53,
+        "/so101/learned_chunk": 2,
+        "/so101/pick_outcome": 1
+      },
+      "mcap_sha256": "918bbc8ac297db44c83c23050952c82c7a93ac95ff27994278c9f6cc3adf1812",
+      "inspect": "https://aus.usealloy.ai/storage/data?modal=inspect&files=sdk-uploads%252Fso101%252Fteacher-off%252Fso101-teach-20261205%252Flive-lesson%252Fv3%252Ftrial-1%252Fepisode.mcap&size=489004"
+    },
+    {
+      "slot": 2,
+      "file_id": "fc89ae529c403ba1",
+      "verdict": {
+        "success": false,
+        "reason": "reopened_before_hold",
+        "teacher_actions": 0,
+        "max_lift_m": 0.009005470144702368,
+        "longest_hold_s": 0.0
+      },
+      "topic_counts": {
+        "/camera/overhead": 2,
+        "/camera/wrist": 2,
+        "/so101/control": 48,
+        "/so101/learned_chunk": 2,
+        "/so101/pick_outcome": 1
+      },
+      "mcap_sha256": "a79898d4334386b7d0a5868d067a1d075150d0cff421ab6e37cd69e9c667cf29",
+      "inspect": "https://aus.usealloy.ai/storage/data?modal=inspect&files=sdk-uploads%252Fso101%252Fteacher-off%252Fso101-teach-20261205%252Flive-lesson%252Fv3%252Ftrial-2%252Fepisode.mcap&size=488623"
+    },
+    {
+      "slot": 3,
+      "file_id": "1f11383397323a40",
+      "verdict": {
+        "success": false,
+        "reason": "reopened_before_hold",
+        "teacher_actions": 0,
+        "max_lift_m": 0.008142345211864464,
+        "longest_hold_s": 0.0
+      },
+      "topic_counts": {
+        "/camera/overhead": 2,
+        "/camera/wrist": 2,
+        "/so101/control": 45,
+        "/so101/learned_chunk": 2,
+        "/so101/pick_outcome": 1
+      },
+      "mcap_sha256": "a26f7c328b46c70471d63755e09153dc2488436d96a1b6a86d8cf0b1efd5f948",
+      "inspect": "https://aus.usealloy.ai/storage/data?modal=inspect&files=sdk-uploads%252Fso101%252Fteacher-off%252Fso101-teach-20261205%252Flive-lesson%252Fv3%252Ftrial-3%252Fepisode.mcap&size=490460"
+    }
+  ]
+}
