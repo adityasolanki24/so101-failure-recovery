@@ -1,0 +1,216 @@
+{
+  "schema": "so101.prefix10_transfer_seed_registration.v1",
+  "seed_domain": "alloy-so101-smolvla-prefix10-transfer-v1/",
+  "scene_generator": {
+    "schema": "so101.auxiliary_scene_split.v1",
+    "distribution": "so101-table-stratified-pcg64-v1",
+    "target_x_m": [
+      0.185,
+      0.277
+    ],
+    "target_y_m": [
+      -0.13,
+      0.13
+    ],
+    "target_grid_xy": [
+      4,
+      8
+    ],
+    "cube_yaw_rad": [
+      -0.7853981633974483,
+      0.7853981633974483
+    ],
+    "other_cube_x_m": [
+      0.17,
+      0.285
+    ],
+    "other_cube_y_m": [
+      -0.145,
+      0.145
+    ],
+    "bowl_x_m": [
+      0.175,
+      0.265
+    ],
+    "bowl_y_m": [
+      -0.145,
+      0.145
+    ],
+    "cube_clearance_m": 0.047,
+    "bowl_center_clearance_m": 0.075
+  },
+  "source_sampler_sha256": "1b31f91383cb55091cfcc43fa88c9bebc3abf7978c66ec262552ebb6c764d245",
+  "gate_sha256": "fe1291e85b6143763e60bce6fe792bcf16299ad5ee8d186b81b61a15fc2e45fa",
+  "artifacts": {
+    "base": "sha256:953a8fb7f144bd574fd74a178720cc6d7ed8707b5e02836e179ecd7a96af2828",
+    "tuned": "sha256:89ecaad9f557095c77a04f783140cec979c7b05a185e0e0a85a83c8ed7e81f14"
+  },
+  "control_hz": 30,
+  "native_horizon": 50,
+  "execute_steps": 10,
+  "execution_device": "cuda",
+  "release": "Open both arms only if the tuned 500-update policy scores more qualifying picks than the calibrated base across all seven matched prefix-10 development layouts after auditing all 14 recordings.",
+  "analysis": "One new teacher-off home attempt per checkpoint per reserved layout. Report all 16 paired outcomes, counts, gains, losses and per-policy exact binomial intervals with the fixed-grid caveat.",
+  "assignments": [
+    {
+      "ordinal": 0,
+      "sampler_index": 0,
+      "layout_id": 40000,
+      "seed": 1004984987,
+      "grid_cell": [
+        0,
+        0
+      ]
+    },
+    {
+      "ordinal": 1,
+      "sampler_index": 1,
+      "layout_id": 40001,
+      "seed": 3544801009,
+      "grid_cell": [
+        1,
+        3
+      ]
+    },
+    {
+      "ordinal": 2,
+      "sampler_index": 2,
+      "layout_id": 40002,
+      "seed": 3382522863,
+      "grid_cell": [
+        2,
+        6
+      ]
+    },
+    {
+      "ordinal": 3,
+      "sampler_index": 3,
+      "layout_id": 40003,
+      "seed": 2064705976,
+      "grid_cell": [
+        3,
+        1
+      ]
+    },
+    {
+      "ordinal": 4,
+      "sampler_index": 8,
+      "layout_id": 40004,
+      "seed": 3034093145,
+      "grid_cell": [
+        0,
+        2
+      ]
+    },
+    {
+      "ordinal": 5,
+      "sampler_index": 9,
+      "layout_id": 40005,
+      "seed": 188483154,
+      "grid_cell": [
+        1,
+        5
+      ]
+    },
+    {
+      "ordinal": 6,
+      "sampler_index": 10,
+      "layout_id": 40006,
+      "seed": 2005278663,
+      "grid_cell": [
+        2,
+        0
+      ]
+    },
+    {
+      "ordinal": 7,
+      "sampler_index": 11,
+      "layout_id": 40007,
+      "seed": 2851415519,
+      "grid_cell": [
+        3,
+        3
+      ]
+    },
+    {
+      "ordinal": 8,
+      "sampler_index": 16,
+      "layout_id": 40008,
+      "seed": 3992724048,
+      "grid_cell": [
+        0,
+        4
+      ]
+    },
+    {
+      "ordinal": 9,
+      "sampler_index": 17,
+      "layout_id": 40009,
+      "seed": 1151968551,
+      "grid_cell": [
+        1,
+        7
+      ]
+    },
+    {
+      "ordinal": 10,
+      "sampler_index": 18,
+      "layout_id": 40010,
+      "seed": 3687109571,
+      "grid_cell": [
+        2,
+        2
+      ]
+    },
+    {
+      "ordinal": 11,
+      "sampler_index": 19,
+      "layout_id": 40011,
+      "seed": 1628328961,
+      "grid_cell": [
+        3,
+        5
+      ]
+    },
+    {
+      "ordinal": 12,
+      "sampler_index": 24,
+      "layout_id": 40012,
+      "seed": 515857661,
+      "grid_cell": [
+        0,
+        6
+      ]
+    },
+    {
+      "ordinal": 13,
+      "sampler_index": 25,
+      "layout_id": 40013,
+      "seed": 1005887353,
+      "grid_cell": [
+        1,
+        1
+      ]
+    },
+    {
+      "ordinal": 14,
+      "sampler_index": 26,
+      "layout_id": 40014,
+      "seed": 3962287223,
+      "grid_cell": [
+        2,
+        4
+      ]
+    },
+    {
+      "ordinal": 15,
+      "sampler_index": 27,
+      "layout_id": 40015,
+      "seed": 3880660785,
+      "grid_cell": [
+        3,
+        7
+      ]
+    }
+  ]
+}
