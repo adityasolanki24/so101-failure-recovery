@@ -1,0 +1,14 @@
+{
+  "schema": "so101.groot_v3_relative_comparison.v1",
+  "comparison": "Match training/groot-v3 history (docs/evidence/groot-v3-training.json): V2 parent, all 16 V3 teaching episodes, 3050 frames, same optimizer budget. Represent five arm joints as deltas to the current observation, gripper absolute, with verified training-only normalization. Absolute comparator is the historical V3.",
+  "parent_weights_sha256": "d1dccd42c41d3d87ddf025037176d062c14c63c6cd071b363d11a2ce7246c65d",
+  "source_manifest_sha256": "f5d5aa4fdad4cee065539cc1f93c733edb2b614e353cee5769463474f97acc82",
+  "updates": 2400,
+  "batch_size": 4,
+  "learning_rate": 0.00005,
+  "seed": 4100,
+  "train": "Use training/finetune_groot.py and training/prepare_relative_groot.py validation. Projectors and diffusion transformer train. Fixed visual-language backbone. Match V3 batch, seed and learning rate; GPU may differ.",
+  "development": "Run native full 40-action chunks from reset on all seven development and three original held-out layouts, once each. Compare successes and lifts with the stored V3 trajectories from those resets.",
+  "wide": "Evaluate relative GR00T once from reset on each of the 32 original wider frozen layouts, regardless of development outcomes. Compare with the recorded V3 0/32. These layouts are known to the experimenters. This is teacher-off system evaluation, not an unseen-to-researchers claim.",
+  "measure": "Original eight-second, 30 mm, 0.4 s force-bearing bilateral gate. Random native action sampling is not paired across runs. Report full denominators and disagreements."
+}
