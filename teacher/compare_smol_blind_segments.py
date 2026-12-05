@@ -116,11 +116,29 @@ def compare_segments(original, directories):
     return result
 
 
+def classify_interruptions(result, ledger):
+    if (result["cohort"] != BLIND or ledger.get("schema") != "so101.smolvla_blind_interruptions.v1"
+            or ledger["original_policy"] != result["artifacts"]["base"] or ledger["selected_policy"] != result["artifacts"]["tuned"]):
+        raise ValueError("Interruption log must reference both exact native blind checkpoints")
+    interrupted = {event["next_layout"] for event in ledger["events"]}
+    rows = result["layouts"]
+    if not interrupted <= {row["layout_id"] for row in rows} | set(result["pending"]):
+        raise ValueError("Interruption log references an unregistered layout")
+    result["interruption_log_sha256"] = digest(ledger)
+    for label, subset in (("uninterrupted_first_attempts", [row for row in rows if row["layout_id"] not in interrupted]),
+                          ("finalized_after_restart", [row for row in rows if row["layout_id"] in interrupted])):
+        result[label] = {"layout_ids": [r["layout_id"] for r in subset], "trials": len(subset),
+                         **{arm: sum(r[arm]["success"] for r in subset) for arm in ("base", "tuned")}}
+    known = result["uninterrupted_first_attempts"]
+    result["tuned_first_attempt_success_bounds"] = [known["tuned"], known["tuned"] + result["planned_layouts"] - known["trials"]]
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="operation", required=True)
     audit = commands.add_parser("audit")
     audit.add_argument("--original", type=Path, required=True)
+    audit.add_argument("--interruptions", type=Path, help="Confirmed interrupted-trial ledger for the native blind cohort")
     continuation = commands.add_parser("resume")
     for cmd in (audit, continuation):
         cmd.add_argument("--selected", type=Path, nargs="+", required=True)
@@ -130,6 +148,8 @@ if __name__ == "__main__":
         resume(args.selected, args.out)
     else:
         result = compare_segments(args.original, args.selected)
+        if args.interruptions:
+            classify_interruptions(result, json.loads(args.interruptions.read_text(encoding="utf8")))
         write_json(args.out, result)
         print(json.dumps({k: result[k] for k in ("complete", "planned_layouts", "paired_completed", "base_all", "matched")}))
 
