@@ -9,8 +9,9 @@ The original student is GR00T N1.7, served in Singapore by LeRobot 0.7.0 under t
 | Original GR00T, calibrated | 0/7 | 0/3 | 0 mm |
 | V1, six ASPIRE demonstrations | 0/7 | Unopened | 14.8 mm |
 | V2, twelve ASPIRE demonstrations | 0/7 | Unopened | 5.8 mm |
+| V3, sixteen ASPIRE episodes with verified post-grasp holds | 2/7 | 0/3 | 55.0 mm |
 
-These are the primary trials. Each checkpoint received the same 40-action execution horizon, and every movement came from the student. The held-out candidate trial follows model selection.
+These are the primary trials. Each checkpoint received the same 40-action execution horizon, and every movement came from the student. V3 passed on layouts 0 and 1, where the calibrated original timed out. It was then frozen for the original three unseen layouts and missed all three. In the layout-0 replay, the original times out at 8.00 seconds, the ASPIRE demonstration passes at 5.71 seconds, and V3 picks the block independently at 5.39 seconds. [Nine-second synchronized replay](evidence/groot-v3-pick.mp4) · [Paired results](evidence/groot-v3-evaluation.json) · [All ten hosted Alloy outcomes](evidence/groot-v3-alloy.json)
 
 ## Calibrating the original VLA
 
