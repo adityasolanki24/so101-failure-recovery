@@ -1,5 +1,9 @@
 """Serve the source-matched 16-demo PI0.5 base or adapter through the native LeRobot endpoint."""
 import argparse
+import os
+import signal
+import threading
+from dataclasses import asdict
 import hashlib
 import json
 import subprocess
@@ -57,17 +61,27 @@ def model_contract(checkpoint, pilot):
             "action_representation": "absolute calibrated degrees and gripper percent; native QUANTILES"}
 
 
-def worker(args):
+def worker(args, cached=None):
     from lerobot.policies.pi05.modeling_pi05 import PI05Policy
     from lerobot.policies.pretrained import PreTrainedPolicy
     from lerobot.scripts.lerobot_policy_server import main
     from verify_pi05 import strict_base
-    if args.device == "cuda":
+    if args.device == "cuda" and cached is None:
         require(torch.cuda.mem_get_info(0)[0] >= 12 * (2**30), "GPU has insufficient free memory for inference")
         torch.cuda.set_per_process_memory_fraction(12 * (2**30) / torch.cuda.get_device_properties(0).total_memory, 0)
     torch.set_num_threads(4)
     def strict_load(cls, path, *, config, **kwargs):
         require(Path(path).resolve() == (args.pilot / "adapted").resolve(), "Unexpected underlying PI0.5 base")
+        if cached is not None:
+            config.validate_features()
+            expected = asdict(cached.config)
+            actual = asdict(config)
+            for field in ("pretrained_path",):
+                expected.pop(field, None)
+                actual.pop(field, None)
+            require(expected == actual, "Final native inference configuration differs from the prewarmed base")
+            cached.config = config
+            return cached
         return strict_base(config, Path(path))
     def validate_observed_features(policy, features):
         # PI05's native image preprocessor generates the negative-image / false-mask
@@ -85,7 +99,7 @@ def worker(args):
     main()
 
 
-def serve(args):
+def serving_settings(args):
     checkpoint = args.checkpoint.resolve()
     pilot = args.pilot.resolve()
     out = args.output.resolve()
@@ -112,6 +126,35 @@ def serve(args):
     cfg.device = args.device
     cfg.validate_features()
     identity_settings = _inference_identity(draccus.decode(ServerConfig, settings), cfg)
+    return out, checkpoint, pilot, settings, endpoint, paths, identity_settings, contract
+
+
+def admit(args, prepared, alive):
+    out, checkpoint, _, settings, endpoint, paths, identity_settings, contract = prepared
+    until = time.monotonic() + 750
+    # Hash the immutable checkpoint independently while the native policy
+    # initializes its 4B-parameter base. Discovery still requires this exact pin.
+    pin = artifact_identity(paths, identity_settings)
+    while "Policy server ready" not in (out / "server.log").read_text(errors="replace"):
+        require(alive() and time.monotonic() < until, "Server failed to warm. Inspect server.log")
+        time.sleep(2)
+    remote = RemoteClient.connect(RemoteInferenceConfig(endpoint=endpoint, deployment="pi05", expected_artifact=pin,
+                                  semantics=settings["semantics"], action_timeout_s=180))
+    try:
+        require(remote.artifact_identity == pin and remote.capabilities.execution_steps == 50, "Wrong served model")
+        receipt = {"artifact_identity": pin, "server_instance": remote.instance_id, "model_contract": contract,
+                   "endpoint": endpoint,
+                   "execution_device": args.device, "optimizer_updates": args.updates,
+                   "checkpoint_config_sha256": sha(checkpoint / "config.json")}
+        (out / "contract.json").write_text(json.dumps(receipt, indent=2) + "\n")
+        print(json.dumps(receipt), flush=True)
+    finally:
+        remote.close()
+
+
+def serve(args):
+    prepared = serving_settings(args)
+    out, checkpoint, pilot, settings = prepared[:4]
     out.mkdir(parents=True, exist_ok=False)
     (out / "server.yaml").write_text(yaml.safe_dump(settings))
     argv = [sys.executable, __file__, "worker", str(pilot), str(checkpoint), str(args.template.resolve()), str(out),
@@ -120,25 +163,7 @@ def serve(args):
         child = subprocess.Popen(argv, stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT)
     (out / "server.pid").write_text(str(child.pid))
     try:
-        until = time.monotonic() + 750
-        # Hash the immutable checkpoint independently while the native policy
-        # initializes its 4B-parameter base. Discovery still requires this exact pin.
-        pin = artifact_identity(paths, identity_settings)
-        while "Policy server ready" not in (out / "server.log").read_text(errors="replace"):
-            require(child.poll() is None and time.monotonic() < until, "Server failed to warm. Inspect server.log")
-            time.sleep(2)
-        remote = RemoteClient.connect(RemoteInferenceConfig(endpoint=endpoint, deployment="pi05", expected_artifact=pin,
-                                      semantics=settings["semantics"], action_timeout_s=180))
-        try:
-            require(remote.artifact_identity == pin and remote.capabilities.execution_steps == 50, "Wrong served model")
-            receipt = {"artifact_identity": pin, "server_instance": remote.instance_id, "model_contract": contract,
-                       "endpoint": endpoint,
-                       "execution_device": args.device, "optimizer_updates": args.updates,
-                       "checkpoint_config_sha256": sha(checkpoint / "config.json")}
-            (out / "contract.json").write_text(json.dumps(receipt, indent=2) + "\n")
-            print(json.dumps(receipt), flush=True)
-        finally:
-            remote.close()
+        admit(args, prepared, lambda: child.poll() is None)
         return child.wait()
     finally:
         if child.poll() is None:
@@ -146,16 +171,57 @@ def serve(args):
             child.wait()
 
 
+def prewarm(args):
+    from verify_pi05 import strict_base
+    require(args.device == "cuda" and args.updates == 299, "Expected final CUDA scoring milestone")
+    pilot, out = args.pilot.resolve(), args.output.resolve()
+    out.mkdir(parents=True, exist_ok=False)
+    (out / "server.pid").write_text(str(os.getpid()))
+    with (out / "server.log").open("x", buffering=1) as log:
+        os.dup2(log.fileno(), 1)
+        os.dup2(log.fileno(), 2)
+    limit = 12 * (2**30)
+    require(torch.cuda.mem_get_info()[0] >= limit, "GPU has insufficient free memory to prewarm")
+    torch.cuda.set_per_process_memory_fraction(limit / torch.cuda.get_device_properties(0).total_memory, 0)
+    torch.set_num_threads(4)
+    reference = pilot / "train-v1/checkpoints/001284/pretrained_model"
+    cfg = PreTrainedConfig.from_pretrained(reference)
+    cfg.device = "cuda"
+    cfg.validate_features()
+    cached = strict_base(cfg, pilot / "adapted").to("cuda").eval()
+    (out / "prewarm.json").write_text(json.dumps({"base_weights_sha256": WEIGHTS, "reference_config_sha256":
+                  sha(reference / "config.json"), "source_manifest_sha256": PILOT, "pid": os.getpid()}) + "\n")
+    publication = pilot / "publication/update-000299.json"
+    while not publication.is_file():
+        time.sleep(1)
+    stored = json.loads(publication.read_bytes())
+    require(stored["optimizer_updates"] == 299 and stored["source_manifest_sha256"] == PILOT and
+            sha(args.checkpoint / "adapter_model.safetensors") == stored["adapter_sha256"],
+            "Final adapter differs from the verified training milestone")
+    prepared = serving_settings(args)
+    (out / "server.yaml").write_text(yaml.safe_dump(prepared[3]))
+    def verify():
+        try:
+            admit(args, prepared, lambda: True)
+        except Exception as exc:
+            (out / "admission-error.txt").write_text(repr(exc))
+            os.kill(os.getpid(), signal.SIGTERM)
+    threading.Thread(target=verify, daemon=True).start()
+    worker(args, cached=cached)
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("mode", choices=["serve", "worker", "contract"])
+    p.add_argument("mode", choices=["serve", "worker", "contract", "prewarm"])
     for name in ("pilot", "checkpoint", "template", "output"):
         p.add_argument(name, type=Path)
     p.add_argument("--port", type=int, default=17450)
     p.add_argument("--device", choices=["cuda", "cpu"], default="cpu")
     p.add_argument("--updates", type=int, default=0)
     a = p.parse_args()
-    if a.mode == "worker":
+    if a.mode == "prewarm":
+        prewarm(a)
+    elif a.mode == "worker":
         worker(a)
     elif a.mode == "contract":
         print(json.dumps(model_contract(a.checkpoint, a.pilot), indent=2))
