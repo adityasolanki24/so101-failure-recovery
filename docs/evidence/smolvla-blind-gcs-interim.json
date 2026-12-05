@@ -1,0 +1,279 @@
+{
+  "schema": "so101.smolvla_blind_gcs_evidence.v1",
+  "archives": [
+    {
+      "run_sha256": "f52f339cd033b6e95a6f0742e3389296c3af36c62aa90b1bc41dc773625198e0",
+      "artifact_identity": "sha256:953a8fb7f144bd574fd74a178720cc6d7ed8707b5e02836e179ecd7a96af2828",
+      "members": 97,
+      "episodes": [
+        {
+          "layout_id": 30000,
+          "mcap_sha256": "6d445126f4fddb895588fe71709a6c5dbba81ecc8c0f02d2b981a7d1401426b1",
+          "final_state_sha256": "b0e0d0c048d35841086f37cf09c42c18dc89306d8c8676df4d3492e1bd357626",
+          "success": false
+        },
+        {
+          "layout_id": 30001,
+          "mcap_sha256": "c26e402fd70e2a4d079516238d046456cb170e00fbf707c6a5b7339774bd69ea",
+          "final_state_sha256": "28160f95ac862ac9391a9e3a826c6859beef06aae484ec539ef4fda543f7133e",
+          "success": false
+        },
+        {
+          "layout_id": 30002,
+          "mcap_sha256": "c04d2721f6565576ee9825e444a264c2b3d8eea6221d190e39f9d8323dd83a52",
+          "final_state_sha256": "cf034c8d8daa91a45ccce200eb864b0ac6aee50efbe5ef210c2e34bff5941d6a",
+          "success": false
+        },
+        {
+          "layout_id": 30003,
+          "mcap_sha256": "4a4c182885daeb49bd9beb2679a95c8770b2909261d9b98fce10a03e1f4365f8",
+          "final_state_sha256": "37e81916b7e8eab6ef93efbe3e45d9cbde96711fa88b148eb92e9cf802580257",
+          "success": false
+        },
+        {
+          "layout_id": 30004,
+          "mcap_sha256": "fb8765fb79a3be52c9e5104d966671634a5b512236937f23f3cefdb9b2528884",
+          "final_state_sha256": "c2dbe0dfb3a4f34d4b4a637c3eefa66129c0f59fe67cabecb8a4b3b8aedbb95a",
+          "success": false
+        },
+        {
+          "layout_id": 30005,
+          "mcap_sha256": "8ce25c43e62b62642e04445d3c36af4b391e4f4126c08f9c2adb4b495c22813e",
+          "final_state_sha256": "9df328b57ab0aef67710b6a7bd83a699019b4bec0f50d4a3ff48f41e94f0660c",
+          "success": false
+        },
+        {
+          "layout_id": 30006,
+          "mcap_sha256": "bfe01ee084c5ccac4f5b0a0086a0f5a04b7030c3ad2afafac2690664e4a8007a",
+          "final_state_sha256": "644556ab7819445437d5f9d468bf77a774dcca5d2ecf976b11eb8ca29e6b9e2e",
+          "success": false
+        },
+        {
+          "layout_id": 30007,
+          "mcap_sha256": "c5c3ab5bb50e0fe130669bd2e742a4be6dade7a5fd451e799fbfc8d87db15ffa",
+          "final_state_sha256": "8f07e31c2ae96c824ac437c64f62888e35a46a4b0035fffd60b76fd27c19b799",
+          "success": false
+        },
+        {
+          "layout_id": 30008,
+          "mcap_sha256": "36957258af33bfc2b3e300b54a96267e6e4ffea0dfbcd3f7e42b57601ee35218",
+          "final_state_sha256": "9a28688f6fe18ac323b0e5ab061db3b507c393ae8b809147b6830b608ff459ce",
+          "success": false
+        },
+        {
+          "layout_id": 30009,
+          "mcap_sha256": "833b7c330fe6c9e41d718c1e2b83cf5cd408b8905ff9a7502ea0d388d8305745",
+          "final_state_sha256": "d91c53df483ed27acc572a76a9b4623458bdc704ce6f745b8e011d397d12e958",
+          "success": false
+        },
+        {
+          "layout_id": 30010,
+          "mcap_sha256": "e98fd2feec95ffc95db727bc1c79a19b3453104f60b7c725f40b15dee2d78159",
+          "final_state_sha256": "063a37a99e0eecb2050d9e035866cb166b4c958dcff33a7ca31c95579744f4f2",
+          "success": false
+        },
+        {
+          "layout_id": 30011,
+          "mcap_sha256": "45f9d85f7eb93dc8655e49498a368ec775d8abc63f95cefd634ec3dc93a64b06",
+          "final_state_sha256": "8687a779f5d7967574225e6dde50392b0d4a6731d90e1c8477914eb32f351374",
+          "success": false
+        },
+        {
+          "layout_id": 30012,
+          "mcap_sha256": "327adf461284c0ce89376f8dc9af62727d03f048a370d2a13ea058a057261b11",
+          "final_state_sha256": "3b8904984db9822f959854d0abee645015164d46b9744357985fb6aee7cc51a7",
+          "success": false
+        },
+        {
+          "layout_id": 30013,
+          "mcap_sha256": "0a6fb3f9f23bd221ee951549952dfb5bad2ac429a198f6d5ecb718b4a649057e",
+          "final_state_sha256": "305b4f52467347c0e257cba525377769fee20cb373e31b090d654a7040d68c3d",
+          "success": false
+        },
+        {
+          "layout_id": 30014,
+          "mcap_sha256": "e489fa06508979893643ea4c726f4a69eb34df11888f98b1434bca4b955b775d",
+          "final_state_sha256": "a4ce98ee3256414296852c82a3811ca98a80de9894d7e34a3dfba083865c839f",
+          "success": false
+        },
+        {
+          "layout_id": 30015,
+          "mcap_sha256": "91f5a6bd1bbdfbf0a2c4478cdfcae8996a39bb5ec88e64040483cb0c976908b1",
+          "final_state_sha256": "fc9f4effc081fdc529a63a4d903f0586bc308cbc7e84b8e67a4c36b8e0396bcd",
+          "success": false
+        },
+        {
+          "layout_id": 30016,
+          "mcap_sha256": "f7eec60bf521b3e741cf313f90a3a202f991fa400ffd5c3cb048a5ab8a8d5cce",
+          "final_state_sha256": "612637be59c9ecdaa05500f5fcbbe404a017a5b14ba590df417758e94df20d85",
+          "success": false
+        },
+        {
+          "layout_id": 30017,
+          "mcap_sha256": "32da9626423637a24bec9a82b6fabdb7ff5baaf08419b4e07c0d7c6d30c536c0",
+          "final_state_sha256": "c61b4f5363ee22ef2d0a35483fcbf506f1534766feec7eb2f6e471d570633f26",
+          "success": false
+        },
+        {
+          "layout_id": 30018,
+          "mcap_sha256": "5c2885b7df33d8cf8597955fa83a4785d86128c10a1ec64cf1d344ba64528e4a",
+          "final_state_sha256": "66c3e55bd88bbb3f928a65b7024e8bc85d4af6713bea6420f7728c3ce9136b2a",
+          "success": false
+        },
+        {
+          "layout_id": 30019,
+          "mcap_sha256": "2010f7b2495605c9a83300a618b7d024d340f1e37a6ae227d6a0f7b3f7a2735e",
+          "final_state_sha256": "bfadd13a4a13061c2356ac0354f64481c8baecb7bc18c6be9bac97091745296e",
+          "success": false
+        },
+        {
+          "layout_id": 30020,
+          "mcap_sha256": "913f244bbc1a178b69624634727854e805ea2a4932dfc4dc9c5ee084e0baac71",
+          "final_state_sha256": "d96076306e56d0d666e6fc14ae9e26dc8005b20974c4303f6cc5abca60e68b41",
+          "success": false
+        },
+        {
+          "layout_id": 30021,
+          "mcap_sha256": "d0085dc3c8cb2a6fd03640cacf312fbafff1feb2afb7880045f9411ec361fb31",
+          "final_state_sha256": "4e8759cd45a8ffaed8b8e304acbf0b439134fea2d6f16e8e5bbf8d634674431d",
+          "success": false
+        },
+        {
+          "layout_id": 30022,
+          "mcap_sha256": "d799ce6189638299372a3a499ff1f9ea042eb3df9d81d704de64b2fc346a9189",
+          "final_state_sha256": "f055ed4de4e9d387b8f4810b9b8615440c2cd7c4acbdbfbfffa0af0c6dd8cb5e",
+          "success": false
+        },
+        {
+          "layout_id": 30023,
+          "mcap_sha256": "176105bcf4073afea74e8d1566bee90906a9745c6fa83a5dcc5db2bbfd6007e4",
+          "final_state_sha256": "fd6a98a882303970095ce7d7ab67c5f33b5dd759449671a8d86bcd7c095aa0e8",
+          "success": false
+        },
+        {
+          "layout_id": 30024,
+          "mcap_sha256": "c29b0e58982bd123b66fe2c074d71943887cadc678f3a759c421b09decddadc4",
+          "final_state_sha256": "e9bfb7fe1f1ae78a44f5d1d7bbbb82e0fa60135ce3528d637707e2468e338615",
+          "success": false
+        },
+        {
+          "layout_id": 30025,
+          "mcap_sha256": "bc801e86d2ca8474cbd9c0e3e9502a66d608017be9dd313f96fc2d73ef6ead46",
+          "final_state_sha256": "de4302788442a6473d17c9abe9c094a5d13294ddb51ff9b2e66caaffd8e8c50b",
+          "success": false
+        },
+        {
+          "layout_id": 30026,
+          "mcap_sha256": "946b14ff418b4f08049977ae1d17bdada966a55ab24073c68c762872114e479c",
+          "final_state_sha256": "db274e1eb6d48a056e741a691d849240cf7fe04f06ace624d030792cc117e21e",
+          "success": false
+        },
+        {
+          "layout_id": 30027,
+          "mcap_sha256": "de68e949d34fcab2378bdcfda152e59f2a96819526aca9ae10c2f3398759b321",
+          "final_state_sha256": "051974c6f5ba07974aec54e6d95282bf38d02eb023eb583549fef72cd300588d",
+          "success": false
+        },
+        {
+          "layout_id": 30028,
+          "mcap_sha256": "c6631c09628a0c64864c9a2b113dde275c9280f9ffafd3fb615a2ae1d60f9a8d",
+          "final_state_sha256": "bfc06efa026d2e710fb58928de42b72c8bbab3773ff90897a7a4cd406838a54d",
+          "success": false
+        },
+        {
+          "layout_id": 30029,
+          "mcap_sha256": "17d6326090d1fab0d2c13c8b32011b571678006a6632bca530e023f2755e9be4",
+          "final_state_sha256": "20d10aea16403186248c563f79c9a29d1037c189322391baf1b69a825d3102c3",
+          "success": false
+        },
+        {
+          "layout_id": 30030,
+          "mcap_sha256": "00a89b81c98bfdb075a7fd616489a48ab8e959d95d0146764bf2f6faf50515d2",
+          "final_state_sha256": "1e7240757b7ec1777f0814570dbcdec196e48bb969b814a2a81fe9eeb06df5c5",
+          "success": false
+        },
+        {
+          "layout_id": 30031,
+          "mcap_sha256": "d2ff37b720aa37af4de2ceb4b34a7e1aee87a660f5714bf71d98fb8290cdeb47",
+          "final_state_sha256": "a35d5da9bcd089b8db323f8ec16a085be5828d835822e7bde552775210cd0674",
+          "success": false
+        }
+      ],
+      "gcs_uri": "gs://alloy-hack-so101-data/runs/so101-teach-20261205/calibrated/smolvla-blind32/smolvla-base-blind32/12a216e91fc7e7bb7461550831453ebeb0a67eee31a873e5dd0f25e291a679c3.tar.gz",
+      "generation": "1796453561102232",
+      "bytes": 22250997,
+      "sha256": "12a216e91fc7e7bb7461550831453ebeb0a67eee31a873e5dd0f25e291a679c3",
+      "readback_sha256": "12a216e91fc7e7bb7461550831453ebeb0a67eee31a873e5dd0f25e291a679c3",
+      "md5_base64": "3VYEBcgAdJQZFu4k5Sm8ow==",
+      "crc32c": "r1175w=="
+    },
+    {
+      "run_sha256": "a0819e9d74f2f63c0599d33bb6fc36a997b0ea0a0e5fe6425eb6836dee70eaff",
+      "artifact_identity": "sha256:89ecaad9f557095c77a04f783140cec979c7b05a185e0e0a85a83c8ed7e81f14",
+      "members": 28,
+      "episodes": [
+        {
+          "layout_id": 30000,
+          "mcap_sha256": "bf4307ed39fbd4a6b8d6ba101ac5a43d465ef9620425fb561e78d5968b0c156c",
+          "final_state_sha256": "1256031841e7fe9ac448454761d1b2c5226e230417f0a68e913589905447b2f2",
+          "success": false
+        },
+        {
+          "layout_id": 30001,
+          "mcap_sha256": "a3784095cef6db8420eb25ae818a3e59eb04b9aa8f7de6187df7b6d272c98475",
+          "final_state_sha256": "dfcf21eb4b6e7fc02455225e24af673b4d995e01827f5a4b25be96a81a761718",
+          "success": false
+        },
+        {
+          "layout_id": 30002,
+          "mcap_sha256": "d86567bcb568b7b5423ec9ec222eaa15b216939e910460281a41db06f363da9c",
+          "final_state_sha256": "8b9589f903c7bb8bdd62a6a439424081c4451910746d8e8632aa6d98962d1e70",
+          "success": false
+        },
+        {
+          "layout_id": 30003,
+          "mcap_sha256": "692d0112d08c9ef720e6a60b4792aba70a8ad088d36a765b291ba9f4f1d0ac47",
+          "final_state_sha256": "5e7e4c8d1a75e7d7dec49702f4e64ff1b3129bd174e6cd10436a7f8d25b0e4fc",
+          "success": false
+        },
+        {
+          "layout_id": 30004,
+          "mcap_sha256": "e4ecb54306c675a5d22527436d712a27ab82c38a87fff3c97d3a61c992e2a76a",
+          "final_state_sha256": "92f7b4eaf4a30269bb757f5c11b5f4224ea88314511c02904e7e68feabb4cb31",
+          "success": false
+        },
+        {
+          "layout_id": 30005,
+          "mcap_sha256": "157ec28a9ff712ef5d95531494982cd54bce92a0c5dcb6f4a30ddcab54826625",
+          "final_state_sha256": "be5144d2804081dfa4b1f60338ea218dd1d3f8e65319b8fb1cf1e79a74397d86",
+          "success": false
+        },
+        {
+          "layout_id": 30006,
+          "mcap_sha256": "a521ce664243f682dfaea74946b2bc7f5769e768f0e411e49bffe9174362f7db",
+          "final_state_sha256": "bd838665212d2e404dae0f5be882b3212d5b3a56b00abbc81fd90ebb6a196792",
+          "success": false
+        },
+        {
+          "layout_id": 30007,
+          "mcap_sha256": "4c0485e004849048d274cd192f0043a611dbe7d139c2ac2857f045278c07689c",
+          "final_state_sha256": "4500981f173c4268b37579b9957bd3b0bbbc872b390ddf993ee5cf5901fc0b88",
+          "success": true
+        },
+        {
+          "layout_id": 30008,
+          "mcap_sha256": "ce092555314e7ee76e978b36bee85f57820eb4cefaafd874e73baae343f797c0",
+          "final_state_sha256": "b3fe819362e6a670bd38569f3bf5512767887cd70bd27d1a54f205ab579df933",
+          "success": false
+        }
+      ],
+      "gcs_uri": "gs://alloy-hack-so101-data/runs/so101-teach-20261205/calibrated/smolvla-blind32/smolvla-selected500-blind32/3b4fe56746c285cff7e22dc255ddb0019876c74b49c50c324f66e72003081e0b.tar.gz",
+      "generation": "1796453583653080",
+      "bytes": 10648245,
+      "sha256": "3b4fe56746c285cff7e22dc255ddb0019876c74b49c50c324f66e72003081e0b",
+      "readback_sha256": "3b4fe56746c285cff7e22dc255ddb0019876c74b49c50c324f66e72003081e0b",
+      "md5_base64": "4XWAWa2SbWPTWKNyusJ7/g==",
+      "crc32c": "STy5SA=="
+    }
+  ]
+}
