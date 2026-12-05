@@ -1,0 +1,20 @@
+{
+  "schema": "so101.incremental_grounding.v1",
+  "task": "pick up the {red|green|blue} block",
+  "seed_domain": "recoverarm-grounded-pick-20261205-r1",
+  "seed_rule": "First four SHA-256 bytes, big endian, of domain/split/index. Use the existing auxiliary grid sampler for each index.",
+  "splits": {
+    "acquisition": 8,
+    "blind": 32
+  },
+  "model_order": [
+    "red-parent",
+    "after-green",
+    "after-blue"
+  ],
+  "parent": "Use the released 96-demonstration RGB motor model (8c60cf7fd8ecb158061337ff20581de56eb44031fab3a43726d3315fe818c227). Before receiving a lesson for a new word, predict using the learned red-object prior.",
+  "update": "On each acquisition layout, run the current student on the newly introduced instruction. Only a physical miss triggers an ASPIRE demonstration from the same initial scene. Use every physics-verified demonstration; reject failed teacher attempts. Infer the target's chromatic proposal by matching its predicted joint trajectory to the teacher's applied joint commands. Update word-to-proposal likelihoods, keep past counts and the motor decoder. Introduce green, then blue.",
+  "evaluation": "Freeze all three students before opening the blind split. All three prompts use identical initial images, joints and physics for a given layout. Reset between queries; one rollout per checkpoint, prompt and layout. One eight-second horizon; the requested cube must rise 30 mm with positive force on both jaws continuously for 0.4 s. Track wrong-cube lifts separately. Teacher disabled.",
+  "analysis": "Report all 3x3 per-color pick counts on 32 fresh layouts, all-three correct per layout, paired gains/losses, retention and initial image hash equality. Because prompts on a layout are dependent, use layouts as the unit for paired inference. Separately compare final and parent on 32 recorded failed GR00T V3 end states if a recovery experiment is run.",
+  "controls": "The red-parent uses a fixed learned red prior on the new prompts and remains a strong red-only control. Compare a fixed cyclic permutation of the final student's instructions against their intended-target ground truth. The instruction vocabulary is limited to three colors and one skill."
+}
