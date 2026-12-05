@@ -1,0 +1,180 @@
+{
+  "schema": "so101.native_smolvla_training_archive.v1",
+  "immutable_index": {
+    "gcs_uri": "gs://alloy-hack-so101-data/runs/so101-teach-20261205/calibrated/training/smolvla-native112/immutable-generations.json",
+    "generation": "1796451799272837",
+    "bytes": 6033,
+    "sha256": "07dd5e203305053bf8ed8832d25d564769e3aac3e387e6efad5566559c9094a2",
+    "crc32c": "B6mwAg==",
+    "artifact_identity": "sha256:133c20527166b45d1b111396d74f1f49936523cf4efafc0cbd0d4f032f38093c"
+  },
+  "index_contents": {
+    "schema": "so101-native-smolvla-gcs-archive-v1",
+    "dataset_archive_sha256": "43af042d31c0f0013df01e4f4b5ef3acb9dbb1b29533ee1751caf35248e270bc",
+    "checkpoints": [
+      {
+        "gcs_uri": "gs://alloy-hack-so101-data/runs/so101-teach-20261205/calibrated/training/smolvla-native112/base.tar",
+        "generation": "1796450411596428",
+        "bytes": 910295040,
+        "sha256": "eed5e21607ab07db7f9373c077d6e8524cb8eb45983150a5616f3d06998014ef",
+        "crc32c": "Pg6SiQ==",
+        "artifact_identity": "sha256:953a8fb7f144bd574fd74a178720cc6d7ed8707b5e02836e179ecd7a96af2828",
+        "optimizer_updates": 0,
+        "model_weights_sha256": "7cd549ac2351fb069c0ddb3c34ad2d09cfc92b56a15dccdfc2e41467aaca01eb",
+        "checkpoint_members": [
+          "config.json",
+          "model.safetensors",
+          "policy_postprocessor.json",
+          "policy_postprocessor_step_0_unnormalizer_processor.safetensors",
+          "policy_preprocessor.json",
+          "policy_preprocessor_step_5_normalizer_processor.safetensors",
+          "smolvla_adaptation.json",
+          "tokenizer/chat_template.jinja",
+          "tokenizer/tokenizer.json",
+          "tokenizer/tokenizer_config.json"
+        ]
+      },
+      {
+        "gcs_uri": "gs://alloy-hack-so101-data/runs/so101-teach-20261205/calibrated/training/smolvla-native112/step-000500.tar",
+        "generation": "1796450526451685",
+        "bytes": 1322997760,
+        "sha256": "77292f5b6228554389eacf2ac000114345be925d0f7e21999c63be4c8c4f776c",
+        "crc32c": "hKkXLg==",
+        "artifact_identity": "sha256:89ecaad9f557095c77a04f783140cec979c7b05a185e0e0a85a83c8ed7e81f14",
+        "optimizer_updates": 500,
+        "model_weights_sha256": "b3a053d6cfc095c0dac7f4fad89c1693332e6626780d162d2c990cbdf161f12e",
+        "checkpoint_members": [
+          "pretrained_model/config.json",
+          "pretrained_model/model.safetensors",
+          "pretrained_model/policy_postprocessor.json",
+          "pretrained_model/policy_postprocessor_step_0_unnormalizer_processor.safetensors",
+          "pretrained_model/policy_preprocessor.json",
+          "pretrained_model/policy_preprocessor_step_5_normalizer_processor.safetensors",
+          "pretrained_model/smolvla_adaptation.json",
+          "pretrained_model/tokenizer/chat_template.jinja",
+          "pretrained_model/tokenizer/tokenizer.json",
+          "pretrained_model/tokenizer/tokenizer_config.json",
+          "pretrained_model/train_config.json",
+          "training_state/optimizer_param_groups.json",
+          "training_state/optimizer_state.safetensors",
+          "training_state/rng_state.safetensors",
+          "training_state/scheduler_state.json",
+          "training_state/training_step.json"
+        ]
+      },
+      {
+        "gcs_uri": "gs://alloy-hack-so101-data/runs/so101-teach-20261205/calibrated/training/smolvla-native112/step-001500.tar",
+        "generation": "1796450705954839",
+        "bytes": 1322997760,
+        "sha256": "9fa1db0ef2ea586c5308ea11da7560c1a1c76d73c2db96462fa6544d107a416a",
+        "crc32c": "eAoiDQ==",
+        "artifact_identity": "sha256:f4258e246b206687958a05e43b67c632c442ef9e7a9162bd1d0de29dacf9b790",
+        "optimizer_updates": 1500,
+        "model_weights_sha256": "62e38a771d31e6792e4d5609cec70fbf5a448663bd57b0c07fda25d8a5810e55",
+        "checkpoint_members": [
+          "pretrained_model/config.json",
+          "pretrained_model/model.safetensors",
+          "pretrained_model/policy_postprocessor.json",
+          "pretrained_model/policy_postprocessor_step_0_unnormalizer_processor.safetensors",
+          "pretrained_model/policy_preprocessor.json",
+          "pretrained_model/policy_preprocessor_step_5_normalizer_processor.safetensors",
+          "pretrained_model/smolvla_adaptation.json",
+          "pretrained_model/tokenizer/chat_template.jinja",
+          "pretrained_model/tokenizer/tokenizer.json",
+          "pretrained_model/tokenizer/tokenizer_config.json",
+          "pretrained_model/train_config.json",
+          "training_state/optimizer_param_groups.json",
+          "training_state/optimizer_state.safetensors",
+          "training_state/rng_state.safetensors",
+          "training_state/scheduler_state.json",
+          "training_state/training_step.json"
+        ]
+      },
+      {
+        "gcs_uri": "gs://alloy-hack-so101-data/runs/so101-teach-20261205/calibrated/training/smolvla-native112/step-003000.tar",
+        "generation": "1796451789306740",
+        "bytes": 1322997760,
+        "sha256": "2ee781f40b6a6e6e3bf4a2c69bc0c0f4cf9c88aaa77d3b475a68880e9e5d0eaa",
+        "crc32c": "p+Vsyw==",
+        "artifact_identity": "sha256:133c20527166b45d1b111396d74f1f49936523cf4efafc0cbd0d4f032f38093c",
+        "optimizer_updates": 3000,
+        "model_weights_sha256": "3a52010e3d24f52033cb2bc383c1e29ef994eb17c865bd2096c26c4034bc741c",
+        "checkpoint_members": [
+          "pretrained_model/config.json",
+          "pretrained_model/model.safetensors",
+          "pretrained_model/policy_postprocessor.json",
+          "pretrained_model/policy_postprocessor_step_0_unnormalizer_processor.safetensors",
+          "pretrained_model/policy_preprocessor.json",
+          "pretrained_model/policy_preprocessor_step_5_normalizer_processor.safetensors",
+          "pretrained_model/smolvla_adaptation.json",
+          "pretrained_model/tokenizer/chat_template.jinja",
+          "pretrained_model/tokenizer/tokenizer.json",
+          "pretrained_model/tokenizer/tokenizer_config.json",
+          "pretrained_model/train_config.json",
+          "training_state/optimizer_param_groups.json",
+          "training_state/optimizer_state.safetensors",
+          "training_state/rng_state.safetensors",
+          "training_state/scheduler_state.json",
+          "training_state/training_step.json"
+        ]
+      }
+    ],
+    "training_receipt": {
+      "gcs_uri": "gs://alloy-hack-so101-data/runs/so101-teach-20261205/calibrated/training/smolvla-native112/training_receipt.json",
+      "generation": "1796451794475350",
+      "bytes": 1783,
+      "sha256": "c2bff94923a0dc388c3c593256ad88362e8a20d536f3988e696b58ebae292bc7",
+      "crc32c": "5q4S/w==",
+      "artifact_identity": "sha256:133c20527166b45d1b111396d74f1f49936523cf4efafc0cbd0d4f032f38093c"
+    }
+  },
+  "training": {
+    "base_weights_sha256": "7cd549ac2351fb069c0ddb3c34ad2d09cfc92b56a15dccdfc2e41467aaca01eb",
+    "action_tensor": "model.action_out_proj.weight",
+    "max_action_weight_change": 0.005593754351139069,
+    "unchanged_visual_tensor": "model.vlm_with_expert.vlm.model.vision_model.embeddings.patch_embedding.weight",
+    "candidate_weights_sha256": "3a52010e3d24f52033cb2bc383c1e29ef994eb17c865bd2096c26c4034bc741c",
+    "model_contract": {
+      "family": "smolvla",
+      "base_checkpoint": "lerobot/smolvla_base",
+      "base_revision": "5e8d12a6e2975b0e5e5fce7c8caf47c371d257b6",
+      "horizon": 50,
+      "action_hz": 30,
+      "model_camera_map": {
+        "overhead": "observation.images.camera_0",
+        "wrist": "observation.images.camera_1"
+      },
+      "pretrained_camera_slots": {
+        "overhead": "camera1",
+        "wrist": "camera2"
+      },
+      "model_joints": [
+        "shoulder_pan.pos",
+        "shoulder_lift.pos",
+        "elbow_flex.pos",
+        "wrist_flex.pos",
+        "wrist_roll.pos",
+        "gripper.pos"
+      ],
+      "unit_profile": "hqfang-molmoact2-so101-legacy-v1",
+      "unit_profile_sha256": "333db79e605f72b7a5003a36970d5e8422c08315abae6ef5d51253fc96b9bee8",
+      "normalization_sha256": "caa3a3a16de407df546248b91a4cf20ad53812f9aa1584817a98b049421a0b15",
+      "action_representation": "absolute calibrated degrees and gripper percent; native MEAN_STD"
+    },
+    "source_manifest_sha256": "4e97aebe96e8ad2125a2cbf46d128a2109cf15860bbb8dff9861a55d18ebd724",
+    "episodes": 112,
+    "frames": 19989,
+    "steps": 3000,
+    "batch_size": 32,
+    "learning_rate": 0.0001,
+    "gradient_accumulation_steps": 1,
+    "optimizer_updates": 3000,
+    "micro_batches": 3000,
+    "sampled_frames": 96000,
+    "save_every_updates": 500,
+    "warmup_steps": 100,
+    "seed": 4100,
+    "device": "cuda",
+    "elapsed_seconds": 2200.66
+  }
+}
