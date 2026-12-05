@@ -1,0 +1,142 @@
+{
+  "training": {
+    "steps": 2400,
+    "batch_size": 4,
+    "seed": 4100,
+    "wall_s": 1087.4,
+    "original_weights_sha256": "9ef04e1949fa2a2283a10d1dfaf2981c6c981bb634ccc96f61bdbfa7b446c3b4",
+    "parent_weights_sha256": "d1dccd42c41d3d87ddf025037176d062c14c63c6cd071b363d11a2ce7246c65d",
+    "candidate_weights_sha256": "6c1b5f46697112289ec35d4e64e1e4c3c2c7d38fc15dee2af5f1bc53e8fe48c9",
+    "source_manifest_sha256": "0d5692ac073a8bd9e6d5a607821cbb37aa94f8de182d320d8c73097b0ddda92c",
+    "learning_rate": 5e-05,
+    "tune_projector": true,
+    "tune_diffusion_model": true,
+    "route": "LeRobot GR00T supervised fine-tuning",
+    "train_layout_filter": null,
+    "training_episode_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ],
+    "training_episode_frames": 8682
+  },
+  "parameters": {
+    "_groot_model.action_head.state_encoder.layer1.W": {
+      "values": 4325376,
+      "changed": 4325376,
+      "mean_abs_change": 1.0325453331461176e-05,
+      "max_abs_change": 0.004174377769231796
+    },
+    "_groot_model.action_head.action_encoder.W1.W": {
+      "values": 6488064,
+      "changed": 6488064,
+      "mean_abs_change": 1.5064636500028428e-05,
+      "max_abs_change": 0.0035685300827026367
+    },
+    "_groot_model.action_head.action_decoder.layer1.W": {
+      "values": 33554432,
+      "changed": 33554428,
+      "mean_abs_change": 2.1418460164568387e-05,
+      "max_abs_change": 0.004471504129469395
+    },
+    "_groot_model.action_head.model.proj_out_1.weight": {
+      "values": 4718592,
+      "changed": 4718586,
+      "mean_abs_change": 0.0005886318976990879,
+      "max_abs_change": 0.005833187140524387
+    },
+    "_groot_model.backbone.model.model.language_model.layers.0.input_layernorm.weight": {
+      "values": 2048,
+      "changed": 0,
+      "mean_abs_change": 0.0,
+      "max_abs_change": 0.0
+    },
+    "_groot_model.backbone.model.model.visual.blocks.0.attn.proj.weight": {
+      "values": 1048576,
+      "changed": 0,
+      "mean_abs_change": 0.0,
+      "max_abs_change": 0.0
+    }
+  },
+  "serving": {
+    "weights_sha256": "6c1b5f46697112289ec35d4e64e1e4c3c2c7d38fc15dee2af5f1bc53e8fe48c9",
+    "upstream": "nvidia/GR00T-N1.7-3B",
+    "upstream_revision": "373d34e2723d928870157d07dc216a19a624b5bb",
+    "visual_processor_assets": {
+      "chat_template.jinja": "3636d0f0bd6bef02654cdffdc447b79cb2cef8ab02cc75267345946291a489e4",
+      "processor_config.json": "d89ef49ce9cd37fbf510158e13c1ef063d9286411c1ec9049932dbe0487143b1",
+      "tokenizer.json": "79cb3c783570f1b8fe73b9ed530ae50cae9ce4b6344c0b5edefc50478847eaa4",
+      "tokenizer_config.json": "fd42a0b35a8d13cd473e88e310b50cbf1bccaa9eb60ed0fd873af5f8f0c59307"
+    },
+    "processor_sha256": "56a556d34b75a1d32e0210ba2ba25c76a64c26c1ae49d261ab2e3be9af8e5fcd",
+    "config_sha256": "48cc49d5c76609e7d9088bce250317c9e47f730cb31058b7b177b3ac922f71de"
+  },
+  "dataset_sha256": "8c34d9ab4d7073f1e169cad465d51848e203fb1b2c8ab58e9f6a923124f0bb91",
+  "episodes": 48,
+  "frames": 8682,
+  "cameras": 2,
+  "complete_picks": 38,
+  "corrections": 10,
+  "full_40_action_windows": 6810,
+  "matched_to_v3": [
+    "steps",
+    "batch_size",
+    "seed",
+    "learning_rate",
+    "tune_projector",
+    "tune_diffusion_model",
+    "original_weights_sha256",
+    "parent_weights_sha256"
+  ],
+  "checkpoint_url": "https://console.cloud.google.com/storage/browser/alloy-hack-so101-data/runs/so101-teach-20261205/calibrated/training/candidate-v4",
+  "gcs_weights": {
+    "generation": "1796447371891692",
+    "bytes": 12576215312,
+    "crc32c": "396CIg=="
+  }
+}
