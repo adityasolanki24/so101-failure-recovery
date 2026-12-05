@@ -14,6 +14,8 @@ On the original wide GR00T test, a visual fallback recovered **30/32** native V3
 
 ## Native VLA results
 
+GR00T V6 trained for 800 updates on 528 frames from three camera-guided regrasp demonstrations. Its mean first-chunk arm error on those starts fell from 8.99° to 5.82°. It completed **0/3** teacher-off picks from the training takeovers and **0/3** at each of two replanning cadences from an earlier miss. [Training receipt](docs/evidence/groot-v6-training.json) · [Trials](docs/evidence/groot-v6-regrasp-evaluation.json) · [Action errors](docs/evidence/groot-v6-first-chunk.json)
+
 After training on 16 ASPIRE episodes, GR00T V3 picked the block on two familiar layouts. It also picked at six nearby cube positions. The gain stopped at the wider blind test. A pick required at least 30 mm of lift with force from both jaws for 0.4 continuous seconds.
 
 | Teacher-off GR00T test | Original | V3 | Recorded outcomes |

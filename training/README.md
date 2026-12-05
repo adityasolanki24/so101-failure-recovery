@@ -1,5 +1,18 @@
 # Cloud post-training
 
+| Experiment | Frozen training or evaluation plan | Results |
+| --- | --- | --- |
+| Teach green and blue, then improve perception from misses | [Word grounding](grounded_pick_protocol.json) · [Detector fitting](grounded_pick_calibration_protocol.json) · [Independent replication](grounded_pick_replication_protocol.json) | [Study, released weights and commands](../docs/continual-learning.md) |
+| Continue native GR00T V5 on three verified regrasp episodes | [V6 update](groot_onpolicy_experiment.json) · [Short-horizon control](groot_v6_reobserve_protocol.json) | [Training receipt](../docs/evidence/groot-v6-training.json) · [Nine teacher-off trials](../docs/evidence/groot-v6-regrasp-evaluation.json) |
+
+The V6 run used the native trainer with the V5 checkpoint, three-episode recovery dataset and a fresh output directory.
+
+```sh
+python training/finetune_groot.py candidate-v5/checkpoints/last/pretrained_model \
+  v5-onpolicy/lerobot-dataset candidate-v6 --parent-run candidate-v5 \
+  --steps 800 --batch-size 4 --learning-rate 0.000025 --tune-diffusion
+```
+
 The student is the GR00T VLA checkpoint that VoLo calls. For this experiment, a cloud A100 fine-tunes its action projections using only simulator-verified teacher demonstrations from failed development starts. Evaluation reloads the saved candidate and gives it the same camera, joint and language inputs as the base checkpoint. [Experiment protocol and results](../docs/learned-pick.md)
 
 ## GR00T first-attempt training

@@ -38,6 +38,18 @@ On the original wider set, native GR00T V3 missed all 32 first attempts. Startin
 
 We also fitted a short recovery trajectory from three verified V5 takeovers. The adapted controller passed 3/3 training states (parent 2/3) and one earlier saved takeover (parent 0/1). Across the 32 V3 misses, the adapter gained two and lost four relative to the visual fallback, finishing at 28/32 (paired *p* = 0.6875). The simpler fallback had the higher observed recovery yield. Both figures describe a second attempt. [Protocol](../training/recovery_transfer_protocol.json) · [Paired recovery scores](evidence/recovery-transfer.json) · [Learned adapter](evidence/recovery-transfer-adapter.npz)
 
+## Native GR00T V6
+
+We continued V5 on the three verified, camera-guided regrasp episodes (528 frames). The native trainer updated the action projector and diffusion model for 800 steps at batch size four on an 80 GB A100. The saved weights differ from V5, and the optimizer state records step 800. [Training and checkpoint checksums](evidence/groot-v6-training.json) · [Training protocol](../training/groot_onpolicy_experiment.json)
+
+| Teacher-off starting state and query cadence | V5 | V6 | V6 peak lifts across the three trials |
+| --- | ---: | ---: | --- |
+| Three training takeovers, execute 40 commands | 0/3 | 0/3 | 2.3, 2.4, 3.6 mm |
+| One earlier takeover repeated three times, execute 40 | 0/3 | 0/3 | 0.4, 12.8, 3.3 mm |
+| Same earlier takeover, reobserve every eight commands | 0/3 | 0/3 | 5.3, 2.7, 16.4 mm |
+
+On the three training takeovers, each model received the same starting state as the successful teacher. We compared its first sampled 40-command chunk to the teacher’s applied commands. Mean absolute error across five arm joints fell from 8.99° to 5.82° and gripper error from 0.433 to 0.222 radians. Most of the reduction came from the third takeover. This post-hoc measurement uses one model draw per training state. None of the nine V6 rollouts reached the 30 mm lift threshold. [All nine trials and baselines](evidence/groot-v6-regrasp-evaluation.json) · [First-chunk diagnostic](evidence/groot-v6-first-chunk.json) · [Eight-command control protocol](../training/groot_v6_reobserve_protocol.json)
+
 ## Reproduce the studies
 
 Use the pinned simulation environment and import paths from the [setup guide](reproduction.md). Run commands from the repository root and choose new output directories. The gate checks the requested cube every 5 ms and requires 30 mm of lift with both jaws exerting force continuously for 0.4 seconds within the eight-second attempt.

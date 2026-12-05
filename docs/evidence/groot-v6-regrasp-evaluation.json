@@ -1,0 +1,263 @@
+{
+  "model": "v6",
+  "parent": "v5",
+  "artifact_identity": "sha256:8499cebbe8d79cd24dc9f685370f82fd8d79b0bcc1e86d0bfa06c1faaf98aaac",
+  "protocols": [
+    "training/groot_onpolicy_experiment.json",
+    "training/groot_v6_reobserve_protocol.json"
+  ],
+  "cohorts": {
+    "training_takeovers_40": {
+      "v5": {
+        "successes": 0,
+        "trials": [
+          {
+            "slot": 1,
+            "initial_state_sha256": "7ee03d4fa25641387020532bc8af4a7fc90e71d01a4b09b4b0a49506f1bef2b8",
+            "mcap_sha256": "0116f80865614ae3b530db53adbcef9f0a38ab8ffb9442562b8e2e1accacd52c",
+            "success": false,
+            "reason": "reopened_before_hold",
+            "teacher_actions": 0,
+            "max_lift_m": 0.004253216069831816,
+            "longest_hold_s": 0.0,
+            "model_queries": 2,
+            "control_ticks": 61
+          },
+          {
+            "slot": 2,
+            "initial_state_sha256": "60df04ac724253e374d3eb3d16f052ccfc8cadc173c48462289c787c24f15c32",
+            "mcap_sha256": "8f7a407f96be6f625ab3f39cb10b20de6625b6344a6775a631d34f8ea45d0652",
+            "success": false,
+            "reason": "reopened_before_hold",
+            "teacher_actions": 0,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "model_queries": 4,
+            "control_ticks": 123
+          },
+          {
+            "slot": 3,
+            "initial_state_sha256": "d22b0430a7262fc03639d22090bed713bd1ee6de77a9c4da6e4c5d27e4010928",
+            "mcap_sha256": "25e935de6f127070386c18c634d34f8735522b2f9b1f45c81cfb50671e9983f3",
+            "success": false,
+            "reason": "reopened_before_hold",
+            "teacher_actions": 0,
+            "max_lift_m": 0.004280661081017363,
+            "longest_hold_s": 0.0,
+            "model_queries": 2,
+            "control_ticks": 51
+          }
+        ]
+      },
+      "v6": {
+        "successes": 0,
+        "trials": [
+          {
+            "slot": 1,
+            "initial_state_sha256": "7ee03d4fa25641387020532bc8af4a7fc90e71d01a4b09b4b0a49506f1bef2b8",
+            "mcap_sha256": "763d49989c6a904d2b2f217ac0694ab6eb6baa47735a77da5d5d770001f0aa36",
+            "success": false,
+            "reason": "reopened_before_hold",
+            "teacher_actions": 0,
+            "max_lift_m": 0.002294377281711474,
+            "longest_hold_s": 0.0,
+            "model_queries": 2,
+            "control_ticks": 41
+          },
+          {
+            "slot": 2,
+            "initial_state_sha256": "60df04ac724253e374d3eb3d16f052ccfc8cadc173c48462289c787c24f15c32",
+            "mcap_sha256": "6b26e4670a5179de55d6d5eb186661b209ddecc9b71597933d12f4c8ca476ee5",
+            "success": false,
+            "reason": "reopened_before_hold",
+            "teacher_actions": 0,
+            "max_lift_m": 0.0023760144774279835,
+            "longest_hold_s": 0.0,
+            "model_queries": 4,
+            "control_ticks": 121
+          },
+          {
+            "slot": 3,
+            "initial_state_sha256": "d22b0430a7262fc03639d22090bed713bd1ee6de77a9c4da6e4c5d27e4010928",
+            "mcap_sha256": "c03c7354c861c6313bd5259abccb2a02575a16e62796eb4d557654b79d4959a2",
+            "success": false,
+            "reason": "reopened_before_hold",
+            "teacher_actions": 0,
+            "max_lift_m": 0.0036416119163029635,
+            "longest_hold_s": 0.0,
+            "model_queries": 4,
+            "control_ticks": 132
+          }
+        ]
+      }
+    },
+    "earlier_takeover_40": {
+      "v5": {
+        "successes": 0,
+        "trials": [
+          {
+            "slot": 1,
+            "initial_state_sha256": "beb48adaa16c05304b8a8405f4370f1cb586bc6318fdce7792258c77683c2d8d",
+            "mcap_sha256": "7756ffad2e38c9e564d4e7e200e68c634c8a43f50ab17edc59937e55f8042023",
+            "success": false,
+            "reason": "reopened_before_hold",
+            "teacher_actions": 0,
+            "max_lift_m": 0.007013272492628493,
+            "longest_hold_s": 0.0,
+            "model_queries": 4,
+            "control_ticks": 132
+          },
+          {
+            "slot": 2,
+            "initial_state_sha256": "beb48adaa16c05304b8a8405f4370f1cb586bc6318fdce7792258c77683c2d8d",
+            "mcap_sha256": "2e615c4b52bec6694f60dc6e1974f38dcd9684430af14a7aa636974d9bfb11b6",
+            "success": false,
+            "reason": "reopened_before_hold",
+            "teacher_actions": 0,
+            "max_lift_m": 0.004136736505664552,
+            "longest_hold_s": 0.0,
+            "model_queries": 6,
+            "control_ticks": 222
+          },
+          {
+            "slot": 3,
+            "initial_state_sha256": "beb48adaa16c05304b8a8405f4370f1cb586bc6318fdce7792258c77683c2d8d",
+            "mcap_sha256": "b63592ed716dae1aa39ffba7a93e64084947bd476c9e175db1ea08269a055c7c",
+            "success": false,
+            "reason": "reopened_before_hold",
+            "teacher_actions": 0,
+            "max_lift_m": 0.005219786612327361,
+            "longest_hold_s": 0.0,
+            "model_queries": 4,
+            "control_ticks": 146
+          }
+        ]
+      },
+      "v6": {
+        "successes": 0,
+        "trials": [
+          {
+            "slot": 1,
+            "initial_state_sha256": "beb48adaa16c05304b8a8405f4370f1cb586bc6318fdce7792258c77683c2d8d",
+            "mcap_sha256": "36c0e676eec85d23073e6823f61116013de2c8bf8d393d2dd53f02141d3be619",
+            "success": false,
+            "reason": "reopened_before_hold",
+            "teacher_actions": 0,
+            "max_lift_m": 0.0004187397501618697,
+            "longest_hold_s": 0.0,
+            "model_queries": 4,
+            "control_ticks": 146
+          },
+          {
+            "slot": 2,
+            "initial_state_sha256": "beb48adaa16c05304b8a8405f4370f1cb586bc6318fdce7792258c77683c2d8d",
+            "mcap_sha256": "5cfed4eed17dc7438f81449fa86f8fbb0c686ba93a0052bbad6dff76fd994acf",
+            "success": false,
+            "reason": "reopened_before_hold",
+            "teacher_actions": 0,
+            "max_lift_m": 0.012790206549232045,
+            "longest_hold_s": 0.0,
+            "model_queries": 4,
+            "control_ticks": 124
+          },
+          {
+            "slot": 3,
+            "initial_state_sha256": "beb48adaa16c05304b8a8405f4370f1cb586bc6318fdce7792258c77683c2d8d",
+            "mcap_sha256": "4e16213a040a0ff4b27b679b1f7fe7ac8f8c5ee140431586416c68ff8e4facc9",
+            "success": false,
+            "reason": "reopened_before_hold",
+            "teacher_actions": 0,
+            "max_lift_m": 0.0033213065262896625,
+            "longest_hold_s": 0.0,
+            "model_queries": 4,
+            "control_ticks": 126
+          }
+        ]
+      }
+    },
+    "earlier_takeover_8": {
+      "v5": {
+        "successes": 0,
+        "trials": [
+          {
+            "slot": 1,
+            "initial_state_sha256": "beb48adaa16c05304b8a8405f4370f1cb586bc6318fdce7792258c77683c2d8d",
+            "mcap_sha256": "3824fa9f8f05fc4110108a93cd2274c995691d23d2aada8530f1fb4c932e2b3e",
+            "success": false,
+            "reason": "timeout",
+            "teacher_actions": 0,
+            "max_lift_m": 0.004909309961056284,
+            "longest_hold_s": 0.0,
+            "model_queries": 30,
+            "control_ticks": 240
+          },
+          {
+            "slot": 2,
+            "initial_state_sha256": "beb48adaa16c05304b8a8405f4370f1cb586bc6318fdce7792258c77683c2d8d",
+            "mcap_sha256": "4733c5a70c6b7de6c0bfc410c36eb3dba4f21493365858ee7ff6fa399cff4769",
+            "success": false,
+            "reason": "reopened_before_hold",
+            "teacher_actions": 0,
+            "max_lift_m": 0.004089514363400092,
+            "longest_hold_s": 0.0,
+            "model_queries": 15,
+            "control_ticks": 113
+          },
+          {
+            "slot": 3,
+            "initial_state_sha256": "beb48adaa16c05304b8a8405f4370f1cb586bc6318fdce7792258c77683c2d8d",
+            "mcap_sha256": "a7ff49576a3fc75ed078c9a53d0b58662fc82f6714031ddab2780c036f417c4f",
+            "success": false,
+            "reason": "timeout",
+            "teacher_actions": 0,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "model_queries": 30,
+            "control_ticks": 240
+          }
+        ]
+      },
+      "v6": {
+        "successes": 0,
+        "trials": [
+          {
+            "slot": 1,
+            "initial_state_sha256": "beb48adaa16c05304b8a8405f4370f1cb586bc6318fdce7792258c77683c2d8d",
+            "mcap_sha256": "bd4536ed439ab9a12d03ce2f4e2ae61e82cab8a474b12ee9b00560cd64313724",
+            "success": false,
+            "reason": "reopened_before_hold",
+            "teacher_actions": 0,
+            "max_lift_m": 0.0053380784140528385,
+            "longest_hold_s": 0.0,
+            "model_queries": 24,
+            "control_ticks": 185
+          },
+          {
+            "slot": 2,
+            "initial_state_sha256": "beb48adaa16c05304b8a8405f4370f1cb586bc6318fdce7792258c77683c2d8d",
+            "mcap_sha256": "d3341fe0d2ff090ac8a74dfed6b9c7dcd663b94b581158252eda8d0679501f3a",
+            "success": false,
+            "reason": "reopened_before_hold",
+            "teacher_actions": 0,
+            "max_lift_m": 0.0027173885244845333,
+            "longest_hold_s": 0.0,
+            "model_queries": 20,
+            "control_ticks": 155
+          },
+          {
+            "slot": 3,
+            "initial_state_sha256": "beb48adaa16c05304b8a8405f4370f1cb586bc6318fdce7792258c77683c2d8d",
+            "mcap_sha256": "0b8b8254e4d5ca4c6d7f48308eeb6b811dfa29785d23747782d3f383de9064a6",
+            "success": false,
+            "reason": "timeout",
+            "teacher_actions": 0,
+            "max_lift_m": 0.016377258613809766,
+            "longest_hold_s": 0.0,
+            "model_queries": 30,
+            "control_ticks": 240
+          }
+        ]
+      }
+    }
+  }
+}

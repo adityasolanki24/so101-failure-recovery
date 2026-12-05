@@ -1,0 +1,63 @@
+{
+  "method": "Post-hoc comparison at three training takeovers. Absolute error of the first sampled 40-command prediction against the teacher's applied trajectory. Each model had the same start; later closed-loop observations may diverge. Five arm joints are reported in degrees and gripper aperture in radians.",
+  "mean_across_three": {
+    "v5": {
+      "arm_mae_deg": 8.991057193761938,
+      "gripper_mae_rad": 0.4333649574518204
+    },
+    "v6": {
+      "arm_mae_deg": 5.821163510919324,
+      "gripper_mae_rad": 0.22210922223577897
+    }
+  },
+  "trials": [
+    {
+      "slot": 1,
+      "teacher_manifest_sha256": "d91ec601cb620134457a32256849bc87d9b42e185f2689ccc8034814336b7483",
+      "arms": {
+        "v5": {
+          "arm_mae_deg": 10.410543276621047,
+          "gripper_mae_rad": 0.6452657609060407,
+          "mcap_sha256": "0116f80865614ae3b530db53adbcef9f0a38ab8ffb9442562b8e2e1accacd52c"
+        },
+        "v6": {
+          "arm_mae_deg": 10.676013196794612,
+          "gripper_mae_rad": 0.6362979373708367,
+          "mcap_sha256": "763d49989c6a904d2b2f217ac0694ab6eb6baa47735a77da5d5d770001f0aa36"
+        }
+      }
+    },
+    {
+      "slot": 2,
+      "teacher_manifest_sha256": "96fff163d8d8b3b631d17dff12fba3f4e8da1f36d3fc465374fb45a49f470b30",
+      "arms": {
+        "v5": {
+          "arm_mae_deg": 6.124645014911733,
+          "gripper_mae_rad": 0.013109856337308901,
+          "mcap_sha256": "8f7a407f96be6f625ab3f39cb10b20de6625b6344a6775a631d34f8ea45d0652"
+        },
+        "v6": {
+          "arm_mae_deg": 4.747560074613538,
+          "gripper_mae_rad": 0.012549589872360212,
+          "mcap_sha256": "6b26e4670a5179de55d6d5eb186661b209ddecc9b71597933d12f4c8ca476ee5"
+        }
+      }
+    },
+    {
+      "slot": 3,
+      "teacher_manifest_sha256": "b816f99a4d60673a5acc1a22917262293fbe13ecc8a4d0166ec7a5cef3db0598",
+      "arms": {
+        "v5": {
+          "arm_mae_deg": 10.43798328975303,
+          "gripper_mae_rad": 0.6417192551121116,
+          "mcap_sha256": "25e935de6f127070386c18c634d34f8735522b2f9b1f45c81cfb50671e9983f3"
+        },
+        "v6": {
+          "arm_mae_deg": 2.039917261349826,
+          "gripper_mae_rad": 0.017480139464139954,
+          "mcap_sha256": "c03c7354c861c6313bd5259abccb2a02575a16e62796eb4d557654b79d4959a2"
+        }
+      }
+    }
+  ]
+}
