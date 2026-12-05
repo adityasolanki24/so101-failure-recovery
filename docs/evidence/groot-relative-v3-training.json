@@ -1,0 +1,126 @@
+{
+  "model": "relative-v3",
+  "protocol": "training/groot_relative_v3_protocol.json",
+  "hardware": "NVIDIA A100-SXM4-80GB",
+  "base": "GR00T N1.7 SO-100/101",
+  "deployment": {
+    "artifact_identity": "sha256:d36d2cf615fa182ff13daaab67cc316de86b72ad0a16b7f7139316ad8211a77b",
+    "optimizer_steps": 2400,
+    "weights_sha256": "db6c8b9ad7b98b7a4213b358e41e6a0867ee28e2e2a76af5a12a481f568ce2da"
+  },
+  "training": {
+    "steps": 2400,
+    "batch_size": 4,
+    "seed": 4100,
+    "wall_s": 1011.7,
+    "original_weights_sha256": "9ef04e1949fa2a2283a10d1dfaf2981c6c981bb634ccc96f61bdbfa7b446c3b4",
+    "parent_weights_sha256": "d1dccd42c41d3d87ddf025037176d062c14c63c6cd071b363d11a2ce7246c65d",
+    "candidate_weights_sha256": "db6c8b9ad7b98b7a4213b358e41e6a0867ee28e2e2a76af5a12a481f568ce2da",
+    "source_manifest_sha256": "f5d5aa4fdad4cee065539cc1f93c733edb2b614e353cee5769463474f97acc82",
+    "learning_rate": 5e-05,
+    "tune_projector": true,
+    "tune_diffusion_model": true,
+    "route": "LeRobot GR00T supervised fine-tuning",
+    "train_layout_filter": null,
+    "action_representation": "groot-n17-arm-relative-gripper-absolute-v1",
+    "relative_warm_start_receipt_sha256": "272708900448848060283ed1f7c621588e96ae106b1dc13921ba47147c820d16",
+    "training_episode_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "training_episode_frames": 3050
+  },
+  "parameters": {
+    "_groot_model.action_head.state_encoder.layer1.W": {
+      "values": 4325376,
+      "changed": 4325376,
+      "mean_abs_change": 1.0781209311971907e-05,
+      "max_abs_change": 0.005834558978676796
+    },
+    "_groot_model.action_head.action_encoder.W1.W": {
+      "values": 6488064,
+      "changed": 6488063,
+      "mean_abs_change": 1.6697586033842526e-05,
+      "max_abs_change": 0.002089783549308777
+    },
+    "_groot_model.action_head.action_decoder.layer1.W": {
+      "values": 33554432,
+      "changed": 33554428,
+      "mean_abs_change": 2.5762788936845027e-05,
+      "max_abs_change": 0.005719744600355625
+    },
+    "_groot_model.action_head.model.proj_out_1.weight": {
+      "values": 4718592,
+      "changed": 4718589,
+      "mean_abs_change": 0.0007041246281005442,
+      "max_abs_change": 0.006485311314463615
+    },
+    "_groot_model.backbone.model.model.language_model.layers.0.input_layernorm.weight": {
+      "values": 2048,
+      "changed": 0,
+      "mean_abs_change": 0.0,
+      "max_abs_change": 0.0
+    },
+    "_groot_model.backbone.model.model.visual.blocks.0.attn.proj.weight": {
+      "values": 1048576,
+      "changed": 0,
+      "mean_abs_change": 0.0,
+      "max_abs_change": 0.0
+    }
+  },
+  "serving": {
+    "weights_sha256": "db6c8b9ad7b98b7a4213b358e41e6a0867ee28e2e2a76af5a12a481f568ce2da",
+    "upstream": "nvidia/GR00T-N1.7-3B",
+    "upstream_revision": "373d34e2723d928870157d07dc216a19a624b5bb",
+    "visual_processor_assets": {
+      "chat_template.jinja": "3636d0f0bd6bef02654cdffdc447b79cb2cef8ab02cc75267345946291a489e4",
+      "processor_config.json": "d89ef49ce9cd37fbf510158e13c1ef063d9286411c1ec9049932dbe0487143b1",
+      "tokenizer.json": "79cb3c783570f1b8fe73b9ed530ae50cae9ce4b6344c0b5edefc50478847eaa4",
+      "tokenizer_config.json": "fd42a0b35a8d13cd473e88e310b50cbf1bccaa9eb60ed0fd873af5f8f0c59307"
+    },
+    "processor_sha256": "2f6cc96efe3bc4021b7e6c70fffec454cadde478dd0d37431d4be26beda1fa34",
+    "config_sha256": "f9c57927487021da8d8f05413e0403a3ed885b0edee7b8583e28f16438e7309b",
+    "action_representation": "groot-n17-arm-relative-gripper-absolute-v1",
+    "postprocessor_sha256": "2d2a032191159b9df6f9913635c5dca781775b774b8a94709e3d2a1e3bbf3c43"
+  },
+  "storage": {
+    "weights": {
+      "crc32c_hash": "qna3gg==",
+      "generation": "1796476813966072",
+      "name": "runs/so101-teach-20261205/calibrated/training/candidate-relative-v3/pretrained_model/model.safetensors",
+      "size": 12576215312
+    },
+    "optimizer": {
+      "crc32c_hash": "PhbQQw==",
+      "generation": "1796476843798521",
+      "name": "runs/so101-teach-20261205/calibrated/training/candidate-relative-v3/training_state/optimizer_state.safetensors",
+      "size": 11352759532
+    }
+  },
+  "trained_decoder_probe": {
+    "artifact_identity": "sha256:d36d2cf615fa182ff13daaab67cc316de86b72ad0a16b7f7139316ad8211a77b",
+    "episode_index": 0,
+    "frame_index": 50,
+    "native_sampler_calls": 1,
+    "action_shape": [
+      40,
+      6
+    ],
+    "device": "cpu",
+    "max_abs_native_units_serving_formula_error": 0.0
+  }
+}

@@ -32,6 +32,8 @@ Individual picks rose from 75/96 to 92/96. The unit for inference is the layout.
 
 We froze both published checkpoints and the next 64 seeds before running this comparison. On the new layouts, successful red/green/blue picks changed from **63/39/40 to 63/58/62**. The student went from 142/192 to 183/192 individual picks. All three targets succeeded on **24/64 layouts before calibration and 55/64 afterward**. Thirty-three layouts gained the all-three outcome and two lost it (paired two-sided exact *p* = 3.67 × 10⁻⁸). The larger sample includes one red miss in both arms. [Registration](../training/grounded_pick_replication_protocol.json) · [384 rollouts and per-layout outcomes](evidence/grounded-replication-64.json)
 
+![All-three-color outcomes for each layout before and after calibration. The first test gained 15 layouts and lost one. The independent replication gained 33 and lost two.](static/images/continual-layout-outcomes.png)
+
 ## Recovery after a native GR00T miss
 
 On the original wider set, native GR00T V3 missed all 32 first attempts. Starting from those actual end states, the visual student trained on 96 demonstrations recovered **30/32** with the teacher off and up to eight additional seconds. We replayed the recorded native commands and fallback commands from home in one continuous scene. Every original and recovery physics sample matched, as did the images at every fallback policy query. These layouts had already been evaluated during the earlier study. [Continuous replay audit](evidence/groot-two-stage-replay.json)
@@ -50,7 +52,21 @@ We continued V5 on the three verified, camera-guided regrasp episodes (528 frame
 
 On the three training takeovers, each model received the same starting state as the successful teacher. We compared its first sampled 40-command chunk to the teacher’s applied commands. Mean absolute error across five arm joints fell from 8.99° to 5.82° and gripper error from 0.433 to 0.222 radians. Most of the reduction came from the third takeover. This post-hoc measurement uses one model draw per training state. None of the nine V6 rollouts reached the 30 mm lift threshold. [All nine trials and baselines](evidence/groot-v6-regrasp-evaluation.json) · [First-chunk diagnostic](evidence/groot-v6-first-chunk.json) · [Eight-command control protocol](../training/groot_v6_reobserve_protocol.json)
 
+## Native GR00T with state-relative arm commands
+
+We reran V3 training from the same V2 weights and 16 demonstrations (3,050 frames), keeping the batch size, seed, learning rate and 2,400 optimizer updates. The change was the action representation. At each of 40 future offsets, the model predicts the five arm targets relative to the observed joint positions. The gripper target stays absolute. Training-only statistics normalize the labels. A separate serving check on a real 40 × 6 prediction from the trained checkpoint reproduced the independently decoded commands exactly. [Experiment plan](../training/groot_relative_v3_protocol.json) · [Trained checkpoint and decoder check](evidence/groot-relative-v3-training.json)
+
+| Native GR00T from reset | Historical absolute V3 | State-relative V3 |
+| --- | ---: | ---: |
+| Seven development layouts | 2/7 | 1/7 |
+| Original held-out layouts | 0/3 | 0/3 |
+| Wider set | 0/32 | 0/32 |
+
+The successful layouts changed. The relative checkpoint picked on layout 3, where the absolute checkpoint had missed. Its lift reached 41.8 mm. It missed both earlier V3 successes on layouts 0 and 1. Each checkpoint contributed one native sampling draw per layout. We verified matching initial state hashes on all 42 layouts. [All matched outcomes](evidence/groot-relative-v3-evaluation.json) · [Physics-verified pick replay](evidence/groot-relative-v3-pick.mp4) · [Replay provenance](evidence/groot-relative-v3-replay.json)
+
 ## Reproduce the studies
+
+The [native rollout release](https://github.com/adityasolanki24/so101-failure-recovery/releases/tag/groot-followup-v1) contains all nine V6 trials and all 42 state-relative GR00T trials with executed controls, camera observations and physics outcomes. Compare downloads against the [native archive checksums](evidence/groot-followup-archives.json). The native checkpoint and optimizer files reside in the team’s cloud archive. Their storage generations and checksums are in the training receipts.
 
 Use the pinned simulation environment and import paths from the [setup guide](reproduction.md). Run commands from the repository root and choose new output directories. The gate checks the requested cube every 5 ms and requires 30 mm of lift with both jaws exerting force continuously for 0.4 seconds within the eight-second attempt.
 

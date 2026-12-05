@@ -1,0 +1,23 @@
+{
+  "contents": "Native teacher-off MCAPs, reset evidence and result summaries. V6 covers nine recovery trials. State-relative V3 covers 42 first attempts.",
+  "archives": [
+    {
+      "run": "v6-physics",
+      "uri": "gs://alloy-hack-so101-data/runs/so101-teach-20261205/continual-posthack/v6-physics-967536c7b1a0.zip",
+      "generation": "1796475664709743",
+      "bytes": 23139234,
+      "sha256": "967536c7b1a0f753a957c064eb6ef3c2dafbda9ab98d9c6d817fd4e832acf788",
+      "md5_base64": "y+kzjeZn+UAMe0tBPifl0w==",
+      "public_url": "https://github.com/adityasolanki24/so101-failure-recovery/releases/download/groot-followup-v1/v6-physics.zip"
+    },
+    {
+      "run": "relative-v3",
+      "uri": "gs://alloy-hack-so101-data/runs/so101-teach-20261205/continual-posthack/relative-v3-18d05280fd47.zip",
+      "generation": "1796477095711549",
+      "bytes": 55239330,
+      "sha256": "18d05280fd4793fc7b703bbefe4f711cb94933406dd8e49005a8145a05d73a6e",
+      "md5_base64": "zdiKksdxf+lwLmdXdOE1tQ==",
+      "public_url": "https://github.com/adityasolanki24/so101-failure-recovery/releases/download/groot-followup-v1/relative-v3.zip"
+    }
+  ]
+}

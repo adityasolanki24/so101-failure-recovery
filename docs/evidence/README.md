@@ -16,12 +16,15 @@ The frozen color checkpoints replicated on a fresh 64-layout cohort. All-three s
 
 ## GR00T with the teacher switched off
 
+[Download the native V6 and state-relative GR00T recordings](https://github.com/adityasolanki24/so101-failure-recovery/releases/tag/groot-followup-v1) · [Archive checksums](groot-followup-archives.json)
+
 | Starting condition | Outcome | Evidence |
 | --- | --- | --- |
 | From home on seven familiar layouts | Original 0/7, V3 2/7. Both scored 0/3 on the original held-out layouts. | [Matched results](groot-v3-evaluation.json) · [Original, teacher and V3 replay](groot-v3-pick.mp4) |
 | Three fresh draws at each of the two successful starts | Original 0/6, V3 2/6 | [Twelve trials](groot-repeatability.json) |
 | Cube shifted 3 or 6 mm around those two starts | Original 0/16, V3 6/16 | [Paired results](groot-local-tolerance.json) · [Map](../presentation/teacher-off-pick-map.png) · [Paired replay](groot-local-tolerance-paired-pick.mp4) |
 | Wider blind set | Original, V3 and V4 each scored 0/32 | [Frozen selection](groot-blind32-selection.json) · [Matched outcomes](groot-blind32-comparison.json) |
+| State-relative action targets versus absolute V3 | On identical resets, absolute/relative were 2/7 and 1/7 on development, 0/3 each held out, and 0/32 each on the wider set. Only the relative model picked on development layout 3. | [All 42 outcomes](groot-relative-v3-evaluation.json) · [Training and decoder verification](groot-relative-v3-training.json) · [Replay](groot-relative-v3-pick.mp4) |
 | Restored failure on layout 2 | V3 and V5 each recovered 0/3 after V5 trained on one 217-frame lesson | [V3 trials](groot-live-lesson-v3-alloy.json) · [V5 trials](groot-live-lesson-v5-alloy.json) · [Intervention analysis](../learning-from-live-interventions.md) |
 
 ## Other student policies

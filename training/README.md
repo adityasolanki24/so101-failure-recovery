@@ -4,6 +4,7 @@
 | --- | --- | --- |
 | Teach green and blue, then improve perception from misses | [Word grounding](grounded_pick_protocol.json) · [Detector fitting](grounded_pick_calibration_protocol.json) · [Independent replication](grounded_pick_replication_protocol.json) | [Study, released weights and commands](../docs/continual-learning.md) |
 | Continue native GR00T V5 on three verified regrasp episodes | [V6 update](groot_onpolicy_experiment.json) · [Short-horizon control](groot_v6_reobserve_protocol.json) | [Training receipt](../docs/evidence/groot-v6-training.json) · [Nine teacher-off trials](../docs/evidence/groot-v6-regrasp-evaluation.json) |
+| Match V3 training with state-relative arm commands | [Fixed data, optimizer and evaluation cohorts](groot_relative_v3_protocol.json) | [Training and decoder probe](../docs/evidence/groot-relative-v3-training.json) · [42 matched trials](../docs/evidence/groot-relative-v3-evaluation.json) |
 
 The V6 run used the native trainer with the V5 checkpoint, three-episode recovery dataset and a fresh output directory.
 
@@ -50,8 +51,8 @@ DATA=dataset-calibrated-v3
 START=relative-warm-start
 python training/prepare_relative_groot.py "$PARENT" "$DATA" "$START"
 python training/finetune_groot.py "$START" "$DATA" relative-candidate \
-  --parent-run "$PARENT" --relative-warm-start --steps 1800 --batch-size 4 \
-  --learning-rate 0.0001 --tune-diffusion
+  --parent-run "$PARENT" --relative-warm-start --steps 2400 --batch-size 4 \
+  --learning-rate 0.00005 --tune-diffusion
 ```
 
 For a single-layout fit, pass the same `--train-layout N` to both commands. Training checks the parent receipts, weights, processor files and ordered numeric samples used to fit the statistics. The existing camera inputs and calibrated wire units carry over. The server decodes the entire chunk with its prediction-time observation. Serve the resulting `relative-candidate/checkpoints/last/pretrained_model` with [the chunk server configuration](../cloud/groot-candidate.yaml).

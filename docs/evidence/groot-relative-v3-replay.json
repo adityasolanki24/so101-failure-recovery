@@ -1,0 +1,33 @@
+{
+  "frames": 208,
+  "fps": 30,
+  "verified_camera_pairs": 6,
+  "verified_control_states": 208,
+  "sha256": "20adfcbe1c1e6c95ae105e57cce77f10ac44aa4ba3e659a7b566f720b019ee80",
+  "selection": "First wider-layout success if one exists, otherwise first success in the original ten; show alongside all 42 outcomes.",
+  "trial": {
+    "layout_id": 3,
+    "seed": 4103,
+    "initial_state_sha256": "2e359ef2e19456120c84f4b99e7bd82b63436dc110f63b89ca69a8c57fdebc24",
+    "split": "development",
+    "absolute": {
+      "reason": "reopened_before_hold",
+      "max_lift_m": 0.0,
+      "longest_hold_s": 0.0,
+      "mcap_sha256": "bf595da5a812ff7b1ee6587cc183a1a4951f3eae921d78bdba86d7fc10fab552",
+      "teacher_actions": 0,
+      "success": false
+    },
+    "relative": {
+      "success": true,
+      "reason": "lifted_and_held",
+      "max_lift_m": 0.04182325799648254,
+      "longest_hold_s": 0.3999999999999915,
+      "teacher_actions": 0,
+      "mcap_sha256": "d297d8e14807cab8fc6236cd59057e96c4a04178ba109c036e93aaf8f3dcae0b",
+      "model_queries": 6
+    }
+  },
+  "checkpoint": "sha256:d36d2cf615fa182ff13daaab67cc316de86b72ad0a16b7f7139316ad8211a77b",
+  "file": "groot-relative-v3-pick.mp4"
+}

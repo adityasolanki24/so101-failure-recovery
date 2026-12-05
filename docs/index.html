@@ -24,7 +24,7 @@
           <p class="overline">Alloy × OpenAI Physical AI Hackathon</p>
           <h1 id="project-title"><span>Teach the</span> <em>Miss</em></h1>
           <p class="dek">Can a robot learn from the pick it just missed?</p>
-          <p class="summary">A simulated SO-101 learns which block to pick, then learns to see it more reliably from its own misses. After the second update it picked all three requested colors on 28 of 32 fresh layouts, up from 14 with the teacher off.</p>
+          <p class="summary">A simulated SO-101 learned which block to pick, then learned to see it more reliably from its own misses. In an independent test, it picked all three requested colors on 55 of 64 fresh layouts, up from 24 with the teacher off.</p>
           <div class="actions"><a class="button" href="#results">See the results <span aria-hidden="true">↓</span></a><a class="text-link" href="presentation/Teach-the-Miss.pdf">Pitch deck (PDF)</a></div>
         </div>
         <figure class="replay">
@@ -39,21 +39,21 @@
         <div class="section-intro">
           <p class="overline">Continual learning / Teacher off</p>
           <h2 id="results-heading">Learning to see the requested block</h2>
-          <p>After learning the words green and blue, the student still lost sight of some targets. Teaching its detector with 140 views from 20 missed picks raised yield from 75 to 92 picks in 96 attempts.</p>
-          <p class="definition">Each color was tested separately on every layout. The same 32 fresh layouts were used before and after the update.</p>
+          <p>After learning the words green and blue, the student still lost sight of some targets. Teaching its detector with 140 views from 20 misses raised yield from 142 to 183 picks in 192 attempts in the replication.</p>
+          <p class="definition">Each color was tested separately from the same reset. We froze both checkpoints and the 64 new layouts before the replication.</p>
         </div>
         <div class="results">
-          <table><caption>Successful picks on 32 layouts</caption>
+          <table><caption>Independent replication · 64 layouts</caption>
             <thead><tr><th scope="col">Requested target</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Red</th><td>32/32</td><td>32/32</td></tr>
-              <tr><th scope="row">Green</th><td>25/32</td><td>32/32</td></tr>
-              <tr><th scope="row">Blue</th><td>18/32</td><td>28/32</td></tr>
-              <tr class="highlight"><th scope="row">All three on the same layout</th><td>14/32</td><td>28/32</td></tr>
+              <tr><th scope="row">Red</th><td>63/64</td><td>63/64</td></tr>
+              <tr><th scope="row">Green</th><td>39/64</td><td>58/64</td></tr>
+              <tr><th scope="row">Blue</th><td>40/64</td><td>62/64</td></tr>
+              <tr class="highlight"><th scope="row">All three on the same layout</th><td>24/64</td><td>55/64</td></tr>
             </tbody>
           </table>
-          <p class="table-links">On another 64 layouts, the same frozen checkpoints went from 24 to 55 layouts passing all three colors. <a href="evidence/grounded-replication-64.json">Independent replication</a></p>
-          <p class="table-links"><a href="report.html#continual-learning">Method and paired analysis</a> · <a href="evidence/grounded-calibration-fresh32.json">Initial 32-layout results</a></p>
+          <p class="table-links">In the initial test, the same update raised all-three successes from 14/32 to 28/32. <a href="evidence/grounded-calibration-fresh32.json">Initial 32-layout results</a></p>
+          <p class="table-links"><a href="report.html#continual-learning">Method and paired analysis</a> · <a href="evidence/grounded-replication-64.json">All 64 replication layouts</a></p>
         </div>
       </section>
       <section class="section data-section" id="native-results" aria-labelledby="native-heading">
@@ -76,6 +76,7 @@
           </table>
           <p class="table-links"><a href="evidence/groot-local-tolerance-paired-pick.mp4">Watch the original alongside V3</a> · <a href="presentation/teacher-off-pick-map.png">Map of all 16 shifts</a> · <a href="presentation/groot-shifted-lift-trace.png">Measured lift and contact</a></p>
           <p class="table-links">Given eight more seconds from the native V3 misses, the visual fallback recovered 30/32. <a href="evidence/groot-two-stage-replay.json">Continuous replay from reset</a></p>
+          <p class="table-links">A state-relative GR00T variant picked on a different development layout and scored 1/7 overall. It missed all 32 wider layouts. <a href="evidence/groot-relative-v3-pick.mp4">Watch its 41.8 mm pick</a> · <a href="evidence/groot-relative-v3-evaluation.json">42 matched layouts</a></p>
         </div>
       </section>
       <section class="section" id="teacher" aria-labelledby="teacher-heading">
@@ -97,7 +98,7 @@
         </dl>
       </section>
     </main>
-    <footer><div><b>RecoverArm</b><p>Sydney · 5 December 2026</p></div><nav aria-label="Project resources"><a href="report.html">Research report</a><a href="https://github.com/adityasolanki24/so101-failure-recovery/tree/main/docs/evidence">Evidence index</a><a href="https://github.com/adityasolanki24/so101-failure-recovery/blob/main/docs/reproduction.md">Reproduce the experiments</a></nav></footer>
+    <footer><div><b>RecoverArm</b><p>Sydney · December 2026</p></div><nav aria-label="Project resources"><a href="report.html">Research report</a><a href="https://github.com/adityasolanki24/so101-failure-recovery/tree/main/docs/evidence">Evidence index</a><a href="https://github.com/adityasolanki24/so101-failure-recovery/blob/main/docs/reproduction.md">Reproduce the experiments</a></nav></footer>
   </div>
 </body>
 </html>
