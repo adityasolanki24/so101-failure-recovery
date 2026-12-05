@@ -6,6 +6,7 @@ import subprocess
 import sys
 import time
 from pathlib import Path
+from types import SimpleNamespace
 
 import draccus
 import numpy as np
@@ -58,6 +59,7 @@ def model_contract(checkpoint, pilot):
 
 def worker(args):
     from lerobot.policies.pi05.modeling_pi05 import PI05Policy
+    from lerobot.policies.pretrained import PreTrainedPolicy
     from lerobot.scripts.lerobot_policy_server import main
     from verify_pi05 import strict_base
     if args.device == "cuda":
@@ -67,7 +69,18 @@ def worker(args):
     def strict_load(cls, path, *, config, **kwargs):
         require(Path(path).resolve() == (args.pilot / "adapted").resolve(), "Unexpected underlying PI0.5 base")
         return strict_base(config, Path(path))
+    def validate_observed_features(policy, features):
+        # PI05's native image preprocessor generates the negative-image / false-mask
+        # third slot when this configured empty camera is absent from the batch.
+        expected = dict(policy.config.input_features)
+        require(policy.config.empty_cameras == 1 and
+                expected.pop("observation.images.empty_camera_0", None) is not None,
+                "Expected exactly one native masked camera")
+        require(set(expected) == {"observation.state", *CAMERAS}, "Unexpected observed camera contract")
+        observed = SimpleNamespace(config=SimpleNamespace(input_features=expected))
+        PreTrainedPolicy.validate_chunk_input_features(observed, features)
     PI05Policy.from_pretrained = classmethod(strict_load)
+    PI05Policy.validate_chunk_input_features = validate_observed_features
     sys.argv = [sys.argv[0], "--config_path=" + str(args.output / "server.yaml")]
     main()
 
