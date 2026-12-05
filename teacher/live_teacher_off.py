@@ -143,7 +143,7 @@ def rollout(client, folder):
             log.message("/so101/learned_chunk", t, tick, {"tick": tick, "state_rad": obs["observation.state"].tolist(),
                         "instruction": GATE["instruction"], "actions_rad": actions.tolist()})
             queries += 1
-            for i, action in enumerate(actions):
+            for i, action in enumerate(actions[:PROTOCOL.get("execute_steps", 40)]):
                 row = transition(sim, score, action, tick, i)
                 log.message("/so101/control", row["end_s"], row["tick"], row)
                 samples += len(row["physics_samples"])
@@ -188,7 +188,7 @@ def audit(folder):
                 np.testing.assert_array_equal(cv2.imdecode(data, cv2.IMREAD_COLOR)[:, :, ::-1], obs["observation.images." + eye])
             actions = np.asarray(chunk["actions_rad"])
             require(actions.shape == (40, 6) and np.isfinite(actions).all(), "Malformed policy chunk")
-            for i, target in enumerate(actions):
+            for i, target in enumerate(actions[:PROTOCOL.get("execute_steps", 40)]):
                 stamp, row = controls[used]
                 reproduced = transition(sim, score, target, tick, i)
                 require(row == reproduced and stamp == origin_ns + round(sim.env.data.time * 1e9), "Control or physics differs")
@@ -210,6 +210,8 @@ def audit(folder):
 
 def check_pin(arm, pin):
     require(re.fullmatch(r"sha256:[0-9a-f]{64}", pin) and ((arm == "v3") == (pin == V3)), "Wrong arm/checkpoint pin")
+    if "checkpoint_pins" in PROTOCOL:
+        require(pin == PROTOCOL["checkpoint_pins"][arm], "Wrong frozen checkpoint for the prefix comparison")
 
 
 def run(arm, pin):
@@ -289,6 +291,8 @@ def compare():
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--execute-steps", type=int, default=40, choices=(8, 40),
+                        help="Reobserve after this many learned targets. Prefix-8 uses its own prespecified output.")
     commands = parser.add_subparsers(dest="mode", required=True)
     commands.add_parser("preflight")
     commands.add_parser("compare")
@@ -298,6 +302,11 @@ if __name__ == "__main__":
     report_parser = commands.add_parser("summarize")
     report_parser.add_argument("arm", choices=("v3", "v5"))
     args = parser.parse_args()
+    if args.execute_steps == 8:
+        PROTOCOL = dict(PROTOCOL, schema="so101.live_lesson_teacher_off_prefix8.v1", execute_steps=8,
+                        discarded_per_complete_query=32, comparison="V3 and V5, same checkpoint pair, reobserve every eight commands",
+                        checkpoint_pins={"v3": V3, "v5": "sha256:b9e3285787df2da04e976b7b5d59b1f205f647ce6725e47dc8875592f7c1970f"})
+        OUTPUT = ROOT / "outputs/live-teacher-off-layout2-prefix8"
     if args.mode == "preflight":
         print(json.dumps(verify_source(), indent=2))
     elif args.mode == "compare":

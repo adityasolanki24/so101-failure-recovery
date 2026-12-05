@@ -13,7 +13,8 @@ def publish(root, prefix):
     run = json.loads((root / "run.json").read_bytes())
     summary = json.loads((root / "summary.json").read_bytes())
     protocol = run["protocol"]
-    if (protocol["schema"] != "so101.live_lesson_teacher_off.v1" or protocol["teacher_actions"] != 0
+    if (protocol["schema"] not in {"so101.live_lesson_teacher_off.v1", "so101.live_lesson_teacher_off_prefix8.v1"}
+            or protocol["teacher_actions"] != 0
             or summary["artifact_identity"] != run["artifact_identity"] or summary["arm"] != run["arm"]
             or len(summary["trials"]) != len(protocol["slots"])):
         raise ValueError("Expected an audited teacher-off arm and all declared trials")
