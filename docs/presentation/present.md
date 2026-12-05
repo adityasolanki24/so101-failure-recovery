@@ -15,7 +15,7 @@
 | 2:22–2:55 | 7 | Return to the earlier V3 experiment shown on slide 2. Two of seven familiar picks succeeded. All 32 additional blind starts failed. |
 | Q&A | 8 | Three paired ASPIRE branches locate the next lesson. A camera-guided regrasp worked on all three failed student states. |
 
-The four-click diagram spans slides 3–6. For a live walkthrough, open the [interactive flow](pipeline.html). The [pipeline movie](pipeline.mp4) and the original 30 Hz recordings of the [first-attempt comparison](../evidence/groot-v3-pick.mp4) and [teacher revision](../evidence/live-aspire-recovery.mp4) work offline. The animated copies inside Google Slides sample the same recordings at 12 fps.
+The four-click diagram spans slides 3–6. Slide 3 also opens a 36-second animated walkthrough that holds on the final stage. For live control, open the [interactive flow](pipeline.html). The [pipeline movie](pipeline.mp4) and the original 30 Hz recordings of the [first-attempt comparison](../evidence/groot-v3-pick.mp4) and [teacher revision](../evidence/live-aspire-recovery.mp4) work offline. The embedded robot replays sample the recordings at 12 fps.
 
 The deck’s **Inspect the trace in Alloy** links open the recorded student pick and the revised ASPIRE program in the team’s Alloy workspace. Access to that workspace is managed through Alloy. The embedded replays are available to viewers of the deck.
 
