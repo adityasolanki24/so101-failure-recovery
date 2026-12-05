@@ -61,7 +61,8 @@ def worker(args):
     from lerobot.scripts.lerobot_policy_server import main
     from verify_pi05 import strict_base
     if args.device == "cuda":
-        torch.cuda.set_per_process_memory_fraction(19 * (2**30) / torch.cuda.get_device_properties(0).total_memory, 0)
+        require(torch.cuda.mem_get_info(0)[0] >= 12 * (2**30), "GPU has insufficient free memory for inference")
+        torch.cuda.set_per_process_memory_fraction(12 * (2**30) / torch.cuda.get_device_properties(0).total_memory, 0)
     torch.set_num_threads(4)
     def strict_load(cls, path, *, config, **kwargs):
         require(Path(path).resolve() == (args.pilot / "adapted").resolve(), "Unexpected underlying PI0.5 base")
