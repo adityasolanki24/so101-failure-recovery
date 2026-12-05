@@ -1,0 +1,27 @@
+{
+  "policy": "sha256:953a8fb7f144bd574fd74a178720cc6d7ed8707b5e02836e179ecd7a96af2828",
+  "run_sha256": "f52f339cd033b6e95a6f0742e3389296c3af36c62aa90b1bc41dc773625198e0",
+  "layouts": [
+    {
+      "layout": 30007,
+      "sha256": "c5c3ab5bb50e0fe130669bd2e742a4be6dade7a5fd451e799fbfc8d87db15ffa",
+      "storage_key": "uploads/sdk-uploads/so101/teacher-off/so101-teach-20261205/smolvla-blind/original/layout-30007/episode.mcap",
+      "inspect": "https://aus.usealloy.ai/storage/data?modal=inspect&files=sdk-uploads%252Fso101%252Fteacher-off%252Fso101-teach-20261205%252Fsmolvla-blind%252Foriginal%252Flayout-30007%252Fepisode.mcap&size=258385",
+      "file_id": "275108635471ddaa",
+      "verdict": {
+        "success": false,
+        "reason": "reopened_before_hold",
+        "teacher_actions": 0,
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0
+      },
+      "topic_counts": {
+        "/camera/overhead": 1,
+        "/camera/wrist": 1,
+        "/so101/control": 6,
+        "/so101/learned_chunk": 1,
+        "/so101/pick_outcome": 1
+      }
+    }
+  ]
+}

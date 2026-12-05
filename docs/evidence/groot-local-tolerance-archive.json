@@ -1,0 +1,9 @@
+{
+  "uri": "gs://alloy-hack-so101-data/runs/so101-teach-20261205/calibrated/teacher-off/local-tolerance-32-recordings.zip",
+  "generation": "1796453056953028",
+  "sha256": "a28e469cb629d8f4affe02d492b41d31de9bf7727aab8c025915f75cc22c95df",
+  "bytes": 43365326,
+  "crc32c": "bW5rHw==",
+  "original": 16,
+  "v3": 16
+}

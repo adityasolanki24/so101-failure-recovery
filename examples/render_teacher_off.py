@@ -13,8 +13,8 @@ from so101_recovery.volo.pick_gate import GATE, PickScene, PickScore
 from so101_recovery.volo.teacher_off_eval import HEIGHT, HZ, WIDTH, audit_recording, sha
 
 
-def learned_frames(episode, report):
-    """Yield verified pre-action images, then the terminal physics frame."""
+def learned_frames(episode, report, *, queries_only=False):
+    """Replay every action, yielding camera frames at control or policy frequency."""
     path = episode / "episode.mcap"
     if sha(path) != report["mcap_sha256"]:
         raise ValueError("Source MCAP hash differs from episode metadata")
@@ -32,15 +32,22 @@ def learned_frames(episode, report):
     score = PickScore(sim.object_pos(GATE["target"])[2])
     try:
         for row in controls:
-            rgb = sim.frames()
-            if row["tick"] in query_ticks:
-                for eye in rgb:
-                    actual = images[query_ticks[row["tick"]], eye]
-                    np.testing.assert_array_equal(rgb[eye], actual)
-            yield row["start_s"], rgb, score.max_lift_m
-            sim.step(row["requested_action_rad"], score)
+            queried = row["tick"] in query_ticks
+            if queried or not queries_only:
+                rgb = sim.frames()
+                if queried:
+                    for eye in rgb:
+                        actual = images[query_ticks[row["tick"]], eye]
+                        np.testing.assert_array_equal(rgb[eye], actual)
+                yield row["start_s"], rgb, score.max_lift_m
+            samples = sim.step(row["requested_action_rad"], score)
+            np.testing.assert_array_equal(samples, row["physics_samples"])
+            np.testing.assert_array_equal(sim.env.data.ctrl, row["applied_action_rad"])
             np.testing.assert_allclose(sim.env.data.qpos[:6], row["state_after_rad"], rtol=0, atol=1e-10)
             np.testing.assert_allclose(sim.object_pos(GATE["target"]), row["red_xyz_m"], rtol=0, atol=1e-10)
+        if ((score.reason or "timeout") != report["reason"] or score.max_lift_m != report["max_lift_m"]
+                or score.longest_hold_s != report["longest_hold_s"]):
+            raise ValueError("Replayed physics did not reproduce the recorded pick verdict")
         yield float(sim.env.data.time), sim.frames(), score.max_lift_m
     finally:
         sim.env.close()

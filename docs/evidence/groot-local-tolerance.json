@@ -1,0 +1,551 @@
+{
+  "registration": {
+    "schema": "so101.groot_local_tolerance.v1",
+    "units": "millimetres in the table x and y directions",
+    "selection": "Anchors 0 and 1 were selected because they were the two GR00T V3 successes among seven development layouts.",
+    "anchors": [
+      0,
+      1
+    ],
+    "offsets_mm": [
+      [
+        3,
+        0
+      ],
+      [
+        -3,
+        0
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        0,
+        -3
+      ],
+      [
+        6,
+        0
+      ],
+      [
+        -6,
+        0
+      ],
+      [
+        0,
+        6
+      ],
+      [
+        0,
+        -6
+      ]
+    ],
+    "order": "Offset index first and anchor index second. Every start uses the anchor's reset seed, cube yaw, other objects, camera poses and arm home.",
+    "first_layout_id": 50000,
+    "arms": {
+      "v3": "sha256:539008dd5a7d2a9fe2a2277c62557e58d3288af1aaa6847b789777213b6fb2b2",
+      "original": "sha256:04a1e21e24989cd7a80ba978dc6203462c37c0b8074dd815ec5d8a3e8f7bd3e2"
+    },
+    "control_sha256": "a8033a13199114ec8be1f3e8d3fb0e68e98b5398a4151851d39681a35be95b28",
+    "gate_sha256": "fe1291e85b6143763e60bce6fe792bcf16299ad5ee8d186b81b61a15fc2e45fa",
+    "analysis": "Run once per arm from home in each of 16 local variants. Publish all outcomes including paired gains and losses, broken down by anchor and offset. This estimates tolerance around two known successes, separately from the 32 broad held-out scenes. Count no teacher intervention. Diffusion sampling is stochastic."
+  },
+  "totals": {
+    "layouts": 16,
+    "before": 0,
+    "after": 6,
+    "gained": 6,
+    "lost": 0
+  },
+  "by_anchor": [
+    {
+      "anchor": 0,
+      "trials": 8,
+      "original": 0,
+      "v3": 3
+    },
+    {
+      "anchor": 1,
+      "trials": 8,
+      "original": 0,
+      "v3": 3
+    }
+  ],
+  "by_offset": [
+    {
+      "offset_mm": [
+        3,
+        0
+      ],
+      "trials": 2,
+      "original": 0,
+      "v3": 1
+    },
+    {
+      "offset_mm": [
+        -3,
+        0
+      ],
+      "trials": 2,
+      "original": 0,
+      "v3": 0
+    },
+    {
+      "offset_mm": [
+        0,
+        3
+      ],
+      "trials": 2,
+      "original": 0,
+      "v3": 0
+    },
+    {
+      "offset_mm": [
+        0,
+        -3
+      ],
+      "trials": 2,
+      "original": 0,
+      "v3": 2
+    },
+    {
+      "offset_mm": [
+        6,
+        0
+      ],
+      "trials": 2,
+      "original": 0,
+      "v3": 2
+    },
+    {
+      "offset_mm": [
+        -6,
+        0
+      ],
+      "trials": 2,
+      "original": 0,
+      "v3": 0
+    },
+    {
+      "offset_mm": [
+        0,
+        6
+      ],
+      "trials": 2,
+      "original": 0,
+      "v3": 1
+    },
+    {
+      "offset_mm": [
+        0,
+        -6
+      ],
+      "trials": 2,
+      "original": 0,
+      "v3": 0
+    }
+  ],
+  "layouts": [
+    {
+      "id": 50000,
+      "anchor": 0,
+      "offset_mm": [
+        3,
+        0
+      ],
+      "initial_state_sha256": "70fb116afb9d9bbb6ef03331d1bafaa92aa783414173c31339e69abe57914707",
+      "original": {
+        "success": false,
+        "reason": "timeout",
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "6d9e5b31f07449171e88644af46405ba976206da92ad50813b72db22bcc836dc"
+      },
+      "v3": {
+        "success": true,
+        "reason": "lifted_and_held",
+        "max_lift_m": 0.042456168363894174,
+        "longest_hold_s": 0.3999999999999915,
+        "teacher_actions": 0,
+        "mcap_sha256": "f54925db697cdcfb3c0bea66c4e3f0568061e97d28408bb9e7d748628e190959"
+      }
+    },
+    {
+      "id": 50001,
+      "anchor": 1,
+      "offset_mm": [
+        3,
+        0
+      ],
+      "initial_state_sha256": "eeb532c78c549867fe57eb6d98c527bd002aab7619e3ad2fe13398cdfd8d1152",
+      "original": {
+        "success": false,
+        "reason": "timeout",
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "49b01334f562ff14b88cf03d9d578990fbc1362a037c4a98c45282acc4f9b033"
+      },
+      "v3": {
+        "success": false,
+        "reason": "reopened_before_hold",
+        "max_lift_m": 0.0033055023920701004,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "723ff3c71fdf2d7849abe916f28929903f9112d7c42dde710c58b2100d6d810c"
+      }
+    },
+    {
+      "id": 50002,
+      "anchor": 0,
+      "offset_mm": [
+        -3,
+        0
+      ],
+      "initial_state_sha256": "d66d38d6ec0974a74aa1a4e46f30c0ace3376c5dcf437f7dd056c4c30838eca5",
+      "original": {
+        "success": false,
+        "reason": "timeout",
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "ffee7f841dac54640a25bfb35550fd8b31aee77b85352904337e4af49dd78c8b"
+      },
+      "v3": {
+        "success": false,
+        "reason": "reopened_before_hold",
+        "max_lift_m": 0.006178744432975959,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "0191f643f31a5ee484b16060aaf5f3d0d3893672c58977d151458f38728c44ef"
+      }
+    },
+    {
+      "id": 50003,
+      "anchor": 1,
+      "offset_mm": [
+        -3,
+        0
+      ],
+      "initial_state_sha256": "c2a16af3af6244a6c6ccee0713cff75f022f563b4374dab7419a2e7b7cc68e6f",
+      "original": {
+        "success": false,
+        "reason": "timeout",
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "642d8b71780473578f5b1f1dd04aa308c7e8c36dc2e650187d5ecf23d9f305e8"
+      },
+      "v3": {
+        "success": false,
+        "reason": "reopened_before_hold",
+        "max_lift_m": 0.0045546628345619206,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "8aa8119f6256adcc04b1434be63e589b67f49da56b43d636ebdf1dbdc5932501"
+      }
+    },
+    {
+      "id": 50004,
+      "anchor": 0,
+      "offset_mm": [
+        0,
+        3
+      ],
+      "initial_state_sha256": "712aa17537c58ba734e58f60a48cdf2f69027f158c7793b269dca6ebb3947a88",
+      "original": {
+        "success": false,
+        "reason": "timeout",
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "af101e20264814dbb44a9a1bfc54182615fba9a50d2032c8f2e4a5182a07ed01"
+      },
+      "v3": {
+        "success": false,
+        "reason": "reopened_before_hold",
+        "max_lift_m": 0.008137264915543533,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "d92dbc4e514dd66832b211e75f203b35dbd66c534a7e55fe7bd2bcb804883593"
+      }
+    },
+    {
+      "id": 50005,
+      "anchor": 1,
+      "offset_mm": [
+        0,
+        3
+      ],
+      "initial_state_sha256": "1037f84444e78fbd94be86f1ecd4c07a953c46c89aaaded63e113b7edd52083d",
+      "original": {
+        "success": false,
+        "reason": "timeout",
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "894283117e8f69e2a9747356f4584cf9b33b8f95344523baf1ef9faec0dd47c9"
+      },
+      "v3": {
+        "success": false,
+        "reason": "reopened_before_hold",
+        "max_lift_m": 0.006193887843556534,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "cf5bdaa9437b43f5a58a97b493567635953c1de7d9a831cc7ad6e93cc761f025"
+      }
+    },
+    {
+      "id": 50006,
+      "anchor": 0,
+      "offset_mm": [
+        0,
+        -3
+      ],
+      "initial_state_sha256": "c4a6feb9d4bbf41df39e508ca3b8deeb7ae9492a9a79ed5ca4c10313409f5b72",
+      "original": {
+        "success": false,
+        "reason": "timeout",
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "ca8736ca563cb80c5ebd71da916e6b5623b6ebfcc21ec79639c2fbff18fa09f4"
+      },
+      "v3": {
+        "success": true,
+        "reason": "lifted_and_held",
+        "max_lift_m": 0.050758474703010675,
+        "longest_hold_s": 0.3999999999999915,
+        "teacher_actions": 0,
+        "mcap_sha256": "5762b4f36498828c38edb3422c527d7cfd8dd9483d4326f1f43be4fd998570f6"
+      }
+    },
+    {
+      "id": 50007,
+      "anchor": 1,
+      "offset_mm": [
+        0,
+        -3
+      ],
+      "initial_state_sha256": "a9e280564b5c8c1c78f7babdca852c3de19e31ad1d1d54548cbe9d8cf6172a60",
+      "original": {
+        "success": false,
+        "reason": "timeout",
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "67473e600aa27ad87828af5c0b04cb0a6974e19dc125b743ee59380d73f50bb8"
+      },
+      "v3": {
+        "success": true,
+        "reason": "lifted_and_held",
+        "max_lift_m": 0.043074217989433485,
+        "longest_hold_s": 0.3999999999999915,
+        "teacher_actions": 0,
+        "mcap_sha256": "de9621b9bf370245388cb8a617eadff03540ee5d389383a58a1d51195a1e4421"
+      }
+    },
+    {
+      "id": 50008,
+      "anchor": 0,
+      "offset_mm": [
+        6,
+        0
+      ],
+      "initial_state_sha256": "fcfc30b6c60bac72fdb98150e3fe72fd3f698b719c5e234c16ee70fa4985e1e3",
+      "original": {
+        "success": false,
+        "reason": "timeout",
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "f22b3029f9aa28c23f57433d86cc6e895130364fa99fa399daf1dd495aa13a07"
+      },
+      "v3": {
+        "success": true,
+        "reason": "lifted_and_held",
+        "max_lift_m": 0.05440739650218038,
+        "longest_hold_s": 0.3999999999999915,
+        "teacher_actions": 0,
+        "mcap_sha256": "55216911f814f482a3772005d5ba86f677667fc1093e05eb4a3e895f194c82be"
+      }
+    },
+    {
+      "id": 50009,
+      "anchor": 1,
+      "offset_mm": [
+        6,
+        0
+      ],
+      "initial_state_sha256": "33505a2a014a59e34f69c4056710e8f4fa6b541ed00f7f6b1ed3265ab4f44f20",
+      "original": {
+        "success": false,
+        "reason": "reopened_before_hold",
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "1814ee380f67cd1b4a068c029bdb622a12a34ed4fe005c41c50f8ea4eb56aecb"
+      },
+      "v3": {
+        "success": true,
+        "reason": "lifted_and_held",
+        "max_lift_m": 0.05006217306429294,
+        "longest_hold_s": 0.3999999999999915,
+        "teacher_actions": 0,
+        "mcap_sha256": "71c196aa4a318c1b3c384772de8d8a5155ddb4a56c7abdf225e059aedc75f682"
+      }
+    },
+    {
+      "id": 50010,
+      "anchor": 0,
+      "offset_mm": [
+        -6,
+        0
+      ],
+      "initial_state_sha256": "e1d834b66349268da4db6fcb08218a89911e3e3b04b5b2755964de02cc99a6dc",
+      "original": {
+        "success": false,
+        "reason": "timeout",
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "19b35381f3e96faefe24b000ec3461df89d9c5d9809b5f4e692bb50f8f3df17b"
+      },
+      "v3": {
+        "success": false,
+        "reason": "reopened_before_hold",
+        "max_lift_m": 0.006654092400983082,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "6f3ddb045717d8ee70e73317615dbe09ee25651668e340fe833e92c9beca3adb"
+      }
+    },
+    {
+      "id": 50011,
+      "anchor": 1,
+      "offset_mm": [
+        -6,
+        0
+      ],
+      "initial_state_sha256": "0ddcd0049788a2c24c3e09304797483cf2024670b5ed671b34805400ddd1637c",
+      "original": {
+        "success": false,
+        "reason": "timeout",
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "51e1327d9710559bb4ad2cc138a81a082efa95dd5474b3976706f1757c80201b"
+      },
+      "v3": {
+        "success": false,
+        "reason": "reopened_before_hold",
+        "max_lift_m": 0.003608631255352478,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "872eb21c8e180e4626eab441a5f92d6ce5ac0bac050b5170d9650ba55a20bb56"
+      }
+    },
+    {
+      "id": 50012,
+      "anchor": 0,
+      "offset_mm": [
+        0,
+        6
+      ],
+      "initial_state_sha256": "0b34f6611be562cd56715d61a096fe5c9a2f007a790cc4eb975ea9c6015f4079",
+      "original": {
+        "success": false,
+        "reason": "timeout",
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "b3864897a347ba099a13fbea4afa0e432a4cf0b148b24bbe6fc4713dc4d98c3b"
+      },
+      "v3": {
+        "success": false,
+        "reason": "timeout",
+        "max_lift_m": 0.002345288353183721,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "be1c49e6d734e29c7457f9facc934b6189a4acc0998bc2975988859616f746a3"
+      }
+    },
+    {
+      "id": 50013,
+      "anchor": 1,
+      "offset_mm": [
+        0,
+        6
+      ],
+      "initial_state_sha256": "1314457f959c3c30c7e77b94f08edd8164f48632149587d888842d530ceb61dc",
+      "original": {
+        "success": false,
+        "reason": "timeout",
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "badece65400b8d0a221290572129eb98f572600bf2345d74fa90f8441c5f0888"
+      },
+      "v3": {
+        "success": true,
+        "reason": "lifted_and_held",
+        "max_lift_m": 0.046176832374243054,
+        "longest_hold_s": 0.3999999999999915,
+        "teacher_actions": 0,
+        "mcap_sha256": "baa699c0e3f811a3d6fc031942abe4ae334f0e1a30ed66531e5c2f1ea0edef1e"
+      }
+    },
+    {
+      "id": 50014,
+      "anchor": 0,
+      "offset_mm": [
+        0,
+        -6
+      ],
+      "initial_state_sha256": "10312c0fc25cdd68c3e6f04e5d24cf00e4af83f9448ceae7590ca938e5b3184a",
+      "original": {
+        "success": false,
+        "reason": "timeout",
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "bb31cfde9154d557b3f0eb5fa7aa2119181f7b4318bbcd4ce893f9e6c9ce87a8"
+      },
+      "v3": {
+        "success": false,
+        "reason": "reopened_before_hold",
+        "max_lift_m": 0.005687287331768346,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "4ce6c875774cfa5d6b89bfeebe7731d52677921af0604023ab5a9e085ff4cfb1"
+      }
+    },
+    {
+      "id": 50015,
+      "anchor": 1,
+      "offset_mm": [
+        0,
+        -6
+      ],
+      "initial_state_sha256": "f1f99c5c5e4560e77cd3a38787c70f2b9581afcd694cfd0735dc0f43777dfc4c",
+      "original": {
+        "success": false,
+        "reason": "timeout",
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "70bc49c591808a497a650da69cd16717e2d56f8bca465e88c07afc489f9b630e"
+      },
+      "v3": {
+        "success": false,
+        "reason": "reopened_before_hold",
+        "max_lift_m": 0.004638052572262588,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "795dc4fa7d9ce219332f4023dd91c167b8e88326fcfcab300c58fcedd113f55e"
+      }
+    }
+  ]
+}

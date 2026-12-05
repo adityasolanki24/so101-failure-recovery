@@ -1,0 +1,102 @@
+{
+  "manifest": {
+    "schema": "so101-spatial-smolvla-gcs-archive-v1",
+    "derived_dataset_manifest_sha256": "c65c09cb77f9cd3459267d98c945a5d8c937ea817a592b20fe8d54a5aa1e5e86",
+    "source_dataset_archive_sha256": "43af042d31c0f0013df01e4f4b5ef3acb9dbb1b29533ee1751caf35248e270bc",
+    "checkpoints": [
+      {
+        "gcs_uri": "gs://alloy-hack-so101-data/runs/so101-teach-20261205/calibrated/training/smolvla-spatial112/base.tar",
+        "generation": "1796452152859212",
+        "bytes": 910295040,
+        "sha256": "26ce00225bc2fde8eb9831169c188d00a0a5b88d43ccd19831fb66867036bf75",
+        "crc32c": "OKdVYQ==",
+        "artifact_identity": "sha256:a99e89186a140aad18f1401575eedfa384250f66aadbae2b1adcdb8ebd16ec9d",
+        "optimizer_updates": 0,
+        "model_weights_sha256": "7cd549ac2351fb069c0ddb3c34ad2d09cfc92b56a15dccdfc2e41467aaca01eb",
+        "checkpoint_members": [
+          "config.json",
+          "model.safetensors",
+          "policy_postprocessor.json",
+          "policy_postprocessor_step_0_unnormalizer_processor.safetensors",
+          "policy_preprocessor.json",
+          "policy_preprocessor_step_5_normalizer_processor.safetensors",
+          "smolvla_adaptation.json",
+          "tokenizer/chat_template.jinja",
+          "tokenizer/tokenizer.json",
+          "tokenizer/tokenizer_config.json"
+        ]
+      },
+      {
+        "gcs_uri": "gs://alloy-hack-so101-data/runs/so101-teach-20261205/calibrated/training/smolvla-spatial112/step-000500.tar",
+        "generation": "1796452361512801",
+        "bytes": 1322997760,
+        "sha256": "505fb8be1eb9c04c304c1a74478169ad7aee69a4f4c0130f4d5a332d27549670",
+        "crc32c": "IylURw==",
+        "artifact_identity": "sha256:74a410b83733072987a05f50f00fd48aebe81ea88cd63b148a7ca4f425b5dbc5",
+        "optimizer_updates": 500,
+        "model_weights_sha256": "f8ad2b062b889349bd55114c5fc5e59067cd375a158c45ac30f0db4c82fc98fa",
+        "checkpoint_members": [
+          "pretrained_model/config.json",
+          "pretrained_model/model.safetensors",
+          "pretrained_model/policy_postprocessor.json",
+          "pretrained_model/policy_postprocessor_step_0_unnormalizer_processor.safetensors",
+          "pretrained_model/policy_preprocessor.json",
+          "pretrained_model/policy_preprocessor_step_5_normalizer_processor.safetensors",
+          "pretrained_model/smolvla_adaptation.json",
+          "pretrained_model/tokenizer/chat_template.jinja",
+          "pretrained_model/tokenizer/tokenizer.json",
+          "pretrained_model/tokenizer/tokenizer_config.json",
+          "pretrained_model/train_config.json",
+          "training_state/optimizer_param_groups.json",
+          "training_state/optimizer_state.safetensors",
+          "training_state/rng_state.safetensors",
+          "training_state/scheduler_state.json",
+          "training_state/training_step.json"
+        ]
+      },
+      {
+        "gcs_uri": "gs://alloy-hack-so101-data/runs/so101-teach-20261205/calibrated/training/smolvla-spatial112/step-001500.tar",
+        "generation": "1796452789101500",
+        "bytes": 1322997760,
+        "sha256": "fd6730cc8a7e525d44265a99507a9eacbed34c1406b52361b9d6b2b68a89c873",
+        "crc32c": "48d7sg==",
+        "artifact_identity": "sha256:32b7ec4596ffe9f3bf9bb4dc496da6ce8592b45c503910f26061613b13f192a6",
+        "optimizer_updates": 1500,
+        "model_weights_sha256": "c4fefdc28511d304bf1a5d411ae57c03817a225f17960f2978b4b1423c92a5b8",
+        "checkpoint_members": [
+          "pretrained_model/config.json",
+          "pretrained_model/model.safetensors",
+          "pretrained_model/policy_postprocessor.json",
+          "pretrained_model/policy_postprocessor_step_0_unnormalizer_processor.safetensors",
+          "pretrained_model/policy_preprocessor.json",
+          "pretrained_model/policy_preprocessor_step_5_normalizer_processor.safetensors",
+          "pretrained_model/smolvla_adaptation.json",
+          "pretrained_model/tokenizer/chat_template.jinja",
+          "pretrained_model/tokenizer/tokenizer.json",
+          "pretrained_model/tokenizer/tokenizer_config.json",
+          "pretrained_model/train_config.json",
+          "training_state/optimizer_param_groups.json",
+          "training_state/optimizer_state.safetensors",
+          "training_state/rng_state.safetensors",
+          "training_state/scheduler_state.json",
+          "training_state/training_step.json"
+        ]
+      }
+    ],
+    "training_receipt": {
+      "gcs_uri": "gs://alloy-hack-so101-data/runs/so101-teach-20261205/calibrated/training/smolvla-spatial112/training_receipt.json",
+      "generation": "1796452793773384",
+      "bytes": 2322,
+      "sha256": "5ac0eb703eaff2d7ddffd9666df75719a04f2c0ea5ae5e518d31d346ee36f090",
+      "crc32c": "WmY3jw==",
+      "artifact_identity": "sha256:32b7ec4596ffe9f3bf9bb4dc496da6ce8592b45c503910f26061613b13f192a6"
+    }
+  },
+  "index": {
+    "gcs_uri": "gs://alloy-hack-so101-data/runs/so101-teach-20261205/calibrated/training/smolvla-spatial112/immutable-generations.json",
+    "generation": "1796452798084022",
+    "bytes": 4672,
+    "sha256": "719f04aabef793df42971fc4c2464756f71cc68ec8266364adb66423f1b69fc3",
+    "crc32c": "ACcW/g=="
+  }
+}

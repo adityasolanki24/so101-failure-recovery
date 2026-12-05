@@ -1,0 +1,9 @@
+{
+  "arm": "v3",
+  "run_sha256": "d625a01b674cf2fda83f45c4339c6a5cfd506bfe1dd27bdf37bdb7bcf331d6e6",
+  "artifact_identity": "sha256:539008dd5a7d2a9fe2a2277c62557e58d3288af1aaa6847b789777213b6fb2b2",
+  "layouts": 16,
+  "picks": 6,
+  "camera_pairs": 79,
+  "control_ticks": 2706
+}

@@ -100,6 +100,29 @@ def paired(settings, root):
                           for offset in settings["registration"]["offsets_mm"]], "layouts": rows}
 
 
+def replay(settings, arm, root):
+    from examples.render_teacher_off import learned_frames
+    from so101_recovery.volo.teacher_off_eval import read_result
+
+    directory = root / arm
+    run = json.loads((directory / "run.json").read_bytes())
+    if run != {**settings, "policy": run["policy"]} or run["policy"]["artifact_identity"] != settings["registration"]["arms"][arm]:
+        raise ValueError("Recorded run differs from the registered study")
+    totals = {"layouts": 0, "picks": 0, "camera_pairs": 0, "control_ticks": 0}
+    for row in settings["layouts"]:
+        layout = row["id"]
+        report = read_result(directory, layout, digest(run))
+        frames = learned_frames(directory/f"layout-{layout}", report, queries_only=True)
+        if sum(1 for _ in frames) != report["model_queries"] + 1:
+            raise ValueError("Replayed frames differ from the recorded queries and terminal frame")
+        totals["layouts"] += 1
+        totals["picks"] += report["success"]
+        totals["camera_pairs"] += report["model_queries"]
+        totals["control_ticks"] += report["control_ticks"]
+        print(f"Reproduced {arm} layout {layout}", flush=True)
+    return {"arm": arm, "run_sha256": digest(run), "artifact_identity": run["policy"]["artifact_identity"], **totals}
+
+
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     sub = cli.add_subparsers(dest="command", required=True)
@@ -110,6 +133,15 @@ if __name__ == "__main__":
     audit = sub.add_parser("compare")
     audit.add_argument("root", type=Path)
     audit.add_argument("out", type=Path)
+    restored = sub.add_parser("replay", help="Recreate each physics sample and both camera images at every query")
+    restored.add_argument("arm", choices=("original", "v3"))
+    restored.add_argument("root", type=Path)
+    restored.add_argument("out", type=Path)
+    video = sub.add_parser("video", help="Render both camera views from one recorded position")
+    video.add_argument("arm", choices=("original", "v3"))
+    video.add_argument("root", type=Path)
+    video.add_argument("layout", type=int)
+    video.add_argument("out", type=Path)
     args = cli.parse_args()
     settings = config()
     with registered(settings["layouts"]) as ids:
@@ -118,6 +150,20 @@ if __name__ == "__main__":
             print(f"Verified {len(ids)} distinct single-coordinate changes; protocol {digest(settings['registration'])}")
         elif args.command == "run":
             print(json.dumps(execute(settings, args.arm, args.root / args.arm)))
+        elif args.command == "replay":
+            result = replay(settings, args.arm, args.root)
+            write_json(args.out, result)
+            print(json.dumps(result, indent=2))
+        elif args.command == "video":
+            from examples.render_teacher_off import render
+            from so101_recovery.volo.teacher_off_eval import read_result
+
+            directory = args.root / args.arm
+            run = json.loads((directory / "run.json").read_bytes())
+            if args.layout not in ids or run["policy"]["artifact_identity"] != settings["registration"]["arms"][args.arm]:
+                raise ValueError("The requested clip does not match this arm or registered position")
+            read_result(directory, args.layout, digest(run))
+            print(json.dumps(render(directory/f"layout-{args.layout}", args.out, f"GR00T {args.arm}, teacher off"), indent=2))
         else:
             result = paired(settings, args.root)
             write_json(args.out, result)
