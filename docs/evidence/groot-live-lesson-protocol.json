@@ -1,0 +1,40 @@
+{
+  "question": "Can a copy of the student learn the model-authored recovery that solved its own recorded miss?",
+  "source_layout": 2,
+  "split": "development, single familiar failure state",
+  "source_student_artifact": "sha256:539008dd5a7d2a9fe2a2277c62557e58d3288af1aaa6847b789777213b6fb2b2",
+  "source_student_weights_sha256": "9de2b282469d38d934a2ae8a9652a95fd8bf95dc2a7c9f3c22d414035cb81422",
+  "source_failed_mcap_sha256": "fab0d4986b2d3b9848e52b6298156f6af3b79709ed9c57caf5e9102803c64f51",
+  "takeover_integration_state_sha256": "beb48adaa16c05304b8a8405f4370f1cb586bc6318fdce7792258c77683c2d8d",
+  "takeover_sim_time_s": 3.57,
+  "teacher": "GPT-6.2 Astra generated and revised a program executed by NVIDIA ASPIRE",
+  "successful_program_sha256": "4e519ec81af895b9bf8d0c00ddf7ce8483e842bf2ab9b3e4c074388dbf12c931",
+  "training_dataset_archive_sha256": "bf5d17f9bf5d3d5298fff162f3c0183ae6f25caeaa19b9efb2510b9044851a82",
+  "training_dataset_manifest_sha256": "1a412867e52f4e4752f194713eb8997d04b983b5658ed9e97bdd3b79de0c589c",
+  "training": {
+    "name": "candidate-v5",
+    "parent": "candidate-v3",
+    "episodes": 1,
+    "frames": 217,
+    "model_inputs": ["task", "overhead RGB", "wrist RGB", "six measured joint positions"],
+    "objective": "Native GR00T flow-matching imitation on the 40 next demonstrated targets",
+    "steps": 1600,
+    "batch_size": 4,
+    "learning_rate": 0.00005,
+    "seed": 4100,
+    "tune_projector": true,
+    "tune_diffusion_model": true
+  },
+  "evaluation": {
+    "policies": ["candidate-v3", "candidate-v5"],
+    "attempts_each": 3,
+    "start": "Same saved state at the end of the original V3 failed attempt, empty policy action queue and fresh recovery trial",
+    "teacher_actions": 0,
+    "nominal_control_hz": 30,
+    "returned_actions_per_query": 40,
+    "recovery_horizon_s": 8,
+    "physical_gate": "Block rises at least 30 mm above the original height, with positive force from both jaws continuously for 0.4 s",
+    "diffusion_rng": "Server seed unavailable. Report every attempt in order.",
+    "scope": "Measures recovery at the familiar failure state. Fresh-scene transfer is evaluated separately."
+  }
+}
