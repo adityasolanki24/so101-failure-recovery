@@ -274,10 +274,24 @@ def summarize(arm):
     return summary
 
 
+def compare():
+    source = verify_source()
+    arms = {arm: summarize(arm) for arm in PROTOCOL["arms"]}
+    require(all(len(a["trials"]) == 3 and a["protocol_sha256"] == source["protocol_sha256"] for a in arms.values()),
+            "A paired comparison needs every registered trial")
+    result = {"schema": "so101.live_lesson_matched_recovery_comparison.v1", "protocol": PROTOCOL, "source_audit": source,
+              "arms": arms, "success_count_difference_v5_minus_v3": arms["v5"]["successes"] - arms["v3"]["successes"],
+              "checkpoint_summaries_sha256": {arm: sha(OUTPUT / arm / "summary.json") for arm in arms},
+              "scope": "Three remote sampling draws per checkpoint at one development takeover state"}
+    write_json(OUTPUT / "comparison.json", result)
+    return result
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="mode", required=True)
     commands.add_parser("preflight")
+    commands.add_parser("compare")
     run_parser = commands.add_parser("run")
     run_parser.add_argument("arm", choices=("v3", "v5"))
     run_parser.add_argument("--artifact", required=True)
@@ -286,6 +300,8 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if args.mode == "preflight":
         print(json.dumps(verify_source(), indent=2))
+    elif args.mode == "compare":
+        print(json.dumps(compare(), indent=2))
     elif args.mode == "summarize":
         print(json.dumps(summarize(args.arm), indent=2))
     else:
