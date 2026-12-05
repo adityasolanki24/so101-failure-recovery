@@ -21,8 +21,10 @@ episode.mcap + metadata.json -> Alloy  ->  review  ->  so101/approved/<episode>/
 
 ## 1. Try it in sim (no keys needed)
 
-The sim needs MuJoCo with a working GL. Use a Linux VM, with `MUJOCO_GL=egl` for headless runs. On this
-Windows PC, MuJoCo fails to load its DLL.
+**Where things run:** the sim runs on a Linux VM (or in Antioch, once its backend lands). On the Windows laptop
+with the arm, run only `run-arm` (section 2), with the arm attached.
+
+The MuJoCo sim needs a working GL. Use a Linux VM, with `MUJOCO_GL=egl` for headless runs.
 
 ```bash
 pip install -e ".[dev]" mcap==1.4.0          # mcp too if you want the Alloy MCP stand-in: pip install mcp
@@ -45,18 +47,41 @@ is the local stand-in in `outputs/volo/alloy/`.
 > client (`backend.LeRobotRemoteVLA`) and the robot MCP rescuer (`backend.MCPSkills`) are written against
 > LeRobot 0.7.0 and the shapes in section 5, but nobody has run them on the real arm yet.
 
-```bash
-pip install -e ".[lerobot,api]" mcap==1.4.0 mcp
-export SO101_PORT=/dev/ttyACM0                # the follower arm
-export VOLO_VLA_ENDPOINT=tcp/<vla-server>:7447   # from the VLA server setup (LeRobot remote inference, Zenoh)
-export VOLO_VLA_DEPLOYMENT=<deployment name>     # from the VLA server setup
-export OPENAI_API_KEY=...                     # the VLM camera check and goal check (and --llm-plan)
+On the Windows laptop with the arm (PowerShell). You need Python 3.11–3.13 and git, and the laptop must be on
+the tailnet so it can reach the VLA server.
 
-python -m physical_ai.volo run-arm \
-  --instruction "put the red block and the blue block in the bowl" \
-  --objects red_block,blue_block,green_block \
+```powershell
+git clone https://github.com/AryanRai/physical-ai-hackathon
+cd physical-ai-hackathon
+git checkout volo-so101
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -e ".[lerobot,api,volo]"
+pip install "lerobot[feetech]==0.7.0"     # the SO-101's Feetech servo driver
+```
+
+Find the arm's COM port in Device Manager under "Ports (COM & LPT)", or run `lerobot-find-port`. Then set the
+env vars for this PowerShell window. Get the values from the VLA server setup and the team; never commit them.
+
+```powershell
+$env:SO101_PORT = "COM5"                                   # the follower arm's port
+$env:VOLO_VLA_ENDPOINT = "tcp/<vla-server tailnet name>:7447"   # LeRobot remote inference (Zenoh)
+$env:VOLO_VLA_DEPLOYMENT = "<deployment name>"
+$env:OPENAI_API_KEY = "<key>"                              # the VLM camera check and goal check (and --llm-plan)
+```
+
+Run it:
+
+```powershell
+python -m physical_ai.volo run-arm `
+  --instruction "put the red block and the blue block in the bowl" `
+  --objects red_block,blue_block,green_block `
   --mcp-cmd python --mcp-arg -m --mcp-arg <robot_mcp_module>
 ```
+
+Episodes land in `outputs\volo\episodes\<run_id>\`. To push them to Alloy, see section 4.
+
+On Linux, the same steps apply with `export` instead of `$env:` and `SO101_PORT=/dev/ttyACM0`.
 
 On the arm, the camera check uses a VLM (`judge.VLMJudge`, model `VOLO_VLM_MODEL`, default gpt-4.1-mini). It
 compares the before and after overhead frames and the after wrist frame. In sim, a ground-truth judge stands in
@@ -206,7 +231,11 @@ added on top of that.
 
 ## 7. Known gaps
 
-- Nothing has run on the real arm or against the live VLA server or robot MCP yet.
+- Nothing has run on the real arm or against the live VLA server or robot MCP yet, and nothing has run on Windows.
+- The Antioch (Isaac Sim) backend is being agreed with the Antioch session; it will use the same observation keys
+  and actions as the MuJoCo and real-arm backends.
+- The scripted rescue fails on dropped and missed_target blocks in sim: the re-pick loses the block (fix in
+  progress).
 - Recovery is a redo of the failed step by the scripted agent. There is no re-planning after `wrong_plan` or
   `knocked`: the episode just records the failure.
 - The VLM judge has not been benchmarked; the sim uses ground truth for the camera check.
