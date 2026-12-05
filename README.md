@@ -4,7 +4,7 @@ VoLo watches a fast vision-language-action policy attempt a task, identifies a f
 
 ## Reproduce the first miss
 
-Clone the repo with its pinned simulator. The simulator dependency is private and shared with the four teammates.
+Clone the repo with both pinned dependencies. The simulator is private and shared with the four teammates. The NVIDIA VoLoAgent fork is public.
 
 ```sh
 git clone --recurse-submodules https://github.com/adityasolanki24/so101-failure-recovery.git
@@ -35,6 +35,25 @@ python -m pytest -q
 ```
 
 Set `PHYSICAL_AI_TEST_RENDER=1` to include the MCAP/camera regression test. The separate Antioch protocol, kinematics and scoring tests can run without a remote session with `python -m pytest -q antioch/tests`. [VoLo and hardware guide](docs/volo-howto.md) · [Failure-monitor evaluation](docs/volo-sim-eval.md) · [Antioch setup](docs/antioch-howto.md)
+
+## Which VoLo is running?
+
+| Entry point | Implementation | What it exercises |
+| --- | --- | --- |
+| `so101-recovery run-sim` | Aryan’s SO-101 runner, maintained in [the team package](src/so101_recovery/volo/) | MuJoCo, a simulated VLA, step monitoring, a scripted rescue and the episode recorder. |
+| `vlm-orchestrator` | [Aryan’s fork of NVIDIA VoLoAgent](https://github.com/AryanRai/VoLoAgent/tree/a082e528c188a92119a5b1fefcc9a21170232844), pinned under `upstream/volo-agent` | The upstream proxy between an evaluation client and a policy server. This revision includes Aryan’s Azure Astra changes and Molmo2 decoder offload. |
+
+The two entry points run independently. The SO-101 arm client speaks LeRobot remote inference and uses six joint targets. To use the upstream proxy in that live control path, the team still needs to connect the protocols, verify the camera fields, joint order and units, and test with the actual policy endpoint. [SO-101 client](src/so101_recovery/volo/backend.py) · [Proxy protocols](https://github.com/AryanRai/VoLoAgent/tree/a082e528c188a92119a5b1fefcc9a21170232844/vlm_orchestrator/protocols)
+
+For an existing checkout, pull the latest commit and run these commands from the activated project environment. The proxy tests run entirely on loopback with test models.
+
+```sh
+git submodule update --init --recursive
+python -m pip install -r requirements-sim.txt
+python -m pytest -q upstream/volo-agent/tests/test_proxy.py upstream/volo-agent/tests/test_astra_parameters.py
+```
+
+On Windows PowerShell, set `$env:PYTHONUTF8 = "1"` if redirecting the proxy’s Unicode help or log output.
 
 ## Work with live Alloy
 

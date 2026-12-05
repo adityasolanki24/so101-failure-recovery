@@ -1,3 +1,6 @@
 [submodule "upstream/simulator"]
 	path = upstream/simulator
 	url = https://github.com/AryanRai/physical-ai-hackathon.git
+[submodule "upstream/volo-agent"]
+	path = upstream/volo-agent
+	url = https://github.com/AryanRai/VoLoAgent.git
