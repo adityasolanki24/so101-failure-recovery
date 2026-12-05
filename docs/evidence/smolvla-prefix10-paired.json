@@ -1,0 +1,510 @@
+{
+  "cohort": "smolvla_prefix10_development",
+  "contract_sha256": "4c5ac474655f626fd8045af6694a3c645e986e0af2422f4283beea987b7aa999",
+  "artifacts": [
+    "sha256:953a8fb7f144bd574fd74a178720cc6d7ed8707b5e02836e179ecd7a96af2828",
+    "sha256:89ecaad9f557095c77a04f783140cec979c7b05a185e0e0a85a83c8ed7e81f14"
+  ],
+  "execution_device": "cuda",
+  "trials": 7,
+  "base": 0,
+  "tuned": 0,
+  "binomial_95pct": {
+    "base": [
+      0.0,
+      0.40961639722504867
+    ],
+    "tuned": [
+      0.0,
+      0.40961639722504867
+    ]
+  },
+  "interval_assumption": "Intervals assume independent draws with a common success probability. Empirical paired counts apply to the fixed layouts tested.",
+  "gained": 0,
+  "lost": 0,
+  "layouts": [
+    {
+      "layout_id": 0,
+      "base": {
+        "layout_id": 0,
+        "split": "development",
+        "seed": 4100,
+        "initial_state_sha256": "4c17a8cad070fa721c594efb1406e556debf7fe9df887a02a32e8220bea9bbff",
+        "initial_red_xyz_m": [
+          0.205,
+          0.095,
+          0.0101
+        ],
+        "final_red_xyz_m": [
+          0.205,
+          0.095,
+          0.009892244579714451
+        ],
+        "success": false,
+        "reason": "reopened_before_hold",
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0,
+        "duration_s": 3.339999999999951,
+        "control_ticks": 101,
+        "teacher_actions": 0,
+        "model_queries": 11,
+        "clipped_ticks": 0,
+        "native_horizon": 50,
+        "execute_steps": 10,
+        "run_sha256": "5294271a7f686e42a7c7557069b99b4cef8358fe78efff14c4d7d199975c83fc",
+        "unit_profile": "hqfang-molmoact2-so101-legacy-v1",
+        "unit_profile_sha256": "333db79e605f72b7a5003a36970d5e8422c08315abae6ef5d51253fc96b9bee8",
+        "wall_s": 11.485000000044238,
+        "mcap_sha256": "3dd04cee710b07db4871521705cea0f768d4e1886cd3ae3ae10b01f419f9b877",
+        "final_state_sha256": "cfdc07be48bb533b850b32c432447fbb4aeeccde280689f734fe27b5615799ca"
+      },
+      "tuned": {
+        "layout_id": 0,
+        "split": "development",
+        "seed": 4100,
+        "initial_state_sha256": "4c17a8cad070fa721c594efb1406e556debf7fe9df887a02a32e8220bea9bbff",
+        "initial_red_xyz_m": [
+          0.205,
+          0.095,
+          0.0101
+        ],
+        "final_red_xyz_m": [
+          0.205,
+          0.095,
+          0.009892244579205775
+        ],
+        "success": false,
+        "reason": "timeout",
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0,
+        "duration_s": 7.999999999999852,
+        "control_ticks": 240,
+        "teacher_actions": 0,
+        "model_queries": 24,
+        "clipped_ticks": 1,
+        "native_horizon": 50,
+        "execute_steps": 10,
+        "run_sha256": "a5a33255af6f1d39212b371c616d3c9e3ade7b4f29c8141ac1a45bf489a8f056",
+        "unit_profile": "hqfang-molmoact2-so101-legacy-v1",
+        "unit_profile_sha256": "333db79e605f72b7a5003a36970d5e8422c08315abae6ef5d51253fc96b9bee8",
+        "wall_s": 23.139999999955762,
+        "mcap_sha256": "fc6ccb5b2e21efbe6ed1e51b3610d2e118c55413f3a50c555bca8857117bef0c",
+        "final_state_sha256": "1c188da0c2db653a01ed492c36a64e9d9d09b27cbad17e66e635453e6d33b7fb"
+      }
+    },
+    {
+      "layout_id": 1,
+      "base": {
+        "layout_id": 1,
+        "split": "development",
+        "seed": 4101,
+        "initial_state_sha256": "907a1e18814373e5e4a63b4ed6df68ec8a43414ce95bc95ec89a9618f6ac333d",
+        "initial_red_xyz_m": [
+          0.24,
+          0.06,
+          0.0101
+        ],
+        "final_red_xyz_m": [
+          0.23573502708778668,
+          0.08243973463786938,
+          0.009892244579783887
+        ],
+        "success": false,
+        "reason": "timeout",
+        "max_lift_m": 0.005020060826869623,
+        "longest_hold_s": 0.0,
+        "duration_s": 7.999999999999852,
+        "control_ticks": 240,
+        "teacher_actions": 0,
+        "model_queries": 24,
+        "clipped_ticks": 0,
+        "native_horizon": 50,
+        "execute_steps": 10,
+        "run_sha256": "5294271a7f686e42a7c7557069b99b4cef8358fe78efff14c4d7d199975c83fc",
+        "unit_profile": "hqfang-molmoact2-so101-legacy-v1",
+        "unit_profile_sha256": "333db79e605f72b7a5003a36970d5e8422c08315abae6ef5d51253fc96b9bee8",
+        "wall_s": 20.42200000002049,
+        "mcap_sha256": "264c80dccc3d5758582f1a814c17e6642981ba70477e892c5f817c450a524696",
+        "final_state_sha256": "5c1c6c87b8aaac7b9d363833b56c0d90bc9160992e5d9a92347b9becb1ff7caf"
+      },
+      "tuned": {
+        "layout_id": 1,
+        "split": "development",
+        "seed": 4101,
+        "initial_state_sha256": "907a1e18814373e5e4a63b4ed6df68ec8a43414ce95bc95ec89a9618f6ac333d",
+        "initial_red_xyz_m": [
+          0.24,
+          0.06,
+          0.0101
+        ],
+        "final_red_xyz_m": [
+          0.24000000009521186,
+          0.0599999999872216,
+          0.009892244579783842
+        ],
+        "success": false,
+        "reason": "reopened_before_hold",
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0,
+        "duration_s": 3.104999999999956,
+        "control_ticks": 94,
+        "teacher_actions": 0,
+        "model_queries": 10,
+        "clipped_ticks": 5,
+        "native_horizon": 50,
+        "execute_steps": 10,
+        "run_sha256": "a5a33255af6f1d39212b371c616d3c9e3ade7b4f29c8141ac1a45bf489a8f056",
+        "unit_profile": "hqfang-molmoact2-so101-legacy-v1",
+        "unit_profile_sha256": "333db79e605f72b7a5003a36970d5e8422c08315abae6ef5d51253fc96b9bee8",
+        "wall_s": 8.186999999976251,
+        "mcap_sha256": "1aba5b16ee577002e34f62d64cb5b6a184012b15cb5cd9827c2f8bb816a9c0cc",
+        "final_state_sha256": "67b074de42313d5368d8206359d4126a22791a94c6680a0c049e9467ac1458cd"
+      }
+    },
+    {
+      "layout_id": 2,
+      "base": {
+        "layout_id": 2,
+        "split": "development",
+        "seed": 4102,
+        "initial_state_sha256": "99190aa1376cb5959c6384a79f513c56e2350c4a92e15b7786a58d5cf64bf5a5",
+        "initial_red_xyz_m": [
+          0.27,
+          0.14,
+          0.0101
+        ],
+        "final_red_xyz_m": [
+          0.27000000000043556,
+          0.1400000000031007,
+          0.009885957877581307
+        ],
+        "success": false,
+        "reason": "reopened_before_hold",
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0,
+        "duration_s": 0.14000000000000004,
+        "control_ticks": 5,
+        "teacher_actions": 0,
+        "model_queries": 1,
+        "clipped_ticks": 0,
+        "native_horizon": 50,
+        "execute_steps": 10,
+        "run_sha256": "5294271a7f686e42a7c7557069b99b4cef8358fe78efff14c4d7d199975c83fc",
+        "unit_profile": "hqfang-molmoact2-so101-legacy-v1",
+        "unit_profile_sha256": "333db79e605f72b7a5003a36970d5e8422c08315abae6ef5d51253fc96b9bee8",
+        "wall_s": 1.452999999979511,
+        "mcap_sha256": "afc5418c2f0b76ae7b9927276f577e76c3be1622f27e96ffc10df40e1a4aa94b",
+        "final_state_sha256": "38c307b550e7ca6220cf01e7831ab2084c549260e86a9d44aabd56fccc98b2b6"
+      },
+      "tuned": {
+        "layout_id": 2,
+        "split": "development",
+        "seed": 4102,
+        "initial_state_sha256": "99190aa1376cb5959c6384a79f513c56e2350c4a92e15b7786a58d5cf64bf5a5",
+        "initial_red_xyz_m": [
+          0.27,
+          0.14,
+          0.0101
+        ],
+        "final_red_xyz_m": [
+          0.2700000000290568,
+          0.1400000000196702,
+          0.009892244579782472
+        ],
+        "success": false,
+        "reason": "timeout",
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0,
+        "duration_s": 7.999999999999852,
+        "control_ticks": 240,
+        "teacher_actions": 0,
+        "model_queries": 24,
+        "clipped_ticks": 7,
+        "native_horizon": 50,
+        "execute_steps": 10,
+        "run_sha256": "a5a33255af6f1d39212b371c616d3c9e3ade7b4f29c8141ac1a45bf489a8f056",
+        "unit_profile": "hqfang-molmoact2-so101-legacy-v1",
+        "unit_profile_sha256": "333db79e605f72b7a5003a36970d5e8422c08315abae6ef5d51253fc96b9bee8",
+        "wall_s": 20.60999999998603,
+        "mcap_sha256": "35b3ddd3839882998639e591c1e4852aa6f1208f3f63c1635f0554c37102abff",
+        "final_state_sha256": "3d7ab37e88b718b6bf65b5455d84e3eb768094d98841ad1b1b57e0a0dbcf77fc"
+      }
+    },
+    {
+      "layout_id": 3,
+      "base": {
+        "layout_id": 3,
+        "split": "development",
+        "seed": 4103,
+        "initial_state_sha256": "2e359ef2e19456120c84f4b99e7bd82b63436dc110f63b89ca69a8c57fdebc24",
+        "initial_red_xyz_m": [
+          0.185,
+          0.04,
+          0.0101
+        ],
+        "final_red_xyz_m": [
+          0.18499999997513533,
+          0.03999999996155117,
+          0.009892244579783865
+        ],
+        "success": false,
+        "reason": "timeout",
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0,
+        "duration_s": 7.999999999999852,
+        "control_ticks": 240,
+        "teacher_actions": 0,
+        "model_queries": 24,
+        "clipped_ticks": 0,
+        "native_horizon": 50,
+        "execute_steps": 10,
+        "run_sha256": "5294271a7f686e42a7c7557069b99b4cef8358fe78efff14c4d7d199975c83fc",
+        "unit_profile": "hqfang-molmoact2-so101-legacy-v1",
+        "unit_profile_sha256": "333db79e605f72b7a5003a36970d5e8422c08315abae6ef5d51253fc96b9bee8",
+        "wall_s": 19.79700000002049,
+        "mcap_sha256": "1efcc183ced9f5a2e7e26591d5016da6557ae3f9493daff3967b985b32a009ff",
+        "final_state_sha256": "80bb5e1d7724031623b250175b9e7b3c928dd0743eda2589a20c78f7b239a945"
+      },
+      "tuned": {
+        "layout_id": 3,
+        "split": "development",
+        "seed": 4103,
+        "initial_state_sha256": "2e359ef2e19456120c84f4b99e7bd82b63436dc110f63b89ca69a8c57fdebc24",
+        "initial_red_xyz_m": [
+          0.185,
+          0.04,
+          0.0101
+        ],
+        "final_red_xyz_m": [
+          0.1849999999685146,
+          0.0400000000282488,
+          0.009892244579784007
+        ],
+        "success": false,
+        "reason": "reopened_before_hold",
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0,
+        "duration_s": 3.6049999999999454,
+        "control_ticks": 109,
+        "teacher_actions": 0,
+        "model_queries": 11,
+        "clipped_ticks": 0,
+        "native_horizon": 50,
+        "execute_steps": 10,
+        "run_sha256": "a5a33255af6f1d39212b371c616d3c9e3ade7b4f29c8141ac1a45bf489a8f056",
+        "unit_profile": "hqfang-molmoact2-so101-legacy-v1",
+        "unit_profile_sha256": "333db79e605f72b7a5003a36970d5e8422c08315abae6ef5d51253fc96b9bee8",
+        "wall_s": 10.75,
+        "mcap_sha256": "a6b38c40eb177c4ca65868833b7c8ede1f941ef689879bb35218d439cffcadf5",
+        "final_state_sha256": "a04251759eaa668a9ec676eef4acb0a276237df60f38920b27ba5c56cb92c9cc"
+      }
+    },
+    {
+      "layout_id": 4,
+      "base": {
+        "layout_id": 4,
+        "split": "development",
+        "seed": 4104,
+        "initial_state_sha256": "ae953644c099840e9ee856bf93519040cbb085d2fc59070d4ee187490e58fd5d",
+        "initial_red_xyz_m": [
+          0.255,
+          0.115,
+          0.0101
+        ],
+        "final_red_xyz_m": [
+          0.25500000000169976,
+          0.11499999999870635,
+          0.00988595787758131
+        ],
+        "success": false,
+        "reason": "reopened_before_hold",
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0,
+        "duration_s": 0.14000000000000004,
+        "control_ticks": 5,
+        "teacher_actions": 0,
+        "model_queries": 1,
+        "clipped_ticks": 0,
+        "native_horizon": 50,
+        "execute_steps": 10,
+        "run_sha256": "5294271a7f686e42a7c7557069b99b4cef8358fe78efff14c4d7d199975c83fc",
+        "unit_profile": "hqfang-molmoact2-so101-legacy-v1",
+        "unit_profile_sha256": "333db79e605f72b7a5003a36970d5e8422c08315abae6ef5d51253fc96b9bee8",
+        "wall_s": 1.1410000000032596,
+        "mcap_sha256": "9e281bcd6fa6d14176f86a487bd559490b44bbfc8b09d757b37c8d730daeba49",
+        "final_state_sha256": "6184514e770f3dc0ce66d97e99f51bcae464b71caced558a710c9c687aa3105f"
+      },
+      "tuned": {
+        "layout_id": 4,
+        "split": "development",
+        "seed": 4104,
+        "initial_state_sha256": "ae953644c099840e9ee856bf93519040cbb085d2fc59070d4ee187490e58fd5d",
+        "initial_red_xyz_m": [
+          0.255,
+          0.115,
+          0.0101
+        ],
+        "final_red_xyz_m": [
+          0.25500000001792894,
+          0.11499999998198299,
+          0.009892244579783839
+        ],
+        "success": false,
+        "reason": "timeout",
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0,
+        "duration_s": 7.999999999999852,
+        "control_ticks": 240,
+        "teacher_actions": 0,
+        "model_queries": 24,
+        "clipped_ticks": 25,
+        "native_horizon": 50,
+        "execute_steps": 10,
+        "run_sha256": "a5a33255af6f1d39212b371c616d3c9e3ade7b4f29c8141ac1a45bf489a8f056",
+        "unit_profile": "hqfang-molmoact2-so101-legacy-v1",
+        "unit_profile_sha256": "333db79e605f72b7a5003a36970d5e8422c08315abae6ef5d51253fc96b9bee8",
+        "wall_s": 21.18699999997625,
+        "mcap_sha256": "32c5ccbcd585b962a438aeee9084c1a532e775fcaa9403ea7394f95c32c2aacf",
+        "final_state_sha256": "d63d1afa16b0703ff8e4c23528d866cc34d51ded88b3b503a3165b7a13bb3eb5"
+      }
+    },
+    {
+      "layout_id": 5,
+      "base": {
+        "layout_id": 5,
+        "split": "development",
+        "seed": 4105,
+        "initial_state_sha256": "c12dbc709a2ce08bb45b1401482bd62db3c4262a98dd56430821e6df009ab373",
+        "initial_red_xyz_m": [
+          0.22,
+          0.155,
+          0.0101
+        ],
+        "final_red_xyz_m": [
+          0.21999999999004788,
+          0.15499999997872954,
+          0.00989224457978386
+        ],
+        "success": false,
+        "reason": "timeout",
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0,
+        "duration_s": 7.999999999999852,
+        "control_ticks": 240,
+        "teacher_actions": 0,
+        "model_queries": 24,
+        "clipped_ticks": 0,
+        "native_horizon": 50,
+        "execute_steps": 10,
+        "run_sha256": "5294271a7f686e42a7c7557069b99b4cef8358fe78efff14c4d7d199975c83fc",
+        "unit_profile": "hqfang-molmoact2-so101-legacy-v1",
+        "unit_profile_sha256": "333db79e605f72b7a5003a36970d5e8422c08315abae6ef5d51253fc96b9bee8",
+        "wall_s": 22.39000000001397,
+        "mcap_sha256": "b1f0fe7e3b557a115f72f3133b55d0a0ed0d0c9178de3432ccb6714dab72c64b",
+        "final_state_sha256": "e57606454e107d4127a7f6b3843adf94cc3be2aebb3a39cd83640399354c3c05"
+      },
+      "tuned": {
+        "layout_id": 5,
+        "split": "development",
+        "seed": 4105,
+        "initial_state_sha256": "c12dbc709a2ce08bb45b1401482bd62db3c4262a98dd56430821e6df009ab373",
+        "initial_red_xyz_m": [
+          0.22,
+          0.155,
+          0.0101
+        ],
+        "final_red_xyz_m": [
+          0.22000000118980562,
+          0.15500000560748073,
+          0.009892244579783818
+        ],
+        "success": false,
+        "reason": "reopened_before_hold",
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0,
+        "duration_s": 3.004999999999958,
+        "control_ticks": 91,
+        "teacher_actions": 0,
+        "model_queries": 10,
+        "clipped_ticks": 0,
+        "native_horizon": 50,
+        "execute_steps": 10,
+        "run_sha256": "a5a33255af6f1d39212b371c616d3c9e3ade7b4f29c8141ac1a45bf489a8f056",
+        "unit_profile": "hqfang-molmoact2-so101-legacy-v1",
+        "unit_profile_sha256": "333db79e605f72b7a5003a36970d5e8422c08315abae6ef5d51253fc96b9bee8",
+        "wall_s": 8.546999999962281,
+        "mcap_sha256": "5b4455eccdaf496c3c6e9caad73ea94a6a8db31ec3685c2ac2dd6ccdd1375494",
+        "final_state_sha256": "5b02c8365a9406d6866b8ea765d16244531fd5f984af9be3c9ee12a436fce6c2"
+      }
+    },
+    {
+      "layout_id": 6,
+      "base": {
+        "layout_id": 6,
+        "split": "development",
+        "seed": 4106,
+        "initial_state_sha256": "2f8a24f05555751b81c4a42e7489be3e6cda4a50991e8b7e3d04e12fea14eeda",
+        "initial_red_xyz_m": [
+          0.29,
+          0.07,
+          0.0101
+        ],
+        "final_red_xyz_m": [
+          0.28999999999991705,
+          0.07000000000072668,
+          0.009873253228302112
+        ],
+        "success": false,
+        "reason": "reopened_before_hold",
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0,
+        "duration_s": 0.10500000000000002,
+        "control_ticks": 4,
+        "teacher_actions": 0,
+        "model_queries": 1,
+        "clipped_ticks": 0,
+        "native_horizon": 50,
+        "execute_steps": 10,
+        "run_sha256": "5294271a7f686e42a7c7557069b99b4cef8358fe78efff14c4d7d199975c83fc",
+        "unit_profile": "hqfang-molmoact2-so101-legacy-v1",
+        "unit_profile_sha256": "333db79e605f72b7a5003a36970d5e8422c08315abae6ef5d51253fc96b9bee8",
+        "wall_s": 1.327999999979511,
+        "mcap_sha256": "a8142191a22c6e3dc5e452446f2df8a953eab25fc62696d0b363b91a741e2a7b",
+        "final_state_sha256": "1834411977c101bc0794df9be6832e08bfdfd344970a215ed7ac8649bab53715"
+      },
+      "tuned": {
+        "layout_id": 6,
+        "split": "development",
+        "seed": 4106,
+        "initial_state_sha256": "2f8a24f05555751b81c4a42e7489be3e6cda4a50991e8b7e3d04e12fea14eeda",
+        "initial_red_xyz_m": [
+          0.29,
+          0.07,
+          0.0101
+        ],
+        "final_red_xyz_m": [
+          0.2899999999938876,
+          0.07000000001083234,
+          0.009892244579783842
+        ],
+        "success": false,
+        "reason": "timeout",
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0,
+        "duration_s": 7.999999999999852,
+        "control_ticks": 240,
+        "teacher_actions": 0,
+        "model_queries": 24,
+        "clipped_ticks": 0,
+        "native_horizon": 50,
+        "execute_steps": 10,
+        "run_sha256": "a5a33255af6f1d39212b371c616d3c9e3ade7b4f29c8141ac1a45bf489a8f056",
+        "unit_profile": "hqfang-molmoact2-so101-legacy-v1",
+        "unit_profile_sha256": "333db79e605f72b7a5003a36970d5e8422c08315abae6ef5d51253fc96b9bee8",
+        "wall_s": 19.53100000001723,
+        "mcap_sha256": "5247b77011a9eb7317bb1377ce3bcb42e9d89cbfa4fb91bea17cf66585cb58e5",
+        "final_state_sha256": "81baf4504fb0449c32ab5f4f09a566fcfd2a5de839fb5e85aa5562714667afea"
+      }
+    }
+  ]
+}
