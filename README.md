@@ -16,6 +16,8 @@ On SmolVLA's separate blind cohort, the original scored **0/32** and the 500-upd
 
 A second SmolVLA used the red block’s position and visible area measured from the overhead camera. On seven familiar layouts, the calibrated original scored **0/7** and the 1,500-update student **1/7**. It lifted the cube **47.96 mm** and held for **0.4 s** with zero teacher actions. [Paired development outcomes](docs/evidence/smolvla-spatial-1500-paired.json) · [Watch the pick](docs/evidence/smolvla-spatial-development-pick.mp4)
 
+For π₀.₅, the original and checkpoints at 43, 128, 214 and 299 optimizer updates each scored **0/7**. All 35 teacher-off attempts ended without lifting the cube. [π₀.₅ training and paired evaluations](training/pi05.md)
+
 The separate single-task visual regression experiment checks the quality of the demonstrations. Its scores are excluded from the VLA results. [Data-quality experiment](docs/visual-imitation.md)
 
 ## Reproduce a model-authored recovery

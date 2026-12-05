@@ -1,0 +1,38 @@
+{
+  "schema": "so101.smolvla_segmented_comparison.v1",
+  "cohort": "spatial_development",
+  "complete": false,
+  "planned_layouts": 7,
+  "paired_completed": 0,
+  "pending": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "base_all": {
+    "trials": 7,
+    "successes": 0
+  },
+  "matched": {
+    "base": 0,
+    "tuned": 0
+  },
+  "selection_sha256": null,
+  "artifacts": {
+    "base": "sha256:a99e89186a140aad18f1401575eedfa384250f66aadbae2b1adcdb8ebd16ec9d",
+    "tuned": "sha256:32b7ec4596ffe9f3bf9bb4dc496da6ce8592b45c503910f26061613b13f192a6"
+  },
+  "base_run_sha256": "917e9a8a73d17419af2aadce18e11e48fc07fa2d3745030680a2c8bd59ffc36f",
+  "selected_segments": [
+    {
+      "run_sha256": "4ac382e5f9c46c440dfa73d584bfdf7b8d1c9275bf35a20190ed4f86b1407df7",
+      "instance": "5f770fda23ed4daba627f01b2ef68d4f",
+      "execution_device": "cpu"
+    }
+  ],
+  "layouts": []
+}
