@@ -67,3 +67,9 @@ The segment export also writes `review.mcap` for Alloy. Its `/so101/review/outco
 4. Compare the original and fine-tuned checkpoints on the same held-out layouts with rescue disabled. Report first-attempt success counts, total trials and elapsed time. Point inference at the selected checkpoint after the evaluation.
 
 [Episode format and review](../docs/volo-howto.md) · [Antioch evaluation](../docs/antioch-howto.md)
+
+## Standalone recovery-program demonstrations
+
+The independent [ASPIRE-inspired demo](../aspire_demo/README.md#lerobot-demonstrations-for-future-vla-fine-tuning) now writes verified recoveries in LeRobot v3 format automatically. Its contract is **20 Hz, absolute actuator targets in simulator radians for all six channels**, with `observation.images.top` and `observation.images.wrist`. It keeps successful LLM recoveries, new-state validation replays and manual tests in separate datasets and records source hashes in `meta/recovery_sources.json`.
+
+These recovery-state demonstrations use a different contract from the calibrated 30 Hz first-attempt GR00T data above. They are not accepted by `export_pick_demos.py` or automatically compatible with its checkpoint calibration. Map units, gripper calibration, camera keys, action semantics and timing for the intended VLA before combining or training. No fine-tuning was performed as part of the standalone export.

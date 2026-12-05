@@ -11,13 +11,16 @@ from .learned_client import CAMERAS, LEGACY_PROFILE, STATE, LearnedPolicyClient
 class SmolVLAPolicyClient(LearnedPolicyClient):
     name = "smolvla_lerobot_remote"
 
-    def __init__(self, endpoint=None, deployment=None, *, expected_artifact=None, contract_file=None):
+    def __init__(self, endpoint=None, deployment=None, *, expected_artifact=None, contract_file=None,
+                 coordinate_space="simulation"):
         pin = expected_artifact or os.environ["VOLO_VLA_EXPECTED_ARTIFACT"]
         receipt = json.loads(Path(contract_file or os.environ["VOLO_SMOLVLA_CONTRACT"]).read_text())
         if receipt["artifact_identity"] != pin or receipt["model_contract"]["family"] != "smolvla":
             raise ValueError("SmolVLA model contract does not describe the requested checkpoint")
         contract = receipt["model_contract"]
         self.spatial = "spatial_conditioning" in contract
+        if self.spatial and coordinate_space == "hardware":
+            raise ValueError("Spatial SmolVLA needs a separately validated physical camera transform")
         state_names = state_semantics = None
         if self.spatial:
             from . import spatial_target
@@ -41,6 +44,7 @@ class SmolVLAPolicyClient(LearnedPolicyClient):
             action_timeout_s=30.0,
             state_names=state_names,
             state_semantics=state_semantics,
+            coordinate_space=coordinate_space,
         )
         try:
             contract = receipt["model_contract"]

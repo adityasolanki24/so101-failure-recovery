@@ -1,0 +1,20 @@
+SO-101 Failed-State Recovery Demo
+
+This project is a local simulation adaptation inspired by the ASPIRE generation,
+execution, iterative debugging, and validated skill-library workflow. It does not
+vendor or invoke the ASPIRE harness and does not reproduce its benchmark results.
+ASPIRE: https://github.com/NVlabs/ASPIRE
+Reference reviewed: fa00f0ef2bc1d91d594b9aa502c22133c9f538f7
+
+The scene and texture in env/assets are from Hugging Face's
+lerobot/so101-tabletop-mujoco, Apache-2.0:
+e68145d8bd793c27fa2c13e31369a616895c5acb
+Copyright 2026 The HuggingFace Inc. team.
+The original scene files are preserved. env/world.py adapts the model attachment
+and recoloring approach, replaces the environment implementation and supplies
+snapshot-based recovery, physical validation, and restricted tools.
+
+The bundled robotstudio_so101 assets are the MuJoCo Menagerie model at
+0059d4335f8156206f63a35662313385f7ad6d74, derived from TheRobotStudio/SO-ARM100.
+See env/assets/robotstudio_so101/LICENSE and README.md for original notices.
+TheRobotStudio source reviewed: 141aea7bcac2744d92998e30268c413202a56f96.

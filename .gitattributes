@@ -2,3 +2,5 @@
 *.sh text eol=lf
 *.mcap binary
 src/so101_recovery/volo/pick_gate.py text eol=lf
+# Keep SHA-256-pinned simulator assets byte-for-byte on Windows too.
+aspire_demo/env/assets/** -text

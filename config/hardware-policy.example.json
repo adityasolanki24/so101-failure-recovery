@@ -1,0 +1,19 @@
+{
+  "schema": "so101.hardware-policy.v1",
+  "validated": false,
+  "robot_id": "arm1",
+  "calibration_sha256": "REPLACE_WITH_READ_ONLY_CHECK_HASH",
+  "artifact_identity": "REPLACE_WITH_EXACT_CHECKPOINT_ARTIFACT",
+  "unit_profile": "hqfang-molmoact2-so101-legacy-v1",
+  "joint_names": [
+    "shoulder_pan.pos",
+    "shoulder_lift.pos",
+    "elbow_flex.pos",
+    "wrist_flex.pos",
+    "wrist_roll.pos",
+    "gripper.pos"
+  ],
+  "physical_to_policy_signs": [1, 1, 1, 1, 1, 1],
+  "physical_to_policy_offsets": [0, 0, 0, 0, 0, 0],
+  "cameras": {"overhead": "overhead", "wrist": "wrist"}
+}

@@ -1,0 +1,8 @@
+# Dataset export uses CPU PyTorch on Linux; no VLA weights are installed.
+--extra-index-url https://download.pytorch.org/whl/cpu
+lerobot==0.4.4
+torch==2.10.0+cpu; sys_platform == "linux" and platform_machine == "x86_64"
+torchvision==0.25.0+cpu; sys_platform == "linux" and platform_machine == "x86_64"
+torch==2.10.0; sys_platform != "linux" or platform_machine != "x86_64"
+torchvision==0.25.0; sys_platform != "linux" or platform_machine != "x86_64"
+torchcodec==0.10.0

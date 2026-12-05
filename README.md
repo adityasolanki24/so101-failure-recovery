@@ -4,6 +4,8 @@ VoLo watches a fast vision-language-action policy attempt a task, identifies a f
 
 [Architecture diagram and team responsibilities](docs/architecture.md) · [Verified cloud pick and 14-second replay](docs/cloud-pick.md)
 
+[Physical VLA control through the generic SO-101 interface](docs/hardware-vla.md)
+
 [Real GR00T student, ASPIRE demonstrations and teacher-off experiment](docs/learned-pick.md)
 
 [How the VLA learns from complete picks and corrections](docs/vla-training-design.md)
@@ -33,6 +35,19 @@ python teacher/replay_live_lesson.py
 ```
 
 The command fetches the team’s immutable 103 MB source recording with authenticated `gcloud`. Supply `--archive PATH` to use a local copy. It replays the student actions in MuJoCo, runs the two original model responses through the ASPIRE executor, regenerates both camera streams and compares every applied control and physics sample. A fresh model invocation and checkpoint training have separate commands in the [lesson guide](teacher/live_aspire.md). The independently trained V3 student previously picked from home on two of seven development layouts. The three original held-out layouts produced zero picks. [Paired student results](docs/learned-pick.md)
+
+## Standalone ASPIRE-inspired recovery demo
+
+[The standalone demo](aspire_demo/README.md) generates a restricted Python recovery program with one vision-capable LLM, restores the same failed-state snapshot for every candidate, verifies the physical outcome and saves successful perception-based skills. It includes a native MuJoCo viewer, streamed code, top/wrist cameras, an architecture flowchart and automatic LeRobot v3 export of verified recovery demonstrations at 20 Hz. Training, held-out replay and manual episodes remain separate. Its configuration and dependencies are isolated in `aspire_demo/`. Normal demo runs now also record MCAP telemetry and upload to Alloy automatically; see [ASPIRE Alloy integration](aspire_demo/ALLOY.md).
+
+```sh
+cd aspire_demo
+./run_demo.sh --manual --seed 7 --test-seeds 8 9 10
+# For real LLM generation, copy .env.example to .env and set your key first.
+./run_demo.sh --live --seed 7 --max-attempts 3
+```
+
+Real local runs recovered seed 7 and passed three new-state replays. Revision after a physical LLM-candidate failure, broader generalization and hardware recovery remain unverified. See [local evidence and limits](aspire_demo/EVIDENCE.md); historical logs and generated skills are not bundled.
 
 ## Reproduce the first miss
 
