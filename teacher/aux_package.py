@@ -13,7 +13,23 @@ def sha(path):
         return hashlib.file_digest(f, "sha256").hexdigest()
 
 
-def package(dataset, recordings, target):
+def local_archive(dataset, tar_path):
+    with tarfile.open(tar_path.with_suffix(".partial"), "w:gz", compresslevel=0) as archive:
+        archive.add(dataset, arcname=dataset.name)
+    expected = {p.relative_to(dataset).as_posix(): sha(p) for p in dataset.rglob("*") if p.is_file()}
+    with tarfile.open(tar_path.with_suffix(".partial"), "r|gz") as archive:
+        for p in archive:
+            if p.isfile():
+                relative = Path(p.name).relative_to(dataset.name).as_posix()
+                if hashlib.file_digest(archive.extractfile(p), "sha256").hexdigest() != expected.pop(relative):
+                    raise ValueError(f"Tar verification failed for {relative}")
+    if expected:
+        raise ValueError("Incomplete dataset archive")
+    tar_path.with_suffix(".partial").rename(tar_path)
+    return {"sha256": sha(tar_path), "bytes": tar_path.stat().st_size}
+
+
+def package(dataset, recordings, target, stream_to=None):
     target.mkdir(parents=True, exist_ok=True)
     meta = json.loads((dataset / "meta" / "teaching_sources.json").read_bytes())
     cohort = meta["auxiliary_experts"]
@@ -30,18 +46,11 @@ def package(dataset, recordings, target):
     receipt_path = target / "receipt.json"
     if any(p.exists() for p in [tar_path, zip_path, receipt_path]):
         raise FileExistsError(target)
-    with tarfile.open(tar_path.with_suffix(".partial"), "w:gz", compresslevel=1) as archive:
-        archive.add(dataset, arcname=dataset.name)
-    expected = {p.relative_to(dataset).as_posix(): sha(p) for p in dataset.rglob("*") if p.is_file()}
-    with tarfile.open(tar_path.with_suffix(".partial"), "r|gz") as archive:
-        for p in archive:
-            if p.isfile():
-                relative = Path(p.name).relative_to(dataset.name).as_posix()
-                if hashlib.file_digest(archive.extractfile(p), "sha256").hexdigest() != expected.pop(relative):
-                    raise ValueError(f"Tar verification failed for {relative}")
-    if expected:
-        raise ValueError("Incomplete dataset archive")
-    tar_path.with_suffix(".partial").rename(tar_path)
+    if stream_to:
+        from aux_stream import stream_verified
+        archive_result = stream_verified(dataset, stream_to)
+    else:
+        archive_result = local_archive(dataset, tar_path)
     here = Path(__file__).resolve().parent
     source_dir = recordings / "code" if (recordings / "code").exists() else here
     checksum = {source_dir / name: f"source/{name}" for name in ("aux_collect.py", "aux_pick.cap.py", "aspire_pick.py",
@@ -84,10 +93,12 @@ def package(dataset, recordings, target):
                "auxiliary_rows": cohort["source_rows"], "all_rows": sum(s["frames"] for s in meta["sources"]),
                "all_episodes": len(meta["sources"]), "reserved_evaluation_seeds": cohort["untouched_evaluation_seed_count"],
                "split_sha256": cohort["split_sha256"], "parent_archive_sha256": cohort["parent_archive_sha256"],
-               "dataset_sha256": sha(tar_path), "dataset_bytes": tar_path.stat().st_size,
+               "dataset_sha256": archive_result["sha256"], "dataset_bytes": archive_result["bytes"],
                "lineage_sha256": sha(zip_path), "lineage_bytes": zip_path.stat().st_size,
                "teaching_sources_sha256": sha(dataset / "meta" / "teaching_sources.json"),
                "pixel_evidence": "Accepted raw RGB pixels are losslessly embedded in the dataset. The lineage ZIP contains both per-frame RGB digests, the requested and applied joint commands, 5 ms physics, programs, scene snapshots and verdicts."}
+    if stream_to:
+        receipt["streamed_verification"] = archive_result
     receipt_path.write_text(json.dumps(receipt, indent=2) + "\n")
     print(json.dumps(receipt, indent=2), flush=True)
 
@@ -96,5 +107,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for arg in ("dataset", "recordings", "target"):
         parser.add_argument(arg, type=Path)
+    parser.add_argument("--stream-to", help="Upload the independently verified TAR into the private training prefix")
     args = parser.parse_args()
-    package(args.dataset, args.recordings, args.target)
+    package(args.dataset, args.recordings, args.target, args.stream_to)

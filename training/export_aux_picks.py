@@ -130,6 +130,21 @@ def audit_aux(root, parents, episodes, parent_count, parent_frames):
     return total
 
 
+def reopen_verified_episodes(root, lengths, scratch):
+    """Read every episode through LeRobot while bounding its temporary Arrow cache."""
+    total = sum(lengths)
+    for begin in range(0, len(lengths), 8):
+        selection = list(range(begin, min(begin + 8, len(lengths))))
+        with TemporaryDirectory(dir=scratch) as cache, temporary_dataset_cache(Path(cache)):
+            reader = LeRobotDataset(REPO, root=root, episodes=selection, download_videos=False)
+            if (reader.meta.total_episodes != len(lengths) or reader.meta.total_frames != total
+                    or len(reader) != sum(lengths[i] for i in selection)
+                    or {int(i) for i in reader.hf_dataset.unique("episode_index")} != set(selection)):
+                raise ValueError("Native LeRobot episode selection differs from source provenance")
+            del reader
+            gc.collect()
+
+
 def export(original, parent_archive, recordings, output, wait, expansion_receipt=None):
     if output.exists():
         raise FileExistsError(output)
@@ -164,7 +179,9 @@ def export(original, parent_archive, recordings, output, wait, expansion_receipt
     with TemporaryDirectory(dir=output.parent) as tmp, temporary_dataset_cache(Path(tmp) / "hf-cache"):
         root = Path(tmp) / "dataset"
         shutil.copytree(original, root)
-        writer = LeRobotDataset(REPO, root=root, download_videos=False)
+        # The recording API derives absolute append offsets from the complete parent metadata.
+        # Keep one input episode open during appends; reopen the full result after the pixel audit.
+        writer = LeRobotDataset(REPO, root=root, episodes=[0], download_videos=False)
         for i, seed in enumerate(seeds, start=start):
             name = f"scene-{i:03d}"
             accepted, rejected = [recordings / state / name for state in ("accepted", "rejected")]
@@ -200,11 +217,10 @@ def export(original, parent_archive, recordings, output, wait, expansion_receipt
             if (name.parts[0] == "data" or name.parts[:2] == ("meta", "episodes")) and sha_file(root / name) != expected:
                 raise ValueError(f"Appending changed an existing training episode: {name}")
         rows = audit_aux(root, parent_files, episodes, num_parent, num_frames)
-        ds = LeRobotDataset(REPO, root=root, download_videos=False)
-        if len(ds) != rows or ds.num_episodes != num_parent + len(episodes):
-            raise ValueError("Combined LeRobot dataset failed to reopen")
-        del ds
-        gc.collect()
+        lengths = [s["frames"] for s in parent["sources"]] + [len(e[0]) for e in episodes]
+        if sum(lengths) != rows:
+            raise ValueError("Mismatch between serialized rows and source episode lengths")
+        reopen_verified_episodes(root, lengths, tmp)
         parent["sources"] += [e[-1] for e in episodes]
         if "auxiliary_experts" in parent:
             parent.setdefault("earlier_auxiliary_cohorts", []).append(parent["auxiliary_experts"])
