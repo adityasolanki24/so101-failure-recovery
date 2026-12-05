@@ -1,0 +1,79 @@
+{
+  "schema": "so101.alternative_blind_seeds.v1",
+  "generator": {
+    "schema": "so101.auxiliary_scene_split.v1",
+    "distribution": "so101-table-stratified-pcg64-v1",
+    "target_x_m": [
+      0.185,
+      0.277
+    ],
+    "target_y_m": [
+      -0.13,
+      0.13
+    ],
+    "target_grid_xy": [
+      4,
+      8
+    ],
+    "cube_yaw_rad": [
+      -0.7853981633974483,
+      0.7853981633974483
+    ],
+    "other_cube_x_m": [
+      0.17,
+      0.285
+    ],
+    "other_cube_y_m": [
+      -0.145,
+      0.145
+    ],
+    "bowl_x_m": [
+      0.175,
+      0.265
+    ],
+    "bowl_y_m": [
+      -0.145,
+      0.145
+    ],
+    "cube_clearance_m": 0.047,
+    "bowl_center_clearance_m": 0.075
+  },
+  "seed_domain": "alloy-so101-alternative-vla-blind-v1/",
+  "evaluation": [
+    3072093590,
+    1857567801,
+    573301976,
+    994001395,
+    575164739,
+    3671991431,
+    1622664295,
+    849265109,
+    2058485190,
+    2886769495,
+    597574294,
+    332290179,
+    2643811543,
+    2753795510,
+    4122835629,
+    2798946214,
+    2131216963,
+    3900608314,
+    3021137737,
+    2222292428,
+    1683827624,
+    3546169406,
+    3231309007,
+    1340979496,
+    1998815549,
+    1957795438,
+    3490750304,
+    1205199913,
+    3454917438,
+    3411357819,
+    2458619319,
+    2560653475
+  ],
+  "first_layout_id": 30000,
+  "gate_sha256": "fe1291e85b6143763e60bce6fe792bcf16299ad5ee8d186b81b61a15fc2e45fa",
+  "protocol": "One first-attempt trial per layout and frozen policy. Evaluation has no teacher. Freeze both model artifacts, client mapping and control contract before generating blind scenes."
+}
