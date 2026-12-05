@@ -112,11 +112,15 @@ class LearnedBackend:
 
 class PickTrial:
     """One fresh websocket and one deterministic scene per first attempt."""
-    def __init__(self, layout_id, directory, *, execute_steps=CHUNK):
+    def __init__(self, layout_id, directory, *, execute_steps=CHUNK, native_horizon=None):
         self.layout = LAYOUTS[layout_id]
         self.directory = directory
-        if type(execute_steps) is not int or not 1 <= execute_steps <= CHUNK:
-            raise ValueError(f"execute_steps must be 1..{CHUNK}")
+        self.native_horizon = native_horizon
+        self.max_chunk = CHUNK if native_horizon is None else native_horizon
+        if type(self.max_chunk) is not int or self.max_chunk < 1:
+            raise ValueError("Invalid policy horizon")
+        if type(execute_steps) is not int or not 1 <= execute_steps <= self.max_chunk:
+            raise ValueError(f"execute_steps must be 1..{self.max_chunk}")
         self.execute_steps = execute_steps
 
     async def serve(self, host, port, handle):
@@ -173,8 +177,8 @@ class PickTrial:
             actions = np.asarray(reply.get("actions"))
             if (reply.get("actor") != "learned_policy" or any(reply.get(f"orchestrator_{tool}") for tool in
                     ("grasp_tool", "place_tool", "tool_chain", "subgoals", "instruction", "flush_actions"))
-                    or actions.ndim != 2 or actions.shape[1] != 6 or not 1 <= len(actions) <= CHUNK
-                    or (self.execute_steps < CHUNK and len(actions) != CHUNK)
+                    or actions.ndim != 2 or actions.shape[1] != 6 or not 1 <= len(actions) <= self.max_chunk
+                    or ((self.native_horizon is not None or self.execute_steps < self.max_chunk) and len(actions) != self.max_chunk)
                     or not np.isfinite(actions).all()):
                 raise ValueError("Invalid learned-policy response from the passthrough proxy")
             chunks += 1
@@ -201,7 +205,9 @@ class PickTrial:
             "max_lift_m": score.max_lift_m, "longest_hold_s": score.longest_hold_s,
             "duration_s": float(sim.env.data.time), "control_ticks": sim.ticks - start_tick, "teacher_actions": 0,
             "model_queries": chunks, "clipped_ticks": clipped, **provenance}
-        if self.execute_steps < CHUNK:
+        if self.native_horizon is not None:
+            outcome["native_horizon"] = self.native_horizon
+        if self.execute_steps < self.max_chunk:
             outcome["execute_steps"] = self.execute_steps
         log.message("/so101/pick_outcome", float(sim.env.data.time), sim.ticks, outcome)
         return outcome
@@ -254,7 +260,8 @@ def evaluate_layout_set(directory, layout_ids, source, settings, *, execute_step
             with tempfile.TemporaryDirectory(dir=directory) as tmp:
                 stage = Path(tmp) / target.name
                 stage.mkdir()
-                outcome = PickTrial(id_, stage, execute_steps=execute_steps).execute(source)
+                trial = PickTrial(id_, stage, execute_steps=execute_steps, native_horizon=settings["contract"].get("native_horizon"))
+                outcome = trial.execute(source)
                 outcome.update({"run_sha256": digest(settings), "unit_profile": source.metadata["unit_profile"],
                                 "unit_profile_sha256": source.metadata["unit_profile_sha256"], "wall_s": time.monotonic() - t0,
                                 "mcap_sha256": sha(stage / "episode.mcap"), "final_state_sha256": sha(stage / "final_state.npz")})
@@ -272,6 +279,7 @@ def read_result(directory, id_, run_sha):
     run_contract = json.loads((directory / "run.json").read_text())["contract"]
     if (row["layout_id"] != id_ or row["seed"] != LAYOUTS[id_]["seed"] or row["split"] != LAYOUTS[id_]["split"]
             or row.get("execute_steps") != run_contract.get("execute_steps")
+            or row.get("native_horizon") != run_contract.get("native_horizon")
             or row["teacher_actions"] != 0 or row["run_sha256"] != run_sha or row["mcap_sha256"] != sha(target / "episode.mcap")
             or row["final_state_sha256"] != sha(target / "final_state.npz")):
         raise ValueError(f"Evidence or provenance mismatch in {target}")
@@ -287,8 +295,9 @@ def audit_recording(path, report, *, prefix_score=None):
     score = prefix_score if recovery else PickScore(report["initial_red_xyz_m"][2])
     query_at = None
     actions = []
-    execute_steps = report.get("execute_steps", CHUNK)
-    if type(execute_steps) is not int or not 1 <= execute_steps <= CHUNK:
+    max_chunk = report.get("native_horizon", CHUNK)
+    execute_steps = report.get("execute_steps", max_chunk)
+    if type(max_chunk) is not int or type(execute_steps) is not int or not 1 <= execute_steps <= max_chunk:
         raise ValueError("Invalid execution horizon in recording")
     ticks = recovery.get("offset_tick", 0)
     queries = 0
@@ -309,7 +318,8 @@ def audit_recording(path, report, *, prefix_score=None):
             actions = row["actions_rad"]
             if origin_ns is None:
                 origin_ns = stamp - round(start_time*1e9)
-            if (not 1 <= len(actions) <= CHUNK or (execute_steps < CHUNK and len(actions) != CHUNK)
+            if (not 1 <= len(actions) <= max_chunk or (("native_horizon" in report or execute_steps < max_chunk) and len(actions) != max_chunk)
+                    or np.asarray(actions).shape != (len(actions), 6) or not np.isfinite(actions).all()
                     or stamp != origin_ns + round(last_time*1e9)):
                 raise ValueError("Invalid recorded model chunk or query time")
             query_times.append(stamp)

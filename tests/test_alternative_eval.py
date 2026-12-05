@@ -1,0 +1,99 @@
+"""Synthetic test clients exercise the evaluator only. No model serving or blind scenes."""
+import copy
+import json
+from pathlib import Path
+import shutil
+import sys
+
+import numpy as np
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "teacher"))
+import eval_alternative as alternative
+from alternative_seeds import verified_manifest
+from so101_recovery.volo.episode_log import read_mcap
+from so101_recovery.volo.learned_client import SEMANTICS, SERVER_CAMERAS, unit_profile_metadata
+from so101_recovery.volo.pick_gate import digest
+from so101_recovery.volo.teacher_off_eval import PickTrial, audit_recording, contract, sha
+
+
+def policy_metadata(digit):
+    calibration = unit_profile_metadata()
+    return {"artifact_identity": "sha256:" + digit*64, "action_hz": 30, "horizon": 50,
+            "model_cameras": list(SERVER_CAMERAS), "semantics": SEMANTICS, **calibration,
+            "model_contract": {"family": "smolvla", "base_checkpoint": alternative.BASE_REPO,
+                "base_revision": alternative.BASE_REV, "action_hz": 30, "horizon": 50,
+                "model_camera_map": dict(zip(("overhead", "wrist"), SERVER_CAMERAS, strict=True)),
+                "model_joints": calibration["joint_names"], "unit_profile": calibration["unit_profile"],
+                "unit_profile_sha256": calibration["unit_profile_sha256"], "normalization_sha256": "b"*64}}
+
+
+def test_blind_selection_uses_seed_manifest_only(tmp_path, monkeypatch):
+    def no_scenes(*args):
+        raise AssertionError("Blind scene requested during registration")
+    monkeypatch.setattr(alternative, "_sample", no_scenes)
+    paths = []
+    for digit in ("0", "1"):
+        path = tmp_path / f"{digit}.json"
+        path.write_text(json.dumps(alternative.manifest(policy_metadata(digit), "development")))
+        paths.append(path)
+    assert [r["id"] for r in json.loads(paths[0].read_text())["layouts"]] == list(range(7))
+    chosen = alternative.selection(*paths)
+    assert chosen["split_sha256"] == digest(verified_manifest()) == "aa31326df95b4f275910e99378197531166e5f87ca38b6f5938d8eab46afe61a"
+    with pytest.raises(ValueError, match="before constructing blind"):
+        alternative.manifest(policy_metadata("0"), alternative.BLIND)
+    with pytest.raises(ValueError, match="outside the selected pair"):
+        alternative.manifest(policy_metadata("2"), alternative.BLIND, chosen)
+    altered = copy.deepcopy(json.loads(paths[1].read_text()))
+    for m in (altered["policy"]["model_contract"], altered["contract"]["model_contract"]):
+        m["normalization_sha256"] = "a"*64
+    paths[1].write_text(json.dumps(altered))
+    with pytest.raises(ValueError, match="identical camera"):
+        alternative.selection(*paths)
+
+
+def test_model_mapping_full_horizon_and_legacy_contract_are_separate():
+    p = policy_metadata("0")
+    settings = alternative.model_settings(p)
+    assert settings["native_horizon"] == 50
+    assert {k: settings[k] for k in ("gate_sha256", "scorer_sha256", "action_order", "physics_dt_s", "camera")} == {
+        k: contract()[k] for k in ("gate_sha256", "scorer_sha256", "action_order", "physics_dt_s", "camera")}
+    assert "native_horizon" not in contract() and "model_contract" not in contract()
+    p["model_contract"]["model_camera_map"]["wrist"] = p["model_contract"]["model_camera_map"]["overhead"]
+    with pytest.raises(ValueError, match="camera, joint"):
+        alternative.model_settings(p)
+
+
+def test_real_proxy_executes_and_audits_exact_fifty_action_horizon(tmp_path):
+    class Fixture:
+        def reset(self, seed):
+            self.observations = 0
+
+        def act(self, observation, instruction):
+            self.observations += 1
+            actions = np.tile(observation["observation.state"], (50, 1))
+            actions[:, 5] = -.13 if self.observations == 1 else .75
+            return actions
+
+    source = tmp_path / "source"
+    episode = source / "layout-0"
+    episode.mkdir(parents=True)
+    r = PickTrial(0, episode, native_horizon=50, execute_steps=50).execute(Fixture())
+    assert (r["native_horizon"], r["control_ticks"], r["model_queries"], r["teacher_actions"]) == (50, 51, 2, 0)
+    audit_recording(episode / "episode.mcap", r)
+    queried = [row for _, _, row in read_mcap(episode / "episode.mcap", ["/so101/learned_chunk"])]
+    assert [(q["tick"], len(q["actions_rad"])) for q in queried] == [(0, 50), (50, 50)]
+    with pytest.raises(ValueError, match="Invalid recorded model chunk"):
+        audit_recording(episode / "episode.mcap", {**r, "native_horizon": 40})
+    # Exercise the from-run integrity check with one locally available reference episode.
+    ref = alternative.manifest(policy_metadata("0"), "development")
+    (source / "run.json").write_text(json.dumps(ref))
+    report = {**r, "run_sha256": digest(ref), "mcap_sha256": sha(episode / "episode.mcap"),
+              "final_state_sha256": sha(episode / "final_state.npz")}
+    (episode / "metadata.json").write_text(json.dumps(report))
+    replica = tmp_path / "replica"
+    shutil.copytree(source, replica)
+    receipt = alternative.verify_reproduction(source, replica, ref)
+    checked, = receipt["reference_layouts_available_and_checked"]
+    assert checked["initial_state_sha256"] == r["initial_state_sha256"]
+    assert set(checked["first_rgb_sha256"]) == {"/camera/overhead", "/camera/wrist"}

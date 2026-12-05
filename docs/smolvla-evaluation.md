@@ -1,0 +1,36 @@
+# Evaluate or reproduce a SmolVLA pick
+
+Each episode starts the SO-101 at home with a fixed scene, resets the model session and asks it to pick the red block. The policy gets two 640 × 480 RGB views and six joint positions. The passthrough proxy applies a native 50-action chunk at 30 Hz and then requests fresh observations. MuJoCo checks both force-bearing jaw contacts every 5 ms. A pick passes after the red block stays at least 30 mm above its starting height in bilateral contact for 0.4 seconds. First reopening after closure or reaching eight simulated seconds ends the attempt.
+
+Use a recursive clone, the simulator dependencies and an activated Python 3.12 environment as described in the [project setup](../README.md). The evaluator requires a live, compatible SmolVLA service reachable through the configured model client. Obtain the exact served artifact SHA-256 for each model. Set the route to the matching deployment before each `run` or `reproduce` command.
+
+## Development
+
+The following shell examples use `BASE_PIN` and `TUNED_PIN` for the respective `sha256:…` artifact identities. `development` runs the seven original development layouts. `original_ten` also includes the three previously opened benchmark layouts. Geometry, scorer, control rate and policy input sizes match the GR00T experiment. SmolVLA's native action horizon and camera/joint/normalization contract are recorded separately.
+
+```sh
+python teacher/eval_alternative.py run --cohort development --artifact "$BASE_PIN" --out outputs/smol-base-dev
+python teacher/eval_alternative.py run --cohort development --artifact "$TUNED_PIN" --out outputs/smol-tuned-dev
+python teacher/eval_alternative.py compare outputs/smol-base-dev outputs/smol-tuned-dev --out outputs/smol-dev-comparison.json
+```
+
+## Freeze and grade the independent cohort
+
+The seed registration reserves 32 fresh layouts on the same stratified 4 × 8 grid. The evaluator checks for collisions with the ten original scene seeds, all 96 registered auxiliary training seeds and the previous 32 blind seeds. Pair selection records both checkpoints, the calibrated units, camera order, normalization hash, simulator/scorer, and seed manifest digest. Preserve that selection before requesting any blind prediction. [Seed assignments](../teacher/alternative_split.json)
+
+```sh
+python teacher/eval_alternative.py freeze --base-run outputs/smol-base-dev --tuned-run outputs/smol-tuned-dev --out outputs/smol-pair-selection.json
+python teacher/eval_alternative.py run --cohort alternative_blind32 --selection outputs/smol-pair-selection.json --artifact "$BASE_PIN" --out outputs/smol-base-blind
+python teacher/eval_alternative.py run --cohort alternative_blind32 --selection outputs/smol-pair-selection.json --artifact "$TUNED_PIN" --out outputs/smol-tuned-blind
+python teacher/eval_alternative.py compare outputs/smol-base-blind outputs/smol-tuned-blind --out outputs/smol-blind-comparison.json
+```
+
+## Reproduce a recorded run
+
+Point the client at the original checkpoint and supply the reference folder or its `run.json`. Use a fresh output directory. The command reconstructs the cohort from the recorded seeds and validates the artifact, complete model contract, simulator, physics gate and generated layouts before executing. With the original episode folders alongside the manifest, it also re-audits both recordings and verifies that the complete initial physics state and decoded RGB from both cameras match for each available episode. The resulting `reproduction.json` lists which sources were checked. An inference server that samples actions can produce a different trajectory after receiving the same inputs.
+
+```sh
+python teacher/eval_alternative.py reproduce --from-run outputs/smol-tuned-dev/run.json --out outputs/smol-tuned-dev-repeat
+```
+
+Each layout folder contains the lossless RGB supplied on each query, complete returned chunks, requested and applied actions, 5 ms physics samples and final verdict in `episode.mcap`, plus the final MuJoCo state and artifact hashes. The offline `compare` command verifies this evidence and checks matched initial states before reporting gains and losses. For the GR00T 40-step protocol, use the [original evaluator](../src/so101_recovery/volo/teacher_off_eval.py).

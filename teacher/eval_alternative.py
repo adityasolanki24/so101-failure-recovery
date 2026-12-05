@@ -1,0 +1,226 @@
+"""Run and reproduce a pinned SmolVLA first attempt on the frozen SO-101 pick gate."""
+import argparse
+import base64
+from contextlib import nullcontext
+import hashlib
+import json
+from pathlib import Path
+import re
+
+import cv2
+import numpy as np
+
+from alternative_seeds import verified_manifest
+from aux_scenes import _sample
+from eval_auxiliary import registered
+from so101_recovery.volo.episode_log import read_mcap
+from so101_recovery.volo.learned_client import SEMANTICS, SERVER_CAMERAS, unit_profile_metadata
+from so101_recovery.volo.pick_gate import GATE, digest
+from so101_recovery.volo.teacher_off_eval import contract, evaluate_layout_set, read_result, write_json
+
+
+BASE_REPO = "lerobot/smolvla_base"
+BASE_REV = "5e8d12a6e2975b0e5e5fce7c8caf47c371d257b6"
+RUN_SCHEMA = "so101.alternative_first_attempt.v1"
+BLIND = "alternative_blind32"
+PROFILES = ("development", "original_ten", BLIND)
+
+
+def artifact_pin(value):
+    if not isinstance(value, str) or not re.fullmatch(r"sha256:[0-9a-f]{64}", value):
+        raise ValueError("An immutable serving artifact sha256 is required")
+    return value
+
+
+def model_settings(policy):
+    m = policy["model_contract"]
+    profile = unit_profile_metadata()
+    expected = {"family": "smolvla", "base_checkpoint": BASE_REPO, "base_revision": BASE_REV,
+                "action_hz": 30, "horizon": 50, "model_joints": profile["joint_names"],
+                "model_camera_map": dict(zip(("overhead", "wrist"), SERVER_CAMERAS, strict=True)),
+                "unit_profile": profile["unit_profile"], "unit_profile_sha256": profile["unit_profile_sha256"]}
+    if (any(m.get(k) != v for k, v in expected.items())
+            or not re.fullmatch(r"[0-9a-f]{64}", m.get("normalization_sha256", ""))
+            or any(policy.get(k) != v for k, v in profile.items())
+            or policy.get("semantics") != SEMANTICS or policy.get("model_cameras") != list(SERVER_CAMERAS)
+            or policy.get("action_hz") != m["action_hz"] or policy.get("horizon") != m["horizon"]):
+        raise ValueError("Served model differs from the expected SmolVLA camera, joint, normalization or horizon contract")
+    artifact_pin(policy["artifact_identity"])
+    return {**contract(), "seeding": "seeded simulator geometry; policy session reset for each first attempt",
+            "native_horizon": m["horizon"], "chunk_execution": "apply all 50 returned actions before re-observing",
+            "model_contract": m}
+
+
+def selection(base_run, tuned_run):
+    manifests = [read_manifest(p) for p in (base_run, tuned_run)]
+    for r in manifests:
+        if r["cohort"] == BLIND:
+            raise ValueError("Pair selection requires pre-blind manifests")
+    if manifests[0]["contract"] != manifests[1]["contract"]:
+        raise ValueError("Base and tuned must have identical camera, calibration, control and normalization settings")
+    pins = {key: r["policy"]["artifact_identity"] for key, r in zip(("base", "tuned"), manifests, strict=True)}
+    if pins["base"] == pins["tuned"]:
+        raise ValueError("Matched checkpoints must be distinct")
+    return {"schema": "so101.alternative_selection.v1", "artifacts": pins, "contract": manifests[0]["contract"],
+            "split_sha256": digest(verified_manifest()), "gate_sha256": manifests[0]["contract"]["gate_sha256"]}
+
+
+def layouts_for(cohort, chosen, pin, settings):
+    if cohort == BLIND:
+        seeds = verified_manifest()
+        if (not isinstance(chosen, dict) or chosen.get("schema") != "so101.alternative_selection.v1"
+                or chosen.get("contract") != settings or chosen.get("split_sha256") != digest(seeds)
+                or chosen.get("gate_sha256") != settings["gate_sha256"]):
+            raise ValueError("Freeze the matched artifacts, mappings and split before constructing blind scenes")
+        pins = chosen["artifacts"]
+        if (set(pins) != {"base", "tuned"} or len({artifact_pin(v) for v in pins.values()}) != 2
+                or pin not in pins.values()):
+            raise ValueError("Served checkpoint is outside the selected pair")
+        return [_sample(i, seed, seeds["first_layout_id"] + i, BLIND) for i, seed in enumerate(seeds["evaluation"])]
+    if chosen is not None or cohort not in PROFILES:
+        raise ValueError("Unrecognized cohort or misplaced blind selection")
+    return [layout for layout in GATE["layouts"] if cohort == "original_ten" or layout["split"] == "development"]
+
+
+def manifest(policy, cohort, chosen=None):
+    settings = model_settings(policy)
+    layouts = layouts_for(cohort, chosen, policy["artifact_identity"], settings)
+    return {"schema": RUN_SCHEMA, "gate": GATE, "contract": settings, "cohort": cohort,
+            "selection": chosen, "layout_set_sha256": digest(layouts), "layouts": layouts, "policy": policy}
+
+
+def read_manifest(path):
+    r = json.loads((path / "run.json" if path.is_dir() else path).read_text(encoding="utf8"))
+    if r.get("schema") != RUN_SCHEMA or r != manifest(r["policy"], r["cohort"], r["selection"]):
+        raise ValueError("Recorded run differs from the installed gate, simulator, mapping or frozen layouts")
+    return r
+
+
+def registered_ids(r):
+    if r["cohort"] == BLIND:
+        return registered(r["layouts"])
+    return nullcontext([l["id"] for l in r["layouts"]])
+
+
+def reference_shape(r):
+    return {k: v for k, v in r.items() if k != "policy"}
+
+
+def initial_views(episode):
+    views = {}
+    for topic, _, row in read_mcap(episode, ["/camera/overhead", "/camera/wrist"]):
+        data = np.frombuffer(base64.b64decode(row["data"], validate=True), np.uint8)
+        frame = cv2.imdecode(data, cv2.IMREAD_COLOR)
+        if frame is None or frame.shape != (480, 640, 3):
+            raise ValueError("Invalid initial camera image")
+        views.setdefault(topic, hashlib.sha256(frame[..., ::-1].tobytes()).hexdigest())
+        if len(views) == 2:
+            return views
+    raise ValueError("Missing first pair of camera observations")
+
+
+def verify_reproduction(source_dir, output, reference):
+    rerun = read_manifest(output)
+    checked = []
+    with registered_ids(rerun) as ids:
+        for id_ in ids:
+            src = source_dir / f"layout-{id_}"
+            if not src.exists():
+                continue  # A copied run.json alone specifies geometry, control and checkpoint.
+            dst = output / src.name
+            original, new = (read_result(d, id_, digest(r)) for d, r in (
+                (source_dir, reference), (output, rerun)))
+            a, b = (initial_views(folder / "episode.mcap") for folder in (src, dst))
+            if original["initial_state_sha256"] != new["initial_state_sha256"] or a != b:
+                raise ValueError(f"Initial physics or actual RGB inputs differ on layout {id_}")
+            checked.append({"layout_id": id_, "initial_state_sha256": new["initial_state_sha256"], "first_rgb_sha256": b})
+    return {"reference_run_sha256": digest(reference), "new_run_sha256": digest(rerun),
+            "reference_layouts_available_and_checked": checked}
+
+
+def run(output, policy, cohort, chosen=None, reference=None):
+    r = manifest(policy.metadata, cohort, chosen)
+    if reference is not None and (reference_shape(reference) != reference_shape(r)
+                                  or reference["policy"]["artifact_identity"] != policy.metadata["artifact_identity"]):
+        raise ValueError("Reproduction differs from the reference run")
+    with registered_ids(r) as ids:
+        rows = evaluate_layout_set(output, ids, policy, r, execute_steps=r["contract"]["native_horizon"])
+    return {"successes": sum(row["success"] for row in rows), "trials": len(rows)}
+
+
+def compare(before, after):
+    directories = (before, after)
+    left, right = (read_manifest(d) for d in directories)
+    pins = [r["policy"]["artifact_identity"] for r in (left, right)]
+    if pins[0] == pins[1] or reference_shape(left) != reference_shape(right):
+        raise ValueError("Comparison requires distinct artifacts on identical scenes and model contracts")
+    if left["cohort"] == BLIND and pins != [left["selection"]["artifacts"][k] for k in ("base", "tuned")]:
+        raise ValueError("Expected selected base and tuned runs in that order")
+    trials = []
+    with registered_ids(left) as ids:
+        for id_ in ids:
+            a, b = (read_result(d, id_, digest(r)) for d, r in zip(directories, (left, right), strict=True))
+            if a["initial_state_sha256"] != b["initial_state_sha256"]:
+                raise ValueError(f"Different initial physics on layout {id_}")
+            trials.append({"layout_id": id_, "base": a, "tuned": b})
+    return {"cohort": left["cohort"], "contract_sha256": digest(left["contract"]), "artifacts": pins,
+            "trials": len(trials), "base": sum(row["base"]["success"] for row in trials),
+            "tuned": sum(row["tuned"]["success"] for row in trials),
+            "gained": sum(row["tuned"]["success"] and not row["base"]["success"] for row in trials),
+            "lost": sum(row["base"]["success"] and not row["tuned"]["success"] for row in trials), "layouts": trials}
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    ops = p.add_subparsers(dest="operation", required=True)
+    run_p = ops.add_parser("run")
+    run_p.add_argument("--artifact", required=True, type=artifact_pin)
+    run_p.add_argument("--cohort", required=True, choices=PROFILES)
+    run_p.add_argument("--selection", type=Path)
+    freeze = ops.add_parser("freeze")
+    freeze.add_argument("--base-run", required=True, type=Path)
+    freeze.add_argument("--tuned-run", required=True, type=Path)
+    replay = ops.add_parser("reproduce")
+    replay.add_argument("--from-run", required=True, type=Path)
+    paired = ops.add_parser("compare")
+    paired.add_argument("base", type=Path)
+    paired.add_argument("tuned", type=Path)
+    for op in (run_p, freeze, replay, paired):
+        op.add_argument("--out", required=True, type=Path)
+    args = p.parse_args()
+    if args.operation == "freeze":
+        chosen = selection(args.base_run, args.tuned_run)
+        args.out.parent.mkdir(parents=True, exist_ok=True)
+        with args.out.open("x", encoding="utf8", newline="\n") as stream:
+            stream.write(json.dumps(chosen, indent=2) + "\n")
+        return
+    if args.operation == "compare":
+        result = compare(args.base, args.tuned)
+        write_json(args.out, result)
+        print(json.dumps({k: v for k, v in result.items() if k != "layouts"}, indent=2))
+        return
+    reference = None
+    if args.operation == "reproduce":
+        if args.out.exists():
+            raise ValueError("Choose a fresh directory for the reproduction")
+        reference = read_manifest(args.from_run)
+        pin, cohort, chosen = reference["policy"]["artifact_identity"], reference["cohort"], reference["selection"]
+    else:
+        pin, cohort = args.artifact, args.cohort
+        chosen = json.loads(args.selection.read_text(encoding="utf8")) if args.selection else None
+    from so101_recovery.volo.smolvla_client import SmolVLAPolicyClient
+    model = SmolVLAPolicyClient(expected_artifact=pin)
+    try:
+        if model.metadata["artifact_identity"] != pin:
+            raise ValueError("Unexpected serving artifact")
+        result = run(args.out, model, cohort, chosen, reference)
+    finally:
+        model.close()
+    if reference is not None:
+        source_dir = args.from_run if args.from_run.is_dir() else args.from_run.parent
+        write_json(args.out / "reproduction.json", verify_reproduction(source_dir, args.out, reference))
+    print(json.dumps(result, indent=2))
+
+
+if __name__ == "__main__":
+    main()

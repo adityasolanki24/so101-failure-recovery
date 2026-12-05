@@ -1,2 +1,3 @@
 aux_split.json text eol=lf
 aux_expansion_split.json text eol=lf
+alternative_split.json text eol=lf
