@@ -1,0 +1,79 @@
+{
+  "training": {
+    "steps": 1800,
+    "batch_size": 4,
+    "seed": 4100,
+    "wall_s": 814.5,
+    "parent_weights_sha256": "9ef04e1949fa2a2283a10d1dfaf2981c6c981bb634ccc96f61bdbfa7b446c3b4",
+    "candidate_weights_sha256": "d1dccd42c41d3d87ddf025037176d062c14c63c6cd071b363d11a2ce7246c65d",
+    "source_manifest_sha256": "61209ef721cb23abbb63efde84132e2da36a5cb85f55ddc861fe513825d34b86",
+    "learning_rate": 0.0001,
+    "tune_projector": true,
+    "tune_diffusion_model": true,
+    "route": "LeRobot GR00T supervised fine-tuning"
+  },
+  "parameters": {
+    "_groot_model.action_head.state_encoder.layer1.W": {
+      "values": 4325376,
+      "changed": 4325376,
+      "mean_abs_change": 1.6130423318827525E-05,
+      "max_abs_change": 0.013129893690347672
+    },
+    "_groot_model.action_head.action_encoder.W1.W": {
+      "values": 6488064,
+      "changed": 6488063,
+      "mean_abs_change": 2.415557173662819E-05,
+      "max_abs_change": 0.009216159582138062
+    },
+    "_groot_model.action_head.action_decoder.layer1.W": {
+      "values": 33554432,
+      "changed": 33554427,
+      "mean_abs_change": 3.5375644074520096E-05,
+      "max_abs_change": 0.0068612173199653625
+    },
+    "_groot_model.action_head.model.proj_out_1.weight": {
+      "values": 4718592,
+      "changed": 4718589,
+      "mean_abs_change": 0.0010536505142226815,
+      "max_abs_change": 0.011925806291401386
+    },
+    "_groot_model.backbone.model.model.language_model.layers.0.input_layernorm.weight": {
+      "values": 2048,
+      "changed": 0,
+      "mean_abs_change": 0.0,
+      "max_abs_change": 0.0
+    },
+    "_groot_model.backbone.model.model.visual.blocks.0.attn.proj.weight": {
+      "values": 1048576,
+      "changed": 0,
+      "mean_abs_change": 0.0,
+      "max_abs_change": 0.0
+    }
+  },
+  "serving": {
+    "weights_sha256": "d1dccd42c41d3d87ddf025037176d062c14c63c6cd071b363d11a2ce7246c65d",
+    "upstream": "nvidia/GR00T-N1.7-3B",
+    "upstream_revision": "373d34e2723d928870157d07dc216a19a624b5bb",
+    "visual_processor_assets": {
+      "chat_template.jinja": "3636d0f0bd6bef02654cdffdc447b79cb2cef8ab02cc75267345946291a489e4",
+      "processor_config.json": "d89ef49ce9cd37fbf510158e13c1ef063d9286411c1ec9049932dbe0487143b1",
+      "tokenizer.json": "79cb3c783570f1b8fe73b9ed530ae50cae9ce4b6344c0b5edefc50478847eaa4",
+      "tokenizer_config.json": "fd42a0b35a8d13cd473e88e310b50cbf1bccaa9eb60ed0fd873af5f8f0c59307"
+    },
+    "processor_sha256": "56a556d34b75a1d32e0210ba2ba25c76a64c26c1ae49d261ab2e3be9af8e5fcd",
+    "config_sha256": "30494c9df3a2a4b99494d9ed96f7006b9b3aa14e5e8f86fae83a15c599b91429"
+  },
+  "dataset_sha256": "3eca2d8310a7ee956befa52286962cfe99ded4d7d88b1af6c2842b199b39b30f",
+  "layouts": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6
+  ],
+  "episodes": 12,
+  "frames": 1993,
+  "cameras": 2,
+  "checkpoint_url": "https://console.cloud.google.com/storage/browser/alloy-hack-so101-data/runs/so101-teach-20261205/calibrated/training/candidate-v2"
+}
