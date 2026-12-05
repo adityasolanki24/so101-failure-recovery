@@ -20,9 +20,10 @@ def expansion_seed(index):
 
 
 def freeze():
-    original = json.loads(SPLIT.read_bytes())
+    primary = SPLIT.read_text(encoding="utf8").encode()
+    original = json.loads(primary)
     result = {**CONFIG, "schema": "so101.auxiliary_training_expansion.v1",
-              "original_split_sha256": hashlib.sha256(SPLIT.read_bytes()).hexdigest()}
+              "original_split_sha256": hashlib.sha256(primary).hexdigest()}
     used = set(original["train"] + original["evaluation"])
     for cohort in ("second_draw", "third_draw"):
         domain = f"alloy-so101-auxiliary-v4-expansion/{cohort}/"
@@ -33,7 +34,7 @@ def freeze():
         result[cohort] = seeds
     data = (json.dumps(result, indent=2, sort_keys=True) + "\n").encode()
     if FILE.exists():
-        if FILE.read_bytes() != data:
+        if FILE.read_text(encoding="utf8").encode() != data:
             raise ValueError("Expansion seeds differ from the frozen manifest")
     else:
         with FILE.open("xb") as f:

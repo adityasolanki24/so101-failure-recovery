@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import subprocess
 import tarfile
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
@@ -50,7 +51,9 @@ def package(dataset, recordings, target):
     for name in ("aux_expansion_split.json", "aux_expansion_seeds.py"):
         if (source_dir / name).exists():
             checksum[source_dir / name] = "source/" + name
-    for name in ("src/so101_recovery/volo/pick_gate.py", "src/so101_recovery/volo/learned_client.py"):
+    for name in ("src/so101_recovery/volo/pick_gate.py", "src/so101_recovery/volo/learned_client.py",
+                 "src/so101_recovery/volo/sim.py", "upstream/simulator/src/physical_ai/control.py",
+                 "upstream/simulator/src/physical_ai/simulation.py", "upstream/simulator/src/physical_ai/so101.py"):
         checksum[here.parent / name] = "source/" + name
     for manifest_path in accepted + rejected:
         m = json.loads(manifest_path.read_bytes())
@@ -72,7 +75,11 @@ def package(dataset, recordings, target):
             if hashlib.sha256(archive.read(key)).hexdigest() != sha(path):
                 raise ValueError(f"Lineage ZIP verification failed for {path}")
     zip_path.with_suffix(".partial").rename(zip_path)
+    upstream = subprocess.check_output(["git", "-C", str(here.parent / "upstream" / "simulator"), "rev-parse", "HEAD"], text=True).strip()
+    example = json.loads(accepted[0].read_bytes())
     receipt = {"schema": "so101.auxiliary_training_package.v1", "dataset": dataset.name,
+               "simulator_git_commit": upstream, "mujoco_version": example["mujoco_version"],
+               "aspire_revision": example["teacher"]["revision"], "gate_sha256": example["gate_sha256"],
                "attempted": cohort["attempts"], "accepted": len(accepted), "rejected": len(rejected),
                "auxiliary_rows": cohort["source_rows"], "all_rows": sum(s["frames"] for s in meta["sources"]),
                "all_episodes": len(meta["sources"]), "reserved_evaluation_seeds": cohort["untouched_evaluation_seed_count"],

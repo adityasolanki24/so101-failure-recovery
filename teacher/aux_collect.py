@@ -12,13 +12,13 @@ import numpy as np
 from cap_harness import registry, runtime
 
 from aspire_pick import ASPIRE, TeachingSession, module_hash, write_json
-from aux_scenes import SPLIT, training_scene
+from aux_expansion_seeds import SHA256 as EXPANSION_SHA
+from aux_scenes import SPLIT_SHA, training_scene
 from so101_recovery.volo.learned_client import LEGACY_PROFILE, unit_profile_metadata
 from so101_recovery.volo.pick_gate import GATE, GATE_SHA, LAYOUTS, PickScene, PickScore
 from so101_recovery.volo.teacher_off_eval import HZ, HEIGHT, WIDTH, sha
 
 PROGRAM = Path(__file__).with_name("aux_pick.cap.py")
-SPLIT_SHA = "19179da97aa1418ed4d6c7565657228458f07bfaaa2c6c80d25b66d97b58ddf2"
 
 
 class FullPeriod:
@@ -33,8 +33,6 @@ class FullPeriod:
 
 class AuxScene(PickScene):
     def __init__(self, index):
-        if sha(SPLIT) != SPLIT_SHA:
-            raise ValueError("Auxiliary split differs from pre-registration")
         layout = training_scene(index)
         key = layout["id"]
         if key in LAYOUTS:
@@ -132,7 +130,7 @@ def collect(args):
             write_json(stage / "manifest.json", {
                 "schema": "so101.auxiliary_expert.v1", "source_kind": "auxiliary_synthetic_expert_first_attempt",
                 "split": "auxiliary_training", "matched_prior_miss": False, "approved": approved,
-                "scene": scene.layout, "split_sha256": SPLIT_SHA, "gate_sha256": GATE_SHA,
+                "scene": scene.layout, "split_sha256": SPLIT_SHA if index < 32 else EXPANSION_SHA, "gate_sha256": GATE_SHA,
                 "initial_state_sha256": start, "hz": HZ, "dt_s": scene.dt, "mujoco_version": mujoco.__version__,
                 "units": "absolute radians", "model_conversion": unit_profile_metadata(LEGACY_PROFILE),
                 "cameras": {"overhead": "camera_0", "wrist": "camera_1"}, "instruction": GATE["instruction"],
@@ -155,8 +153,13 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
     parser.add_argument("--workers", type=int, default=3)
-    parser.add_argument("--indices", type=int, choices=range(32), nargs="+", default=list(range(32)))
+    parser.add_argument("--cohort", choices=("primary", "expansion"), default="primary")
+    parser.add_argument("--indices", type=int, choices=range(96), nargs="+")
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
+    cohort = range(32) if args.cohort == "primary" else range(32, 96)
+    indices = args.indices if args.indices is not None else list(cohort)
+    if len(set(indices)) != len(indices) or not set(indices) <= set(cohort):
+        parser.error("Expected distinct training indices within the selected cohort")
     with ProcessPoolExecutor(max_workers=args.workers) as pool:
-        list(pool.map(collect, [(args.output, i) for i in args.indices]))
+        list(pool.map(collect, [(args.output, i) for i in indices]))

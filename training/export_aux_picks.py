@@ -6,12 +6,14 @@ import json
 import shutil
 import tarfile
 import time
+from contextlib import contextmanager
 from io import BytesIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
 import numpy as np
 import pyarrow.parquet as pq
+from datasets import config as hf_config
 from PIL import Image
 from lerobot.datasets.lerobot_dataset import LeRobotDataset
 
@@ -24,6 +26,16 @@ SPLIT_SHA = "19179da97aa1418ed4d6c7565657228458f07bfaaa2c6c80d25b66d97b58ddf2"
 V3_TAR = "c360667d5de7617717b682a2e1c92609edd460d9b073b60aea8f6e99888150dd"
 EXPANSION_SHA = "116720178dd45995d5df90bf1fadfce6ffa023e662be1dc88d5cfad93b851470"
 REPO = "local/so101-aspire-first-pick"
+
+
+@contextmanager
+def temporary_dataset_cache(directory):
+    previous = hf_config.HF_DATASETS_CACHE
+    try:
+        hf_config.HF_DATASETS_CACHE = directory
+        yield
+    finally:
+        hf_config.HF_DATASETS_CACHE = previous
 
 
 def verify_parent(archive, source, expected_archive):
@@ -82,6 +94,7 @@ def read_aux(folder, seed, index, episode, gate_sha, split_sha):
     if len(pixels) != n:
         raise ValueError("Incomplete source imagery")
     item = {"episode_index": episode, "layout_id": m["scene"]["id"], "seed": seed, "source_kind": m["source_kind"],
+            "sampling_draw": 1 + index // 32,
             "split": m["split"], "split_sha256": split_sha, "matched_prior_miss": False, "source_tick_offset": 0, "offset_s": 0.0,
             "frames": n, "frames_before_hold": replay["gate_tick"], "post_success_hold_ticks": 40,
             "initial_state_sha256": m["initial_state_sha256"], "teacher_manifest_sha256": sha_file(folder / "manifest.json"),
@@ -148,7 +161,7 @@ def export(original, parent_archive, recordings, output, wait, expansion_receipt
     output.parent.mkdir(exist_ok=True, parents=True)
     episodes, rejects = [], []
     stop = time.monotonic() + wait
-    with TemporaryDirectory(dir=output.parent) as tmp:
+    with TemporaryDirectory(dir=output.parent) as tmp, temporary_dataset_cache(Path(tmp) / "hf-cache"):
         root = Path(tmp) / "dataset"
         shutil.copytree(original, root)
         writer = LeRobotDataset(REPO, root=root, download_videos=False)
