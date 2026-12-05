@@ -1,0 +1,14 @@
+{
+  "schema": "so101.recovery_transfer.v1",
+  "task": "Recover after an actual failed native GR00T attempt. Same red-block pick gate.",
+  "parent": "Released 96-demonstration visual action decoder from the single-task control. Start the frozen decoder at the failed state.",
+  "candidate": "Learn a retreat and relocalization prefix from the three verified V5 teacher interventions. First segment uses demonstrated arm displacements relative to the observed initial joints and absolute jaw commands. Then interpolate to the demonstrated clear-view configuration. Reobserve RGB. Inside the support of the three clear-view training target pixels, interpolate the demonstrated post-localization commands; outside that support use the released 96-demonstration spatial motor decoder. No IK, teacher, object state, layout identifier, or instruction other than the red-block pick enters either student's action path.",
+  "score": "Run a separate new 8 s recovery window with the red cube's original home/reset height as reference. Unmodified force-bearing bilateral contact and 30 mm rise for 0.4 s. Each arm starts from the same saved full MuJoCo integration state. Report this separately from any first-attempt success.",
+  "training": "Only the three successful V5 camera regrasp interventions from layout 2. Identical-start fit checks are training-set performance.",
+  "transfer": "Primary: terminal integration snapshots for all 32 recorded V3 blind misses in docs/evidence/groot-blind32-comparison.json, ascending layout ID, no selection. Secondary: original V3 layout-2 failure at 3.570 s. No checkpoint selection on these recovery outcomes. The 32 original V3 failures were known, neither recovery arm has been run there.",
+  "controls": [
+    "Original stronger single-task RGB controller gets the identical extra eight-second opportunity.",
+    "Report how many paired states improve and regress, and the end-to-end number recovered following a V3 miss. Frozen replayed native V3 controls before handoff. All post-handoff commands are learned by the designated separate student."
+  ],
+  "uncertainty": "One deterministic attempt per arm and saved state. Report exact paired sign test for unmatched outcomes. No extrapolation to hardware or native VLA weights."
+}
