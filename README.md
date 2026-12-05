@@ -8,7 +8,9 @@ VoLo watches a fast vision-language-action policy attempt a task, identifies a f
 
 [How the VLA learns from complete picks and corrections](docs/vla-training-design.md)
 
-[32/32 independent picks by a single-task visual student trained on 96 ASPIRE demonstrations](docs/visual-imitation.md) · [Four-second replay of the first evaluation scene](docs/evidence/visual-imitation-layout20000.mp4)
+**Pretrained VLA results.** The original GR00T scored 0/7 on development. Fine-tuned GR00T V3 picked on 2/7 development layouts. Original GR00T, V3 and V4 each scored 0/32 on the matched unseen set. The original SmolVLA scored 0/7 on development. [GR00T paired results](docs/evidence/groot-blind32-comparison.json) · [SmolVLA baseline](docs/evidence/smolvla-base112-dev.json)
+
+The separate single-task visual regression experiment checks the quality of the demonstrations. Its scores are excluded from the VLA results. [Data-quality experiment](docs/visual-imitation.md)
 
 ## Reproduce a model-authored recovery
 
