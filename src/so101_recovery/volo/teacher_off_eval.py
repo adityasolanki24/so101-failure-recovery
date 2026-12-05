@@ -50,16 +50,18 @@ def revision(directory):
 
 
 class Evidence:
-    def __init__(self, stream):
+    def __init__(self, stream, *, spatial=False):
         self.writer = Writer(stream)
         self.writer.start(library="so101-teacher-off")
         self.channels = {}
         self.t0 = time.time_ns()
         for eye in ("overhead", "wrist"):
             self.register(f"/camera/{eye}", "foxglove.CompressedImage", IMAGE_SCHEMA)
-        self.register("/so101/learned_chunk", "so101.LearnedChunk", {"type": "object", "properties": {
-            "tick": {"type": "integer"}, "state_rad": NUMBERS, "instruction": {"type": "string"},
-            "actions_rad": {"type": "array", "items": NUMBERS}}})
+        chunk_fields = {"tick": {"type": "integer"}, "state_rad": NUMBERS, "instruction": {"type": "string"},
+                        "actions_rad": {"type": "array", "items": NUMBERS}}
+        if spatial:
+            chunk_fields.update(model_state_native=NUMBERS, overhead_rgb_sha256={"type": "string"})
+        self.register("/so101/learned_chunk", "so101.LearnedChunk", {"type": "object", "properties": chunk_fields})
         self.register("/so101/control", "so101.PickControl", {"type": "object", "properties": {
             "tick": {"type": "integer"}, "observation_tick": {"type": "integer"}, "chunk_index": {"type": "integer"},
             "state_before_rad": NUMBERS, "requested_action_rad": NUMBERS, "applied_action_rad": NUMBERS,
@@ -90,8 +92,9 @@ class Evidence:
 
 class LearnedBackend:
     """The passthrough proxy can access the model client and its RGB/joint inputs only."""
-    def __init__(self, source):
+    def __init__(self, source, *, spatial=False):
         self.source = source
+        self.spatial = spatial
 
     async def connect(self):
         return self
@@ -104,7 +107,11 @@ class LearnedBackend:
         observation = {"observation.state": q, "observation.images.overhead": request["observation/exterior_image_1_left"],
                        "observation.images.wrist": request["observation/wrist_image_left"]}
         actions = await asyncio.to_thread(self.source.act, observation, request["prompt"])
-        return {"actor": "learned_policy", "actions": np.asarray(actions)}
+        reply = {"actor": "learned_policy", "actions": np.asarray(actions)}
+        if self.spatial:
+            from .spatial_observation import model_input_trace
+            reply.update(model_input_trace(q, observation["observation.images.overhead"], self.source.last_model_state))
+        return reply
 
     async def close(self):
         pass  # The source is reset between episodes and closed by the run's owner.
@@ -112,10 +119,11 @@ class LearnedBackend:
 
 class PickTrial:
     """One fresh websocket and one deterministic scene per first attempt."""
-    def __init__(self, layout_id, directory, *, execute_steps=CHUNK, native_horizon=None):
+    def __init__(self, layout_id, directory, *, execute_steps=CHUNK, native_horizon=None, spatial_transform_sha=None):
         self.layout = LAYOUTS[layout_id]
         self.directory = directory
         self.native_horizon = native_horizon
+        self.spatial_transform_sha = spatial_transform_sha
         self.max_chunk = CHUNK if native_horizon is None else native_horizon
         if type(self.max_chunk) is not int or self.max_chunk < 1:
             raise ValueError("Invalid policy horizon")
@@ -132,7 +140,8 @@ class PickTrial:
 
     def execute(self, source):
         source.reset(self.layout["seed"])
-        proxy = OrchestratorProxy(ProxyConfig(host="127.0.0.1", port=0, frontend=self, backend=LearnedBackend(source),
+        backend = LearnedBackend(source, spatial=self.spatial_transform_sha is not None)
+        proxy = OrchestratorProxy(ProxyConfig(host="127.0.0.1", port=0, frontend=self, backend=backend,
                                               strategy=PassthroughStrategy(StrategyContext(vlm=None))))
         proxy.serve_forever()
         return self.outcome
@@ -145,7 +154,7 @@ class PickTrial:
                 if meta != {"orchestrator": True, "actor": "learned_policy", "unit": "absolute_radians", "joints": list(JOINTS)}:
                     raise RuntimeError(f"Unexpected VoLo backend greeting: {meta}")
                 with (self.directory / "episode.mcap").open("xb") as stream:
-                    log = Evidence(stream)
+                    log = Evidence(stream, spatial=self.spatial_transform_sha is not None)
                     self.outcome = self.rollout(sim, ws, log)
                     log.writer.finish()
             sim.save_state(self.directory / "final_state.npz")
@@ -182,8 +191,11 @@ class PickTrial:
                     or not np.isfinite(actions).all()):
                 raise ValueError("Invalid learned-policy response from the passthrough proxy")
             chunks += 1
+            trace = {}
+            if self.spatial_transform_sha is not None:
+                trace = {key: reply[key] for key in ("model_state_native", "overhead_rgb_sha256")}
             log.message("/so101/learned_chunk", start, obs_tick, {"tick": obs_tick, "state_rad": q.tolist(),
-                        "instruction": GATE["instruction"], "actions_rad": actions.tolist()})
+                        "instruction": GATE["instruction"], "actions_rad": actions.tolist(), **trace})
             for index, action in enumerate(actions[:self.execute_steps]):
                 tick = sim.ticks
                 before = sim.env.data.qpos[:6].tolist()
@@ -207,6 +219,8 @@ class PickTrial:
             "model_queries": chunks, "clipped_ticks": clipped, **provenance}
         if self.native_horizon is not None:
             outcome["native_horizon"] = self.native_horizon
+        if self.spatial_transform_sha is not None:
+            outcome["spatial_transform_sha256"] = self.spatial_transform_sha
         if self.execute_steps < self.max_chunk:
             outcome["execute_steps"] = self.execute_steps
         log.message("/so101/pick_outcome", float(sim.env.data.time), sim.ticks, outcome)
@@ -278,7 +292,8 @@ def evaluate_layout_set(directory, layout_ids, source, settings, *, execute_step
             with tempfile.TemporaryDirectory(dir=directory) as tmp:
                 stage = Path(tmp) / target.name
                 stage.mkdir()
-                trial = PickTrial(id_, stage, execute_steps=execute_steps, native_horizon=settings["contract"].get("native_horizon"))
+                trial = PickTrial(id_, stage, execute_steps=execute_steps, native_horizon=settings["contract"].get("native_horizon"),
+                                  spatial_transform_sha=settings["contract"].get("spatial_transform_sha256"))
                 outcome = trial.execute(source)
                 outcome.update({"run_sha256": digest(settings), "unit_profile": source.metadata["unit_profile"],
                                 "unit_profile_sha256": source.metadata["unit_profile_sha256"], "wall_s": time.monotonic() - t0,
@@ -298,6 +313,7 @@ def read_result(directory, id_, run_sha):
     if (row["layout_id"] != id_ or row["seed"] != LAYOUTS[id_]["seed"] or row["split"] != LAYOUTS[id_]["split"]
             or row.get("execute_steps") != run_contract.get("execute_steps")
             or row.get("native_horizon") != run_contract.get("native_horizon")
+            or row.get("spatial_transform_sha256") != run_contract.get("spatial_transform_sha256")
             or ("native_horizon" in run_contract and any(row.get(k) != run_contract.get(k)
                 for k in ("unit_profile", "unit_profile_sha256")))
             or row["teacher_actions"] != 0 or row["run_sha256"] != run_sha or row["mcap_sha256"] != sha(target / "episode.mcap")
@@ -375,6 +391,9 @@ def audit_recording(path, report, *, prefix_score=None):
             or report["reason"] != (score.reason or "timeout") or score.max_lift_m != report["max_lift_m"]
             or score.longest_hold_s != report["longest_hold_s"] or last_time != report["duration_s"]):
         raise ValueError("MCAP physical outcome, query images, or action counts differ from the report")
+    if "spatial_transform_sha256" in report:
+        from .spatial_observation import audit_trace
+        audit_trace(path, report["spatial_transform_sha256"])
 
 
 def summarize(directory):

@@ -26,7 +26,8 @@ BASE_REPO = "lerobot/smolvla_base"
 BASE_REV = "5e8d12a6e2975b0e5e5fce7c8caf47c371d257b6"
 RUN_SCHEMA = "so101.alternative_first_attempt.v1"
 BLIND = "alternative_blind32"
-PROFILES = ("development", "original_ten", BLIND)
+SPATIAL_DEV = "spatial_development"
+PROFILES = ("development", "original_ten", BLIND, SPATIAL_DEV)
 SAMPLER_SHA = "1b31f91383cb55091cfcc43fa88c9bebc3abf7978c66ec262552ebb6c764d245"
 ANALYSIS = "Paired successes, gains and losses across all 32 fixed layouts; per-arm exact binomial 95% intervals."
 
@@ -44,7 +45,7 @@ def artifact_pin(value):
     return value
 
 
-def model_settings(policy):
+def model_settings(policy, *, spatial=False):
     m = policy["model_contract"]
     profile = unit_profile_metadata()
     expected = {"family": "smolvla", "base_checkpoint": BASE_REPO, "base_revision": BASE_REV,
@@ -60,16 +61,25 @@ def model_settings(policy):
             or policy.get("action_hz") != m["action_hz"] or policy.get("horizon") != m["horizon"]):
         raise ValueError("Served model differs from the expected SmolVLA camera, joint, normalization or horizon contract")
     artifact_pin(policy["artifact_identity"])
-    return {**contract(), "seeding": "seeded simulator geometry; policy session reset for each first attempt",
-            "native_horizon": m["horizon"], "chunk_execution": "apply all 50 returned actions before re-observing",
-            "model_contract": m}
+    settings = {**contract(), "seeding": "seeded simulator geometry; policy session reset for each first attempt",
+                "native_horizon": m["horizon"], "chunk_execution": "apply all 50 returned actions before re-observing",
+                "model_contract": m}
+    if spatial:
+        from so101_recovery.volo.spatial_observation import STATE_NAMES, conditioning
+        expected = conditioning()
+        if m.get("spatial_conditioning") != expected or m.get("model_state_names") != list(STATE_NAMES):
+            raise ValueError("The spatial development cohort requires the verified nine-input model contract")
+        settings["spatial_transform_sha256"] = expected["transform_sha256"]
+    elif "spatial_conditioning" in m or "model_state_names" in m:
+        raise ValueError("The six-state experiment requires a six-state checkpoint")
+    return settings
 
 
 def selection(base_run, tuned_run):
     manifests = [read_manifest(p) for p in (base_run, tuned_run)]
     for r in manifests:
-        if r["cohort"] == BLIND:
-            raise ValueError("Pair selection requires pre-blind manifests")
+        if r["cohort"] not in ("development", "original_ten"):
+            raise ValueError("Native pair selection requires six-state pre-blind manifests")
     if manifests[0]["contract"] != manifests[1]["contract"]:
         raise ValueError("Base and tuned must have identical camera, calibration, control and normalization settings")
     pins = {key: r["policy"]["artifact_identity"] for key, r in zip(("base", "tuned"), manifests, strict=True)}
@@ -102,7 +112,7 @@ def layouts_for(cohort, chosen, policy, settings):
 
 
 def manifest(policy, cohort, chosen=None):
-    settings = model_settings(policy)
+    settings = model_settings(policy, spatial=cohort == SPATIAL_DEV)
     if policy.get("execution_device") not in {"cpu", "cuda"}:
         raise ValueError("Model receipt must declare the execution device")
     layouts = layouts_for(cohort, chosen, policy, settings)

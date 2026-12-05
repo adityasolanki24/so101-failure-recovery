@@ -16,3 +16,10 @@ python -m pytest -q tests/test_spatial_observation.py
 1. Declare the spatial checkpoint separately. Its model state, wire feature names and preprocessor must accept nine float32 values. The action decoder must accept six native calibrated joint targets. Bind the transform version and source SHA-256, camera, ordered state and action names, and the fitted nine-state and six-action mean/std tensors to its artifact receipt.
 2. On each observation, calibrate the six MuJoCo joints, append the three values from that observation's overhead RGB and submit the resulting vector alongside the same overhead and wrist images. Record the nine transmitted values and overhead image digest at the model query tick. Recompute the nine values from recorded joints and decoded pixels during the audit.
 3. Compare base and tuned spatial checkpoints under the same transform, input normalization, two cameras, runtime device, native 50-action execution, 30 Hz control and existing physical gate. Any comparison with the six-state model must identify the changed representation. The 32 reserved native SmolVLA layouts belong to their pre-registered six-state comparison.
+
+Once the separate spatial checkpoint service and its matching `VOLO_SMOLVLA_CONTRACT` are available, grade the seven original development layouts and verify every stored model input offline. The recorded chunk contains the exact nine float32 state values transmitted by the worker and the SHA-256 of the synchronized overhead RGB pixels.
+
+```sh
+python teacher/eval_alternative.py run --cohort spatial_development --artifact "$SPATIAL_PIN" --out outputs/spatial-smolvla-dev
+python teacher/eval_alternative.py audit outputs/spatial-smolvla-dev --out outputs/spatial-smolvla-dev-receipt.json
+```

@@ -15,6 +15,7 @@ from so101_recovery.volo.episode_log import read_mcap
 from so101_recovery.volo.learned_client import SEMANTICS, SERVER_CAMERAS, unit_profile_metadata
 from so101_recovery.volo.pick_gate import digest
 from so101_recovery.volo.teacher_off_eval import PickTrial, audit_recording, contract, sha
+from so101_recovery.volo.spatial_observation import STATE_NAMES, conditioning, model_input_trace, spatial_state
 
 
 def policy_metadata(digit):
@@ -102,3 +103,38 @@ def test_real_proxy_executes_and_audits_exact_fifty_action_horizon(tmp_path):
     checked, = receipt["reference_layouts_available_and_checked"]
     assert checked["initial_state_sha256"] == r["initial_state_sha256"]
     assert set(checked["first_rgb_sha256"]) == {"/camera/overhead", "/camera/wrist"}
+
+
+def test_spatial_receipt_is_separate_and_every_feature_traces_through_the_proxy(tmp_path):
+    p = policy_metadata("2")
+    p["model_contract"].update(spatial_conditioning=conditioning(), model_state_names=list(STATE_NAMES))
+    for cohort in ("development", alternative.BLIND):
+        with pytest.raises(ValueError, match="requires a six-state"):
+            alternative.manifest(p, cohort)
+    with pytest.raises(ValueError, match="verified nine-input"):
+        alternative.manifest(policy_metadata("1"), alternative.SPATIAL_DEV)
+    r = alternative.manifest(p, alternative.SPATIAL_DEV)
+    assert [row["id"] for row in r["layouts"]] == list(range(7))
+    assert r["contract"]["spatial_transform_sha256"] == conditioning()["transform_sha256"]
+    class Fixture:
+        def reset(self, seed):
+            self.obs = None
+
+        def act(self, obs, instruction):
+            self.obs = obs
+            self.last_model_state = spatial_state(obs["observation.state"], obs["observation.images.overhead"])
+            actions = np.tile(obs["observation.state"], (50, 1))
+            actions[0, 5], actions[1:, 5] = -.13, .75
+            return actions
+    model = Fixture()
+    result = PickTrial(0, tmp_path, native_horizon=50, execute_steps=50,
+                       spatial_transform_sha=conditioning()["transform_sha256"]).execute(model)
+    assert result["teacher_actions"] == 0 and result["control_ticks"] == 2
+    path = tmp_path / "episode.mcap"
+    audit_recording(path, result)
+    (_topic, _stamp, q), = list(read_mcap(path, ["/so101/learned_chunk"]))
+    assert q["model_state_native"] == model.last_model_state.tolist()
+    assert q["overhead_rgb_sha256"] == model_input_trace(q["state_rad"], model.obs["observation.images.overhead"],
+                                                         q["model_state_native"])["overhead_rgb_sha256"]
+    with pytest.raises(ValueError, match="Transmitted spatial state differs"):
+        model_input_trace(q["state_rad"], model.obs["observation.images.overhead"], q["model_state_native"][:6])
