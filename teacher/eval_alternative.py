@@ -28,6 +28,8 @@ RUN_SCHEMA = "so101.alternative_first_attempt.v1"
 BLIND = "alternative_blind32"
 SPATIAL_DEV = "spatial_development"
 PI05_DEV = "pi05_development"
+PI05_SOURCE_SHA = "f7933e0dee20706b49b4ba52cb4d23cd195a2f8e6e24fbb706a5ab17c636ed81"
+PI05_SOURCE_INDICES = [16, 17, 18, 19, 24, 25, 26, 27, 32, 33, 34, 35, 40, 41, 42, 43]
 PROFILES = ("development", "original_ten", BLIND, SPATIAL_DEV, PI05_DEV)
 SAMPLER_SHA = "1b31f91383cb55091cfcc43fa88c9bebc3abf7978c66ec262552ebb6c764d245"
 ANALYSIS = "Paired successes, gains and losses across all 32 fixed layouts; per-arm exact binomial 95% intervals."
@@ -60,9 +62,7 @@ def model_settings(policy, *, spatial=False, pi05=False):
                         base_revision="22c30e5b34f9e7ab738b1b34fc2fc5ecfe2d28f0",
                         camera_slots=["overhead", "wrist", "masked"],
                         action_representation="absolute calibrated degrees and gripper percent; native QUANTILES")
-        indices = m.get("source_episode_indices")
-        if (not isinstance(indices, list) or not indices or any(type(i) is not int or i < 0 for i in indices)
-                or len(set(indices)) != len(indices) or not re.fullmatch(r"[0-9a-f]{64}", m.get("source_manifest_sha256", ""))):
+        if (m.get("source_episode_indices") != PI05_SOURCE_INDICES or m.get("source_manifest_sha256") != PI05_SOURCE_SHA):
             raise ValueError("Pi0.5 requires a frozen source episode manifest for its quantile normalization")
     else:
         expected.update(family="smolvla", base_checkpoint=BASE_REPO, base_revision=BASE_REV,
