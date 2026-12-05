@@ -1,0 +1,16 @@
+{
+  "schema": "so101.groot_local_tolerance.v1",
+  "units": "millimetres in the table x and y directions",
+  "selection": "Anchors 0 and 1 were selected because they were the two GR00T V3 successes among seven development layouts.",
+  "anchors": [0, 1],
+  "offsets_mm": [[3, 0], [-3, 0], [0, 3], [0, -3], [6, 0], [-6, 0], [0, 6], [0, -6]],
+  "order": "Offset index first and anchor index second. Every start uses the anchor's reset seed, cube yaw, other objects, camera poses and arm home.",
+  "first_layout_id": 50000,
+  "arms": {
+    "v3": "sha256:539008dd5a7d2a9fe2a2277c62557e58d3288af1aaa6847b789777213b6fb2b2",
+    "original": "sha256:04a1e21e24989cd7a80ba978dc6203462c37c0b8074dd815ec5d8a3e8f7bd3e2"
+  },
+  "control_sha256": "a8033a13199114ec8be1f3e8d3fb0e68e98b5398a4151851d39681a35be95b28",
+  "gate_sha256": "fe1291e85b6143763e60bce6fe792bcf16299ad5ee8d186b81b61a15fc2e45fa",
+  "analysis": "Run once per arm from home in each of 16 local variants. Publish all outcomes including paired gains and losses, broken down by anchor and offset. This estimates tolerance around two known successes, separately from the 32 broad held-out scenes. Count no teacher intervention. Diffusion sampling is stochastic."
+}
