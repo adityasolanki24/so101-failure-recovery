@@ -89,7 +89,7 @@ def serve(args):
     checkpoint = args.checkpoint.resolve()
     pilot = args.pilot.resolve()
     out = args.output.resolve()
-    require(args.port == 17450, "PI0.5 uses its separate loopback endpoint")
+    require(args.port in (17450, 17454), "Expected a reserved PI0.5 loopback port")
     contract = model_contract(checkpoint, pilot)
     paths = {"checkpoint": checkpoint}
     cfg = PreTrainedConfig.from_pretrained(checkpoint)
@@ -132,6 +132,7 @@ def serve(args):
         try:
             require(remote.artifact_identity == pin and remote.capabilities.execution_steps == 50, "Wrong served model")
             receipt = {"artifact_identity": pin, "server_instance": remote.instance_id, "model_contract": contract,
+                       "endpoint": endpoint,
                        "execution_device": args.device, "optimizer_updates": args.updates,
                        "checkpoint_config_sha256": sha(checkpoint / "config.json")}
             (out / "contract.json").write_text(json.dumps(receipt, indent=2) + "\n")

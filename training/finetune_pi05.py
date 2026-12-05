@@ -3,6 +3,7 @@ import argparse
 import importlib
 import json
 import math
+import sys
 import time
 from pathlib import Path
 
@@ -75,6 +76,34 @@ def validated_microbatch(root):
     return best["microbatch"]
 
 
+def resume_pilot(root, dataset, destination, checkpoint):
+    from serve_pi05 import model_contract
+    from serve_smolvla import verified_optimizer_updates
+    checkpoint = checkpoint.resolve()
+    model = checkpoint / "pretrained_model"
+    plan = json.loads((root / "active-training-plan.json").read_bytes())
+    require(destination.resolve() == checkpoint.parent.parent and checkpoint.parent.name == "checkpoints",
+            "Expected the original pilot output directory")
+    require(sha(dataset / "meta/teaching_sources.json") == plan["source_manifest_sha256"] == PILOT and
+            verified_optimizer_updates(model) == 214 and checkpoint.name == "001284" and
+            sha(model / "adapter_model.safetensors") == "d6026fb4219c85ba76ffccf4a68cc66c4389531b49b5e82f307892dc91268c12",
+            "Expected the archived 214-update checkpoint")
+    model_contract(model, root)
+    require((destination / "checkpoints/last").resolve() == checkpoint, "A different latest checkpoint exists")
+    config_path = model / "train_config.json"
+    cfg = TrainPipelineConfig.from_pretrained(config_path)
+    require(cfg.steps == 1794 and cfg.batch_size == 8 and cfg.accelerator.gradient_accumulation.steps == 6
+            and cfg.seed == 4100 and Path(cfg.dataset.root).resolve() == dataset.resolve(),
+            "Saved training configuration differs from the approved pilot")
+    cfg.policy.drop_n_last_frames = 49
+    cfg.resume = True
+    sys.argv = [sys.argv[0], "--config_path=" + str(config_path)]
+    cfg.validate()
+    require(cfg.checkpoint_path == checkpoint and Path(cfg.output_dir).resolve() == destination.resolve(),
+            "Native resume did not resolve to the source checkpoint")
+    return cfg, plan
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mode", choices=["plan", "run"])
@@ -84,11 +113,16 @@ if __name__ == "__main__":
     parser.add_argument("--effective-batch", type=int, default=48)
     parser.add_argument("--epochs", type=int, default=7)
     parser.add_argument("--fastest-validated", action="store_true")
+    parser.add_argument("--resume-checkpoint", type=Path)
     args = parser.parse_args()
     root = args.root.resolve()
     microbatch = validated_microbatch(root) if args.fastest_validated else args.microbatch
-    config, plan = configure(root, args.dataset.resolve(), args.output.resolve(),
-                             microbatch, args.effective_batch, args.epochs)
+    if args.resume_checkpoint:
+        require(args.mode == "run", "The resume option applies to training")
+        config, plan = resume_pilot(root, args.dataset.resolve(), args.output.resolve(), args.resume_checkpoint)
+    else:
+        config, plan = configure(root, args.dataset.resolve(), args.output.resolve(),
+                                 microbatch, args.effective_batch, args.epochs)
     print(json.dumps(plan, indent=2), flush=True)
     if args.mode == "run":
         require(torch.cuda.is_available(), "GPU training requires an available CUDA device")
@@ -105,7 +139,8 @@ if __name__ == "__main__":
             trainer = importlib.import_module("lerobot.scripts.lerobot_train")
             slots = {u * config.accelerator.gradient_accumulation.steps for u in MILESTONES}
             trainer.should_save_checkpoint = lambda step, frequency, total: step in slots
-        (root / "active-training-plan.json").write_text(json.dumps(plan, indent=2) + "\n")
+        if not args.resume_checkpoint:
+            (root / "active-training-plan.json").write_text(json.dumps(plan, indent=2) + "\n")
         started = time.monotonic()
         train(config)
         adapter = config.output_dir / "checkpoints/last/pretrained_model/adapter_model.safetensors"
@@ -121,4 +156,6 @@ if __name__ == "__main__":
         receipt = {**plan, "trained_adapter_sha256": sha(adapter), "nonzero_lora_b_matrices": changed,
                    "max_cuda_reserved_bytes": torch.cuda.max_memory_reserved(0), "allocator_cap_bytes": cap,
                    "elapsed_s": round(time.monotonic() - started, 2)}
+        if args.resume_checkpoint:
+            receipt["resumed_from_optimizer_update"] = 214
         (config.output_dir / "pi05_training_receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")

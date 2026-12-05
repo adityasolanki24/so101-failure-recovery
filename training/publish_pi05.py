@@ -98,12 +98,16 @@ def archive_setup(pilot):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("pilot", type=Path)
+    parser.add_argument("--from-update", choices=SLOTS, default=SLOTS[0], type=int)
     args = parser.parse_args()
     pilot = args.pilot.resolve()
     while not (pilot / "active-training-plan.json").is_file():
         time.sleep(5)
-    archive_setup(pilot)
+    if args.from_update == SLOTS[0]:
+        archive_setup(pilot)
     for slot in SLOTS:
+        if slot < args.from_update:
+            continue
         while True:
             plan = pilot / "active-training-plan.json"
             if plan.is_file():

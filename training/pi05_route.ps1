@@ -8,7 +8,9 @@ if ($piReceipt.model_contract.family -ne 'pi05' -or $piReceipt.artifact_identity
 $piRoute = ConvertFrom-Json $env:VOLO_VLA_CLIENT_COMMAND
 $piRoute[-1] = 'cd ~/so101-teach-20261205/pi05 && HF_HUB_OFFLINE=1 PYTHONPATH=../candidate-serving/deps:vendor /opt/hack/venv/bin/python learned_client.py --stdio'
 $env:VOLO_VLA_CLIENT_COMMAND = ConvertTo-Json -InputObject $piRoute -Compress
-$env:VOLO_VLA_ENDPOINT = 'tcp/127.0.0.1:17450'
+$endpoint = if ($piReceipt.endpoint) { $piReceipt.endpoint } else { 'tcp/127.0.0.1:17450' }
+if ($endpoint -notin @('tcp/127.0.0.1:17450','tcp/127.0.0.1:17454')) { throw 'Unexpected PI0.5 loopback endpoint' }
+$env:VOLO_VLA_ENDPOINT = $endpoint
 $env:VOLO_VLA_DEPLOYMENT = 'pi05'
 $env:VOLO_VLA_EXPECTED_ARTIFACT = $piReceipt.artifact_identity
 $env:VOLO_VLA_UNIT_PROFILE = 'hqfang-molmoact2-so101-legacy-v1'
