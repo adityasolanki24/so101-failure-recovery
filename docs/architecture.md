@@ -1,10 +1,58 @@
 # SO-101 failure recovery and VLA training
 
+The learning experiment tests one instruction, “pick up the red block.” The student first tries alone. After a miss, ASPIRE demonstrates a complete pick from the original scene. Offline training changes the student's weights. The final test resets the scene again and lets the student attempt the pick with every recovery route disabled. [Paired experiment and evidence](learned-pick.md)
+
+```mermaid
+flowchart TB
+    subgraph Runtime["Online control and recording"]
+        V["VoLo orchestrator · Aditya and Aryan<br/>subgoal, controller selection and failure monitoring"]
+        P["Student VLA · Singapore GPU<br/>GR00T N1.7 · overhead RGB, wrist RGB and six joint positions"]
+        E["Execution host · MuJoCo for this experiment<br/>apply six joint targets and capture synchronized observations"]
+        J["Pick judge · MuJoCo physics<br/>intended block rises ≥30 mm with bilateral contact for ≥0.4 s"]
+        V -->|"subgoal and current observation"| P
+        P -->|"absolute joint targets"| E
+        E -->|"new observation"| V
+        E -->|"block height and jaw contacts"| J
+    end
+    subgraph Teaching["Demonstration after a development miss"]
+        A["ASPIRE harness · coding agent and robot tools<br/>intended team owners Leo and Aniela"]
+        D["Matched development reset<br/>verify original state hash, then replay the teaching program"]
+        V -->|"failed subgoal, trace and images"| A
+        J -->|"failed first attempt"| D
+        D -->|"same starting scene"| A
+        A -->|"RGB-D localization, approach, grasp and lift commands"| E
+    end
+    subgraph Evidence["Evidence and offline training"]
+        R["Recorder · both cameras, state, applied action,<br/>controller ID and timestamps"]
+        L[("Alloy · MCAP, queryable verdict and source links")]
+        X["Dataset exporter · LeRobot v3<br/>accepted development episodes in checkpoint joint units"]
+        T["Cloud A100 · offline fine-tuning<br/>original GR00T weights + teacher observations and actions"]
+        C["Versioned candidate checkpoint"]
+        E --> R
+        R --> L
+        J -->|"source-linked verdict"| L
+        L -.->|"review and source linkage"| X
+        R -->|"lossless teacher frames, state and applied actions"| X
+        X --> T --> C
+    end
+    subgraph Evaluation["Independent evaluation"]
+        B["Base and candidate · separate policy deployments<br/>same frozen layouts, cameras, joint mapping, action rate and judge"]
+        S["Compare first-attempt picks<br/>development selection, then held-out results"]
+        C --> B
+        P -.->|"original checkpoint"| B
+        B -->|"teacher disabled in every trial"| S
+    end
+```
+
+For the physical SO-101, the laptop owns the cameras, USB connection, control and recording. It can send observations to VoLo and the VLA over the network. The MuJoCo experiment checks block height and contact directly. A physical deployment needs its own measured success check. Alloy stores the evidence and its verdict; the experiment's simulator judge computes that verdict. Training happens in the A100 box after the demonstration has been accepted.
+
+## Seeded cloud run and broader deployment design
+
 ![SO-101 system architecture showing VoLo, the student VLA and ASPIRE, the robot execution and recording interfaces, Alloy review, and the teacher-off checkpoint release gate](architecture.png)
 
 [Zoomable vector diagram](architecture.svg) · [Editable diagrams.net source](architecture.drawio) · [Full-resolution PNG](architecture.png)
 
-This system view follows C4 labeling conventions for responsibilities and directed relationships. Host labels identify where work runs. A filled circle identifies behavior exercised in the seeded cloud run. A hollow diamond identifies a target integration or release step. The release arrow returns an accepted checkpoint to the student inference service. [C4 diagram notation](https://c4model.com/diagrams/notation)
+This earlier system view follows C4 labeling conventions. A filled circle identifies behavior exercised in the seeded cloud run. A hollow diamond identifies a target at the time of that run. The release arrow returns an accepted checkpoint to the student inference service. [C4 diagram notation](https://c4model.com/diagrams/notation) · [Current learned-policy experiment](learned-pick.md)
 
 ## During a task
 

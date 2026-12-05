@@ -1,9 +1,18 @@
 """Fine-tune the action projections of the deployed two-camera GR00T checkpoint."""
 import argparse
+import hashlib
 import json
 from pathlib import Path
 import subprocess
 import sys
+import time
+
+from prepare_groot_base import WEIGHTS_SHA256
+
+
+def sha256(path):
+    with path.open("rb") as f:
+        return hashlib.file_digest(f, "sha256").hexdigest()
 
 
 def train(model, dataset, output, steps, batch_size):
@@ -19,6 +28,8 @@ def train(model, dataset, output, steps, batch_size):
         raise ValueError("Expected teacher data paired to the calibrated, pinned original VLA")
     if steps < 1 or batch_size < 1:
         raise ValueError("Steps and batch size must be positive")
+    if sha256(model / "model.safetensors") != WEIGHTS_SHA256:
+        raise ValueError("Initial weights differ from the original SO-101 checkpoint")
     args = [
         sys.executable, "-m", "lerobot.scripts.lerobot_train", f"--policy.path={model}",
         "--dataset.repo_id=local/so101-aspire-first-pick", f"--dataset.root={dataset}",
@@ -29,11 +40,21 @@ def train(model, dataset, output, steps, batch_size):
         "--log_freq=10", "--save_freq=0", "--env_eval_freq=0", "--trackio.enable=false",
         f"--output_dir={output}", "--job_name=so101-aspire-first-pick",
     ]
+    start = time.monotonic()
     subprocess.run(args, check=True)
     checkpoint = output / "checkpoints" / "last" / "pretrained_model"
     if not (checkpoint / "model.safetensors").is_file():
         raise RuntimeError(f"No learned candidate found at {checkpoint}")
+    weights = sha256(checkpoint / "model.safetensors")
+    if weights == WEIGHTS_SHA256:
+        raise RuntimeError("Saved weights are identical to the baseline")
     (output / "teaching_sources.json").write_text(json.dumps(provenance, indent=2) + "\n")
+    receipt = {"steps": steps, "batch_size": batch_size, "seed": 4100,
+               "wall_s": round(time.monotonic() - start, 1),
+               "parent_weights_sha256": WEIGHTS_SHA256, "candidate_weights_sha256": weights,
+               "source_manifest_sha256": sha256(dataset / "meta" / "teaching_sources.json"),
+               "route": "LeRobot GR00T supervised action-projection fine-tuning"}
+    (output / "training_receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
     return checkpoint
 
 
