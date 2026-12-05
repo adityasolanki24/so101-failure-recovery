@@ -48,7 +48,9 @@ class TrajectoryRecorder:
         command = world.data.ctrl[world.aids].astype(np.float32)
         if self.steps % self.period_steps:
             if not np.array_equal(command, self.actions[-1]):
-                raise ValueError("Actuator command changed inside a recorded control period")
+                raise ValueError(
+                    "Actuator command changed inside a recorded control period"
+                )
             return
         self.states.append(world.data.qpos[world.qadr].astype(np.float32))
         self.actions.append(command)

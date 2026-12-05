@@ -76,7 +76,9 @@ class World:
     def _init_data(self):
         self.data = mj.MjData(self.model)
         self.control_steps = round(1 / (CONTROL_FPS * self.model.opt.timestep))
-        if not np.isclose(self.control_steps * self.model.opt.timestep, 1 / CONTROL_FPS):
+        if not np.isclose(
+            self.control_steps * self.model.opt.timestep, 1 / CONTROL_FPS
+        ):
             raise ValueError("Physics timestep must divide the control period exactly")
         self.qadr = np.array([self.model.joint(n).qposadr[0] for n in JOINTS])
         self.dadr = np.array([self.model.joint(n).dofadr[0] for n in JOINTS])

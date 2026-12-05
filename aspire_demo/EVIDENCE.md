@@ -2,7 +2,7 @@
 
 Recovery was verified with a **real LLM**, `gpt-6.2-astra`, from the original failed-state snapshot without a reset. The first generated program worked, a skill was saved, and the unchanged program passed three new failed states. Manual and initial evidence is followed below by real LLM validation.
 
-The linked logs are local, ignored by Git and available in the original development workspace. They are not bundled with this branch. Historical generated skill folders are no longer in the current library; future successful runs create new ones.
+Historical linked logs were local, ignored by Git and are not bundled with this branch. Some source folders are no longer present after the workspace move. The dataset-extension evidence below is available in the current checkout. Historical generated skill folders are no longer in the current library; future successful runs create new ones.
 
 ## Reproduced manual run
 
@@ -55,7 +55,7 @@ Failed development attempts remain in `logs/dev_manual/`: the first ended in `ob
 
 ## Automated checks and environment
 
-The final suite contains 56 passing tests covering exact restoration and deterministic continuation; the same snapshot for the first and second candidates without reset; detector error below 3 mm on initial and failed states across four seeds; unsupported task/target rejection; red-cube verification, release and stability; tampered snapshots; forbidden code; rejection of manual/failed policies and literal-coordinate promotion; configuration and credential handling; startup/import ordering; streaming, truncated-stream rejection and viewer-state isolation.
+Before the dataset extension, the suite contained 56 passing tests covering exact restoration and deterministic continuation; the same snapshot for the first and second candidates without reset; detector error below 3 mm on initial and failed states across four seeds; unsupported task/target rejection; red-cube verification, release and stability; tampered snapshots; forbidden code; rejection of manual/failed policies and literal-coordinate promotion; configuration and credential handling; startup/import ordering; streaming, truncated-stream rejection and viewer-state isolation.
 
 [logs/doctor.json](logs/doctor.json) records Python 3.12.14, MuJoCo 3.3.7, NumPy 2.2.6, Pillow 11.3.0, EGL and an RTX 3050 Laptop with 6 GB VRAM. Both cameras produce RGB at 480×360. Credentials are recorded only as present or absent.
 
@@ -122,3 +122,22 @@ The live-run summary records historical skill `red_cube_missed_grasp_20261205T03
 After translation, the suite passed again from the isolated `aspire_demo/` checkout: **56 tests passed**. Ruff's selected correctness checks and formatting checks passed, and all 26 pinned asset hashes matched.
 
 A fresh manual desktop smoke test opened the native viewer, received both camera views and achieved `manual_verified` with 12 tool calls. The English panel was visually inspected. Its local [report](logs/live_smoke_manual/report.json) and [panel capture](logs/live_smoke_manual/panel.png) are ignored runtime artifacts in the branch checkout. This check made no LLM API calls and does not validate the remaining real revision path.
+
+## LeRobot v3 recovery demonstrations
+
+The dataset extension records RGB from both cameras, measured joint positions and actual absolute actuator commands **before integration at 20 Hz**, holding each command through ten 5 ms physics steps. Source observation/action-end times, hashes, snapshot fingerprints and simulation units are preserved. The recorder excludes scenario construction, generation waits and verifier-only steps.
+
+The official `lerobot==0.4.4` writer saves datasets with image-backed Parquet, tasks, episode metadata and statistics. The exporter calls `finalize()`, reopens the dataset and compares every decoded image, joint observation, action, task and timestamp against the raw recording. Unit tests also reopen the published directory after its atomic rename.
+
+Verified local exports:
+
+- [Automatic manual-export summary](logs/20261205T040831123962Z/summary.json): `manual_verified`, `dataset_status: exported`, one manual episode and 228 frames. This proves automatic CLI integration; the dataset is marked ineligible for LLM training.
+- [Four-seed manual dataset metadata](datasets/manual-round-trip/meta/info.json): four physically verified episodes (seeds 7–10), 915 frames. These remain manual demonstrations.
+- [Saved-LLM-policy replay](logs/policy_replays/20261205T040449016906Z/summary.json): restored the original failed snapshot, ran the unchanged 16-call policy successfully and exported one training episode with 342 frames. It reused the saved genuine LLM response and made **zero new API calls**. These are newly collected simulation transitions, not reconstructed historical camera frames.
+- The policy was also replayed on seeds 8, 9 and 10 with the new control cadence; all passed physical verification. The [combined replay summary](logs/policy_replays/20261205T040948414662Z/summary.json) records one training episode (342 frames) and three validation episodes (1,047 frames). Their LeRobot export is kept separate from training, under `datasets/20261205T040948414662Z/validation/`. Both final dataset paths were reopened successfully after the checkout move.
+
+The complete suite has **66 passing tests**, including a real official-SDK round trip, camera/source tamper rejection, command-hold enforcement, timestamp alignment, manual/training split rejection and unchanged simulator integration state during recording. Ruff checks and formatting pass.
+
+The local checkout was moved to `so101-recovery` during validation. Its broken worktree link was replaced with a normal checkout of the published branch, preserving the working files. Raw recordings survived; the interrupted validation export was restarted from their new location. No reset or regenerated camera data was used to repair that export.
+
+These datasets use simulator radians for every joint, including the gripper, and absolute joint targets at 20 Hz. They require checkpoint-specific calibration and feature mapping before VLA fine-tuning. They are recovery-state demonstrations within the narrow documented distribution; no VLA training or hardware validation is claimed. Generated datasets, raw recordings, local credentials and environments remain excluded from Git.

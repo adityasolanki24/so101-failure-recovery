@@ -133,3 +133,31 @@ def test_snapshot_tampering_rejected(world, tmp_path):
     np.savez_compressed(tmp_path / "failed/state.npz", integration=state)
     with pytest.raises(ValueError, match="integrity"):
         w.restore_snapshot(tmp_path / "failed")
+
+
+def test_control_recording_preserves_physics_and_pre_action_observations(
+    world, tmp_path
+):
+    from harness.recording import TrajectoryRecorder
+
+    w = world
+    w.reset(7)
+    w.data.ctrl[w.aids[0]] = 0.2
+    w.advance(13)
+    snapshot(w, tmp_path / "source")
+    initial_qpos = w.data.qpos[w.qadr].astype(np.float32).copy()
+    w.advance(20)
+    expected = w.integration_state().copy()
+    w.restore_snapshot(tmp_path / "source")
+    recorder = TrajectoryRecorder(
+        w, tmp_path / "trajectory", tmp_path / "source", "observe()", "manual", "manual"
+    )
+    w.transition_recorder = recorder
+    try:
+        w.advance(20)
+    finally:
+        w.transition_recorder = None
+    np.testing.assert_array_equal(w.integration_state(), expected)
+    np.testing.assert_array_equal(recorder.states[0], initial_qpos)
+    assert len(recorder.states) == len(recorder.ends) == 2
+    np.testing.assert_allclose(np.array(recorder.ends) - recorder.starts, 0.05)

@@ -30,6 +30,9 @@ flowchart TD
     REPLAY["Replay the unchanged program<br/>on at least 3 new failed states<br/>Localize again without modifying the code"]
     VALIDATION["Update validation.json<br/>Successes, failures and validity limits<br/>Original snapshot separate from new states"]
     LOGS[("logs/<br/>Snapshots, code, JSON traces<br/>Images, results and GIFs")]
+    RECORD["Control-rate recorder<br/>20 Hz pre-action RGB + joint state<br/>Actual held commands, timestamps and hashes"]
+    TRAIN["Official LeRobot v3 writer + reader check<br/>Verified LLM episode in train/<br/>Parquet, lossless images, tasks and statistics"]
+    HELDOUT["Separate validation/ dataset<br/>Successful new-state replays<br/>Excluded from automatic training export"]
     LIVE["Optional --live view<br/>MuJoCo 3D + cameras + streamed code<br/>Active line and results"]
 
     INPUT --> FAILED --> CONTEXT --> AGENT --> POLICY --> RESTORE --> EXEC
@@ -47,6 +50,11 @@ flowchart TD
     VERIFY -. "physical outcome and images" .-> LOGS
     AGENT -. "API output" .-> LIVE
     SIM -. "movement and cameras" .-> LIVE
+    EXEC -. "before each control action" .-> RECORD
+    SAVE --> TRAIN
+    REPLAY --> HELDOUT
+    RECORD -. "verified source transitions" .-> TRAIN
+    RECORD -. "verified replay transitions" .-> HELDOUT
 ```
 
 ### Inputs
@@ -95,7 +103,7 @@ From this directory, with Python 3.12+ and either `uv` or `python3-venv` availab
 ./run_demo.sh --manual --seed 7 --test-seeds 8 9 10
 ```
 
-The script prepares `.venv`, installs pinned dependencies, verifies assets and runs the demo. EGL works on the development machine. Subsequent runs use local assets and require no perception-model download, PyTorch, CUDA Toolkit or LeRobot installation. Initial package installation requires internet access. With `uv`, installation uses `uv.lock`; the pip fallback pins direct dependencies through `requirements.txt`.
+The script prepares `.venv`, installs pinned dependencies, verifies assets and runs the demo. EGL works on the development machine. Subsequent runs use local assets and require no perception-model downloads or CUDA Toolkit. The launcher also installs the pinned LeRobot dataset extra, using CPU PyTorch on Linux x86-64; no VLA weights are downloaded. Initial package installation requires internet access. With `uv`, installation uses `uv.lock`; the pip fallback pins direct dependencies through `requirements.txt`.
 
 Output includes the evidence directory and `status: manual_verified` when manual recovery passes verification. `aspire_success` remains `false` in manual mode.
 
@@ -202,9 +210,67 @@ For a real LLM candidate, `attempt_XX/` retains `llm_request.json`, `llm_respons
 
 Only error-free execution followed by physical success can create `skills_library/<skill>/`, containing `skill.md`, `policy.py` and `validation.json`. Promotion also requires cube and box observations to feed movement targets; calling perception and then replaying literal coordinates is rejected. Relevant saved skills are retrieved automatically on later runs.
 
-After real success, the unchanged program is replayed on **at least three new failed states** with different seeds. Successes and failures are recorded in `skill_new_states/` and `validation.json`; the program is not tuned on those trials. A skill may work on its original snapshot and fail elsewhere, and this remains recorded. Manual new-state trials are identified separately and create no skills.
+After real success, the unchanged program is replayed on **at least three new failed states** with different seeds. Their successful demonstrations are exported to a separate validation dataset, excluded from the training dataset. Successes and failures are recorded in `skill_new_states/` and `validation.json`; the program is not tuned on those trials. A skill may work on its original snapshot and fail elsewhere, and this remains recorded. Manual new-state trials are identified separately and create no skills.
 
-Generated logs are excluded from Git. This checkout ships no generated skills; real-run evidence references local historical artifacts, and future successful runs populate the library.
+Generated logs and datasets are excluded from Git. This checkout ships no generated skills; real-run evidence references local historical artifacts, and future successful runs populate the library.
+
+## LeRobot demonstrations for future VLA fine-tuning
+
+Every normal CLI run records control-rate transitions and automatically exports verified episodes through the official `LeRobotDataset` writer in **LeRobot v3.0** format. Files include Parquet data, lossless embedded RGB images, episode/task metadata and feature statistics. The exporter finalizes the writer, reopens the saved dataset and checks **every** decoded image, state, command, task and timestamp against the recording before publishing the local directory. This is a local export; nothing is uploaded to the Hub.
+
+```text
+datasets/<run UTC timestamp>/
+  train/       # Successful LLM recovery on its original failed snapshot
+  validation/  # Successful unchanged-policy replays on new failed states
+  manual/      # Manual runs only; never mixed into LLM training data
+```
+
+Use `--dataset-dir /path/to/datasets` to choose another output root. `summary.json` and the CLI output list the resulting datasets. An export failure preserves physical results and raw transitions, reports `dataset_status: failed` and returns exit code 4.
+
+Each frame contains:
+
+- `observation.images.top` and `observation.images.wrist`: synchronized RGB, 480×360, captured at the same pre-action simulator time.
+- `observation.state`: six measured joint positions in simulator radians, ordered `shoulder_pan`, `shoulder_lift`, `elbow_flex`, `wrist_flex`, `wrist_roll`, `gripper`.
+- `action`: six absolute actuator joint targets in the same order and units, actually applied and held for 50 ms. They are not the sparse Cartesian goals passed to `move_to_pose`.
+- Standard LeRobot `timestamp`, frame/episode indices and language task.
+
+Primitive interpolation now runs at **20 Hz**, with ten 5 ms physics substeps per action. The recorder observes before integration, checks that the command stays constant through each period and saves original observation/action-end times. Camera rendering preserves simulator integration state. Failure creation, LLM waiting time and judge-only stability steps are excluded from demonstrations.
+
+Only completed, physically successful, perception-based LLM recoveries enter `train/`. Failed attempts retain raw evidence but are excluded from the training export. Successful replay episodes remain in `validation/`; failed replays are not exported as successful demonstrations. Manual episodes have their own source label and `training_eligible: false`. The exporter rejects attempts to mix these splits.
+
+Each dataset includes `meta/recovery_sources.json` with policy/source hashes, snapshot fingerprints, seed, joint units, action semantics, split and simulation provenance. Individual raw attempts retain `trajectory/transitions.npz`, lossless camera PNGs and `trajectory/manifest.json`, allowing an interrupted export to be retried:
+
+```bash
+.venv/bin/python -m harness.dataset \
+  logs/<run>/attempt_01/trajectory \
+  --output datasets/recovered-export/train --split train
+```
+
+The output directory must be new; existing datasets are never overwritten. Load the result with the official reader:
+
+```python
+from lerobot.datasets.lerobot_dataset import LeRobotDataset
+
+dataset = LeRobotDataset(
+    "local/so101-aspire-recovery",
+    root="datasets/<run>/train",
+    video_backend="pyav",
+)
+frame = dataset[0]
+```
+
+Historical endpoint-only traces cannot reconstruct intermediate controls or camera frames. To collect a **new simulation replay** of a previously successful LLM policy without another API call:
+
+```bash
+.venv/bin/python scripts/record_saved_policy.py \
+  /path/to/old/logs/<run>/attempt_01 --test-seeds 8 9 10
+```
+
+This checks the policy against its saved API response, restores its failed snapshot, executes it again through the restricted interpreter, verifies physical success and exports newly recorded transitions. The metadata identifies this as a replay rather than the historical trajectory. Optional `--test-seeds` records new-state validation demonstrations separately, excluding the original seed.
+
+The launcher installs the dataset extra automatically. For direct Python use, run `uv sync --frozen --extra test --extra dataset`, or install both `requirements.txt` and `requirements-dataset.txt` with pip. Only dataset code imports LeRobot; the simulator and generated program do not receive the SDK.
+
+These are **simulation recovery demonstrations**, not evidence of successful VLA fine-tuning. Before training a particular checkpoint, match its camera keys, joint ordering, units, gripper calibration, action representation and control frequency. All six exported channels, including the gripper, are simulator radians; no checkpoint-specific conversion is implied. Keep the validation episodes out of training and evaluate on additional unseen states. See the official [LeRobot v3 format](https://huggingface.co/docs/lerobot/lerobot-dataset-v3) and the [pinned writer implementation](https://github.com/huggingface/lerobot/blob/v0.4.4/src/lerobot/datasets/lerobot_dataset.py).
 
 ## Verification and delivery evidence
 
@@ -223,4 +289,4 @@ The official [lerobot/so101-tabletop-mujoco scene](https://huggingface.co/lerobo
 
 The model comes from MuJoCo Menagerie revision `0059d4335f8156206f63a35662313385f7ad6d74`, derived from [TheRobotStudio/SO-ARM100](https://github.com/TheRobotStudio/SO-ARM100), which also documents SO-101. Original licenses and notices are preserved alongside the assets and in [NOTICE](NOTICE).
 
-The conceptual reference is [NVlabs/ASPIRE](https://github.com/NVlabs/ASPIRE/tree/fa00f0ef2bc1d91d594b9aa502c22133c9f538f7), revision `fa00f0ef2bc1d91d594b9aa502c22133c9f538f7`. This implementation adapts its observation, program generation, diagnosis and library pattern. It does not invoke the upstream harness or attribute this demo's manual results to ASPIRE. VoLo, VLA, Alloy, LeRobot and fine-tuning are outside this demo's scope.
+The conceptual reference is [NVlabs/ASPIRE](https://github.com/NVlabs/ASPIRE/tree/fa00f0ef2bc1d91d594b9aa502c22133c9f538f7), revision `fa00f0ef2bc1d91d594b9aa502c22133c9f538f7`. This implementation adapts its observation, program generation, diagnosis and library pattern. It does not invoke the upstream harness or attribute this demo's manual results to ASPIRE. LeRobot is used only to write and validate datasets. VoLo, VLA execution, Alloy and fine-tuning are outside this demo's scope.

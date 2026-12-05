@@ -15,6 +15,7 @@ from tools import RobotTools
 from .executor import execute
 from .library import retrieve, promote
 from .llm import LLM
+from .recording import TrajectoryRecorder
 
 DEFAULT_TASK = "Put the red cube in the box"
 
@@ -38,6 +39,8 @@ def run_attempt(
     max_calls=60,
     max_steps=18000,
     policy_filename="generated_policy.py",
+    recording_provenance=None,
+    dataset_split="train",
 ):
     directory = Path(directory)
     directory.mkdir(parents=True, exist_ok=True)
@@ -70,10 +73,29 @@ def run_attempt(
 
     world.frame_callback = capture
     tools = RobotTools(world, directory, max_calls)
+    recorder = (
+        TrajectoryRecorder(
+            world,
+            directory / "trajectory",
+            snapshot,
+            code,
+            recording_provenance,
+            dataset_split,
+        )
+        if recording_provenance
+        else None
+    )
+    if recorder is not None:
+        recorder.metadata["policy_filename"] = policy_filename
     try:
         if world.live is not None:
             world.live.emit("phase", text=f"Executing program · {directory.name}")
-        execution = execute(code, tools, timeout=timeout, max_steps=max_steps)
+        world.transition_recorder = recorder
+        try:
+            execution = execute(code, tools, timeout=timeout, max_steps=max_steps)
+        finally:
+            # Judge-only stability steps are never recorded as policy demonstrations.
+            world.transition_recorder = None
         try:
             if world.live is not None:
                 world.live.emit(
@@ -91,7 +113,11 @@ def run_attempt(
             "events": world.events.copy(),
             "final_images": images,
         }
+        if recorder is not None:
+            result["trajectory"] = str(recorder.directory.resolve())
         write_json(directory / "result.json", result)
+        if recorder is not None:
+            recorder.save(directory / "result.json")
         if world.live is not None:
             world.live.update(world, force=True)
             world.live.emit("result", success=result["success"], label=directory.name)
@@ -112,6 +138,7 @@ def run_attempt(
         return result, tools.trace
     finally:
         world.frame_callback = None
+        world.transition_recorder = None
 
 
 def prepare_failure(world, args, run_dir):
@@ -182,6 +209,10 @@ def held_out(world, code, seeds, args, parent):
                 timeout=args.timeout,
                 max_calls=args.max_calls,
                 max_steps=args.max_steps,
+                recording_provenance=("manual" if args.manual else "llm_generated")
+                if getattr(args, "dataset_dir", None)
+                else None,
+                dataset_split="manual" if args.manual else "validation",
             )
             results.append(
                 {
@@ -190,6 +221,7 @@ def held_out(world, code, seeds, args, parent):
                     "success": result["success"],
                     "physical_result": result["physical_result"],
                     "execution": result["execution"],
+                    "trajectory": result.get("trajectory"),
                 }
             )
         except Exception as e:
@@ -198,6 +230,40 @@ def held_out(world, code, seeds, args, parent):
             )
         write_json(parent / "results.json", results)
     return results
+
+
+def export_datasets(args, summary, groups):
+    if not getattr(args, "dataset_dir", None):
+        return True
+    from .dataset import export_recordings
+
+    summary["datasets"] = []
+    try:
+        for split, results in groups.items():
+            recordings = [
+                r["trajectory"] for r in results if r["success"] and r.get("trajectory")
+            ]
+            if not recordings:
+                continue
+            output = Path(args.dataset_dir) / Path(summary["run_dir"]).name / split
+            print(
+                f"Exporting verified {split} demonstrations to LeRobot v3: {output}",
+                flush=True,
+            )
+            summary["datasets"].append(
+                export_recordings(recordings, output, split=split)
+            )
+        summary["dataset_status"] = (
+            "exported" if summary["datasets"] else "no_verified_demonstrations"
+        )
+        return True
+    except Exception as exc:
+        summary["dataset_status"] = "failed"
+        summary["dataset_export_error"] = f"{type(exc).__name__}: {exc}"
+        summary["error"] = (
+            "Physical results were preserved, but LeRobot export failed: " + str(exc)
+        )
+        return False
 
 
 def run(args, live=None):
@@ -215,13 +281,17 @@ def run(args, live=None):
         "live_view": live is not None,
         "limitations": [
             "Simulation only",
-            "No VLA, VoLo, Alloy, LeRobot package or fine-tuning",
+            "No VLA, VoLo, Alloy or fine-tuning; LeRobot is used only for dataset export",
             "Local adaptation inspired by ASPIRE; not upstream ASPIRE benchmark harness",
         ],
     }
     write_json(run_dir / "summary.json", summary)
     world = None
     try:
+        if getattr(args, "dataset_dir", None):
+            from .dataset import dataset_class
+
+            dataset_class()  # Fail before a paid API call if export dependencies are missing.
         started = time.monotonic()
         print(f"Starting simulation. Evidence: {run_dir}", flush=True)
 
@@ -262,6 +332,10 @@ def run(args, live=None):
                 max_calls=args.max_calls,
                 max_steps=args.max_steps,
                 policy_filename="manual_policy.py",
+                recording_provenance="manual"
+                if getattr(args, "dataset_dir", None)
+                else None,
+                dataset_split="manual",
             )
             summary["attempts"].append(result)
             summary["status"] = (
@@ -276,7 +350,17 @@ def run(args, live=None):
             summary["note"] = (
                 "Human-authored primitive test. No LLM generation, diagnosis, revision, or successful ASPIRE skill is claimed."
             )
-            return summary, 0 if result["success"] else 3
+            exported = export_datasets(
+                args,
+                summary,
+                {
+                    "manual": [
+                        result,
+                        *summary.get("new_states_manual_primitive_tests", []),
+                    ]
+                },
+            )
+            return summary, (0 if result["success"] else 3) if exported else 4
         try:
             llm = LLM(args.model, args.base_url, args.api_key_env)
         except Exception as e:
@@ -354,6 +438,9 @@ def run(args, live=None):
                 timeout=args.timeout,
                 max_calls=args.max_calls,
                 max_steps=args.max_steps,
+                recording_provenance="llm_generated"
+                if getattr(args, "dataset_dir", None)
+                else None,
             )
             summary["attempts"].append(result)
             write_json(run_dir / "summary.json", summary)
@@ -410,7 +497,10 @@ def run(args, live=None):
                 validation["new_state_trials"] = len(replays)
                 write_json(skill / "validation.json", validation)
                 summary["skill_new_states"] = replays
-                return summary, 0
+                exported = export_datasets(
+                    args, summary, {"train": [result], "validation": replays}
+                )
+                return summary, 0 if exported else 4
             # Full call trace contains only proprioception and RGB-D estimates. Verifier truth is kept out of LLM context.
             feedback = {
                 "execution": result["execution"],

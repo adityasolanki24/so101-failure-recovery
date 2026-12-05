@@ -42,6 +42,11 @@ def main():
     p.add_argument("--api-key-env", default="OPENAI_API_KEY")
     p.add_argument("--output", default="logs")
     p.add_argument("--skills-dir", default="skills_library")
+    p.add_argument(
+        "--dataset-dir",
+        default="datasets",
+        help="Save verified LeRobot v3 demonstrations here; keep train, validation and manual episodes separate",
+    )
     p.add_argument("--timeout", type=float, default=90)
     p.add_argument("--max-calls", type=int, default=60)
     p.add_argument("--max-steps", type=int, default=18000)
@@ -87,6 +92,8 @@ def main():
                 "skill": summary.get("skill"),
                 "error": summary.get("error"),
                 "evidence": summary["run_dir"],
+                "dataset_status": summary.get("dataset_status"),
+                "datasets": summary.get("datasets", []),
             },
             indent=2,
         )
