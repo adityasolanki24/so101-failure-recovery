@@ -1,0 +1,11 @@
+{
+  "scope": "Original three held-out MuJoCo layouts",
+  "decision": "Select and freeze V3 for one teacher-off attempt per layout after its first two development passes.",
+  "checkpoint_weights_sha256": "9de2b282469d38d934a2ae8a9652a95fd8bf95dc2a7c9f3c22d414035cb81422",
+  "serving_artifact": "sha256:539008dd5a7d2a9fe2a2277c62557e58d3288af1aaa6847b789777213b6fb2b2",
+  "gate_sha256": "fe1291e85b6143763e60bce6fe792bcf16299ad5ee8d186b81b61a15fc2e45fa",
+  "retained_actions_per_query": 40,
+  "control_hz": 30,
+  "original_held_out_layouts": [7, 8, 9],
+  "selection_evidence": "First-attempt bilateral lift-and-hold passes on development layouts 0 and 1 with zero teacher actions. No original held-out candidate outcomes were viewed before selection."
+}
