@@ -12,8 +12,9 @@
 | 1:12–1:39 | 4 | Play the two recorded Codex-authored ASPIRE attempts from the same failure. The revision holds the block. |
 | 1:39–2:01 | 5 | Follow that verified recovery into the 217-frame lesson and the V5 cloud training job. |
 | 2:01–2:22 | 6 | Explain the three requirements for a pick. V3 and V5 each missed three teacher-off recovery attempts. |
-| 2:22–2:55 | 7 | Return to the earlier V3 experiment shown on slide 2. Two of seven familiar picks succeeded. All 32 additional blind starts failed. |
-| Q&A | 8 | Three paired ASPIRE branches locate the next lesson. A camera-guided regrasp worked on all three failed student states. |
+| 2:22–2:42 | 7 | Return to the earlier V3 experiment shown on slide 2. Two of seven familiar picks succeeded. All 32 additional blind starts failed. |
+| 2:42–2:58 | 8 | V3 picked at six of 16 new positions after 3 or 6 mm shifts around two known starts. Its first shifted pick plays here. The original-model comparison is pending. |
+| Q&A | 9 | Three paired ASPIRE branches locate the next lesson. A camera-guided regrasp worked on all three failed student states. |
 
 The four-click diagram spans slides 3–6. Slide 3 also opens a 36-second animated walkthrough that holds on the final stage. For live control, open the [interactive flow](pipeline.html). The [pipeline movie](pipeline.mp4) and the original 30 Hz recordings of the [first-attempt comparison](../evidence/groot-v3-pick.mp4) and [teacher revision](../evidence/live-aspire-recovery.mp4) work offline. The embedded robot replays sample the recordings at 12 fps.
 
