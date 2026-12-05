@@ -96,11 +96,14 @@ def _frame(obs, key):
 
 
 class _RemotePolicy:
-    def __init__(self, endpoint, deployment, expected_artifact, unit_profile, action_timeout_s=5.0):
+    def __init__(self, endpoint, deployment, expected_artifact, unit_profile, action_timeout_s=5.0,
+                 state_names=None, state_semantics=None):
         from lerobot.inference import FeatureSpec, RemoteInferenceConfig
         from lerobot.remote_inference import RemoteClient
 
         self.profile = unit_profile
+        self.state_names = tuple(state_names or JOINTS)
+        self.last_model_state = None
         profile_info = unit_profile_metadata(unit_profile)
         config = RemoteInferenceConfig(endpoint=endpoint, deployment=deployment, mode="chunk",
                                       semantics=SEMANTICS, chunk_merge="append",
@@ -108,7 +111,8 @@ class _RemotePolicy:
         self.client = RemoteClient.connect(config)
         try:
             joint_spec = dict(shape=(6,), dtype="float32", names=JOINTS, semantics=SEMANTICS)
-            features = [FeatureSpec(STATE, **joint_spec)]
+            features = [FeatureSpec(STATE, shape=(len(self.state_names),), dtype="float32", names=self.state_names,
+                                    semantics=state_semantics or SEMANTICS)]
             for name, semantics in zip(SERVER_CAMERAS, ("rgb-front-table-v1", "rgb-wrist-v1")):
                 features.append(FeatureSpec(name, IMAGE_SHAPE, "uint8", kind="rgb", semantics=semantics))
             self.client.admit(features=tuple(features), action_feature=FeatureSpec("action", **joint_spec),
@@ -129,13 +133,14 @@ class _RemotePolicy:
         # The remote protocol resets policy state but does not expose the server RNG.
         self.client.control("reset", self.client.generation + 1)
 
-    def act(self, obs, instruction):
+    def act(self, obs, instruction, *, model_state=None):
         from lerobot.inference import ChunkRequest, ExecutionMode, ObservationSnapshot
         from lerobot.policies import QueueSnapshot
 
-        state = to_model_units(obs[STATE], profile=self.profile)
-        if state.shape != (6,):
-            raise ValueError("Expected one six-joint observation")
+        state = (to_model_units(obs[STATE], profile=self.profile) if model_state is None
+                 else np.asarray(model_state, dtype=np.float32))
+        if state.shape != (len(self.state_names),) or not np.isfinite(state).all():
+            raise ValueError("Observation state differs from the admitted wire contract")
         features = {STATE: state, **{dst: _frame(obs, src) for src, dst in zip(CAMERAS, SERVER_CAMERAS)}}
         request_id = uuid.uuid4().hex
         now = time.monotonic()
@@ -144,6 +149,7 @@ class _RemotePolicy:
         queue = QueueSnapshot(generation=generation, cursor=0, index=0, model_actions=None,
                               canonical_actions=None, provenance=())
         chunk = self.client.infer(ChunkRequest(frame, queue, request_id, generation, ExecutionMode.CHUNK, 0, now))
+        self.last_model_state = frame.features[STATE].copy()
         return to_sim_units(chunk.canonical_actions.detach().cpu().numpy(), profile=self.profile)
 
     def close(self):
@@ -156,7 +162,7 @@ class LearnedPolicyClient:
     needs_images = True
 
     def __init__(self, endpoint=None, deployment=None, *, expected_artifact=None, unit_profile=None,
-                 action_timeout_s=5.0):
+                 action_timeout_s=5.0, state_names=None, state_semantics=None):
         deployment = deployment or os.getenv("VOLO_VLA_DEPLOYMENT", "groot")
         unit_profile = unit_profile or os.getenv("VOLO_VLA_UNIT_PROFILE")
         if unit_profile is None:
@@ -169,6 +175,9 @@ class LearnedPolicyClient:
                     expected_artifact=expected_artifact or os.getenv("VOLO_VLA_EXPECTED_ARTIFACT"))
         if action_timeout_s != 5.0:
             opts["action_timeout_s"] = action_timeout_s
+        if state_names is not None:
+            opts.update(state_names=list(state_names), state_semantics=state_semantics)
+        self.last_model_state = None
         self._process = self._policy = None
         command = os.getenv("VOLO_VLA_CLIENT_COMMAND")
         if command:
@@ -205,12 +214,22 @@ class LearnedPolicyClient:
         else:
             self._exchange({"operation": "reset"})
 
-    def act(self, obs, instruction):
+    def act(self, obs, instruction, *, model_state=None):
+        self.last_model_state = None
         if self._policy is not None:
-            return self._policy.act(obs, instruction)
+            result = self._policy.act(obs, instruction, model_state=model_state)
+            self.last_model_state = self._policy.last_model_state.copy()
+            return result
         frames = [base64.b64encode(zlib.compress(_frame(obs, key).tobytes(), 1)).decode() for key in CAMERAS]
-        reply = self._exchange({"operation": "act", "task": instruction, "state": np.asarray(obs[STATE]).tolist(),
-                                "frames": frames})
+        request = {"operation": "act", "task": instruction, "state": np.asarray(obs[STATE]).tolist(), "frames": frames}
+        if model_state is not None:
+            request["model_state"] = np.asarray(model_state, dtype=np.float32).tolist()
+        reply = self._exchange(request)
+        if model_state is not None:
+            self.last_model_state = np.asarray(reply["model_state"], dtype=np.float32)
+            if not np.array_equal(self.last_model_state, model_state):
+                raise RuntimeError("Returned policy-input trace differs from the submitted model state")
+            reply = reply["actions"]
         return np.asarray(reply, dtype=np.float32)
 
     def close(self):
@@ -246,7 +265,10 @@ def _serve_stdio():
                     for key, packed in zip(CAMERAS, message["frames"], strict=True):
                         raw = zlib.decompress(base64.b64decode(packed))
                         obs[key] = np.frombuffer(raw, dtype=np.uint8).reshape(IMAGE_SHAPE)
-                    result = policy.act(obs, message["task"]).tolist()
+                    model_state = message.get("model_state")
+                    result = policy.act(obs, message["task"], model_state=model_state).tolist()
+                    if model_state is not None:
+                        result = {"actions": result, "model_state": policy.last_model_state.tolist()}
                 else:
                     raise ValueError(f"Unexpected operation {op!r}")
                 print(json.dumps({"result": result}, allow_nan=False), flush=True)

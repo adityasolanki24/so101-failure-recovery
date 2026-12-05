@@ -22,6 +22,13 @@ def serve(checkpoint, template, output, device, port):
     output.mkdir(exist_ok=False, parents=True)
     settings = yaml.safe_load(template.read_text())
     settings["deployment"] = "smolvla"
+    model_contract = contract(checkpoint)
+    if "spatial_conditioning" in model_contract:
+        (state,) = [feature for feature in settings["features"] if feature["name"] == "observation.state"]
+        names = model_contract["model_state_names"]
+        state.update(
+            shape=[len(names)], names=names, semantics=model_contract["spatial_conditioning"]["version"]
+        )
     settings["model"].update(repo_or_path=str(checkpoint), device=device)
     endpoint = f"tcp/127.0.0.1:{port}"
     settings["zenoh"]["listen_endpoints"] = [endpoint]
@@ -30,7 +37,6 @@ def serve(checkpoint, template, output, device, port):
     policy = PreTrainedConfig.from_pretrained(checkpoint)
     policy.device = device
     pin = artifact_identity({"checkpoint": checkpoint}, _inference_identity(cfg, policy))
-    model_contract = contract(checkpoint)
     path = output / "server.yaml"
     path.write_text(yaml.safe_dump(settings))
     log = output / "server.log"
