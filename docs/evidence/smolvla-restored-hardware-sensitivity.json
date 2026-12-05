@@ -1,0 +1,575 @@
+{
+  "schema": "so101.smolvla_restored_device_sensitivity.v1",
+  "scope": "Secondary check of the 23 registered IDs completed on the restored VM.",
+  "trials": 23,
+  "counts": {
+    "original_primary": 0,
+    "original_recheck": 0,
+    "tuned": 0
+  },
+  "instances": {
+    "original_primary": "bb9d4bb824cc49c9880345f79a84e3c8",
+    "original_recheck": "777a7847f40b41cb8f065c59719eb639",
+    "tuned": "1f6818fba4194dde95b3b8620d62fb7a"
+  },
+  "hardware": {
+    "receipt": "smolvla-accelerator-restart.json",
+    "accelerator": "NVIDIA A100-SXM4-40GB",
+    "original_primary_gpu_sha256": "6c8a1fea599c8ffe8eb2f4b14273cc9c3ece14b1bd71f5d92d8cf4a50a659faf",
+    "original_recheck_and_tuned_gpu_sha256": "a95e25b8697b42419cad53ee5556ea764553c112c79c3a783b615652a0b6e481"
+  },
+  "layouts": [
+    {
+      "layout_id": 30009,
+      "original_primary": {
+        "success": false,
+        "max_lift_m": 0.006415331171157867,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "833b7c330fe6c9e41d718c1e2b83cf5cd408b8905ff9a7502ea0d388d8305745"
+      },
+      "original_recheck": {
+        "success": false,
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "6c98c6b51f913dc398bfa3256bcbbadbd10ab4980388ba89d2bbad625b61a7c5"
+      },
+      "tuned": {
+        "success": false,
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "1e4670b1537c35fe8d50d3377abda333c98e57ea5b40c08eb20a9a513d6873b1"
+      }
+    },
+    {
+      "layout_id": 30010,
+      "original_primary": {
+        "success": false,
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "e98fd2feec95ffc95db727bc1c79a19b3453104f60b7c725f40b15dee2d78159"
+      },
+      "original_recheck": {
+        "success": false,
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "521299023a2abbccbd91791a5aef19d4776cd69bf5946be896585aadd8829438"
+      },
+      "tuned": {
+        "success": false,
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "3a5f7e8dd13e69c0083109fce4cfb73c7b47616354908ac201413eacf21d2c76"
+      }
+    },
+    {
+      "layout_id": 30011,
+      "original_primary": {
+        "success": false,
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "45f9d85f7eb93dc8655e49498a368ec775d8abc63f95cefd634ec3dc93a64b06"
+      },
+      "original_recheck": {
+        "success": false,
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "a2f4588c4b1360407f70efc897485b71d0de8ff104dbf472c98b059e135e1843"
+      },
+      "tuned": {
+        "success": false,
+        "max_lift_m": 0.004430974925804737,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "4df5b63a1efdca52ea471f633d2033370902ce79a9aa2a135ad15bbbb4de8c1e"
+      }
+    },
+    {
+      "layout_id": 30012,
+      "original_primary": {
+        "success": false,
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "327adf461284c0ce89376f8dc9af62727d03f048a370d2a13ea058a057261b11"
+      },
+      "original_recheck": {
+        "success": false,
+        "max_lift_m": 0.003565520431457128,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "9235a0f61a28faedf97e6f5ea9a8c80120990312475b20ebcd653b45f9120bcb"
+      },
+      "tuned": {
+        "success": false,
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "9b04d6caa64429abcc5e3667f52ee26c2644062fd72e29a887cc191f66359db8"
+      }
+    },
+    {
+      "layout_id": 30013,
+      "original_primary": {
+        "success": false,
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "0a6fb3f9f23bd221ee951549952dfb5bad2ac429a198f6d5ecb718b4a649057e"
+      },
+      "original_recheck": {
+        "success": false,
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "6e18683c9cc27de4a7c5cc57d597c6409f46e3aeaea992b2fea5d032f4c37db4"
+      },
+      "tuned": {
+        "success": false,
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "87ffeef6c139557e8094b895d099dffd44a6a9d7fdc89d599c803f38a04358aa"
+      }
+    },
+    {
+      "layout_id": 30014,
+      "original_primary": {
+        "success": false,
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "e489fa06508979893643ea4c726f4a69eb34df11888f98b1434bca4b955b775d"
+      },
+      "original_recheck": {
+        "success": false,
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "8373d9206d50631e5c7b9bf9e64da0f25f27b49caa2956426eebf9784c19fc35"
+      },
+      "tuned": {
+        "success": false,
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "42295843c7ab1b163a861d1f8be450030519334a709c2611371ea1a8a35803ae"
+      }
+    },
+    {
+      "layout_id": 30015,
+      "original_primary": {
+        "success": false,
+        "max_lift_m": 0.006943273663543142,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "91f5a6bd1bbdfbf0a2c4478cdfcae8996a39bb5ec88e64040483cb0c976908b1"
+      },
+      "original_recheck": {
+        "success": false,
+        "max_lift_m": 0.0027527415944121145,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "deddfc83edfdc1816e483ab5ee883d1fddbe1fcc2284a6fc17144e00daa3a9f1"
+      },
+      "tuned": {
+        "success": false,
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "6edab16dab43c8d519e954be7bd3325817edb773261a0685a21726f27bbf4f36"
+      }
+    },
+    {
+      "layout_id": 30016,
+      "original_primary": {
+        "success": false,
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "f7eec60bf521b3e741cf313f90a3a202f991fa400ffd5c3cb048a5ab8a8d5cce"
+      },
+      "original_recheck": {
+        "success": false,
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "effd5f438276d9d5e2a9c728bbdfbfc4e2a8568fd613617e82d0b6a3ca9b403f"
+      },
+      "tuned": {
+        "success": false,
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "d5ad66adca594de3795024b600e77dbc06d98ab6611a863a314243a126d51741"
+      }
+    },
+    {
+      "layout_id": 30017,
+      "original_primary": {
+        "success": false,
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "32da9626423637a24bec9a82b6fabdb7ff5baaf08419b4e07c0d7c6d30c536c0"
+      },
+      "original_recheck": {
+        "success": false,
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "3d7190bbbefe76d1609f6a380f057daa7a6a384beac59a25720e063b5ebd88cd"
+      },
+      "tuned": {
+        "success": false,
+        "max_lift_m": 0.0032487975162616162,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "7928a19f1889eae5336c41a88a52d61c06a54c66d4f9a8fa4c3bc9b2609b4da2"
+      }
+    },
+    {
+      "layout_id": 30018,
+      "original_primary": {
+        "success": false,
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "5c2885b7df33d8cf8597955fa83a4785d86128c10a1ec64cf1d344ba64528e4a"
+      },
+      "original_recheck": {
+        "success": false,
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "a6fbc870ae975f5e7ee9672f6461be89f48ec71b9efac938afcb5b7610cd1e57"
+      },
+      "tuned": {
+        "success": false,
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "6e551c4c4d7bbaa41604aceb6953ee703598912d7df80caaac3ba6bfbd5b612c"
+      }
+    },
+    {
+      "layout_id": 30019,
+      "original_primary": {
+        "success": false,
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "2010f7b2495605c9a83300a618b7d024d340f1e37a6ae227d6a0f7b3f7a2735e"
+      },
+      "original_recheck": {
+        "success": false,
+        "max_lift_m": 0.0037671691125151056,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "63ae7cd78afea4fa94bb288d74e1334aaa77295b59b99c5e876caf132b44a01c"
+      },
+      "tuned": {
+        "success": false,
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "c9b2acc14a7bd433503325ba4fb7dbe0355a480c2f875319580f4523bb94a814"
+      }
+    },
+    {
+      "layout_id": 30020,
+      "original_primary": {
+        "success": false,
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "913f244bbc1a178b69624634727854e805ea2a4932dfc4dc9c5ee084e0baac71"
+      },
+      "original_recheck": {
+        "success": false,
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "19a25522c074e69db58574daa2d0209f8992d062281c4a4ed0a7afea662c7562"
+      },
+      "tuned": {
+        "success": false,
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "5b79a0d4cdd210b8a19c162595fa759282e660282de5397d2e66c9a8e86bb73f"
+      }
+    },
+    {
+      "layout_id": 30021,
+      "original_primary": {
+        "success": false,
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "d0085dc3c8cb2a6fd03640cacf312fbafff1feb2afb7880045f9411ec361fb31"
+      },
+      "original_recheck": {
+        "success": false,
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "e5f8a1f5cf581637b3acd25aa59f1fbab7b74de2601f659e66161f9da1f9ef95"
+      },
+      "tuned": {
+        "success": false,
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "73a13b3536092c02a31695c9c79fb5e96ba12ecb6cb9ab1eaac11704a350a914"
+      }
+    },
+    {
+      "layout_id": 30022,
+      "original_primary": {
+        "success": false,
+        "max_lift_m": 0.0020877769322605044,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "d799ce6189638299372a3a499ff1f9ea042eb3df9d81d704de64b2fc346a9189"
+      },
+      "original_recheck": {
+        "success": false,
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "08b26ace7c8de19d07e24258dffefbce5810c1a62f821bbb7314b7fa918e04d7"
+      },
+      "tuned": {
+        "success": false,
+        "max_lift_m": 0.0037675787247991466,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "a107981122fe1d4511e2f15a49b12eebd9531368298c678051151d4557424c82"
+      }
+    },
+    {
+      "layout_id": 30023,
+      "original_primary": {
+        "success": false,
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "176105bcf4073afea74e8d1566bee90906a9745c6fa83a5dcc5db2bbfd6007e4"
+      },
+      "original_recheck": {
+        "success": false,
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "919df0b17e8ad370537f8daa0f884ab2ddcf043706605ef1b4ff1971cf20af28"
+      },
+      "tuned": {
+        "success": false,
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "2dee4a6e36be844d7cc6702d8545fc355d030621b2997a71fc03e9abf0d0889d"
+      }
+    },
+    {
+      "layout_id": 30024,
+      "original_primary": {
+        "success": false,
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "c29b0e58982bd123b66fe2c074d71943887cadc678f3a759c421b09decddadc4"
+      },
+      "original_recheck": {
+        "success": false,
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "908400bea1b9f99f2ad1dacfc8b45b40080747ffe902f50b6ac289efab07a521"
+      },
+      "tuned": {
+        "success": false,
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "7fe9478b83bfbceec633ac9e9ea957541011bb35a53ac76a02a650c86c819c2a"
+      }
+    },
+    {
+      "layout_id": 30025,
+      "original_primary": {
+        "success": false,
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "bc801e86d2ca8474cbd9c0e3e9502a66d608017be9dd313f96fc2d73ef6ead46"
+      },
+      "original_recheck": {
+        "success": false,
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "41c03965acbbff460c10312d0f67b347161dd094987fb9f884fc1183379c0fd2"
+      },
+      "tuned": {
+        "success": false,
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "d10aa958e578f81b2dc823ed3f77a3e7d45c89e6a0249a4ce42c1e79f145e2e0"
+      }
+    },
+    {
+      "layout_id": 30026,
+      "original_primary": {
+        "success": false,
+        "max_lift_m": 0.002483246820734232,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "946b14ff418b4f08049977ae1d17bdada966a55ab24073c68c762872114e479c"
+      },
+      "original_recheck": {
+        "success": false,
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "067b910691847c629bce3392431059d31d3d7740fb99cf3605978b1a288c38f6"
+      },
+      "tuned": {
+        "success": false,
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "b7feb70bb727577a77879281ef3c1809372177ba883e5cfe4d55d1d29d6f540f"
+      }
+    },
+    {
+      "layout_id": 30027,
+      "original_primary": {
+        "success": false,
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "de68e949d34fcab2378bdcfda152e59f2a96819526aca9ae10c2f3398759b321"
+      },
+      "original_recheck": {
+        "success": false,
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "322eda79259c978035de3f2decf4905b9be1cd1f200bbd93689132a37ffa1139"
+      },
+      "tuned": {
+        "success": false,
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "57013636078fdd04e0aff05e9eebde1cc1aeefda8cbb45124f4d73c67255c2f6"
+      }
+    },
+    {
+      "layout_id": 30028,
+      "original_primary": {
+        "success": false,
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "c6631c09628a0c64864c9a2b113dde275c9280f9ffafd3fb615a2ae1d60f9a8d"
+      },
+      "original_recheck": {
+        "success": false,
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "6f71b01786490666d8ac2aae5e135827fb03658433eabed68214c2bf4fc2ca02"
+      },
+      "tuned": {
+        "success": false,
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "48a99c6f715eb69811289e237c2e627745fdc6457ea1f07877e343c6ec3aa09a"
+      }
+    },
+    {
+      "layout_id": 30029,
+      "original_primary": {
+        "success": false,
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "17d6326090d1fab0d2c13c8b32011b571678006a6632bca530e023f2755e9be4"
+      },
+      "original_recheck": {
+        "success": false,
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "4ab6a960207b5bb95cad867d926c1c8adfaa52d158b45ba0f8ac05bbd32fd968"
+      },
+      "tuned": {
+        "success": false,
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "b152dbce094b20f35a7204a76cf0f3feba7bcfb4336cbd95fd9fc9217918ce80"
+      }
+    },
+    {
+      "layout_id": 30030,
+      "original_primary": {
+        "success": false,
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "00a89b81c98bfdb075a7fd616489a48ab8e959d95d0146764bf2f6faf50515d2"
+      },
+      "original_recheck": {
+        "success": false,
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "13846ef797c0c023c2c29105324da75abde38bd76ba91b22ead61ba734488f6e"
+      },
+      "tuned": {
+        "success": false,
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "0134004487574c6be57ed2c8f0831fd1111223cbdafa1911a59222ad8daea004"
+      }
+    },
+    {
+      "layout_id": 30031,
+      "original_primary": {
+        "success": false,
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "d2ff37b720aa37af4de2ceb4b34a7e1aee87a660f5714bf71d98fb8290cdeb47"
+      },
+      "original_recheck": {
+        "success": false,
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "d02d58c4042f87fb82d98db883b7eba38da989f151957493097c1f77d9ee3bed"
+      },
+      "tuned": {
+        "success": false,
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0,
+        "teacher_actions": 0,
+        "mcap_sha256": "6650845d92eac60f926660ec25e25340055ebea09b7d30fa7b3359e0120ab538"
+      }
+    }
+  ]
+}
