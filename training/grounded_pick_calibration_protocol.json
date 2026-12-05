@@ -1,0 +1,14 @@
+{
+  "schema": "so101.failure_driven_rgb_calibration.v1",
+  "seed_domain": "recoverarm-grounded-appearance-20261205-r2",
+  "seed_rule": "SHA-256 domain/split/index, first four bytes big endian. Existing auxiliary geometry sampler.",
+  "splits": {
+    "acquisition": 24,
+    "blind": 32
+  },
+  "parent": "Frozen after-blue instruction learner from the first registered study. Same released 96-demonstration motor and learned word counts.",
+  "training": "Try the current policy once per acquisition layout on green and blue. Train exclusively on views from actual misses. Replay the failed policy commands. At ticks 0, 10, 20, 30, 40, 60 and 90 if reached, render an RGB teaching pair from the same state. Swap the target material with the red material only for the teacher view, then restore it. The red parent detector on that view supplies the supervision for the unchanged observed image. Keep all failures and all views including occluded ones.",
+  "head": "32x32x32 quantized RGB frequency table per learned chromatic proposal. Smooth positive and total counts with a Gaussian kernel of one bin; threshold at 0.5 posterior. Use largest component, existing camera-clear decision and motor trajectories. Preserve red's original path.",
+  "test": "Freeze color heads before either arm sees fresh blind layouts. Evaluate every target from the same reset with original and updated heads, 32 matched triplets per arm. Teacher off, exact same physics gate. No model or threshold selection on blind results.",
+  "analysis": "Report per-color counts, paired gains and losses, all-three-correct layout counts, and red retention. Treat layout as the independent unit. This experiment trains the visual perception module with counterfactual renders in simulation; the motor decoder stays frozen."
+}
