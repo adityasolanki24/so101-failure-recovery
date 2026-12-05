@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7f2">
+  <meta name="description" content="RecoverArm tests whether a simulated SO-101 can learn from a missed pick. Watch the teacher-off replays and inspect every paired result.">
+  <title>RecoverArm · Teach the Miss</title>
+  <link rel="stylesheet" href="static/css/project.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='4' width='24' height='24' rx='3' fill='%23b63f26'/%3E%3C/svg%3E">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="./"><span class="mark" aria-hidden="true"></span>RecoverArm</a>
+      <nav aria-label="Project navigation">
+        <a href="#results">Results</a><a href="report.html">Full report</a><a href="https://github.com/adityasolanki24/so101-failure-recovery">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+    <main id="main">
+      <section class="hero" aria-labelledby="project-title">
+        <div>
+          <p class="overline">Alloy × OpenAI Physical AI Hackathon</p>
+          <h1 id="project-title"><span>Teach the</span> <em>Miss</em></h1>
+          <p class="dek">Can a robot learn from the pick it just missed?</p>
+          <p class="summary">On a simulated SO-101 arm, a coding agent demonstrates how to recover a missed grasp. We train GR00T on verified demonstrations, switch the teacher off, and move the block to see what the student learned.</p>
+          <div class="actions"><a class="button" href="#results">See the results <span aria-hidden="true">↓</span></a><a class="text-link" href="presentation/Teach-the-Miss.pdf">Pitch deck (PDF)</a></div>
+        </div>
+        <figure class="replay">
+          <div class="monitor">
+            <div class="monitor-head"><span><i aria-hidden="true"></i> Recorded rollout</span><span>MuJoCo / SO-101</span></div>
+            <video width="960" height="480" playsinline muted controls preload="metadata" poster="static/images/shifted-replay.jpg" aria-label="Overhead and wrist views of the GR00T V3 pick on a shifted layout" src="evidence/groot-local-tolerance-first-pick.mp4"></video>
+          </div>
+          <figcaption><strong>GR00T V3, teacher off.</strong> The block starts 3 mm from a familiar position. Both jaws hold it through a 42.5 mm lift. <a href="evidence/groot-local-tolerance-paired-pick.mp4">Watch the original alongside V3&nbsp;↗</a></figcaption>
+        </figure>
+      </section>
+      <section class="section data-section" id="results" aria-labelledby="results-heading">
+        <div class="section-intro">
+          <p class="overline">GR00T N1.7 / Teacher off</p>
+          <h2 id="results-heading">Where the pick transferred</h2>
+          <p>After 16 ASPIRE teaching episodes, V3 picked on two familiar layouts and at six nearby positions. On the wider blind set, every attempt missed.</p>
+          <p class="definition">A pick required ≥30 mm of lift and force from both jaws for 0.4 continuous seconds.</p>
+        </div>
+        <div class="results">
+          <table>
+            <caption>Successful picks / attempts</caption>
+            <thead><tr><th scope="col">Starting layout</th><th scope="col">Original</th><th scope="col">V3</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><a href="evidence/groot-v3-evaluation.json">Development</a><small>Seven familiar layouts</small></th><td>0/7</td><td>2/7</td></tr>
+              <tr><th scope="row"><a href="evidence/groot-repeatability.json">Exact-start repeats</a><small>Three fresh attempts at each successful start</small></th><td>0/6</td><td>2/6</td></tr>
+              <tr class="highlight"><th scope="row"><a href="evidence/groot-local-tolerance.json">Nearby positions</a><small>3 or 6 mm shifts around the two successes</small></th><td>0/16</td><td>6/16</td></tr>
+              <tr><th scope="row"><a href="evidence/groot-blind32-comparison.json">Wider blind set</a><small>32 matched, unseen layouts</small></th><td>0/32</td><td>0/32</td></tr>
+            </tbody>
+          </table>
+          <p class="table-links"><a href="presentation/teacher-off-pick-map.png">Map of all 16 shifts</a> · <a href="presentation/groot-shifted-lift-trace.png">Measured lift and contact</a></p>
+        </div>
+      </section>
+      <section class="section" id="teacher" aria-labelledby="teacher-heading">
+        <p class="overline">The recovery experiment</p>
+        <h2 id="teacher-heading">A second try from the same miss</h2>
+        <div class="steps">
+          <article><h3>Restore the failure</h3><p>On layout 2, GR00T reopened its gripper before lifting the red block. We saved the arm state and both camera views so each recovery could start at that instant.</p><a href="presentation/pipeline.html">Explore the pipeline</a></article>
+          <article><h3>Revise the grasp</h3><p>The first model-written ASPIRE program slipped at 12 mm. After reviewing the trace, the teacher revised the program and held the block at 47 mm.</p><a href="evidence/live-aspire-recovery.mp4">Watch both programs</a></article>
+          <article><h3>Retest the student</h3><p>The verified recovery yielded 217 teaching frames. After 1,600 updates, V5 and its V3 parent each scored 0/3 from the saved failure state with the teacher off.</p><a href="https://github.com/adityasolanki24/so101-failure-recovery/blob/main/docs/learning-from-live-interventions.md">Inspect the six trials</a></article>
+        </div>
+      </section>
+      <section class="section data-section" aria-labelledby="other-heading">
+        <div class="section-intro"><p class="overline">Additional experiments</p><h2 id="other-heading">Other policies and controls</h2></div>
+        <dl class="findings">
+          <dt>SmolVLA</dt><dd>Original and tuned each scored <strong>0/30</strong> on uninterrupted blind first attempts. Across all finalized recordings they scored 0/32 and 1/32. The sole pick came after a restart. <a href="evidence/smolvla-blind32-comparison.json">Paired outcomes</a></dd>
+          <dt>SmolVLA with spatial input</dt><dd>Adding the block’s image position and area gave <strong>0/7 original and 1/7 tuned</strong> on development. The pick reached 47.96 mm. The fresh repeat stopped before completing a pair. <a href="evidence/smolvla-spatial-development-pick.mp4">Replay</a> · <a href="evidence/smolvla-spatial-1500-paired.json">Outcomes</a></dd>
+          <dt>π₀.₅</dt><dd>The original and checkpoints at 43, 128, 214 and 299 updates each scored <strong>0/7</strong>. All 35 teacher-off attempts ended with zero lift. <a href="https://github.com/adityasolanki24/so101-failure-recovery/blob/main/training/pi05.md">Five policy evaluations</a></dd>
+          <dt>Visual regression control</dt><dd>A single-task controller fit to 96 teacher demos picked on <strong>32/32</strong> evaluation layouts. Shuffling image–action pairs gave <strong>0/32</strong>. This tested the demonstrations under a fixed camera and grasp. The team knew GR00T’s outcomes on these layouts when designing the control. <a href="evidence/visual-imitation-negative-control.json">Matched control</a></dd>
+        </dl>
+      </section>
+    </main>
+    <footer><div><b>RecoverArm</b><p>Sydney · 5 December 2026</p></div><nav aria-label="Project resources"><a href="report.html">Research report</a><a href="https://github.com/adityasolanki24/so101-failure-recovery/tree/main/docs/evidence">Evidence index</a><a href="https://github.com/adityasolanki24/so101-failure-recovery/blob/main/docs/reproduction.md">Reproduce the experiments</a></nav></footer>
+  </div>
+</body>
+</html>

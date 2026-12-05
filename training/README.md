@@ -51,7 +51,7 @@ CUDA_VISIBLE_DEVICES='' python training/verify_relative_serving.py "$START" "$DA
 
 ## Earlier scripted recovery example
 
-For the seeded simulated pick, [export_proxy_rescue.py](../examples/export_proxy_rescue.py) creates a teacher-only NumPy dataset and a machine-verified simulation manifest. It checks the proxy handoff, contiguous teacher ticks, final lift, bowl placement and synchronized cameras. The [integrated pick command](../README.md#which-volo-is-running) reproduces the source episode.
+For the seeded simulated pick, [export_proxy_rescue.py](../examples/export_proxy_rescue.py) creates a teacher-only NumPy dataset and a machine-verified simulation manifest. It checks the proxy handoff, contiguous teacher ticks, final lift, bowl placement and synchronized cameras. The [integrated pick command](../docs/reproduction.md#which-volo-is-running) reproduces the source episode.
 
 To write the selected segment as a local LeRobot v3 episode, run the following in a dataset environment with `lerobot==0.4.4` installed. This image-backed export reopens the saved episode and compares all decoded camera pixels, joint states and commands against the input. The six channels use simulator radians, including the gripper. Map them to the target checkpoint's units and normalization when combining datasets. The source recording hash and teacher interval travel with the dataset in `meta/source_segment.json`.
 

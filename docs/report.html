@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Teach the Miss: failure-triggered distillation from a coding-agent teacher into a fast vision-language-action policy on a simulated SO-101 arm.">
+  <meta name="keywords" content="VLA, imitation learning, distillation, GR00T, ASPIRE, VoLo, Alloy, SO-101, MuJoCo, robot learning">
+  <title>Teach the Miss: Failure-Triggered Distillation into Robot Policies</title>
+
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='6' y='6' width='20' height='20' rx='3' fill='%23E0402E'/%3E%3C/svg%3E">
+
+</head>
+<body>
+
+<a class="report-back" href="./">← RecoverArm project page</a>
+<header class="section report-head">
+  <div class="container is-max-desktop">
+    <p class="publication-venue">RecoverArm · Alloy × OpenAI Physical AI Hackathon · Sydney, 5 December 2026</p>
+    <h1 class="title is-1 publication-title">Teach the <span class="accent">Miss</span></h1>
+    <p class="subtitle">Failure-triggered distillation from a coding-agent teacher into robot policies</p>
+    <p class="publication-authors"><a href="https://github.com/adityasolanki24">Aditya Solanki</a> · <a href="https://github.com/AryanRai">Aryan Rai</a> · <a href="https://github.com/LeoZFG">Leo</a> · <a href="https://github.com/Aniela13">Aniela Ubillus</a></p>
+    <nav aria-label="Report resources" class="report-links">
+      <a href="#results">Experimental results</a> · <a href="presentation/Teach-the-Miss.pdf">Slides (PDF)</a> · <a href="https://github.com/adityasolanki24/so101-failure-recovery/tree/main/docs/evidence">Trial records</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ======================= TEASER ======================= -->
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <video id="teaser" poster="static/images/development-replay.jpg" aria-label="Original GR00T, ASPIRE teacher and GR00T V3 on development layout 0" muted playsinline controls preload="metadata">
+        <source src="./evidence/groot-v3-pick.mp4" type="video/mp4">
+      </video>
+      <p class="caption"><span class="fig-num">Development layout 0.</span> Three controllers start from the same state. The teacher is switched off for both student policies. <b>Left:</b> the original GR00T N1.7 checkpoint times out with 0 mm of lift. <b>Middle:</b> the coding-agent teacher (ASPIRE) demonstrates the pick. <b>Right:</b> the fine-tuned student (V3) picks the block on its own: 55 mm lift held with both jaws, at 5.39 s versus the teacher’s 5.71 s. MuJoCo simulation.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= TL;DR + ABSTRACT ======================= -->
+<section class="section" style="padding-top:0">
+  <div class="container is-max-desktop">
+    <div class="tldr content">
+      <p style="margin-bottom:.4rem"><b>TL;DR</b></p>
+      <ul style="margin-top:0">
+        <li>Fast vision-language-action (VLA) policies fail often. Frontier models can fix those failures but are far too slow to run in the control loop. We ask the teacher for <b>complete picks and corrections from recorded failures</b>, verify every lesson with physics, and distil the verified lessons back into the student.</li>
+        <li>On a simulated SO-101 arm, a coding-agent teacher (GPT-6.2 Astra writing NVIDIA ASPIRE programs) passed the pick gate on <b>7/7</b> of the student’s development failures and <b>96/96</b> fresh scenes. Fine-tuning GR00T took development picks from <b>0/7 to 2/7</b>. On nearby starts, the same original and tuned checkpoints scored <b>0/16 and 6/16</b> when the cube moved 3 or 6 mm around two successful scenes. Original and V3 each scored 0/32 across the wider blind layouts.</li>
+        <li>In a separate data-quality experiment, a minimal visual student fitted to it scores <b>32/32</b> on the same blind layouts, and <b>0/32</b> when the image–action pairing is shuffled. The open problem is getting large VLAs to absorb what the data already contains.</li>
+      </ul>
+    </div>
+
+    <div class="columns is-centered has-text-centered" style="margin-top:2rem">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>Vision-language-action models act at control rate but fail on small manipulation details, while frontier language and coding models can diagnose and repair those failures but take seconds to minutes per decision. We study <em>failure-triggered distillation</em>: a supervisor (VoLo) monitors a fast student policy, hands control to a slow teacher only when a sub-goal fails, verifies the teacher’s correction against an independent physics gate, logs every attempt as auditable evidence (Alloy), and fine-tunes the student on the verified corrections. We instantiate the loop on a simulated SO-101 arm with GR00T N1.7 as the student and a coding agent operating NVIDIA’s ASPIRE robot-tool harness as the teacher.</p>
+          <p>The teacher is reliable. It corrected every development failure it was given and demonstrated 96 fresh scenes without a miss, and when a model-written recovery slipped, the model used the recorded evidence to revise its program. Distilling into the student is harder. A checkpoint trained on 16 verified episodes made the first independent picks (2/7 familiar layouts, up from 0/7), and picked at 6 of 16 nearby cube positions, with the teacher off. On 32 more widely varied, pre-registered blind layouts it scored 0/32. Open-loop probes localise the gap to visual grounding on unseen placements. A simple visual student fitted to the same 96 demonstrations solves all 32 blind layouts, and fails all of them when we break the image–action correspondence. This shows the verified teacher data encodes the skill. We publish the pipeline, frozen selection records and per-trial outcomes.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="stat-row">
+      <div class="stat good"><div class="num">96/96</div><div class="lbl">teacher picks verified by the physics gate on fresh scenes (plus 7/7 corrections of student failures)</div></div>
+      <div class="stat good"><div class="num">0/7 → 2/7</div><div class="lbl">GR00T development picks, teacher off, after training on verified lessons (V3)</div></div>
+      <div class="stat good"><div class="num">0/16 → 6/16</div><div class="lbl">teacher-off GR00T V3 picks after moving the cube 3 or 6 mm around two successful scenes</div></div>
+      <div class="stat bad"><div class="num">0/32</div><div class="lbl">blind layouts picked by GR00T original, V3 and V4 (95% CI 0–10.9% each)</div></div>
+      <div class="stat good"><div class="num">32/32 → 0/32</div><div class="lbl">visual student on the same blind layouts, before and after shuffling image–action pairs</div></div>
+    </div>
+
+    <p class="toc has-text-centered is-size-6" style="margin-top:1.2rem">
+      <a href="#method">Method</a><a href="#hypotheses">Hypotheses</a><a href="#setup">Setup</a><a href="#results">Results</a><a href="#gallery">Videos</a><a href="#limitations">Limitations</a><a href="#repro">Reproducibility</a><a href="#related">Related work</a><a href="#BibTeX">BibTeX</a>
+    </p>
+  </div>
+</section>
+
+<!-- ======================= METHOD ======================= -->
+<section class="section" id="method">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Method</h2>
+    <div class="content has-text-justified">
+      <h3 class="title is-4">Problem: a fast student and a slow teacher</h3>
+      <p>The student is a VLA policy <i>π<sub>θ</sub></i>. It maps two RGB views (overhead and wrist), six joint positions and an instruction (“pick up the red block”) to a chunk of 40 absolute joint targets executed at 30 Hz. The teacher is a frontier coding model that cannot sit in that loop. It reads the failed scene, writes a robot program against ASPIRE’s tool registry (RGB-D localisation, differential IK, grasp primitives) <a class="cite" href="#ref-aspire">[2]</a>, and the program executes on the same simulated arm. Running the teacher on every tick is too slow, and fine-tuning on generic demonstrations spends data on states the student already handles. The teacher can revisit a failed state or demonstrate the full approach from reset. This is the DAgger intuition <a class="cite" href="#ref-dagger">[10]</a><a class="cite" href="#ref-hgdagger">[11]</a>, with a program-writing model in place of the human expert.</p>
+
+      <h3 class="title is-4">System</h3>
+      <figure>
+        <img src="./architecture.svg" alt="System architecture: VoLo orchestrator, GR00T student VLA, ASPIRE teacher and skill store, robot execution host, episode recorder, Alloy evidence store, LeRobot export, cloud A100 fine-tuning and teacher-off checkpoint evaluation with a promotion path back to inference.">
+        <figcaption><span class="fig-num">Figure 1.</span> System architecture. Filled circles mark components exercised in the MuJoCo learning pipeline. Hollow diamonds mark planned integrations (hosted live-teacher service, physical arm). <a href="./architecture.png">PNG</a></figcaption>
+      </figure>
+      <ul>
+        <li><b>Student, GR00T N1.7</b> <a class="cite" href="#ref-groot">[3]</a>. The SO-100/101 checkpoint is served over LeRobot <a class="cite" href="#ref-lerobot">[7]</a> remote inference on a cloud A100. Fine-tuning updates the action head (projectors and diffusion transformer). The vision-language backbone stays frozen.</li>
+        <li><b>Supervisor, VoLo</b> <a class="cite" href="#ref-volo">[1]</a>. We use Aryan Rai’s fork of NVIDIA’s VoLoAgent orchestrator. It decomposes the task, calls the student, monitors each sub-goal and dispatches the teacher on failure. All student commands pass through its WebSocket proxy.</li>
+        <li><b>Teacher, GPT-6.2 Astra + ASPIRE</b> <a class="cite" href="#ref-aspire">[2]</a>. The coding model writes a recovery program from the failed sub-goal, images and trace. ASPIRE executes it with its robot tools. Accepted programs are kept as reusable skills.</li>
+        <li><b>Judge, MuJoCo physics</b> <a class="cite" href="#ref-mujoco">[8]</a>. A pick passes only if the target block rises ≥ 30 mm above its start with positive force from <i>both</i> jaws continuously for 0.4 s, sampled every 5 ms, within 8 s. The judge is independent of every controller.</li>
+        <li><b>Evidence, Alloy</b> <a class="cite" href="#ref-alloy">[15]</a>. The recorder captures cameras, joints, applied commands and verdicts in MCAP. Hosted Alloy receipts identify the uploaded trials with queryable SQL verdicts. Claude reads it through Alloy’s MCP server to diagnose failures. Only verified teacher intervals are exported to LeRobot episodes.</li>
+      </ul>
+
+      <h3 class="title is-4">The loop</h3>
+<div class="algo"><span class="c"># Failure-triggered distillation (one round)</span>
+<span class="k">for</span> layout <span class="k">in</span> development_layouts:
+    trace ← rollout(student π_θ, layout, teacher=<span class="k">off</span>)          <span class="c"># recorded from tick 0</span>
+    <span class="k">if</span> judge(trace) = pass: <span class="k">continue</span>
+    s* ← restore(failure state or reset, state-hash checked)
+    <span class="k">repeat</span> ≤ K:
+        program ← Teacher(sub-goal, images(s*), trace, skills)      <span class="c"># GPT-6.2 Astra</span>
+        demo ← ASPIRE.execute(program, s*)
+        <span class="k">if</span> judge(demo) = pass: D ← D ∪ teacher_interval(demo); <span class="k">break</span>
+        trace ← demo                                                <span class="c"># evidence fed back to the model</span>
+    Alloy.log(trace, demo, verdicts, hashes)
+θ' ← finetune(θ, D)                         <span class="c"># cloud A100, LeRobot episodes</span>
+<span class="k">promote</span> θ' <span class="k">iff</span> teacher-off success(θ') > success(θ) on frozen layouts</div>
+      <p>Two kinds of lesson enter <i>D</i>. <b>Complete picks from reset</b> teach the approach, closure and lift. <b>Corrections from the student’s own near-miss states</b> teach recovery from off-centre or slipping grasps. We also record 40 post-success ticks of the held block, so the action chunker sees what “holding” looks like.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= HYPOTHESES ======================= -->
+<section class="section" id="hypotheses" style="background:#fafafa">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Hypotheses and outcomes</h2>
+    <div class="content"><p>The GR00T and SmolVLA evaluations used frozen blind layouts. The visual regression control was designed after the GR00T blind outcomes were known.</p></div>
+    <div class="table-container">
+    <table class="table is-fullwidth is-hoverable">
+      <thead><tr><th>#</th><th>Hypothesis</th><th>Evidence</th><th>Outcome</th></tr></thead>
+      <tbody>
+        <tr><td>H1</td><td>A coding-agent teacher can produce physics-verified demonstrations and recoveries from the student’s failure states.</td><td>7/7 development corrections; 96/96 fresh scenes; a live model-written recovery revised after a slip (12.0 → 47.0 mm)</td><td><span class="badge yes">Supported</span></td></tr>
+        <tr><td>H2</td><td>Fine-tuning the student on verified, failure-targeted lessons raises its teacher-off success on the failed layouts.</td><td>Development picks 0/7 → 2/7 (V3). V1 and V2 stayed at 0/7.</td><td><span class="badge partial">Partially</span></td></tr>
+        <tr><td>H3</td><td>The gains transfer to unseen layouts.</td><td>V3 picked at 6/16 nearby shifts around two known successes. It scored 0/3 on the original held-out set and 0/32 on the wider blind set.</td><td><span class="badge no">Local transfer only</span></td></tr>
+        <tr><td>H4</td><td>At a fixed training budget, adding scene diversity (32 new scenes) improves the student.</td><td>V4: 0/7 development, 0/32 blind. Confounded by fewer draws per window.</td><td><span class="badge no">Not at this budget</span></td></tr>
+        <tr><td>H5</td><td>The verified teacher data contains enough image→action information to solve the task.</td><td>Visual student fitted on 96 demos: 6/7 development, 32/32 blind (CI 89.1–100%)</td><td><span class="badge yes">Supported (this station)</span></td></tr>
+        <tr><td>H6</td><td>That success depends on the correct image–action pairing.</td><td>Shuffled-pair control: 32/32 → 0/32 on identical initial states</td><td><span class="badge yes">Supported</span></td></tr>
+        <tr><td>H7</td><td>The student can learn the specific recovery the teacher demonstrated from the student’s own failure.</td><td>Parent V3 and tuned V5 each scored 0/3 from the saved failure state after V5 trained on the 217-frame lesson.</td><td><span class="badge no">0/3 recoveries</span></td></tr>
+        <tr><td>H8</td><td>A smaller, faster-adapting VLA (SmolVLA) absorbs the same lessons better than GR00T.</td><td>SmolVLA base and all three tuned checkpoints 0/7 on development. Blind original 0/32. The tuned checkpoint made one pick on a restarted trial. Both scored 0/30 on uninterrupted first attempts.</td><td><span class="badge no">No first-attempt gain</span></td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= SETUP ======================= -->
+<section class="section" id="setup">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Experimental setup</h2>
+    <div class="content has-text-justified">
+      <p><b>Task and station.</b> “Pick up the red block” on a simulated SO-101 arm <a class="cite" href="#ref-so101">[9]</a> in MuJoCo. Each scene has a red target cube, blue and green distractor cubes and a bowl. The policy sees a 640×480 overhead RGB view, a 640×480 wrist RGB view and six joint positions. The teacher additionally has overhead depth through ASPIRE’s tools. The student receives RGB images and joint observations. The judge alone uses simulator contacts and block height to score the pick.</p>
+      <p><b>Calibration.</b> The first baseline clipped 903 of 2,400 commands at joint limits. We traced this to a joint-frame mismatch between the simulator’s LeRobot convention and the checkpoint’s MolmoAct2 SO-101 convention (shoulder lift = 90° − θ, elbow = 90° + θ) <a class="cite" href="#ref-molmo">[17]</a>, and verified identical gripper poses against the reference simulator. Clipping fell to 101 commands. The calibration profile and its hash travel with every dataset and evaluation.</p>
+    </div>
+    <div class="table-container">
+    <table class="table is-fullwidth is-narrow">
+      <thead><tr><th>Split</th><th class="num-col">Layouts</th><th>Use</th></tr></thead>
+      <tbody>
+        <tr><td>Development</td><td class="num-col">7</td><td>Student failures, teacher corrections, checkpoint selection (layout 5 reserved from training)</td></tr>
+        <tr><td>Original held-out</td><td class="num-col">3</td><td>Opened once, after V3 selection</td></tr>
+        <tr><td>Auxiliary training</td><td class="num-col">96</td><td>Three pre-registered draws of 32 on a stratified 4×8 grid (185–277 mm forward, ±130 mm lateral, yaw ±45°)</td></tr>
+        <tr><td>Blind evaluation (GR00T)</td><td class="num-col">32</td><td>Same grid, disjoint seeds; frozen before collection; one attempt per policy per seed</td></tr>
+        <tr><td>Blind evaluation (SmolVLA)</td><td class="num-col">32</td><td>Fresh seeds, collision-checked against all previous sets</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="content has-text-justified">
+      <p><b>Protocol.</b> Primary from-home GR00T evaluations give each policy one eight-second, teacher-off attempt per layout. Exact-start repeats and recovery trials from a saved failure have their own protocols. SmolVLA blind results identify interrupted trials separately. Policies are compared on <i>identical initial physics states</i> (matched by state hash) with the same cameras, control rate, action horizon, joint mapping and judge. We report counts with exact Clopper–Pearson 95% intervals <a class="cite" href="#ref-cp">[16]</a> and paired gains and losses. The served GR00T diffusion sampler exposes no seed, so we report every attempt in order.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= RESULTS ======================= -->
+<section class="section" id="results" style="padding-top:1rem">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Results</h2>
+    <div class="content has-text-justified">
+
+      <h3 class="title is-4">R1 · The teacher is reliable, and it learns from its own failed attempts</h3>
+      <p>ASPIRE running Codex-authored programs passed the gate on all 7 development layouts the calibrated student had missed (lift 49.5–51.3 mm). It passed all 96 auxiliary training scenes on the first attempt (peak rise 52.8–55.2 mm), each followed by a 40-tick verified hold. The auxiliary collector replayed the teacher trajectories against their recorded physics. <a href="https://github.com/adityasolanki24/so101-failure-recovery/blob/main/teacher/aux_data.md">Auxiliary collection and replay</a>.</p>
+      <p>We also tested the fully live handoff. On a real failure of the trained student (V3, development layout 2, takeover at 3.57 s), GPT-6.2 Astra received both camera views and ASPIRE’s grasp skill and wrote a recovery program. The first program lifted the block 12.0 mm before it slipped, and the judge rejected it. The model was shown that evidence and wrote a revision. Executed from the same hash-matched state, the revision lifted <b>47.0 mm</b> and held for 0.4 s. Both attempts, the program hashes and the model responses are stored in Alloy.</p>
+      <figure>
+        <video muted playsinline controls preload="metadata" style="width:70%;display:block;margin:0 auto;border-radius:8px;background:#111"><source src="./evidence/live-aspire-recovery.mp4" type="video/mp4"></video>
+        <figcaption><span class="fig-num">Figure 2.</span> Live model-authored recovery from the student’s own failure state. Left: first program (12.0 mm, slipped, rejected). Right: revised program (47.0 mm, held, accepted).</figcaption>
+      </figure>
+
+      <h3 class="title is-4">R2 · Distillation produces the first independent picks, on familiar layouts</h3>
+      <figure>
+        <a href="./static/images/fig_dev.png"><img src="./static/images/fig_dev.svg" alt="Bar charts of development picks and best lift per checkpoint: Original 0/7 and 0 mm; V1 0/7 and 14.8 mm; V2 0/7 and 5.8 mm; V3 2/7 and 55 mm; V4 0/7 and 5.8 mm."></a>
+        <figcaption><span class="fig-num">Figure 3.</span> Teacher-off development results per checkpoint (7 layouts). The dashed line is the 30 mm gate. Labels give the training data: V1 six complete demos, V2 adds six pre-contact corrections, V3 sixteen episodes including verified post-grasp holds, V4 adds 32 auxiliary scenes at V3’s budget.</figcaption>
+      </figure>
+    </div>
+    <div class="table-container">
+    <table class="table is-fullwidth is-narrow">
+      <thead><tr><th>Checkpoint</th><th>Training data</th><th class="num-col">Updates</th><th class="num-col">Dev picks</th><th class="num-col">Held-out</th><th class="num-col">Blind 32</th><th class="num-col">Best dev lift</th></tr></thead>
+      <tbody>
+        <tr><td>GR00T N1.7 (calibrated)</td><td>—</td><td class="num-col">—</td><td class="num-col">0/7</td><td class="num-col">0/3</td><td class="num-col">0/32</td><td class="num-col">0 mm</td></tr>
+        <tr><td>V1</td><td>6 complete demos · 1,030 actions</td><td class="num-col">300</td><td class="num-col">0/7</td><td class="num-col">—</td><td class="num-col">—</td><td class="num-col">14.8 mm</td></tr>
+        <tr><td>V2</td><td>12 episodes · 1,993 actions</td><td class="num-col">1,800</td><td class="num-col">0/7</td><td class="num-col">—</td><td class="num-col">—</td><td class="num-col">5.8 mm</td></tr>
+        <tr class="hl"><td><b>V3</b></td><td>16 episodes incl. holds · 3,050 transitions</td><td class="num-col">2,400</td><td class="num-col"><b>2/7</b></td><td class="num-col">0/3</td><td class="num-col">0/32</td><td class="num-col"><b>55.0 mm</b></td></tr>
+        <tr><td>V4</td><td>48 episodes · 8,682 transitions</td><td class="num-col">2,400</td><td class="num-col">0/7</td><td class="num-col">0/3</td><td class="num-col">0/32</td><td class="num-col">5.8 mm</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="content has-text-justified">
+      <p>V3 passed layouts 0 and 1, where the original timed out. On layout 0 the block crossed 30 mm with force at both jaws at 4.99 s and held through 5.39 s (control ticks 149–161), with zero teacher actions in the hosted Alloy verdict. V1 had learned to make contact (14.8 mm) but reopened early. V2 learned the shared opening motion (gripper within 15 mm of the teacher’s pose at 1.1 s, versus 118 mm for the original) but drifted 34–47 mm off target by closure, about twice the 20 mm block width.</p>
+
+      <h3 class="title is-4">How much could we move the block?</h3>
+      <p>Across six fresh attempts per model on the two familiar starts, original GR00T scored <b>0/6</b> and V3 scored <b>2/6</b>, one pick in each scene. We then shifted only the cube by 3 or 6 mm in each of four table directions. V3 succeeded on <b>6/16</b> positions with the teacher off. Original GR00T scored <b>0/16</b> on the identical 16 starts, giving a <b>37.5-percentage-point</b> increase in this local test. <a href='./presentation/teacher-off-pick-map.png'>See every paired position</a>. The replay shows a 42.5 mm lift and 0.4 seconds of continuous contact on both jaws. <a href="./evidence/groot-local-tolerance-v3-alloy.json">All 16 V3 trial receipts</a>.</p>
+      <video controls playsinline preload="none" style="width:min(100%,720px);display:block;margin:0 auto" src="./evidence/groot-local-tolerance-first-pick.mp4" aria-label="GR00T picks the shifted red cube with the teacher off"></video>
+      <h3 class="title is-4">R3 · GR00T scored 0/32 on more widely varied blind layouts</h3>
+      <figure>
+        <a href="./static/images/fig_blind32.png"><img src="./static/images/fig_blind32.svg" alt="Strip plot of peak block lift on 32 blind layouts: GR00T original all 0 mm, V3 at most 6.5 mm, V4 at most 8.6 mm, all 0/32; visual student 51.5–55.6 mm, 32/32; shuffled control at most 2.5 mm, 0/32."></a>
+        <figcaption><span class="fig-num">Figure 4.</span> Peak lift on the same 32 blind layouts (identical initial physics states, teacher off, one attempt each). Each dot is one trial. Success requires the 30 mm gate plus a 0.4 s bilateral hold.</figcaption>
+      </figure>
+    </div>
+    <div class="table-container">
+    <table class="table is-fullwidth is-narrow">
+      <thead><tr><th>Policy (blind 32)</th><th class="num-col">Success</th><th class="num-col">95% CI</th><th class="num-col">Peak lift range</th><th>Failure modes</th></tr></thead>
+      <tbody>
+        <tr><td>GR00T N1.7 original</td><td class="num-col">0/32</td><td class="num-col">0–10.9%</td><td class="num-col">0.0 mm</td><td>—</td></tr>
+        <tr><td>GR00T V3</td><td class="num-col">0/32</td><td class="num-col">0–10.9%</td><td class="num-col">0.0–6.5 mm</td><td>—</td></tr>
+        <tr><td>GR00T V4</td><td class="num-col">0/32</td><td class="num-col">0–10.9%</td><td class="num-col">0.0–8.6 mm</td><td>24 reopened before hold · 8 timeouts</td></tr>
+        <tr class="hl"><td><b>Visual student (96 ASPIRE demos)</b></td><td class="num-col"><b>32/32</b></td><td class="num-col">89.1–100%</td><td class="num-col">51.5–55.6 mm</td><td>—</td></tr>
+        <tr><td>Visual student, shuffled pairs</td><td class="num-col">0/32</td><td class="num-col">0–10.9%</td><td class="num-col">0.0–2.5 mm</td><td>—</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="content has-text-justified">
+      <p>Paired on identical seeds, no GR00T checkpoint gained or lost a single layout relative to another. The Clopper–Pearson intervals assume independent draws with a common success probability. The 32 layouts form a fixed stratified grid, so the intervals describe sampling uncertainty only under that assumption.</p>
+
+      <h3 class="title is-4">R4 · A single-task controller learns from the teacher’s demonstrations</h3>
+      <p>Is GR00T failing because the lessons are uninformative, or because the VLA does not absorb them? We fitted a deliberately minimal single-task <b>visual student</b> to the 96 verified ASPIRE picks. It measures the red cube’s centroid in the overhead RGB image and uses a cubic ridge regression to map that pixel position to the demonstrated joint targets through the grasp and lift. Training uses only image pixels and recorded applied actions. At inference no teacher, depth, IK or simulator object state is used, and commands go through the same VoLo proxy. The model was frozen (commit <code>a6f8f19</code>) before its first prediction on the blind layouts.</p>
+      <p>It picked <b>6/7</b> development layouts and <b>32/32</b> blind layouts (lift 51.5–55.6 mm). We then broke the correspondence between images and trajectories with a fixed derangement of the 96 pairs and refitted the identical model. Success fell to <b>0/32</b> on the same initial states. Refitting from the published training bundle reproduces the released checkpoint byte for byte (SHA-256 <code>8c60cf7f…</code>).</p>
+      <div class="callout"><b>Interpretation.</b> The verified teacher demonstrations encode a complete image-to-action mapping for this station, and the shuffled control shows the success comes from that mapping rather than a scripted motion. The visual student is <i>not</i> a VLA: it assumes a fixed camera, a red target, one instruction and one grasp type, and it was designed after the GR00T blind outcomes were known. We use it as evidence about the data, not as a competing method. How much more data a VLA needs to learn that mapping remains open.</div>
+      <figure>
+        <video muted playsinline controls preload="metadata" style="width:70%;display:block;margin:0 auto;border-radius:8px;background:#111"><source src="./evidence/visual-imitation-layout20000.mp4" type="video/mp4"></video>
+        <figcaption><span class="fig-num">Figure 5.</span> Visual student on blind layout 20000, both cameras, teacher off.</figcaption>
+      </figure>
+
+      <h3 class="title is-4">R5 · Diagnosis: the VLA aims well only where it has trained</h3>
+      <p>At frame 33 the teacher has moved the arm to exactly the same measured pose in all seven development scenes. Its next 40 commands must still differ to reach each block: the target shoulder-lift angles span 63° and the elbow targets 83°. With pose and instruction held identical, any systematic difference in the student’s predictions has to come from the images. We queried each checkpoint three times per scene.</p>
+      <figure>
+        <a href="./static/images/fig_grounding.png"><img src="./static/images/fig_grounding.svg" alt="Grouped bars of terminal target error in degrees for shoulder pan, shoulder lift and elbow flex. V3 on training placements about 1.5 degrees; on reserved layout 5 about 17 to 21 degrees. V4 about 2 to 3.4 degrees on training placements and 16 to 18.7 degrees on reserved."></a>
+        <figcaption><span class="fig-num">Figure 6.</span> Open-loop terminal-target error against the teacher at the shared camera-clear pose, averaged over three draws. Within-image prediction spread is about 1°.</figcaption>
+      </figure>
+      <p>V3 responds to the cameras. Its error is about 1.5° on the six training placements but 17–21° on reserved layout 5, and V4 shows the same pattern. The student can pick at some nearby positions. Its 0/32 on the wider test shows how rapidly performance can fall as the scene changes. This is consistent with the blind results and with the literature’s emphasis on environment and object diversity over repeated demonstrations <a class="cite" href="#ref-scaling">[12]</a><a class="cite" href="#ref-mimicgen">[13]</a>. V4 added 32 scenes but processed the same 9,600 sampled windows over 6,810 valid windows (versus 2,426 for V3). Each window was drawn less often, so V4 does not isolate the effect of diversity.</p>
+
+      <h3 class="title is-4">R6 · Recovery learning and alternative policies</h3>
+      <ul>
+        <li><b>Learning the live lesson (H7).</b> V5 = V3 + the 217-frame Astra recovery (1,600 updates). The parent V3 scored 0/3 from the saved failure state. V5 also scored <b>0/3</b>. A camera-guided ASPIRE regrasp later passed at three states visited by V5 and yielded 528 new teaching frames. V6 had no verified checkpoint at cutoff. <a href="evidence/groot-live-lesson-v5-alloy.json">V5 verdicts</a> · <a href="evidence/groot-v5-grasp-diagnostic.json">Regrasp results</a>.</li>
+        <li><b>SmolVLA (H8)</b> <a class="cite" href="#ref-smolvla">[4]</a>. We chose it for its published SO-100 recipe and fast iteration. The calibrated base scored 0/7 on development (5 early reopens, 2 timeouts). All three trained milestones scored 0/7 on development. The 500-update policy picked on 1/32 finalized blind trials, and the original scored 0/32. The 57.18 mm lift occurred on a restarted trial. Both models scored 0/30 on uninterrupted first attempts; two initial outcomes are unknown. <a href='./evidence/smolvla-blind32-comparison.json'>Matched blind trials</a>.</li>
+        <li><b>Spatial conditioning.</b> We added the red block’s centroid and visible area from the overhead camera to the six joint readings. The original and 500-update checkpoint scored 0/7 on development. At 1,500 updates the student scored 1/7, lifting the cube 47.96 mm and holding for 0.4 s without the teacher. <a href='./evidence/smolvla-spatial-1500-paired.json'>Seven matched outcomes</a>. The original repeated 0/7 on fresh trials. An interruption before the first tuned verdict left <a href='evidence/smolvla-spatial-fresh-repeat.json'>zero completed repeat pairs</a> · <a href='./evidence/smolvla-spatial-development-pick.mp4'>Recorded pick</a>.</li>
+        <li><b>π<sub>0.5</sub></b> <a class="cite" href="#ref-pi05">[6]</a>. The original and the checkpoints at 43, 128, 214 and 299 updates each scored <b>0/7</b> on development. All 35 teacher-off trials ended with zero lift. The original and tuned policies ran on different physical A100s of the same model. <a href="evidence/pi05-299-paired.json">Final paired trials</a> · <a href="https://github.com/adityasolanki24/so101-failure-recovery/blob/main/training/pi05.md">Full pilot results</a>.</li>
+        <li><b>Physical SO-101.</b> The team implemented the hardware interface. All reported pick scores come from MuJoCo. <a href="https://github.com/adityasolanki24/so101-failure-recovery/blob/main/docs/hardware-vla.md">SO-101 hardware integration</a>.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= VIDEO GALLERY ======================= -->
+<section class="hero is-light is-small" id="gallery">
+  <div class="hero-body">
+    <div class="container">
+      <h2 class="title is-3 has-text-centered">Rollout gallery</h2>
+      <div class="rollout-gallery">
+        <div class="item"><video muted playsinline controls preload="metadata"><source src="./evidence/groot-base-native-pick.mp4" type="video/mp4"></video><div class="vcap"><b>Calibrated original GR00T.</b> Teacher off, development layouts. 0/7, zero lift everywhere.</div></div>
+        <div class="item"><video muted playsinline controls preload="metadata"><source src="./evidence/groot-v1-layout-1.mp4" type="video/mp4"></video><div class="vcap"><b>Original · teacher · V1</b> on layout 1. V1 makes bilateral contact and lifts 14.8 mm, then reopens.</div></div>
+        <div class="item"><video muted playsinline controls preload="metadata"><source src="./evidence/groot-v2-development.mp4" type="video/mp4"></video><div class="vcap"><b>V2 development trials.</b> It learned the opening motion, but its gripper ends up 34–47 mm from the teacher’s pose by closure.</div></div>
+        <div class="item"><video muted playsinline controls preload="metadata"><source src="./evidence/groot-v3-pick.mp4" type="video/mp4"></video><div class="vcap"><b>Original · teacher · V3</b> on layout 0. V3’s first independent pick: 55 mm, 5.39 s.</div></div>
+        <div class="item"><video muted playsinline controls preload="metadata"><source src="./evidence/live-aspire-recovery.mp4" type="video/mp4"></video><div class="vcap"><b>Live Astra recovery</b> from V3’s failure state. Try 1 slips at 12 mm, the revision holds at 47 mm.</div></div>
+        <div class="item"><video muted playsinline controls preload="metadata"><source src="./evidence/visual-imitation-layout20000.mp4" type="video/mp4"></video><div class="vcap"><b>Visual student, blind layout.</b> One of 32/32 teacher-off picks.</div></div>
+        <div class="item"><video muted playsinline controls preload="metadata"><source src="./evidence/seed0-cloud.mp4" type="video/mp4"></video><div class="vcap"><b>First end-to-end handoff</b> through the VoLo proxy (scripted student and teacher), recorded in Singapore and verified in Alloy.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= DISCUSSION / LIMITATIONS ======================= -->
+<section class="section" id="limitations">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Discussion</h2>
+    <div class="content has-text-justified">
+      <p>The parts of the loop that depend on the frontier model worked: detection, model-written repair, physics verification, evidence logging and dataset export. Distillation into a 3B-parameter VLA from tens of correlated episodes is the weak link. The control experiment says the information is in the data. The open-loop probe says the VLA learns placement-specific aiming. The next experiments follow from that: more independent scenes at a matched number of passes per window, repeating the spatially conditioned result, a relative action representation for the arm (as in NVIDIA’s SO-100 recipe <a class="cite" href="#ref-grootrepo">[18]</a>), and further tests of smaller students.</p>
+      <p>We also use the frontier model in a second way. It does not just label or generate data offline. It acts as a closed-loop teacher: its failed programs become evidence, and it revises them before any lesson reaches the student. Alloy makes that loop auditable. Every exported training frame links back to the recording, verdict and program that produced it.</p>
+    </div>
+    <h2 class="title is-3">Limitations and threats to validity</h2>
+    <div class="content has-text-justified">
+      <ul>
+        <li><b>Simulation only.</b> All measured outcomes are in MuJoCo with a simulator-state judge. A physical deployment needs a camera- and gripper-based success check.</li>
+        <li><b>One task, one station.</b> A single instruction, fixed cameras and a fixed grasp type. Small development (7) and held-out (3) sets.</li>
+        <li><b>Post-hoc control design.</b> The visual student was designed after the GR00T blind outcomes were known, although it was frozen before its first blind prediction.</li>
+        <li><b>Confounded data ablation.</b> V4 changes both scene diversity and the teacher’s approach trajectory, and it reduces passes per window.</li>
+        <li><b>Unseeded sampling.</b> The served diffusion sampler exposes no seed. We report every attempt, but repeated runs can differ.</li>
+        <li><b>Teacher authorship.</b> Most demonstrations reuse a small number of Codex-authored ASPIRE programs. The live lesson and a second collection both used a recorded layout-2 failure. <a href="evidence/aspire-live-repeat.json">Second collection</a>. The hosted live-teacher service is not yet connected.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= REPRODUCIBILITY ======================= -->
+<section class="section" id="repro" style="background:#fafafa">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Reproducibility and evidence</h2>
+    <div class="content has-text-justified">
+      <ul>
+        <li><b>Pre-registration.</b> Seed manifests for every split are frozen and hashed. Checkpoint selection is recorded before any blind prediction (<code>groot-blind32-selection.json</code>).</li>
+        <li><b>Per-trial evidence.</b> Every trial records its initial-state hash, MCAP digest, peak lift, hold duration and failure reason (<code>docs/evidence/*.json</code>). Hosted Alloy holds the MCAPs, with SQL-queryable verdicts.</li>
+        <li><b>Lineage.</b> Training receipts link candidate weights to parent weights and dataset manifests by SHA-256. The exporter re-decodes both camera streams and all six state/action channels against the source recording.</li>
+        <li><b>Exact refit.</b> The visual student refits byte-identically from its published 20.8 MB training bundle.</li>
+      </ul>
+<pre><code># reproduce the first recorded miss (MuJoCo, Python 3.12)
+# Requires read access to the pinned simulator
+git clone --recurse-submodules https://github.com/adityasolanki24/so101-failure-recovery.git
+cd so101-failure-recovery &amp;&amp; python -m pip install -r requirements-sim.txt -c requirements-sim-constraints.txt
+python examples/alloy_sim_pick.py outputs/first-miss --seed 42
+
+# re-evaluate the released visual student on the 32 blind layouts
+python teacher/visual_imitation.py evaluate docs/evidence/visual-imitation-student.npz outputs/my-visual-32 auxiliary32</code></pre>
+      <p class="is-size-7">The repository, slide deck, replays and trial summaries are public. Full simulation runs require access to the pinned simulator. Raw cloud recordings and served checkpoints have separate access requirements. <a href="https://github.com/adityasolanki24/so101-failure-recovery/blob/main/docs/reproduction.md">Setup by task</a> · <a href="https://github.com/adityasolanki24/so101-failure-recovery/tree/main/docs/evidence">Evidence index</a>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= RELATED WORK ======================= -->
+<section class="section" id="related">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Related work</h2>
+    <div class="content has-text-justified">
+      <p><b>Agentic self-improvement.</b> ENPIRE <a class="cite" href="#ref-enpire">[19]</a> uses a coding agent to run real-robot trials, inspect failures and modify policies or training procedures. ASPIRE <a class="cite" href="#ref-aspire">[2]</a> treats continual learning as agentic skill refinement rather than gradient descent. VoLo <a class="cite" href="#ref-volo">[1]</a> orchestrates open-vocabulary long-horizon manipulation by supervising policies and tools. Code as Policies <a class="cite" href="#ref-cap">[20]</a> showed language models writing robot programs. We combine these. The coding agent’s verified programs are the teaching signal, and the gradient update happens in a separate fast student.</p>
+      <p><b>Interactive imitation and distillation.</b> DAgger <a class="cite" href="#ref-dagger">[10]</a> and HG-DAgger <a class="cite" href="#ref-hgdagger">[11]</a> collect expert labels on the learner’s own state distribution. Knowledge distillation <a class="cite" href="#ref-distill">[21]</a> transfers a large model’s behaviour into a smaller one. Our expert is a slow program-writing model, and demonstrations include full picks from reset and corrections from failure states.</p>
+      <p><b>VLAs and data.</b> GR00T N1 <a class="cite" href="#ref-groot">[3]</a>, π<sub>0</sub> <a class="cite" href="#ref-pi0">[5]</a>, π<sub>0.5</sub> <a class="cite" href="#ref-pi05">[6]</a> and SmolVLA <a class="cite" href="#ref-smolvla">[4]</a> are pretrained generalist policies fine-tuned per embodiment, typically through LeRobot <a class="cite" href="#ref-lerobot">[7]</a>. Data-scaling studies find that environment and object diversity matter more than repeated demonstrations <a class="cite" href="#ref-scaling">[12]</a>. MimicGen <a class="cite" href="#ref-mimicgen">[13]</a> synthesises demonstrations across scenes. Sample-efficiency comparisons of VLA fine-tuning <a class="cite" href="#ref-howmany">[14]</a> motivated our choice of the next students.</p>
+    </div>
+    <h3 class="title is-5">References</h3>
+    <ol class="refs">
+      <li id="ref-volo">S. Chen, H. Hadfield, A. Zook, et al. <i>VoLo: A Physical Orchestrator for Open-Vocabulary Long-Horizon Manipulation.</i> arXiv:2606.07723, 2026. <a href="https://chicychen.github.io/VoLo/">project</a> · <a href="https://github.com/NVlabs/VoLoAgent">code</a> · <a href="https://github.com/AryanRai/VoLoAgent">fork used here</a></li>
+      <li id="ref-aspire">R. Lu, Y. Wu, E. Kou, et al. <i>ASPIRE: Agentic Skills Discovery for Robotics.</i> arXiv:2607.00272, 2026. <a href="https://github.com/NVlabs/ASPIRE">code</a></li>
+      <li id="ref-groot">NVIDIA et al. <i>GR00T N1: An Open Foundation Model for Generalist Humanoid Robots.</i> arXiv:2503.14734, 2025. <a href="https://huggingface.co/nvidia/GR00T-N1.7-3B">GR00T N1.7 model card</a></li>
+      <li id="ref-smolvla">M. Shukor et al. <i>SmolVLA: A Vision-Language-Action Model for Affordable and Efficient Robotics.</i> arXiv:2506.01844, 2025. <a href="https://huggingface.co/docs/lerobot/smolvla">docs</a></li>
+      <li id="ref-pi0">K. Black et al. <i>π<sub>0</sub>: A Vision-Language-Action Flow Model for General Robot Control.</i> arXiv:2410.24164, 2024.</li>
+      <li id="ref-pi05">Physical Intelligence et al. <i>π<sub>0.5</sub>: a Vision-Language-Action Model with Open-World Generalization.</i> arXiv:2504.16054, 2025.</li>
+      <li id="ref-lerobot">R. Cadene et al. <i>LeRobot: State-of-the-art Machine Learning for Real-World Robotics in PyTorch.</i> 2024. <a href="https://github.com/huggingface/lerobot">code</a></li>
+      <li id="ref-mujoco">E. Todorov, T. Erez, Y. Tassa. <i>MuJoCo: A physics engine for model-based control.</i> IROS, 2012. <a href="https://mujoco.org">mujoco.org</a></li>
+      <li id="ref-so101">The Robot Studio and Hugging Face. <i>SO-101 arm.</i> <a href="https://huggingface.co/docs/lerobot/so101">LeRobot SO-101 guide</a></li>
+      <li id="ref-dagger">S. Ross, G. Gordon, J. A. Bagnell. <i>A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning.</i> AISTATS, 2011. <a href="https://proceedings.mlr.press/v15/ross11a.html">PMLR</a></li>
+      <li id="ref-hgdagger">M. Kelly, C. Sidrane, K. Driggs-Campbell, M. J. Kochenderfer. <i>HG-DAgger: Interactive Imitation Learning with Human Experts.</i> ICRA, 2019. arXiv:1810.02890.</li>
+      <li id="ref-scaling">F. Lin et al. <i>Data Scaling Laws in Imitation Learning for Robotic Manipulation.</i> arXiv:2410.18647, 2024. <a href="https://arxiv.org/abs/2410.18647">arXiv</a></li>
+      <li id="ref-mimicgen">A. Mandlekar et al. <i>MimicGen: A Data Generation System for Scalable Robot Learning using Human Demonstrations.</i> CoRL, 2023. <a href="https://proceedings.mlr.press/v229/mandlekar23a.html">PMLR</a></li>
+      <li id="ref-howmany">R. Chand, M. Villa Floran. <i>How Many Demonstrations Does a VLA Need? On the Sample Efficiency of VLA Finetuning.</i> arXiv:2611.09964, 2026. <a href="https://arxiv.org/abs/2611.09964">arXiv</a></li>
+      <li id="ref-alloy">Alloy Robotics. <i>Alloy documentation: storage, Python SDK and MCP integration.</i> <a href="https://docs.usealloy.ai/docs">docs.usealloy.ai</a></li>
+      <li id="ref-cp">C. J. Clopper, E. S. Pearson. <i>The use of confidence or fiducial limits illustrated in the case of the binomial.</i> Biometrika 26(4), 1934.</li>
+      <li id="ref-molmo">Hugging Face LeRobot. <i>MolmoAct2 SO-100/101 joint-frame transform.</i> <a href="https://huggingface.co/docs/lerobot/main/en/molmoact2#joint-frame-transform-so-100101-zero-shot">docs</a> · student checkpoint <a href="https://huggingface.co/hqfang/groot-so100_101">hqfang/groot-so100_101</a></li>
+      <li id="ref-grootrepo">NVIDIA. <i>Isaac GR00T: SO-100 fine-tuning example and real-world deployment guide.</i> <a href="https://github.com/NVIDIA/Isaac-GR00T/blob/main/examples/SO100/README.md">GitHub</a></li>
+      <li id="ref-enpire">W. Xiao, J. Xie, T. Zhang, et al. <i>ENPIRE: Agentic Robot Policy Self-Improvement in the Real World.</i> arXiv:2606.19980, 2026. <a href="https://research.nvidia.com/labs/gear/enpire/">project</a></li>
+      <li id="ref-cap">J. Liang et al. <i>Code as Policies: Language Model Programs for Embodied Control.</i> ICRA, 2023. arXiv:2209.07753.</li>
+      <li id="ref-distill">G. Hinton, O. Vinyals, J. Dean. <i>Distilling the Knowledge in a Neural Network.</i> arXiv:1503.02531, 2015.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ======================= ACK + BIBTEX ======================= -->
+<section class="section" style="padding-top:0">
+  <div class="container is-max-desktop content">
+    <h2 class="title is-3">Acknowledgements</h2>
+    <p>Built in one day at the Alloy Robotics × OpenAI Physical AI Hackathon, co-hosted with Cloudflare and Antioch as gold sponsors and Stone &amp; Chalk as ecosystem partner. We thank the organisers and mentors. AI tools used: OpenAI Codex (GPT-6.2 Astra) for teacher programs, integration and verification, and Claude Code for Alloy analysis over MCP. Ownership: VoLo integration by Aditya Solanki and Aryan Rai, cloud VLA serving by Aryan Rai, the Alloy workflow by Aditya Solanki, and the coding-agent teacher service by Leo and Aniela.</p>
+  </div>
+</section>
+
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <h2 class="title">BibTeX</h2>
+    <pre class="bib"><code id="bib">@misc{teachthemiss2026,
+  title  = {Teach the Miss: Failure-Triggered Distillation from a
+            Coding-Agent Teacher into Robot Policies},
+  author = {Solanki, Aditya and Rai, Aryan and {Leo (LeoZFG)} and Ubillus, Aniela},
+  year   = {2026},
+  note   = {Alloy x OpenAI Physical AI Hackathon, Sydney},
+  url    = {https://github.com/adityasolanki24/so101-failure-recovery}
+}</code></pre>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="content has-text-centered">
+      <a class="icon-link" aria-label="GitHub repository" href="https://github.com/adityasolanki24/so101-failure-recovery">GitHub repository</a>
+    </div>
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content has-text-centered">
+          <p>This website is licensed under a <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0 International License</a>. It is adapted from the <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a> project page template.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

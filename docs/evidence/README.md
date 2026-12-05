@@ -1,0 +1,29 @@
+# Experiment evidence
+
+Each row links an experimental question to its recorded outcomes. The videos show individual attempts. The JSON files report the full comparison for each group of trials.
+
+[Project page](https://adityasolanki24.github.io/so101-failure-recovery/) · [Full report](https://adityasolanki24.github.io/so101-failure-recovery/report.html) · [Run and reproduce](../reproduction.md)
+
+## GR00T with the teacher switched off
+
+| Starting condition | Outcome | Evidence |
+| --- | --- | --- |
+| From home on seven familiar layouts | Original 0/7, V3 2/7. Both scored 0/3 on the original held-out layouts. | [Matched results](groot-v3-evaluation.json) · [Original, teacher and V3 replay](groot-v3-pick.mp4) |
+| Three fresh draws at each of the two successful starts | Original 0/6, V3 2/6 | [Twelve trials](groot-repeatability.json) |
+| Cube shifted 3 or 6 mm around those two starts | Original 0/16, V3 6/16 | [Paired results](groot-local-tolerance.json) · [Map](../presentation/teacher-off-pick-map.png) · [Paired replay](groot-local-tolerance-paired-pick.mp4) |
+| Wider blind set | Original, V3 and V4 each scored 0/32 | [Frozen selection](groot-blind32-selection.json) · [Matched outcomes](groot-blind32-comparison.json) |
+| Restored failure on layout 2 | V3 and V5 each recovered 0/3 after V5 trained on one 217-frame lesson | [V3 trials](groot-live-lesson-v3-alloy.json) · [V5 trials](groot-live-lesson-v5-alloy.json) · [Intervention analysis](../learning-from-live-interventions.md) |
+
+## Other student policies
+
+| Experiment | Outcome | Evidence |
+| --- | --- | --- |
+| SmolVLA on its own blind set | Original 0/32, tuned 1/32 across finalized recordings. The pick occurred after a restart. Both scored 0/30 on uninterrupted first attempts. | [Comparison](smolvla-blind32-comparison.json) · [Interruptions](smolvla-blind-interruptions.json) · [Replay](smolvla-blind30007-pick.mp4) |
+| SmolVLA with red-block image position and area | Original 0/7, 1,500-update policy 1/7 on development. The fresh repeat stopped before completing a pair. | [Development](smolvla-spatial-1500-paired.json) · [Repeat](smolvla-spatial-fresh-repeat.json) · [Replay](smolvla-spatial-development-pick.mp4) |
+| π₀.₅ native policy on seven development layouts | Original and each tuned checkpoint scored 0/7, covering 35 teacher-off attempts | [43 updates](pi05-43-paired.json) · [128](pi05-128-paired.json) · [214](pi05-214-paired.json) · [299](pi05-299-paired.json) · [Training and protocols](../../training/pi05.md) |
+
+## Teacher and data-quality experiments
+
+- **Teacher recovery.** The first model-written program slipped at 12 mm. Its revision reached 47 mm and held for 0.4 s from the same failed state. [Replay](live-aspire-recovery.mp4) · [First verdict](live-aspire-layout2-attempt1-alloy.json) · [Revised verdict](live-aspire-layout2-attempt2-alloy.json)
+- **Regrasp lessons.** At three states visited by V5, a simple lift passed 0/3 and a camera-guided ASPIRE regrasp passed 3/3. The team exported 528 synchronized frames. V6 had no verified checkpoint at cutoff. [Branch results](groot-v5-grasp-diagnostic.json) · [Dataset](groot-v5-onpolicy-dataset.json)
+- **Single-task visual regression.** A controller trained on 96 demonstrations picked on 32/32 evaluation layouts. Shuffling image–action pairs gave 0/32. This checks what the demonstrations encode under a fixed camera and grasp. The designers already knew GR00T's results on these layouts. [Student results](visual-imitation-evaluation.json) · [Shuffled control](visual-imitation-negative-control.json) · [Method](../visual-imitation.md)

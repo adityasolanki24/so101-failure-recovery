@@ -88,7 +88,7 @@ Offline cloud GPU training combines many accepted examples and earlier demonstra
 
 ## What the seeded demo exercises
 
-The earlier seed-0 MuJoCo demo ran Aryan’s NVIDIA VoLo WebSocket proxy, a deliberately faulty simulated student, a scripted recovery and a simulator-state outcome check. It recorded a miss, recovery and final placement. The subsequent experiment used learned GR00T inference, upstream ASPIRE demonstrations, cloud fine-tuning and a teacher-off comparison. All measured outcomes here are in simulation. [Seeded proxy pick](../README.md#which-volo-is-running) · [Learned-policy experiment](learned-pick.md)
+The earlier seed-0 MuJoCo demo ran Aryan’s NVIDIA VoLo WebSocket proxy, a deliberately faulty simulated student, a scripted recovery and a simulator-state outcome check. It recorded a miss, recovery and final placement. The subsequent experiment used learned GR00T inference, upstream ASPIRE demonstrations, cloud fine-tuning and a teacher-off comparison. All measured outcomes here are in simulation. [Seeded proxy pick](reproduction.md#which-volo-is-running) · [Learned-policy experiment](learned-pick.md)
 
 ## Interface contracts
 
