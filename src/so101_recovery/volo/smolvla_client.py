@@ -53,6 +53,8 @@ class SmolVLAPolicyClient(LearnedPolicyClient):
                 raise ValueError("Served SmolVLA descriptor differs from the frozen model contract")
             self.metadata["model_contract"] = contract
             self.metadata["execution_device"] = receipt["execution_device"]
+            if "optimizer_updates" in receipt:
+                self.metadata["optimizer_updates"] = receipt["optimizer_updates"]
         except BaseException:
             self.close()
             raise

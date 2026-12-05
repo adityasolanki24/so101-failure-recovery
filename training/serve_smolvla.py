@@ -14,15 +14,35 @@ from lerobot.inference import RemoteInferenceConfig
 from lerobot.remote_inference import RemoteClient
 from lerobot.remote_inference.configs import ServerConfig
 from lerobot.remote_inference.deployment import _inference_identity, artifact_identity
+from safetensors import safe_open
 from smolvla_contract import contract
 
 
-def serve(checkpoint, template, output, device, port):
+def verified_optimizer_updates(checkpoint):
+    state = checkpoint.parent / "training_state"
+    if not state.is_dir():
+        return None
+    progress = json.loads((state / "training_step.json").read_text())
+    micro, accumulation = progress["step"], progress["grad_accum_steps"]
+    if str(micro).zfill(len(checkpoint.parent.name)) != checkpoint.parent.name or micro % accumulation:
+        raise ValueError("Native checkpoint is not a complete gradient accumulation boundary")
+    with safe_open(state / "optimizer_state.safetensors", framework="pt") as weights:
+        names = weights.keys()
+        steps = [int(weights.get_tensor(key).item()) for key in names if key.endswith("/step")]
+    if not steps or max(steps) != micro // accumulation:
+        raise ValueError("Saved AdamW update counts differ from LeRobot training progress")
+    return max(steps)
+
+
+def serve(checkpoint, template, output, device, port, expected_updates=None):
     checkpoint = checkpoint.resolve()
     output.mkdir(exist_ok=False, parents=True)
     settings = yaml.safe_load(template.read_text())
     settings["deployment"] = "smolvla"
     model_contract = contract(checkpoint)
+    updates = verified_optimizer_updates(checkpoint)
+    if expected_updates is not None and expected_updates != updates:
+        raise ValueError("The saved optimizer count differs from the requested development milestone")
     if "spatial_conditioning" in model_contract:
         (state,) = [feature for feature in settings["features"] if feature["name"] == "observation.state"]
         names = model_contract["model_state_names"]
@@ -82,6 +102,8 @@ def serve(checkpoint, template, output, device, port):
             }
         finally:
             client.close()
+        if updates is not None:
+            receipt["optimizer_updates"] = updates
         (output / "contract.json").write_text(json.dumps(receipt, indent=2) + "\n")
         return receipt
     except BaseException:
@@ -95,9 +117,20 @@ if __name__ == "__main__":
         parser.add_argument(key, type=Path)
     parser.add_argument("--device", choices=["cuda", "cpu"], default="cpu")
     parser.add_argument("--port", type=int, default=17448)
+    parser.add_argument(
+        "--optimizer-updates", type=int, help="Verify native AdamW update count before serving"
+    )
     args = parser.parse_args()
     print(
         json.dumps(
-            serve(args.checkpoint, args.server_template, args.output, args.device, args.port), indent=2
+            serve(
+                args.checkpoint,
+                args.server_template,
+                args.output,
+                args.device,
+                args.port,
+                args.optimizer_updates,
+            ),
+            indent=2,
         )
     )
