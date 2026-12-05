@@ -25,6 +25,30 @@ python training/finetune_groot.py models/groot-so101-2cam dataset-calibrated-v2 
 
 GR00T’s training sampler needs 40 consecutive actions starting at each observation. The last 39 frames of an episode can supply action targets but the sampler skips them as starting observations. For a dataset that covers the final lift, `teacher/record_hold_tail.py` replays the verified pick and records 40 further observations while the robot maintains its final applied joint targets. Each new frame has fresh RGB images and a measured joint state. The recorder checks both jaw forces and block height on every 5 ms physics step. Pass these continuations to the mixed dataset exporter with `--hold-tails`. The original pick verdict and time remain linked to the recording.
 
+## Train with state-relative arm targets
+
+The [NVIDIA SO101 example](https://github.com/NVIDIA/Isaac-GR00T/blob/main/examples/SO100/README.md) uses future arm targets relative to the current state and absolute gripper targets. In this experiment the starting model is a previously trained, two-camera `hqfang/groot-so100_101` derivative. Its weights learned the earlier absolute representation and need a training run with the new labels. The NVIDIA example initializes from the upstream GR00T model.
+
+Run in the same LeRobot 0.7.0 environment as the ordinary training wrapper. Set the three paths to the parent **run**, verified LeRobot dataset and a **new** directory. Preparation copies the weights, fits 40 separate arm min/max rows over complete within-episode windows, and verifies every training target through the serialized training and inference processors. For each of the five arm joints the label at offset `k` is `action[t+k] - observation.state[t]`. The gripper retains the original percentage scale and uses one training min/max pair.
+
+```sh
+PARENT=candidate-v2
+DATA=dataset-calibrated-v3
+START=relative-warm-start
+python training/prepare_relative_groot.py "$PARENT" "$DATA" "$START"
+python training/finetune_groot.py "$START" "$DATA" relative-candidate \
+  --parent-run "$PARENT" --relative-warm-start --steps 1800 --batch-size 4 \
+  --learning-rate 0.0001 --tune-diffusion
+```
+
+For a single-layout fit, pass the same `--train-layout N` to both commands. Training checks the parent receipts, weights, processor files and ordered numeric samples used to fit the statistics. The existing camera inputs and calibrated wire units carry over. The server decodes the entire chunk with its prediction-time observation. Serve the resulting `relative-candidate/checkpoints/last/pretrained_model` with [the chunk server configuration](../cloud/groot-candidate.yaml).
+
+To check a real sampled chunk on a development demonstration, the command below loads the exact chunk server worker and movie-frame inputs on CPU. It compares its canonical output with an independent decode of the same sampled values. The [verification receipt](relative_processor_verification.json) records data and weight hashes and numerical errors for the V2-to-relative conversion on V3 demonstrations.
+
+```sh
+CUDA_VISIBLE_DEVICES='' python training/verify_relative_serving.py "$START" "$DATA" cloud/groot-candidate.yaml --index 50
+```
+
 ## Earlier scripted recovery example
 
 For the seeded simulated pick, [export_proxy_rescue.py](../examples/export_proxy_rescue.py) creates a teacher-only NumPy dataset and a machine-verified simulation manifest. It checks the proxy handoff, contiguous teacher ticks, final lift, bowl placement and synchronized cameras. The [integrated pick command](../README.md#which-volo-is-running) reproduces the source episode.

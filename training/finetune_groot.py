@@ -18,7 +18,7 @@ def sha256(path):
 
 
 def train(model, dataset, output, steps, batch_size, learning_rate=0.0003, tune_diffusion=False, parent_run=None,
-          train_layout=None):
+          train_layout=None, relative_warm_start=False):
     model, dataset, output = (p.resolve() for p in (model, dataset, output))
     if output.exists():
         raise FileExistsError(output)
@@ -32,13 +32,21 @@ def train(model, dataset, output, steps, batch_size, learning_rate=0.0003, tune_
     if steps < 1 or batch_size < 1 or not math.isfinite(learning_rate) or learning_rate <= 0:
         raise ValueError("Steps, batch size and learning rate must be positive")
     parent_sha = WEIGHTS_SHA256
+    representation = {}
+    if relative_warm_start:
+        if parent_run is None:
+            raise ValueError("Relative processor conversion requires its original --parent-run")
+        from prepare_relative_groot import validate_warm_start
+        representation = validate_warm_start(model, dataset, parent_run.resolve(), train_layout)
     if parent_run is not None:
         parent_run = parent_run.resolve()
         previous = json.loads((parent_run / "training_receipt.json").read_text())
-        if ((parent_run / "checkpoints" / "last" / "pretrained_model").resolve() != model
+        if ((not relative_warm_start and (parent_run / "checkpoints" / "last" / "pretrained_model").resolve() != model)
                 or previous.get("original_weights_sha256", previous["parent_weights_sha256"]) != WEIGHTS_SHA256):
             raise ValueError("Parent training receipt does not descend from the original VLA")
         parent_sha = previous["candidate_weights_sha256"]
+        if not relative_warm_start and "action_representation" in previous:
+            representation = {"action_representation": previous["action_representation"]}
     if sha256(model / "model.safetensors") != parent_sha:
         raise ValueError("Initial GR00T weights differ from the specified checkpoint")
     args = [
@@ -74,6 +82,7 @@ def train(model, dataset, output, steps, batch_size, learning_rate=0.0003, tune_
                "learning_rate": learning_rate, "tune_projector": True, "tune_diffusion_model": tune_diffusion,
                "route": "LeRobot GR00T supervised fine-tuning",
                "train_layout_filter": train_layout,
+               **representation,
                "training_episode_indices": [episode["episode_index"] for episode in selected],
                "training_episode_frames": sum(episode["frames"] for episode in selected)}
     (output / "training_receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
@@ -92,6 +101,8 @@ if __name__ == "__main__":
     parser.add_argument("--tune-diffusion", action="store_true", help="Also train the GR00T action diffusion transformer")
     parser.add_argument("--parent-run", type=Path, help="Continue from this previously verified run’s saved weights")
     parser.add_argument("--train-layout", type=int, help="Restrict training to the named development layout for a reproduction control")
+    parser.add_argument("--relative-warm-start", action="store_true",
+                        help="Load a verified relative processor fitted to the selected data and --parent-run")
     args = parser.parse_args()
     print(train(args.model, args.dataset, args.output, args.steps, args.batch_size, args.learning_rate,
-                args.tune_diffusion, args.parent_run, args.train_layout))
+                args.tune_diffusion, args.parent_run, args.train_layout, args.relative_warm_start))

@@ -51,6 +51,17 @@ def package(source, run):
     config_file = checkpoint / "config.json"
     config = json.loads(config_file.read_text())
     parent = json.loads((source / "config.json").read_text())
+    if parent.get("use_relative_actions"):
+        key = "groot_n1_7_pack_inputs_v1"
+        source_pack, = [s["config"] for s in original["steps"] if s.get("registry_name") == key]
+        saved_pack, = [s["config"] for s in processor["steps"] if s.get("registry_name") == key]
+        decoder = "policy_postprocessor.json"
+        post = json.loads((checkpoint / decoder).read_text())
+        original_post = json.loads((source / decoder).read_text())
+        if (not config.get("use_relative_actions") or config.get("relative_exclude_joints") != ["gripper"]
+                or any(source_pack[k] != saved_pack[k] for k in ("raw_stats", "modality_config", "use_percentiles", "clip_outliers"))
+                or post["steps"] != original_post["steps"]):
+            raise ValueError("Saved GR00T action representation differs from its fitted processors")
     if config["base_model_path"] not in (parent["base_model_path"], UPSTREAM):
         raise ValueError("Unexpected native GR00T backbone")
     config["base_model_path"] = UPSTREAM
@@ -58,6 +69,9 @@ def package(source, run):
     ready = {"weights_sha256": receipt["candidate_weights_sha256"], "upstream": UPSTREAM,
              "upstream_revision": UPSTREAM_REVISION, "visual_processor_assets": assets,
              "processor_sha256": digest_file(checkpoint / name), "config_sha256": digest_file(config_file)}
+    if "action_representation" in receipt:
+        ready.update(action_representation=receipt["action_representation"],
+                     postprocessor_sha256=digest_file(checkpoint / "policy_postprocessor.json"))
     save_json(run / "serving_ready.json", ready)
     return ready
 

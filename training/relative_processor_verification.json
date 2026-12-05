@@ -1,0 +1,93 @@
+{
+  "schema": "so101.relative_processor_verification.v1",
+  "parent_run": "candidate-v2",
+  "dataset": "dataset-calibrated-v3",
+  "fitted_processor": {
+    "schema": "so101.relative_warm_start.v1",
+    "lerobot": "0.7.0",
+    "action_representation": "groot-n17-arm-relative-gripper-absolute-v1",
+    "source_manifest_sha256": "f5d5aa4fdad4cee065539cc1f93c733edb2b614e353cee5769463474f97acc82",
+    "numeric_training_data_sha256": "d93a6f7ee8a0866fca3769e6a378dc6185b454016f526755bf3c950094535011",
+    "episode_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "frames": 3050,
+    "train_layout_filter": null,
+    "complete_windows": 2426,
+    "horizon": 40,
+    "unit_profile_sha256": "333db79e605f72b7a5003a36970d5e8422c08315abae6ef5d51253fc96b9bee8",
+    "state_representation": "original absolute state normalization",
+    "arm": "current-state-relative, per-horizon training min/max",
+    "gripper": "absolute, training min/max",
+    "parent_training_receipt_sha256": "8ab8e863fb375844ea2b53895a211b79a3382a0783b1eba16872da513cf3fe7e",
+    "parent_serving_receipt_sha256": "0419e18cb79edc929bb904ddd228d88a6a1ac47cfb570afe0da8167a243671a1",
+    "parent_weights_sha256": "d1dccd42c41d3d87ddf025037176d062c14c63c6cd071b363d11a2ce7246c65d",
+    "processor_assets_sha256": {
+      "config.json": "c2a1687a5b171d69ad5584c7034c40905d5eb51811b8765e4489e37475f2398c",
+      "policy_postprocessor.json": "d20ece9e41035dbc0767084d787877dd9c61f39fdd8c1a1b97cbbb5142ac5ae7",
+      "policy_preprocessor.json": "2f6cc96efe3bc4021b7e6c70fffec454cadde478dd0d37431d4be26beda1fa34",
+      "policy_preprocessor_step_2_groot_n1_7_pack_inputs_v1.safetensors": "168d3f8fd2eb323d39c6c41259f8e7d1aa9b69c47d882ef169a98e665bb4236a",
+      "vlm_processor/chat_template.jinja": "3636d0f0bd6bef02654cdffdc447b79cb2cef8ab02cc75267345946291a489e4",
+      "vlm_processor/processor_config.json": "d89ef49ce9cd37fbf510158e13c1ef063d9286411c1ec9049932dbe0487143b1",
+      "vlm_processor/tokenizer.json": "79cb3c783570f1b8fe73b9ed530ae50cae9ce4b6344c0b5edefc50478847eaa4",
+      "vlm_processor/tokenizer_config.json": "fd42a0b35a8d13cd473e88e310b50cbf1bccaa9eb60ed0fd873af5f8f0c59307"
+    },
+    "relative_weights_trained": false,
+    "max_abs_native_units_roundtrip": 7.62939453125e-06,
+    "max_abs_normalized_formula_error": 0.0,
+    "arm_stats_shape": [
+      40,
+      5
+    ],
+    "gripper_stats_shape": [
+      1
+    ],
+    "max_abs_parent_absolute_roundtrip_native_units": 2.288818359375e-05
+  },
+  "serving_worker": {
+    "check": "Genuine warm-start GR00T sample decoded by the LeRobot 0.7.0 load_deployment PolicyRunner",
+    "checkpoint": "V2 weights with configured relative processors; pre-training",
+    "artifact_identity": "sha256:c8897c66af8d8b51dad217d1fcabc526c7730cdd6d957a8a68d30e11a411db11",
+    "episode_index": 0,
+    "frame_index": 50,
+    "action_shape": [
+      40,
+      6
+    ],
+    "device": "cpu",
+    "native_sampler_calls": 1,
+    "max_abs_native_units_serving_formula_error": 0.0
+  },
+  "native_training_smoke": {
+    "device": "cpu",
+    "steps": 1,
+    "batch_size": 1,
+    "learning_rate": 5e-05,
+    "weight_sha256": "2915f48ab633fb3e3bc3ccaa1c1acdae38b0bf9304c2fa7d54fffe32154c9bc4",
+    "warm_start_receipt_sha256": "272708900448848060283ed1f7c621588e96ae106b1dc13921ba47147c820d16",
+    "serving_worker_artifact": "sha256:0e2f4437e6973b4194d7e008decec7f1deac455c5b3d5da0af248365a93a37b8",
+    "episode_index": 0,
+    "frame_index": 50,
+    "native_sampler_calls": 1,
+    "action_shape": [
+      40,
+      6
+    ],
+    "max_abs_native_units_serving_formula_error": 0.0
+  }
+}
