@@ -26,10 +26,10 @@ python teacher/eval_alternative.py compare outputs/smol-base-dev outputs/smol-tu
 
 ## Freeze and grade the independent cohort
 
-The seed registration reserves 32 fresh layouts on the same stratified 4 × 8 grid. The evaluator checks for collisions with the ten original scene seeds, all 96 registered auxiliary training seeds and the previous 32 blind seeds. Pair selection records both checkpoints, the calibrated units, camera order, normalization hash, simulator/scorer, and seed manifest digest. Both blind arms use the matched CUDA backend. Preserve the selection before requesting any blind prediction. [Seed assignments](../teacher/alternative_split.json)
+The seed registration reserves 32 fresh layouts on the same stratified 4 × 8 grid. The evaluator checks for collisions with the ten original scene seeds, all 96 registered auxiliary training seeds and the previous 32 blind seeds. Run the 500-, 1500- and 3000-update candidates on CPU development once each. The freeze command audits all 28 MCAPs across base and candidates, selects the highest qualifying-pick count and resolves ties in favor of fewer optimizer updates. Both blind arms use the matched CUDA backend. Preserve the selection and use the selected tuned pin before requesting any blind prediction. [Seed assignments](../teacher/alternative_split.json) · [Registered model selection rule](../training/smolvla_experiment.json)
 
 ```sh
-python teacher/eval_alternative.py freeze --base-run outputs/smol-base-dev --tuned-run outputs/smol-tuned-dev --out outputs/smol-pair-selection.json
+python teacher/eval_alternative.py freeze --base-run outputs/smol-base-dev --updates-500 outputs/smol-500-dev --updates-1500 outputs/smol-1500-dev --updates-3000 outputs/smol-3000-dev --out outputs/smol-pair-selection.json
 python teacher/eval_alternative.py run --cohort alternative_blind32 --selection outputs/smol-pair-selection.json --artifact "$BASE_PIN" --out outputs/smol-base-blind
 python teacher/eval_alternative.py run --cohort alternative_blind32 --selection outputs/smol-pair-selection.json --artifact "$TUNED_PIN" --out outputs/smol-tuned-blind
 python teacher/eval_alternative.py compare outputs/smol-base-blind outputs/smol-tuned-blind --out outputs/smol-blind-comparison.json

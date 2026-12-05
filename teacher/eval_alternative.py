@@ -30,6 +30,9 @@ SPATIAL_DEV = "spatial_development"
 PROFILES = ("development", "original_ten", BLIND, SPATIAL_DEV)
 SAMPLER_SHA = "1b31f91383cb55091cfcc43fa88c9bebc3abf7978c66ec262552ebb6c764d245"
 ANALYSIS = "Paired successes, gains and losses across all 32 fixed layouts; per-arm exact binomial 95% intervals."
+SELECTION_PROTOCOL = Path(__file__).resolve().parents[1] / "training/smolvla_experiment.json"
+SELECTION_PROTOCOL_SHA = "0962638c26afb1dc09b77ac74c26e841f5f0194ac2c249de95f5d537ecffc05f"
+MILESTONES = (500, 1500, 3000)
 
 
 def sampler_sha():
@@ -75,20 +78,56 @@ def model_settings(policy, *, spatial=False):
     return settings
 
 
-def selection(base_run, tuned_run):
-    manifests = [read_manifest(p) for p in (base_run, tuned_run)]
+def registered_ranking():
+    raw = json.loads(SELECTION_PROTOCOL.read_text(encoding="utf8"))
+    if digest(raw) != SELECTION_PROTOCOL_SHA or raw["development_candidate_updates"] != list(MILESTONES):
+        raise ValueError("Native selection registration has changed")
+    return raw
+
+
+def winner(scores):
+    if ([r["optimizer_updates"] for r in scores] != list(MILESTONES)
+            or len({artifact_pin(r["artifact_identity"]) for r in scores}) != len(MILESTONES)
+            or any(r["trials"] != 7 or type(r["successes"]) is not int or not 0 <= r["successes"] <= 7 for r in scores)):
+        raise ValueError("Selection requires all three distinct registered checkpoints and seven development scores per checkpoint")
+    return min(scores, key=lambda r: (-r["successes"], r["optimizer_updates"]))
+
+
+def selection(base_run, milestone_runs):
+    registered = registered_ranking()
+    if set(milestone_runs) != set(MILESTONES):
+        raise ValueError("Native selection requires all registered milestones")
+    directories = [base_run, *(milestone_runs[step] for step in MILESTONES)]
+    if any(not d.is_dir() for d in directories):
+        raise ValueError("Freeze requires each run directory with all seven recorded MCAPs")
+    manifests = [read_manifest(d) for d in directories]
+    base = manifests[0]
+    base_pin = base["policy"]["artifact_identity"]
+    if (base_pin != registered["base_served_artifact"]
+            or base["contract"]["model_contract"]["normalization_sha256"] != registered["normalization_sha256"]):
+        raise ValueError("The base checkpoint or normalizer differs from registration")
     for r in manifests:
-        if r["cohort"] not in ("development", "original_ten"):
-            raise ValueError("Native pair selection requires six-state pre-blind manifests")
-    if manifests[0]["contract"] != manifests[1]["contract"]:
-        raise ValueError("Base and tuned must have identical camera, calibration, control and normalization settings")
-    pins = {key: r["policy"]["artifact_identity"] for key, r in zip(("base", "tuned"), manifests, strict=True)}
-    if pins["base"] == pins["tuned"]:
-        raise ValueError("Matched checkpoints must be distinct")
-    return {"schema": "so101.alternative_selection.v1", "artifacts": pins, "contract": manifests[0]["contract"],
+        if (r["cohort"] != "development" or r["contract"] != base["contract"]
+                or r["policy"]["execution_device"] != registered["development_device"]
+                or [x["id"] for x in r["layouts"]] != registered["development_layouts"]):
+            raise ValueError("Selection requires identical camera, calibration, normalization and seven CPU development layouts")
+    cards = [audit(d) for d in directories]
+    for card in cards:
+        if [x["initial_state_sha256"] for x in card["layouts"]] != [x["initial_state_sha256"] for x in cards[0]["layouts"]]:
+            raise ValueError("Development initial physics differs across candidates")
+    scores = []
+    for step, r, card in zip(MILESTONES, manifests[1:], cards[1:], strict=True):
+        if r["policy"].get("optimizer_updates") != step or r["policy"]["artifact_identity"] == base_pin:
+            raise ValueError(f"Expected the verified checkpoint from optimizer update {step}")
+        scores.append({"optimizer_updates": step, "artifact_identity": r["policy"]["artifact_identity"],
+                       "run_sha256": card["run_sha256"], "successes": card["successes"], "trials": card["trials"]})
+    picked = winner(scores)
+    pins = {"base": base_pin, "tuned": picked["artifact_identity"]}
+    return {"schema": "so101.alternative_selection.v1", "artifacts": pins, "contract": base["contract"],
             "split_sha256": digest(verified_manifest()), "layout_generator_sha256": sampler_sha(),
-            "gate_sha256": manifests[0]["contract"]["gate_sha256"], "blind_execution_device": "cuda",
-            "analysis": ANALYSIS}
+            "gate_sha256": base["contract"]["gate_sha256"], "blind_execution_device": "cuda", "analysis": ANALYSIS,
+            "selection_protocol_sha256": SELECTION_PROTOCOL_SHA, "development_scores": scores,
+            "selected_optimizer_updates": picked["optimizer_updates"], "base_development_run_sha256": cards[0]["run_sha256"]}
 
 
 def layouts_for(cohort, chosen, policy, settings):
@@ -100,6 +139,11 @@ def layouts_for(cohort, chosen, policy, settings):
                 or chosen.get("gate_sha256") != settings["gate_sha256"] or chosen.get("analysis") != ANALYSIS):
             raise ValueError("Freeze the matched artifacts, mappings and split before constructing blind scenes")
         pins = chosen["artifacts"]
+        registered = registered_ranking()
+        picked = winner(chosen["development_scores"])
+        if (chosen.get("selection_protocol_sha256") != SELECTION_PROTOCOL_SHA or pins.get("base") != registered["base_served_artifact"]
+                or pins.get("tuned") != picked["artifact_identity"] or chosen.get("selected_optimizer_updates") != picked["optimizer_updates"]):
+            raise ValueError("Frozen pair differs from registered native development ranking")
         if (set(pins) != {"base", "tuned"} or len({artifact_pin(v) for v in pins.values()}) != 2
                 or policy["artifact_identity"] not in pins.values()):
             raise ValueError("Served checkpoint is outside the selected pair")
@@ -235,7 +279,8 @@ def main():
     run_p.add_argument("--selection", type=Path)
     freeze = ops.add_parser("freeze")
     freeze.add_argument("--base-run", required=True, type=Path)
-    freeze.add_argument("--tuned-run", required=True, type=Path)
+    for step in MILESTONES:
+        freeze.add_argument(f"--updates-{step}", required=True, type=Path)
     replay = ops.add_parser("reproduce")
     replay.add_argument("--from-run", required=True, type=Path)
     verify = ops.add_parser("audit")
@@ -247,7 +292,7 @@ def main():
         op.add_argument("--out", required=True, type=Path)
     args = p.parse_args()
     if args.operation == "freeze":
-        chosen = selection(args.base_run, args.tuned_run)
+        chosen = selection(args.base_run, {s: getattr(args, f"updates_{s}") for s in MILESTONES})
         args.out.parent.mkdir(parents=True, exist_ok=True)
         with args.out.open("x", encoding="utf8", newline="\n") as stream:
             stream.write(json.dumps(chosen, indent=2) + "\n")

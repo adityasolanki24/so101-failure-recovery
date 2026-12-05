@@ -35,26 +35,47 @@ def test_blind_selection_uses_seed_manifest_only(tmp_path, monkeypatch):
     def no_scenes(*args):
         raise AssertionError("Blind scene requested during registration")
     monkeypatch.setattr(alternative, "_sample", no_scenes)
-    paths = []
-    for digit in ("0", "1"):
-        path = tmp_path / f"{digit}.json"
-        path.write_text(json.dumps(alternative.manifest(policy_metadata(digit), "development")))
-        paths.append(path)
-    assert [r["id"] for r in json.loads(paths[0].read_text())["layouts"]] == list(range(7))
-    chosen = alternative.selection(*paths)
+    registration = alternative.registered_ranking()
+    paths = {}
+    cards = {}
+    for digit, step, count in zip("0123", (0, *alternative.MILESTONES), (0, 1, 2, 2), strict=True):
+        path = tmp_path / str(step)
+        path.mkdir()
+        p = policy_metadata(digit)
+        p["model_contract"]["normalization_sha256"] = registration["normalization_sha256"]
+        if step:
+            p["optimizer_updates"] = step
+        else:
+            p["artifact_identity"] = registration["base_served_artifact"]
+            base_policy = p
+        r = alternative.manifest(p, "development")
+        (path / "run.json").write_text(json.dumps(r))
+        paths[step] = path
+        cards[path] = {"run_sha256": digest(r), "trials": 7, "successes": count,
+                       "layouts": [{"initial_state_sha256": str(i)} for i in range(7)]}
+    monkeypatch.setattr(alternative, "audit", cards.__getitem__)
+    base = paths.pop(0)
+    chosen = alternative.selection(base, paths)
+    assert chosen["selected_optimizer_updates"] == 1500
     assert chosen["split_sha256"] == digest(verified_manifest()) == "aa31326df95b4f275910e99378197531166e5f87ca38b6f5938d8eab46afe61a"
+    with pytest.raises(ValueError, match="all registered milestones"):
+        alternative.selection(base, {500: paths[500]})
     with pytest.raises(ValueError, match="before constructing blind"):
-        alternative.manifest(policy_metadata("0"), alternative.BLIND)
+        alternative.manifest(base_policy, alternative.BLIND)
+    outsider = {**base_policy, "artifact_identity": "sha256:" + "f"*64}
     with pytest.raises(ValueError, match="outside the selected pair"):
-        alternative.manifest(policy_metadata("2"), alternative.BLIND, chosen)
+        alternative.manifest(outsider, alternative.BLIND, chosen)
     with pytest.raises(ValueError, match="matched CUDA"):
-        alternative.manifest(policy_metadata("0"), alternative.BLIND, chosen)
-    altered = copy.deepcopy(json.loads(paths[1].read_text()))
+        alternative.manifest(base_policy, alternative.BLIND, chosen)
+    with pytest.raises(ValueError, match="differs from registered"):
+        alternative.manifest({**base_policy, "execution_device":"cuda"}, alternative.BLIND, {**chosen, "selected_optimizer_updates": 3000})
+    manifest_path = paths[500] / "run.json"
+    altered = copy.deepcopy(json.loads(manifest_path.read_text()))
     for m in (altered["policy"]["model_contract"], altered["contract"]["model_contract"]):
         m["normalization_sha256"] = "a"*64
-    paths[1].write_text(json.dumps(altered))
+    manifest_path.write_text(json.dumps(altered))
     with pytest.raises(ValueError, match="identical camera"):
-        alternative.selection(*paths)
+        alternative.selection(base, paths)
 
 
 def test_model_mapping_full_horizon_and_legacy_contract_are_separate():
