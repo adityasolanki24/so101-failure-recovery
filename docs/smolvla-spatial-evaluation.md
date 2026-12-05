@@ -39,3 +39,5 @@ python training/finetune_smolvla.py base-spatial112 dataset-spatial112 train-spa
 ```
 
 The run uses 19,989 recorded frames, two camera views and a native 50-action output. The planned comparisons use the original spatial checkpoint and the 500- and 1,500-update checkpoints. They use CPU inference for all three development arms. The original checkpoint scored 0/7. [Original spatial checkpoint trials](evidence/smolvla-spatial-base112-dev.json)
+
+The A100 completed all 1,500 optimizer updates in 740 seconds with batch size 16. The team archived the original and both trained checkpoints with their normalization and optimizer state. The model has nine observation channels and predicts six motor targets throughout. [Verified private archive and checkpoint receipts](evidence/smolvla-spatial-training-archive.json)

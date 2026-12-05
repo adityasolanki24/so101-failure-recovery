@@ -5,6 +5,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 from pathlib import Path
 import subprocess
+import time
 from tempfile import TemporaryDirectory
 from threading import Lock, Thread
 from urllib.parse import urlsplit
@@ -25,22 +26,25 @@ class LiveLesson:
     def __init__(self, args):
         self.args = args
         self.lock = Lock()
-        self.state = {"running": False, "revision": 0}
+        self.state = {"running": False, "revision": 0, "supports_comparison": True}
 
     def publish(self, **values):
         with self.lock:
             self.state = {**self.state, **values, "revision": self.state["revision"]+1}
 
-    def start(self):
+    def start(self, *, comparison=False):
         with self.lock:
             if self.state["running"]:
-                return
-            self.state = {"running": True, "revision": self.state["revision"]+1, "stage": 1,
-                          "title": "Replaying the missed pick", "detail": "MuJoCo is rerunning the original V3 commands.",
-                          "payload": "Checking the pinned source recording"}
-        Thread(target=self.run, daemon=True).start()
+                return False
+            self.state = {"running": True, "revision": self.state["revision"]+1, "stage": 7 if comparison else 1,
+                          "title": "Opening the recorded comparison" if comparison else "Replaying the missed pick",
+                          "detail": "MuJoCo is loading the recorded student commands.",
+                          "payload": "Checking the pinned source recording", "comparison": comparison, "supports_comparison": True}
+        Thread(target=self.run_comparison if comparison else self.run, daemon=True).start()
+        return True
 
-    def camera(self, attempt, ticks, lift, views):
+    @staticmethod
+    def encode_views(views):
         frames = {}
         for name, rgb in views.items():
             small = cv2.resize(rgb[:, :, ::-1], (320,240), interpolation=cv2.INTER_AREA)
@@ -48,10 +52,47 @@ class LiveLesson:
             if not ok:
                 raise RuntimeError("Camera encoding failed")
             frames[name] = "data:image/jpeg;base64," + base64.b64encode(encoded).decode("ascii")
+        return frames
+
+    def camera(self, attempt, ticks, lift, views):
         first = attempt == "attempt-1"
         self.publish(stage=2 if first else 3, title="Running the first recovery" if first else "Running the revised recovery",
                      detail="ASPIRE is executing the saved model-written program in a fresh MuJoCo scene. These images are being rendered now.",
-                     payload=f"Teacher commands applied · {ticks}     Peak rise · {1000*lift:.1f} mm", frames=frames)
+                     payload=f"Teacher commands applied · {ticks}     Peak rise · {1000*lift:.1f} mm", frames=self.encode_views(views))
+
+    def run_comparison(self):
+        from eval_auxiliary import registered
+        from eval_local_tolerance import config
+        from examples.render_teacher_off import learned_frames
+        from so101_recovery.volo.pick_gate import digest
+        from so101_recovery.volo.teacher_off_eval import read_result
+
+        try:
+            chart = json.loads((EVIDENCE/"groot-local-tolerance.json").read_bytes())
+            measured = next(row for row in chart["layouts"] if row["id"] == 50000)
+            settings = config()
+            with registered(settings["layouts"]):
+                for arm, title in (("original", "Original GR00T"), ("v3", "Fine-tuned GR00T V3")):
+                    root = ROOT/"outputs/teacher-off/groot-local-tolerance"/arm
+                    run = json.loads((root/"run.json").read_bytes())
+                    row = read_result(root, measured["id"], digest(run))
+                    if (run["policy"]["artifact_identity"] != settings["registration"]["arms"][arm]
+                            or row["mcap_sha256"] != measured[arm]["mcap_sha256"]
+                            or row["initial_state_sha256"] != measured["initial_state_sha256"]):
+                        raise ValueError("The trial differs from the published paired result")
+                    for elapsed, views, lift in learned_frames(root/"layout-50000", row, queries_only=True):
+                        self.publish(stage=7, title=title, detail="MuJoCo is replaying the recorded student commands on the same 3 mm shift. Both camera views are rendered from the simulation.",
+                                     payload=f"Simulation {elapsed:.2f} s · Peak rise {1000*lift:.1f} mm · Teacher commands 0",
+                                     frames=self.encode_views(views))
+                        time.sleep(.45)
+            original, v3 = measured["original"], measured["v3"]
+            self.publish(title="Both teacher-off trials reproduced",
+                         detail=f"On this start, the original lifted {1000*original['max_lift_m']:.1f} mm. V3 lifted {1000*v3['max_lift_m']:.1f} mm and held for {v3['longest_hold_s']:.1f} s. MuJoCo verified the cameras, applied controls and physics.",
+                         payload=f"All 16 nearby starts · Original {chart['totals']['before']}/16 · V3 {chart['totals']['after']}/16", running=False)
+        except Exception as error:
+            print(f"Comparison replay stopped: {type(error).__name__}: {error}", flush=True)
+            self.publish(title="Comparison replay stopped", detail="The workstation terminal identifies the failed check.",
+                         payload=type(error).__name__, running=False)
 
     def run(self):
         try:
@@ -125,12 +166,12 @@ def serve(args):
                 self.send_error(404)
 
         def do_POST(self):
-            if (self.path != "/start" or self.headers.get("Host") != local
+            if (self.path not in ("/start", "/start-comparison") or self.headers.get("Host") != local
                     or self.headers.get("Origin") != "http://" + local):
                 self.send_error(403)
                 return
-            live.start()
-            self.reply(b"{}","application/json",202)
+            started = live.start(comparison=self.path == "/start-comparison")
+            self.reply(b"{}","application/json",202 if started else 409)
 
         def log_message(self, pattern, *args):
             pass
