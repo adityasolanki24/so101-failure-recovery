@@ -1,6 +1,6 @@
 # VoLo on the SO-101: how to run it, read failures, push to Alloy
 
-For Aryan and Aditya. Branch `volo-so101`. Code: `src/physical_ai/volo/`.
+The team's runner lives in [src/so101_recovery/volo](../src/so101_recovery/volo/). Start in the repository root.
 
 VoLo turns one instruction ("put the red block and the blue block in the bowl") into pick/place steps. It runs
 each step with the VLA and watches it with a per-step failure monitor. When a step fails, it writes a failure
@@ -21,20 +21,19 @@ episode.mcap + metadata.json -> Alloy  ->  review  ->  so101/approved/<episode>/
 
 ## 1. Try it in sim (no keys needed)
 
-**Where things run:** the sim runs on a Linux VM (or in Antioch, once its backend lands). On the Windows laptop
-with the arm, run only `run-arm` (section 2), with the arm attached.
-
-The MuJoCo sim needs a working GL. Use a Linux VM, with `MUJOCO_GL=egl` for headless runs.
+The MuJoCo simulator needs a working OpenGL backend. A Linux GPU worker can use EGL.
+For the separate Isaac Sim project, see the [Antioch guide](antioch-howto.md).
 
 ```bash
-pip install -e ".[dev]" mcap==1.4.0          # mcp too if you want the Alloy MCP stand-in: pip install mcp
+git submodule update --init
+python -m pip install -r requirements-sim.txt
 export MUJOCO_GL=egl
 
 # one episode, with the fake VLA failing on purpose (any class below, or none)
-python -m physical_ai.volo run-sim --fault dropped --seed 0 --push
+python -m so101_recovery.volo run-sim --fault dropped --seed 0 --push
 
 # the whole confusion table: every class x 10 seeds, pushed to the local Alloy stand-in
-python -m physical_ai.volo eval --seeds 10 --seed0 100 --push
+python -m so101_recovery.volo eval --seeds 10 --seed0 100 --push
 ```
 
 Episodes go to `outputs/volo/episodes/<run_id>/<episode_id>/`, which holds `episode.mcap`, `metadata.json` and
@@ -51,13 +50,11 @@ On the Windows laptop with the arm (PowerShell). You need Python 3.11–3.13 and
 the tailnet so it can reach the VLA server.
 
 ```powershell
-git clone https://github.com/AryanRai/physical-ai-hackathon
-cd physical-ai-hackathon
-git checkout volo-so101
+git clone --recurse-submodules https://github.com/adityasolanki24/so101-failure-recovery.git
+cd so101-failure-recovery
 py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
-pip install -e ".[lerobot,api,volo]"
-pip install "lerobot[feetech]==0.7.0"     # the SO-101's Feetech servo driver
+python -m pip install -e ".[arm]"
 ```
 
 Find the arm's COM port in Device Manager under "Ports (COM & LPT)", or run `lerobot-find-port`. Then set the
@@ -73,10 +70,10 @@ $env:OPENAI_API_KEY = "<key>"                              # the VLM camera chec
 Run it:
 
 ```powershell
-python -m physical_ai.volo run-arm `
+python -m so101_recovery.volo run-arm `
   --instruction "put the red block and the blue block in the bowl" `
   --objects red_block,blue_block,green_block `
-  --mcp-cmd python --mcp-arg -m --mcp-arg <robot_mcp_module>
+  --mcp-cmd python --mcp-arg=-m --mcp-arg $env:ROBOT_MCP_MODULE
 ```
 
 Episodes land in `outputs\volo\episodes\<run_id>\`. To push them to Alloy, see section 4.
@@ -96,9 +93,9 @@ Thresholds to re-tune on the arm (`monitor.MonitorConfig`):
 ## 3. Read failures
 
 ```bash
-python -m physical_ai.volo failures                 # every record
-python -m physical_ai.volo failures --class dropped --run <run_id>
-python -m physical_ai.volo compare --run <run_id>   # agent vs VLA per step: success, time, joint path, load, jerk
+python -m so101_recovery.volo failures                 # every record
+python -m so101_recovery.volo failures --class dropped --run <run_id>
+python -m so101_recovery.volo compare --run <run_id>   # agent vs VLA per step: success, time, joint path, load, jerk
 ```
 
 Each record (`failures.py: FailureRecord`, and the `/volo/failure` topic in the MCAP) holds:
@@ -141,10 +138,10 @@ Keys, by env var name only (never commit values):
 - The Alloy SDK needs Python 3.12: `pip install alloy-sdk`.
 
 ```bash
-python -m physical_ai.volo push outputs/volo/episodes/<run_id>        # every episode in a run
-python -m physical_ai.volo approve <episode_id> --reviewer aditya --reason "clean grasp, good demo"
-python -m physical_ai.volo reject  <episode_id> --reviewer aditya --reason "operator bumped the table"
-python -m physical_ai.volo approved                                    # what the trainer will read
+python -m so101_recovery.volo push outputs/volo/episodes/<run_id>        # every episode in a run
+python -m so101_recovery.volo approve <episode_id> --reviewer aditya --reason "clean grasp, good demo"
+python -m so101_recovery.volo reject  <episode_id> --reviewer aditya --reason "operator bumped the table"
+python -m so101_recovery.volo approved                                    # what the trainer will read
 ```
 
 Add `--local <folder>` to any command to use the stand-in even when the key is set.
@@ -185,7 +182,7 @@ from `episode_ref`.
 Until someone signs in, a local stand-in has the same tool names plus VoLo helpers:
 
 ```bash
-claude mcp add volo-alloy -- python -m physical_ai.volo.alloy_mcp --root outputs/volo/alloy
+claude mcp add volo-alloy -- python -m so101_recovery.volo.alloy_mcp --root outputs/volo/alloy
 ```
 
 ## 5. Interface shapes (between the hackathon sessions)
@@ -222,7 +219,7 @@ Each call blocks until its motion ends, and VoLo keeps reading telemetry meanwhi
 
 ## 6. Sim results: the confusion table
 
-See `docs/volo-sim-eval.md`. It has 10 held-out seeds per class, with the injected class against the first
+See the [simulation evaluation](volo-sim-eval.md). It has 10 held-out seeds per class, with the injected class against the first
 failure VoLo reported.
 
 What the table measures: in sim, the camera check is a ground-truth judge, so the table tests the robot-signal
@@ -231,12 +228,11 @@ added on top of that.
 
 ## 7. Known gaps
 
-- Nothing has run on the real arm or against the live VLA server or robot MCP yet, and nothing has run on Windows.
-- The Antioch (Isaac Sim) backend is being agreed with the Antioch session; it will use the same observation keys
-  and actions as the MuJoCo and real-arm backends.
+- The physical arm, live VLA and coding-agent rescue still need a combined hardware test. Configure both real cameras for the arm adapter before attempting it; the current hardware CLI constructs the follower with an empty camera map.
+- The separate [Antioch project](antioch-howto.md) provides an Isaac scene, arm server and relay. The VoLo CLI's `run-sim` command uses MuJoCo.
 - The scripted rescue fails on dropped and missed_target blocks in sim: the re-pick loses the block (fix in
   progress).
 - Recovery is a redo of the failed step by the scripted agent. There is no re-planning after `wrong_plan` or
   `knocked`: the episode just records the failure.
 - The VLM judge has not been benchmarked; the sim uses ground truth for the camera check.
-- The Alloy SDK calls (`AlloyStore`) follow the docs and have not run against a live account. No key yet.
+- Live Alloy storage and SQL reads have been checked against the team's workspace. The original simulated pick was uploaded with `examples/alloy_storage.py`. The VoLo multi-block approval and rescue workflow was exercised with the local store; live approval still needs a reviewed rescue.

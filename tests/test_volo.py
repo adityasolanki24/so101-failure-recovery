@@ -4,10 +4,10 @@ import json
 import numpy as np
 import pytest
 
-from physical_ai.volo.alloy import compare_rows, latest_decisions
-from physical_ai.volo.failures import FailureClass as F, Step
-from physical_ai.volo.monitor import MonitorConfig, StepWatch, classify
-from physical_ai.volo.planner import rule_plan
+from so101_recovery.volo.alloy import compare_rows, latest_decisions
+from so101_recovery.volo.failures import FailureClass as F, Step
+from so101_recovery.volo.monitor import MonitorConfig, StepWatch, classify
+from so101_recovery.volo.planner import rule_plan
 
 OBJECTS = ["red_block", "blue_block", "green_block"]
 
@@ -146,8 +146,8 @@ def test_compare_rows_per_policy():
 
 def test_local_store_push_approve_roundtrip(tmp_path):
     pytest.importorskip("mcap")
-    from physical_ai.volo.alloy import LocalAlloyStore
-    from physical_ai.volo.episode_log import EpisodeLog
+    from so101_recovery.volo.alloy import LocalAlloyStore
+    from so101_recovery.volo.episode_log import EpisodeLog
 
     log = EpisodeLog(tmp_path / "ep" / "run1" / "e1", "e1")
     log.telemetry(sample(0.), "vla", 0)

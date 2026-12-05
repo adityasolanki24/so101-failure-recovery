@@ -1,0 +1,67 @@
+# SO-101 failure recovery
+
+VoLo watches a fast vision-language-action policy attempt a task, identifies a failed step, and hands the same scene to a recovery agent. Alloy holds the original attempt and the evidence for reviewing the correction. The team's learning objective is to improve the VLA's first-attempt success on unseen layouts with the teacher switched off.
+
+## Reproduce the first miss
+
+Clone the repo with its pinned simulator. The simulator dependency is private and shared with the four teammates.
+
+```sh
+git clone --recurse-submodules https://github.com/adityasolanki24/so101-failure-recovery.git
+cd so101-failure-recovery
+```
+
+Use Python 3.12. From the project root on Windows PowerShell:
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python -m pip install -r requirements-sim.txt
+.\.venv\Scripts\python examples/alloy_sim_pick.py outputs/first-miss --seed 42
+```
+
+On Linux use `python3.12 -m venv .venv`, activate with `source .venv/bin/activate`, and run the same pip and example commands with `python`. Use `MUJOCO_GL=egl` on a headless GPU worker with EGL or `MUJOCO_GL=osmesa` with OSMesa installed for CPU rendering. A plain clone can fetch the simulator later with `git submodule update --init`.
+
+The example deliberately aims 30 mm off the block. At step 122 (4.88 s), the gripper has risen about 53 mm and the block is still on the table. The result is `missed_grasp`. The script creates a new output folder each time. Give subsequent runs fresh names. The original MCAP and its training-ineligible metadata are included for teammates who want to inspect the evidence immediately. [Reference recording](examples/recordings/offset-pick/) · [Inspect in Alloy](https://aus.usealloy.ai/storage/data?modal=inspect&files=sdk-uploads%252Fso101%252Fsimulation%252Fso101-sim-offset-pick-20261205-01%252Fso101-sim-offset-pick-20261205-01.mcap&size=245615)
+
+## Run VoLo with a scripted rescue
+
+From an activated simulation environment, run these commands. This is a separate, multi-block scenario. The student deliberately misses, the monitor detects the failure, and a scripted teacher gets a turn in the same scene. A simulator-state judge checks the result. The local Alloy mirror works offline.
+
+```sh
+python -m so101_recovery.volo --local outputs/local-alloy run-sim --fault missed_grasp --seed 0 --push
+python -m so101_recovery.volo --local outputs/local-alloy failures
+python -m so101_recovery.volo --local outputs/local-alloy compare
+python -m pytest -q
+```
+
+Set `PHYSICAL_AI_TEST_RENDER=1` to include the MCAP/camera regression test. The separate Antioch protocol, kinematics and scoring tests can run without a remote session with `python -m pytest -q antioch/tests`. [VoLo and hardware guide](docs/volo-howto.md) · [Failure-monitor evaluation](docs/volo-sim-eval.md) · [Antioch setup](docs/antioch-howto.md)
+
+## Work with live Alloy
+
+Use Python 3.12 for the SDK. Install `requirements-alloy.txt` into your chosen environment and run the following. The interactive login verifies access and stores the key in the OS credential store. A cloud worker can supply `ALLOY_API_KEY` and `ALLOY_DATA_URL` through its environment.
+
+```sh
+python examples/alloy_storage.py login
+python examples/alloy_storage.py check
+python examples/alloy_storage.py upload outputs/first-miss/alloy --path so101/simulation/YOUR-UNIQUE-RUN
+```
+
+Choose a new destination for each upload. To query the recording from Claude Code, open this repo, select the Alloy connection in `/mcp`, and authenticate to the team workspace. Ask how far the gripper and the block each rose between steps 90 and 122. The VoLo CLI uses environment credentials for live uploads and review. [Alloy SDK](https://docs.usealloy.ai/docs/storage/sdk/quickstart) · [Alloy MCP](https://docs.usealloy.ai/docs/integrations/coding-agents)
+
+## Ownership and interfaces
+
+| Area | Owner | Code or handoff |
+| --- | --- | --- |
+| VoLo planner, monitor, VLA client, simulated rescue | Aditya and Aryan | [Runtime](src/so101_recovery/volo/) |
+| Windows arm laptop and live Alloy workflow | Aditya | [Recording and upload examples](examples/) |
+| Singapore cloud VLA endpoint | Aryan | [Cloud setup and service boundaries](cloud/README.md) |
+| Coding agent for the real recovery | Leo and Aniela | [Teacher interface](teacher/README.md) |
+| Post-training and checkpoint evaluation | Owner to confirm | [Training handoff](training/README.md) |
+
+The MuJoCo workflow uses a simulated policy and scripted rescue. The hardware client and remote-policy adapter are present. A complete physical rescue, live learned-policy run and trained checkpoint are pending. The optional Antioch project provides an Isaac scene, a simulated arm server and fixed-layout evaluation tools.
+
+## Sources
+
+This repository started on 5 December 2026. The shared simulator, robot models and earlier prep remain an explicitly pinned dependency under `upstream/simulator`. That checkout includes upstream copies of VoLo. Edit and run this team's version under `src/so101_recovery/volo`. The robot assets retain the licenses and provenance supplied with the dependency. [Simulator revision](https://github.com/AryanRai/physical-ai-hackathon/tree/51000db6100f6f4e3770ebc567a2f4ab3d760a97) · [Public VoLo](https://github.com/AryanRai/VoLoAgent)
+
+Aryan authored the SO-101 VoLo and Antioch branches imported here. The original branch commits credit Claude as a co-author. Aditya's day-of workflow supplied the live Alloy example and evidence. AI tools used include Claude Code for Alloy analysis and Codex for the recording workflow, repository integration and verification. [VoLo source](https://github.com/AryanRai/physical-ai-hackathon/tree/51000db6100f6f4e3770ebc567a2f4ab3d760a97) · [Antioch source](https://github.com/AryanRai/physical-ai-hackathon/tree/28404bbb012de55b63605f9afd3710b5ceca7af6)

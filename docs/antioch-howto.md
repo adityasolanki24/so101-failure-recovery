@@ -1,7 +1,7 @@
 # Antioch how-to: SO-101 scene and gate suite
 
 Antioch runs Isaac Sim 6.0.1 on a cloud RTX Pro 6000 for us. This branch (`antioch-so101`) adds an Antioch
-project in [`antioch/`](antioch/) with:
+project in [`antioch/`](../antioch/) with:
 
 - **`so101_scene_check`**: builds the Isaac SO-101 blocks scene (table, red/blue/green 2 cm blocks, bowl, overhead
   and wrist cameras), saves both camera images, and checks our numpy FK against the Isaac asset.
@@ -92,11 +92,12 @@ uv run antioch service ports --bind sim.arm=127.0.0.1:56322 --serve
 $env:VOLO_VLA_ENDPOINT = "tcp/100.114.92.99:7447"
 $env:VOLO_VLA_DEPLOYMENT = "<deployment name from hack-vla-server>"
 uv sync --extra relay
-uv run python -m so101_antioch.relay --loop
+uv pip install -e ..
+uv run --no-sync python -m so101_antioch.relay --loop
 ```
 
-The relay's default policy is `physical_ai.volo.backend:LeRobotRemoteVLA` from branch `volo-so101` (install that
-package in the same environment, e.g. `uv pip install -e ..` from a `volo-so101` checkout), or pass
+The relay's default policy is `so101_recovery.volo.backend:LeRobotRemoteVLA`. From the `antioch/` directory,
+install the parent package in the relay environment with `uv pip install -e ..`, or pass
 `--policy module:Class` for anything with `act(observation, instruction) -> (n, 6)`. `--units lerobot_deg`
 converts state and actions for a checkpoint trained on real-arm LeRobot degrees (gripper 0–100). The sim is
 paused between steps, so VLA latency does not change the result. A gate run never shows the policy ground

@@ -4,7 +4,7 @@ The real server is https://aus.usealloy.ai/mcp (streamable HTTP, OAuth sign-in) 
 list_mesh_tables. This stand-in offers the same two tool names (SQL over the local index) plus VoLo helpers, so
 Claude can be pointed at sim results before anyone has an Alloy login:
 
-  claude mcp add volo-alloy -- python -m physical_ai.volo.alloy_mcp --root outputs/volo/alloy
+  claude mcp add volo-alloy -- python -m so101_recovery.volo.alloy_mcp --root outputs/volo/alloy
 """
 import argparse
 import json

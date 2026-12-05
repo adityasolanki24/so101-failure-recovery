@@ -6,7 +6,7 @@
 - **Policy:** the fake VLA (`volo/sim.py: FakeVLA`), which fails on purpose in one class per episode. Rescue is
   the scripted agent (`SimSkills`), the stand-in for the robot MCP.
 - **Seeds:** 100–109, held out. Tuning used seeds 0–5.
-- **Command:** `python -m physical_ai.volo eval --seeds 10 --seed0 100 --push`, on the code in this commit.
+- **Command:** `python -m so101_recovery.volo eval --seeds 10 --seed0 100 --push`, on the code in this commit.
 
 ## Confusion table: injected class vs the first failure VoLo reported
 
@@ -58,7 +58,7 @@ as a second record in the missed_grasp and wrong_object episodes.
 | dropped, missed_target | 0 | 10 each: the sim agent's re-pick fails (see "Known gaps") |
 | wrong_plan | none run: VoLo records it, with no re-planning yet | 0 |
 
-## Agent vs VLA telemetry (`python -m physical_ai.volo compare`, per step)
+## Agent vs VLA telemetry (`python -m so101_recovery.volo compare`, per step)
 
 | policy | steps | ok rate | mean duration s | joint path rad | mean abs load | jerk |
 |---|---|---|---|---|---|---|

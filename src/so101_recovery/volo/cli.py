@@ -1,4 +1,4 @@
-"""python -m physical_ai.volo <command>
+"""python -m so101_recovery.volo <command>
 
   run-sim    one VoLo episode in MuJoCo with the fake VLA (optionally failing on purpose)
   eval       every fault x N seeds + clean episodes -> confusion table; pushes to the (local) Alloy store
@@ -164,7 +164,7 @@ def cmd_compare(args):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(prog="python -m physical_ai.volo", description=__doc__,
+    ap = argparse.ArgumentParser(prog="python -m so101_recovery.volo", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--local", help="use the local Alloy stand-in at this folder even if ALLOY_API_KEY is set")
     sub = ap.add_subparsers(dest="cmd", required=True)

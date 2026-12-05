@@ -1,0 +1,20 @@
+{
+  "episode_id": "so101-sim-offset-pick-20261205-01",
+  "source": "mujoco_simulation",
+  "scene": "so101-pick",
+  "policy": "scripted_offset_pick",
+  "seed": 42,
+  "mujoco_version": "4.1.0",
+  "injected_y_offset_m": 0.03,
+  "control_hz": 25.0,
+  "joint_order": [
+    "shoulder_pan",
+    "shoulder_lift",
+    "elbow_flex",
+    "wrist_flex",
+    "wrist_roll",
+    "gripper"
+  ],
+  "outcome": "missed_grasp",
+  "training_approved": false
+}

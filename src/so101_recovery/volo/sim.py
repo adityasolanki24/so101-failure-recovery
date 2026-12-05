@@ -10,9 +10,9 @@ and simulator state; each fault reproduces one failure class physically, so the 
 """
 import numpy as np
 
-from ..control import end_effector_pose
-from ..simulation import RobotEnv
-from ..so101 import SO101_BLOCKS, SO101_BOWL, SO101_BOWL_RADIUS
+from physical_ai.control import end_effector_pose
+from physical_ai.simulation import RobotEnv
+from physical_ai.so101 import SO101_BLOCKS, SO101_BOWL, SO101_BOWL_RADIUS
 from .planner import COLOURS
 
 OPEN, CLOSED = .75, -.13          # gripper range, rad (jaw joint); aperture is normalised on this range

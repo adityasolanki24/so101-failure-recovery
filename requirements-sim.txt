@@ -1,0 +1,2 @@
+-e ./upstream/simulator
+-e .[sim,dev]

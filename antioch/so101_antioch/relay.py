@@ -8,7 +8,7 @@ client-to-service route `sim.arm`, and this relay runs where both sides are reac
 
 The policy is any class `module:Class` with `act(observation, instruction) -> (n, 6) float array` of absolute joint
 targets in rad, constructed with `image_shape=` and `hz=` keywords. The default is the VoLo client for a LeRobot 0.7
-`lerobot-policy-server` (branch volo-so101, src/physical_ai/volo/backend.py), which reads VOLO_VLA_ENDPOINT
+`lerobot-policy-server` (branch volo-so101, src/so101_recovery/volo/backend.py), which reads VOLO_VLA_ENDPOINT
 (tcp/100.114.92.99:7447 on the tailnet) and VOLO_VLA_DEPLOYMENT.
 """
 from __future__ import annotations
@@ -22,7 +22,7 @@ import numpy as np
 
 from .protocol import PORT, AntiochArm
 
-DEFAULT_POLICY = "physical_ai.volo.backend:LeRobotRemoteVLA"
+DEFAULT_POLICY = "so101_recovery.volo.backend:LeRobotRemoteVLA"
 
 
 def load_policy(spec: str, image_shape, hz: float):

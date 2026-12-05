@@ -23,6 +23,7 @@ import json
 import os
 import shutil
 import sqlite3
+import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -85,12 +86,10 @@ class _Common:
 
     def decide(self, episode_id, decision, *, reviewer, reason="", episode_ref=None):
         rec = approval_record(episode_id, episode_ref or self.find_episode(episode_id), decision, reviewer, reason)
-        tmp = Path(os.environ.get("TMPDIR", "/tmp")) / f"volo-approval-{episode_id}-{rec['decided_at']}"
-        tmp.mkdir(parents=True, exist_ok=True)
-        f = tmp / "approval_metadata.json"
-        f.write_text(json.dumps(rec, indent=2))
-        self.upload_file(f, f"{APPROVED}/{episode_id}/{rec['decided_at']}")
-        shutil.rmtree(tmp, ignore_errors=True)
+        with tempfile.TemporaryDirectory() as folder:
+            f = Path(folder) / "approval_metadata.json"
+            f.write_text(json.dumps(rec, indent=2), encoding="utf-8")
+            self.upload_file(f, f"{APPROVED}/{episode_id}/{rec['decided_at']}")
         return rec
 
     def approve(self, episode_id, *, reviewer, reason="", episode_ref=None):
@@ -204,13 +203,10 @@ class AlloyStore(_Common):
     def __init__(self, base_url=None, api_key=None):
         from alloy import sql, storage   # pip install alloy-sdk (Python 3.12)
 
-        url = base_url or os.environ["ALLOY_DATA_URL"]
+        url = base_url or os.environ.get("ALLOY_DATA_URL") or "https://data.usealloy.ai"
         key = api_key or os.environ["ALLOY_API_KEY"]
         self.store = storage.connect(base_url=url, api_key=key)
-        try:
-            self.db = sql.connect(base_url=url, api_key=key)
-        except TypeError:
-            self.db = sql.connect()
+        self.db = sql.connect(base_url=url, api_key=key)
         self._sql = sql
 
     def upload_file(self, local, path, overwrite=False):
@@ -219,17 +215,13 @@ class AlloyStore(_Common):
     def list_keys(self, path=""):
         keys, token = [], None
         while True:
-            page = self.store.list_files(path=f"{SDK_PREFIX}{path}", recursive=True, continuation_token=token)
-            items = getattr(page, "files", page)
-            for it in items:
-                k = getattr(it, "key", it if isinstance(it, str) else it.get("key"))
-                keys.append(k[len(SDK_PREFIX):] if k.startswith(SDK_PREFIX) else k)
-            token = getattr(page, "continuation_token", None)
+            page = self.store.list_files(prefix=f"{SDK_PREFIX}{path}", recursive=True, continuation_token=token)
+            keys.extend(item.key.removeprefix(SDK_PREFIX) for item in page.files)
+            token = page.next_token
             if not token:
                 return sorted(keys)
 
     def read_text(self, key):
-        import tempfile
         with tempfile.TemporaryDirectory() as d:
             dest = Path(d) / Path(key).name
             self.store.download_file(f"{SDK_PREFIX}{key}", str(dest))
@@ -239,7 +231,14 @@ class AlloyStore(_Common):
         return self.db.fetch(sql_text, params=params) if params else self.db.fetch(sql_text)
 
     def compare(self, run_id=None):
-        rows = self.query("SELECT data FROM alloy.mesh.messages WHERE topic = '/volo/step_summary'")
+        prefix = f"{SDK_PREFIX}{EPISODES}/"
+        if run_id is not None:
+            prefix += f"{run_id}/"
+        rows = self.query(
+            "SELECT m.data FROM alloy.mesh.messages m JOIN alloy.mesh.file_list f ON m.file_id = f.file_id "
+            "WHERE m.topic = '/volo/step_summary' AND starts_with(f.r2_key, $prefix)",
+            {"prefix": self._sql.param.utf8(prefix)},
+        )
         out = []
         for r in rows:
             d = r["data"] if isinstance(r, dict) else r[0]
