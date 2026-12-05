@@ -31,7 +31,10 @@ def evaluate(teacher, client, expected_artifact):
                 raise ValueError(f"Source file changed: {folder / file}")
         pixels = json.loads((folder / "rgb_sha256.json").read_text())
         with np.load(folder / "transitions.npz", allow_pickle=False) as z:
-            for tick, phase in PHASES.items():
+            # At tick 33 all seven scenes have the same measured arm state. Repeated
+            # queries distinguish variation across camera images from diffusion noise.
+            queries = [(tick, phase, draw) for tick, phase in PHASES.items() for draw in range(3 if tick == 33 else 1)]
+            for tick, phase, draw in queries:
                 obs = {STATE: z[STATE][tick]}
                 for camera, key in zip(("overhead", "wrist"), CAMERAS, strict=True):
                     name = f"{camera}/frame_{tick:06d}.png"
@@ -48,16 +51,31 @@ def evaluate(teacher, client, expected_artifact):
                 predicted_native = to_model_units(prediction[:len(target)])
                 target_native = to_model_units(target)
                 error = np.abs(predicted_native - target_native)
-                rows.append({"layout": layout, "phase": phase, "tick": tick, "valid_future_actions": len(target),
+                rows.append({"layout": layout, "phase": phase, "tick": tick, "draw": draw, "valid_future_actions": len(target),
                              "teacher_manifest_sha256": sha(folder / "manifest.json"),
                              "arm_mae_deg": float(error[:, :5].mean()), "gripper_mae_percentage_points": float(error[:, 5].mean()),
                              "observed_joints": to_model_units(obs[STATE]).tolist(),
                              "predicted_last_action": predicted_native[-1].tolist(),
                              "demonstrated_last_action": target_native[-1].tolist(),
                              "mae_by_joint": error.mean(axis=0).tolist()})
-    return {"scope": "Open-loop on exact teacher observations, seven development layouts, one diffusion draw per observation",
+    grounding = [row for row in rows if row["tick"] == 33]
+    layout_ids = sorted({row["layout"] for row in grounding})
+    grouped = [[row for row in grounding if row["layout"] == i] for i in layout_ids]
+    predicted = np.asarray([[r["predicted_last_action"] for r in group] for group in grouped])
+    expected = np.asarray([group[0]["demonstrated_last_action"] for group in grouped])
+    states = np.asarray([group[0]["observed_joints"] for group in grouped])
+    if np.ptp(states, axis=0).max() > 0.001:
+        raise ValueError("The visual comparison requires identical measured joints at the camera-clear pose")
+    return {"scope": "Open-loop on 35 exact teacher observations; three draws at the shared camera-clear pose, one elsewhere.",
             "policy": client.metadata, "joint_order": JOINTS, "gate_sha256": GATE_SHA,
             "comparison": "Five arm channels in degrees, gripper in percentage points. Later windows use only measured future targets.",
+            "camera_clear": {
+                "description": "Same arm pose and instruction across seven different scenes. Compare predicted versus demonstrated terminal targets at action 40.",
+                "expert_target_span": np.ptp(expected, axis=0).tolist(),
+                "predicted_mean_span": np.ptp(predicted.mean(axis=1), axis=0).tolist(),
+                "within_scene_prediction_rms_spread": np.sqrt(predicted.var(axis=1).mean(axis=0)).tolist(),
+                "prediction_rmse_all_draws": np.sqrt(np.mean((predicted - expected[:, None]) ** 2, axis=(0, 1))).tolist(),
+                "best_constant_target_rmse": np.std(expected, axis=0).tolist()},
             "rows": rows}
 
 
