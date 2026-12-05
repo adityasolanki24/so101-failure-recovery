@@ -1,0 +1,53 @@
+{
+  "schema": "so101.live_aspire_replay.v1",
+  "video": "live-aspire-recovery.mp4",
+  "fps": 30,
+  "frames": 218,
+  "sha256": "dd8a5496dfbe8176e084e8f75de308dafc489123ee56439f2b3278c0216d3d7e",
+  "actor": "Two ASPIRE teacher programs independently authored by gpt-6.2-astra via Codex CLI. The revised prompt included measured feedback from the first attempt.",
+  "student": "GR00T v3",
+  "layout": 2,
+  "start": "identical terminal state of the same failed development trial",
+  "source_mcap_sha256": "fab0d4986b2d3b9848e52b6298156f6af3b79709ed9c57caf5e9102803c64f51",
+  "source_integration_state_sha256": "beb48adaa16c05304b8a8405f4370f1cb586bc6318fdce7792258c77683c2d8d",
+  "gate_sha256": "fe1291e85b6143763e60bce6fe792bcf16299ad5ee8d186b81b61a15fc2e45fa",
+  "recovery_horizon_s": 8,
+  "student_end_clock_s": 3.569999999999946,
+  "verification": "Source hashes, model-returned programs, every decoded RGB frame, pre-action joints, applied controls, all 5 ms physics samples and final verdicts verified. Panels use recovery time and hold their terminal frames.",
+  "attempts": [
+    {
+      "program": "first",
+      "author": "gpt-6.2-astra",
+      "framework_revision": "fa00f0ef2bc1d91d594b9aa502c22133c9f538f7",
+      "manifest_sha256": "1cbde9b1b92440f07be8d9ae417e9521694959806b28fcaea7e9da08d7fd99a2",
+      "authorship_sha256": "5e306d43cac91d10e6220310d37be6b99648d3df9238a581a120fe1af6a6d7bd",
+      "events_sha256": "91b4a0e2ae92361a04aba145a0bf656f441cd6bf42f7e335e9ce86836b0baa9d",
+      "program_sha256": "9f163abe34a1fad8fe62f3407191e778c51c30930a35d117069266b3d98988f9",
+      "teacher_ticks": 187,
+      "duration_s": 6.265,
+      "verdict": {
+        "success": false,
+        "reason": "program_finished_without_hold",
+        "lift_m": 0.012007413883419643,
+        "hold_s": 0.0
+      }
+    },
+    {
+      "program": "revised",
+      "author": "gpt-6.2-astra",
+      "framework_revision": "fa00f0ef2bc1d91d594b9aa502c22133c9f538f7",
+      "manifest_sha256": "f7cc40b3665ab3976c99dd6475c3e75a818130233c2f533dd4cbb70dba1d8023",
+      "authorship_sha256": "c2e492eb2d4b0986bceaba4448f7d16184a97ea7f75a0a70929b2212fc1a842e",
+      "events_sha256": "1e862a0c66202219487bdcf88cb9f7904d96370623ba870b3e4d59daad174409",
+      "program_sha256": "4e519ec81af895b9bf8d0c00ddf7ce8483e842bf2ab9b3e4c074388dbf12c931",
+      "teacher_ticks": 178,
+      "duration_s": 5.96,
+      "verdict": {
+        "success": true,
+        "reason": "lifted_and_held",
+        "lift_m": 0.047002283079706816,
+        "hold_s": 0.40000000000006253
+      }
+    }
+  ]
+}
