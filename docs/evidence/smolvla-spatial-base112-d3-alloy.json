@@ -1,0 +1,27 @@
+{
+  "policy": "sha256:a99e89186a140aad18f1401575eedfa384250f66aadbae2b1adcdb8ebd16ec9d",
+  "run_sha256": "36087ec91839c295c8d671593a15622205cfa267191b991725edfb1fd1feb238",
+  "layouts": [
+    {
+      "layout": 3,
+      "sha256": "759a75156c875c2c0ea594333fe952645407b175209017eefece811c827ea1e5",
+      "storage_key": "uploads/sdk-uploads/so101/teacher-off/so101-teach-20261205/spatial-smol-dev/base112/layout-3/episode.mcap",
+      "inspect": "https://aus.usealloy.ai/storage/data?modal=inspect&files=sdk-uploads%252Fso101%252Fteacher-off%252Fso101-teach-20261205%252Fspatial-smol-dev%252Fbase112%252Flayout-3%252Fepisode.mcap&size=255307",
+      "file_id": "457e160af8ce6b79",
+      "verdict": {
+        "success": false,
+        "reason": "reopened_before_hold",
+        "teacher_actions": 0,
+        "max_lift_m": 0.0,
+        "longest_hold_s": 0.0
+      },
+      "topic_counts": {
+        "/camera/overhead": 1,
+        "/camera/wrist": 1,
+        "/so101/control": 3,
+        "/so101/learned_chunk": 1,
+        "/so101/pick_outcome": 1
+      }
+    }
+  ]
+}
