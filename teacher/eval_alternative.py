@@ -10,6 +10,7 @@ import re
 
 import cv2
 import numpy as np
+from scipy.stats import binomtest
 
 from alternative_seeds import verified_manifest
 import aux_scenes
@@ -27,6 +28,7 @@ RUN_SCHEMA = "so101.alternative_first_attempt.v1"
 BLIND = "alternative_blind32"
 PROFILES = ("development", "original_ten", BLIND)
 SAMPLER_SHA = "1b31f91383cb55091cfcc43fa88c9bebc3abf7978c66ec262552ebb6c764d245"
+ANALYSIS = "Paired successes, gains and losses across all 32 fixed layouts; per-arm exact binomial 95% intervals."
 
 
 def sampler_sha():
@@ -75,7 +77,8 @@ def selection(base_run, tuned_run):
         raise ValueError("Matched checkpoints must be distinct")
     return {"schema": "so101.alternative_selection.v1", "artifacts": pins, "contract": manifests[0]["contract"],
             "split_sha256": digest(verified_manifest()), "layout_generator_sha256": sampler_sha(),
-            "gate_sha256": manifests[0]["contract"]["gate_sha256"], "blind_execution_device": "cuda"}
+            "gate_sha256": manifests[0]["contract"]["gate_sha256"], "blind_execution_device": "cuda",
+            "analysis": ANALYSIS}
 
 
 def layouts_for(cohort, chosen, policy, settings):
@@ -84,7 +87,7 @@ def layouts_for(cohort, chosen, policy, settings):
         if (not isinstance(chosen, dict) or chosen.get("schema") != "so101.alternative_selection.v1"
                 or chosen.get("contract") != settings or chosen.get("split_sha256") != digest(seeds)
                 or chosen.get("layout_generator_sha256") != sampler_sha()
-                or chosen.get("gate_sha256") != settings["gate_sha256"]):
+                or chosen.get("gate_sha256") != settings["gate_sha256"] or chosen.get("analysis") != ANALYSIS):
             raise ValueError("Freeze the matched artifacts, mappings and split before constructing blind scenes")
         pins = chosen["artifacts"]
         if (set(pins) != {"base", "tuned"} or len({artifact_pin(v) for v in pins.values()}) != 2
@@ -182,10 +185,16 @@ def compare(before, after):
             if a["initial_state_sha256"] != b["initial_state_sha256"]:
                 raise ValueError(f"Different initial physics on layout {id_}")
             trials.append({"layout_id": id_, "base": a, "tuned": b})
+    counts = {name: sum(row[name]["success"] for row in trials) for name in ("base", "tuned")}
+    intervals = {}
+    for name, successes in counts.items():
+        ci = binomtest(successes, len(trials)).proportion_ci(confidence_level=.95, method="exact")
+        intervals[name] = [ci.low, ci.high]
     return {"cohort": left["cohort"], "contract_sha256": digest(left["contract"]), "artifacts": pins,
             "execution_device": left["policy"]["execution_device"],
-            "trials": len(trials), "base": sum(row["base"]["success"] for row in trials),
-            "tuned": sum(row["tuned"]["success"] for row in trials),
+            "trials": len(trials), **counts, "binomial_95pct": intervals,
+            "interval_assumption": "Intervals assume independent draws with a common success probability. "
+                                   "Empirical paired counts apply to the fixed layouts tested.",
             "gained": sum(row["tuned"]["success"] and not row["base"]["success"] for row in trials),
             "lost": sum(row["base"]["success"] and not row["tuned"]["success"] for row in trials), "layouts": trials}
 
