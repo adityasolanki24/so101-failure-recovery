@@ -34,11 +34,14 @@ Use Python 3.12. From the project root on Windows PowerShell:
 
 ```powershell
 py -3.12 -m venv .venv
-.\.venv\Scripts\python -m pip install -r requirements-sim.txt
+.\.venv\Scripts\python -m pip install -r requirements-sim.txt -c requirements-sim-constraints.txt
+.\.venv\Scripts\python examples/check_sim_versions.py
 .\.venv\Scripts\python examples/alloy_sim_pick.py outputs/first-miss --seed 42
 ```
 
 On Linux use `python3.12 -m venv .venv`, activate with `source .venv/bin/activate`, and run the same pip and example commands with `python`. Use `MUJOCO_GL=egl` on a headless GPU worker with EGL or `MUJOCO_GL=osmesa` with OSMesa installed for CPU rendering. A plain clone can fetch the simulator later with `git submodule update --init`.
+
+The GR00T teacher-off recordings used CPython 3.12.4 on Windows. The constraints pin the physics, camera, proxy and MCAP packages measured in that installation. Each run manifest also records its MuJoCo version and both upstream Git revisions. The SmolVLA evaluator accepts a recorded run manifest to rerun the pinned policy and verify matching initial physics and camera pixels. [Simulation constraints](requirements-sim-constraints.txt) · [SmolVLA evaluation and reproduction](docs/smolvla-evaluation.md)
 
 The example deliberately aims 30 mm off the block. At step 122 (4.88 s), the gripper has risen about 53 mm and the block is still on the table. The result is `missed_grasp`. The script creates a new output folder each time. Give subsequent runs fresh names. The original MCAP and its training-ineligible metadata are included for teammates who want to inspect the evidence immediately. [Reference recording](examples/recordings/offset-pick/) · [Inspect in Alloy](https://aus.usealloy.ai/storage/data?modal=inspect&files=sdk-uploads%252Fso101%252Fsimulation%252Fso101-sim-offset-pick-20261205-01%252Fso101-sim-offset-pick-20261205-01.mcap&size=245615)
 
