@@ -13,7 +13,7 @@ export VOLO_SMOLVLA_CONTRACT="$PWD/smolvla-contract.json"
 
 ## Development
 
-The following shell examples use `BASE_PIN` and `TUNED_PIN` for the respective `sha256:…` artifact identities. `development` runs the seven original development layouts. `original_ten` also includes the three previously opened benchmark layouts. Geometry, scorer, control rate and policy input sizes match the GR00T experiment. SmolVLA's native action horizon and camera/joint/normalization contract are recorded separately.
+The following shell examples use `BASE_PIN` and `TUNED_PIN` for the respective `sha256:…` artifact identities. The base uses the pretrained network weights and the same dataset-derived state/action normalization as the tuned network. This pair measures the effect of updating the weights with that calibration fixed. `development` runs the seven original development layouts. `original_ten` also includes the three previously opened benchmark layouts. Geometry, scorer, control rate and policy input sizes match the GR00T experiment. SmolVLA's native action horizon and camera/joint/normalization contract are recorded separately.
 
 ```sh
 python teacher/eval_alternative.py run --cohort development --artifact "$BASE_PIN" --out outputs/smol-base-dev

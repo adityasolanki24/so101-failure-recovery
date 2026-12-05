@@ -3,6 +3,7 @@ import argparse
 import base64
 from contextlib import nullcontext
 import hashlib
+import inspect
 import json
 from pathlib import Path
 import re
@@ -11,6 +12,7 @@ import cv2
 import numpy as np
 
 from alternative_seeds import verified_manifest
+import aux_scenes
 from aux_scenes import _sample
 from eval_auxiliary import registered
 from so101_recovery.volo.episode_log import read_mcap
@@ -24,6 +26,14 @@ BASE_REV = "5e8d12a6e2975b0e5e5fce7c8caf47c371d257b6"
 RUN_SCHEMA = "so101.alternative_first_attempt.v1"
 BLIND = "alternative_blind32"
 PROFILES = ("development", "original_ten", BLIND)
+SAMPLER_SHA = "1b31f91383cb55091cfcc43fa88c9bebc3abf7978c66ec262552ebb6c764d245"
+
+
+def sampler_sha():
+    source = inspect.getsource(aux_scenes._sample).encode("utf8")
+    if hashlib.sha256(source).hexdigest() != SAMPLER_SHA:
+        raise ValueError("The pre-registered layout generator has changed")
+    return SAMPLER_SHA
 
 
 def artifact_pin(value):
@@ -64,7 +74,8 @@ def selection(base_run, tuned_run):
     if pins["base"] == pins["tuned"]:
         raise ValueError("Matched checkpoints must be distinct")
     return {"schema": "so101.alternative_selection.v1", "artifacts": pins, "contract": manifests[0]["contract"],
-            "split_sha256": digest(verified_manifest()), "gate_sha256": manifests[0]["contract"]["gate_sha256"]}
+            "split_sha256": digest(verified_manifest()), "layout_generator_sha256": sampler_sha(),
+            "gate_sha256": manifests[0]["contract"]["gate_sha256"]}
 
 
 def layouts_for(cohort, chosen, pin, settings):
@@ -72,6 +83,7 @@ def layouts_for(cohort, chosen, pin, settings):
         seeds = verified_manifest()
         if (not isinstance(chosen, dict) or chosen.get("schema") != "so101.alternative_selection.v1"
                 or chosen.get("contract") != settings or chosen.get("split_sha256") != digest(seeds)
+                or chosen.get("layout_generator_sha256") != sampler_sha()
                 or chosen.get("gate_sha256") != settings["gate_sha256"]):
             raise ValueError("Freeze the matched artifacts, mappings and split before constructing blind scenes")
         pins = chosen["artifacts"]
