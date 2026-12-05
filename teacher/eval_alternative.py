@@ -1,4 +1,4 @@
-"""Run and reproduce a pinned SmolVLA first attempt on the frozen SO-101 pick gate."""
+"""Run and reproduce pinned alternative VLA first attempts on the frozen SO-101 pick gate."""
 import argparse
 import base64
 from contextlib import nullcontext
@@ -27,7 +27,8 @@ BASE_REV = "5e8d12a6e2975b0e5e5fce7c8caf47c371d257b6"
 RUN_SCHEMA = "so101.alternative_first_attempt.v1"
 BLIND = "alternative_blind32"
 SPATIAL_DEV = "spatial_development"
-PROFILES = ("development", "original_ten", BLIND, SPATIAL_DEV)
+PI05_DEV = "pi05_development"
+PROFILES = ("development", "original_ten", BLIND, SPATIAL_DEV, PI05_DEV)
 SAMPLER_SHA = "1b31f91383cb55091cfcc43fa88c9bebc3abf7978c66ec262552ebb6c764d245"
 ANALYSIS = "Paired successes, gains and losses across all 32 fixed layouts; per-arm exact binomial 95% intervals."
 SELECTION_PROTOCOL = Path(__file__).resolve().parents[1] / "training/smolvla_experiment.json"
@@ -48,21 +49,31 @@ def artifact_pin(value):
     return value
 
 
-def model_settings(policy, *, spatial=False):
+def model_settings(policy, *, spatial=False, pi05=False):
     m = policy["model_contract"]
     profile = unit_profile_metadata()
-    expected = {"family": "smolvla", "base_checkpoint": BASE_REPO, "base_revision": BASE_REV,
-                "action_hz": 30, "horizon": 50, "model_joints": profile["joint_names"],
+    expected = {"action_hz": 30, "horizon": 50, "model_joints": profile["joint_names"],
                 "model_camera_map": dict(zip(("overhead", "wrist"), SERVER_CAMERAS, strict=True)),
-                "pretrained_camera_slots": {"overhead": "camera1", "wrist": "camera2"},
-                "action_representation": "absolute calibrated degrees and gripper percent; native MEAN_STD",
                 "unit_profile": profile["unit_profile"], "unit_profile_sha256": profile["unit_profile_sha256"]}
+    if pi05:
+        expected.update(family="pi05", base_checkpoint="lerobot/pi05_base",
+                        base_revision="22c30e5b34f9e7ab738b1b34fc2fc5ecfe2d28f0",
+                        camera_slots=["overhead", "wrist", "masked"],
+                        action_representation="absolute calibrated degrees and gripper percent; native QUANTILES")
+        indices = m.get("source_episode_indices")
+        if (not isinstance(indices, list) or not indices or any(type(i) is not int or i < 0 for i in indices)
+                or len(set(indices)) != len(indices) or not re.fullmatch(r"[0-9a-f]{64}", m.get("source_manifest_sha256", ""))):
+            raise ValueError("Pi0.5 requires a frozen source episode manifest for its quantile normalization")
+    else:
+        expected.update(family="smolvla", base_checkpoint=BASE_REPO, base_revision=BASE_REV,
+                        pretrained_camera_slots={"overhead": "camera1", "wrist": "camera2"},
+                        action_representation="absolute calibrated degrees and gripper percent; native MEAN_STD")
     if (any(m.get(k) != v for k, v in expected.items())
             or not re.fullmatch(r"[0-9a-f]{64}", m.get("normalization_sha256", ""))
             or any(policy.get(k) != v for k, v in profile.items())
             or policy.get("semantics") != SEMANTICS or policy.get("model_cameras") != list(SERVER_CAMERAS)
             or policy.get("action_hz") != m["action_hz"] or policy.get("horizon") != m["horizon"]):
-        raise ValueError("Served model differs from the expected SmolVLA camera, joint, normalization or horizon contract")
+        raise ValueError("Served model differs from the expected camera, joint, normalization or horizon contract")
     artifact_pin(policy["artifact_identity"])
     settings = {**contract(), "seeding": "seeded simulator geometry; policy session reset for each first attempt",
                 "native_horizon": m["horizon"], "chunk_execution": "apply all 50 returned actions before re-observing",
@@ -156,7 +167,7 @@ def layouts_for(cohort, chosen, policy, settings):
 
 
 def manifest(policy, cohort, chosen=None):
-    settings = model_settings(policy, spatial=cohort == SPATIAL_DEV)
+    settings = model_settings(policy, spatial=cohort == SPATIAL_DEV, pi05=cohort == PI05_DEV)
     if policy.get("execution_device") not in {"cpu", "cuda"}:
         raise ValueError("Model receipt must declare the execution device")
     layouts = layouts_for(cohort, chosen, policy, settings)
@@ -311,8 +322,12 @@ def main():
     else:
         pin, cohort = args.artifact, args.cohort
         chosen = json.loads(args.selection.read_text(encoding="utf8")) if args.selection else None
-    from so101_recovery.volo.smolvla_client import SmolVLAPolicyClient
-    model = SmolVLAPolicyClient(expected_artifact=pin)
+    if cohort == PI05_DEV:
+        from so101_recovery.volo.pi05_client import Pi05PolicyClient
+        model = Pi05PolicyClient(expected_artifact=pin)
+    else:
+        from so101_recovery.volo.smolvla_client import SmolVLAPolicyClient
+        model = SmolVLAPolicyClient(expected_artifact=pin)
     try:
         if model.metadata["artifact_identity"] != pin:
             raise ValueError("Unexpected serving artifact")
