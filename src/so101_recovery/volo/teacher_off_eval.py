@@ -244,6 +244,24 @@ def run(directory, layout_ids, source, *, execute_steps=CHUNK):
     return evaluate_layout_set(directory, layout_ids, source, settings, execute_steps=execute_steps)
 
 
+def publish_episode(stage, target):
+    """Allow a transient Windows file handle to close before the atomic rename."""
+    deadline = time.monotonic() + 2
+    delay = .05
+    while True:
+        if target.exists():
+            raise FileExistsError(f"Episode destination already exists: {target}")
+        try:
+            stage.rename(target)
+            return
+        except PermissionError as exc:
+            remaining = deadline - time.monotonic()
+            if getattr(exc, "winerror", None) != 5 or remaining <= 0:
+                raise
+            time.sleep(min(delay, remaining))
+            delay = min(2 * delay, .4)
+
+
 def evaluate_layout_set(directory, layout_ids, source, settings, *, execute_steps=CHUNK):
     if len(set(layout_ids)) != len(layout_ids):
         raise ValueError("Each layout must be evaluated exactly once per run")
@@ -266,7 +284,7 @@ def evaluate_layout_set(directory, layout_ids, source, settings, *, execute_step
                                 "unit_profile_sha256": source.metadata["unit_profile_sha256"], "wall_s": time.monotonic() - t0,
                                 "mcap_sha256": sha(stage / "episode.mcap"), "final_state_sha256": sha(stage / "final_state.npz")})
                 write_json(stage / "metadata.json", outcome)
-                stage.rename(target)
+                publish_episode(stage, target)
         report = read_result(directory, id_, digest(settings))
         print(f"Layout {id_} ({report['split']}): {report['reason']}, max lift {report['max_lift_m'] * 1000:.2f} mm", flush=True)
         results.append(report)

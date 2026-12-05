@@ -10,6 +10,53 @@ import pytest
 from so101_recovery.volo.episode_log import read_mcap
 from so101_recovery.volo.pick_gate import GATE, LAYOUTS, PickScene, PickScore
 from so101_recovery.volo.teacher_off_eval import CHUNK, PickTrial, audit_recording, compare, contract
+from so101_recovery.volo import teacher_off_eval
+
+
+def test_episode_publication_retries_only_windows_access_denied(tmp_path, monkeypatch):
+    staged = tmp_path / "stage"
+    staged.mkdir()
+    (staged / "evidence").write_bytes(b"finished")
+    target = tmp_path / "complete"
+    real_rename = Path.rename
+    calls = []
+    def transient(self, dest):
+        calls.append(dest)
+        if len(calls) == 1:
+            exc = PermissionError("temporary sharing denial")
+            exc.winerror = 5
+            raise exc
+        return real_rename(self, dest)
+    monkeypatch.setattr(Path, "rename", transient)
+    monkeypatch.setattr(teacher_off_eval.time, "sleep", lambda _: None)
+    teacher_off_eval.publish_episode(staged, target)
+    assert calls == [target, target] and (target / "evidence").read_bytes() == b"finished"
+    staged.mkdir()
+    with pytest.raises(FileExistsError):
+        teacher_off_eval.publish_episode(staged, target)
+    assert len(calls) == 2 and staged.exists()
+
+
+@pytest.mark.parametrize("winerror", [5, 32])
+def test_episode_publication_bounds_wait_and_preserves_staging(tmp_path, monkeypatch, winerror):
+    staged = tmp_path / "stage"
+    staged.mkdir()
+    target = tmp_path / "complete"
+    elapsed = 0.
+    def sleep(delay):
+        nonlocal elapsed
+        elapsed += delay
+    def deny(self, dest):
+        exc = PermissionError("injected failure")
+        exc.winerror = winerror
+        raise exc
+    monkeypatch.setattr(teacher_off_eval.time, "monotonic", lambda: elapsed)
+    monkeypatch.setattr(teacher_off_eval.time, "sleep", sleep)
+    monkeypatch.setattr(Path, "rename", deny)
+    with pytest.raises(PermissionError, match="injected failure"):
+        teacher_off_eval.publish_episode(staged, target)
+    assert elapsed == (2 if winerror == 5 else 0)
+    assert staged.exists() and not target.exists()
 
 
 def test_layout_manifest_matches_existing_canonical_gate():
