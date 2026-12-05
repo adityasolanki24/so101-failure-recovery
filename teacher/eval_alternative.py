@@ -339,6 +339,7 @@ def audit(directory):
               "longest_hold_s", "model_queries", "control_ticks", "teacher_actions", "mcap_sha256")
     return {"schema": "so101.alternative_run_receipt.v1", "cohort": r["cohort"], "run_sha256": digest(r),
             "artifact_identity": r["policy"]["artifact_identity"], "model_contract": r["contract"]["model_contract"],
+            **{k: r["policy"][k] for k in ("optimizer_updates",) if k in r["policy"]},
             "execution_device": r["policy"]["execution_device"],
             "gate_sha256": r["contract"]["gate_sha256"], "scorer_sha256": r["contract"]["scorer_sha256"],
             "layout_set_sha256": r["layout_set_sha256"], "selection": r["selection"],

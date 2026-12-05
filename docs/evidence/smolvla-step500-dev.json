@@ -1,0 +1,137 @@
+{
+  "schema": "so101.alternative_run_receipt.v1",
+  "cohort": "development",
+  "run_sha256": "7a1ba5c488478459e785a7408033e8a6d244167dc7448ae77e35dda5f7dbe916",
+  "artifact_identity": "sha256:89ecaad9f557095c77a04f783140cec979c7b05a185e0e0a85a83c8ed7e81f14",
+  "model_contract": {
+    "family": "smolvla",
+    "base_checkpoint": "lerobot/smolvla_base",
+    "base_revision": "5e8d12a6e2975b0e5e5fce7c8caf47c371d257b6",
+    "horizon": 50,
+    "action_hz": 30,
+    "model_camera_map": {
+      "overhead": "observation.images.camera_0",
+      "wrist": "observation.images.camera_1"
+    },
+    "pretrained_camera_slots": {
+      "overhead": "camera1",
+      "wrist": "camera2"
+    },
+    "model_joints": [
+      "shoulder_pan.pos",
+      "shoulder_lift.pos",
+      "elbow_flex.pos",
+      "wrist_flex.pos",
+      "wrist_roll.pos",
+      "gripper.pos"
+    ],
+    "unit_profile": "hqfang-molmoact2-so101-legacy-v1",
+    "unit_profile_sha256": "333db79e605f72b7a5003a36970d5e8422c08315abae6ef5d51253fc96b9bee8",
+    "normalization_sha256": "caa3a3a16de407df546248b91a4cf20ad53812f9aa1584817a98b049421a0b15",
+    "action_representation": "absolute calibrated degrees and gripper percent; native MEAN_STD"
+  },
+  "optimizer_updates": 500,
+  "execution_device": "cpu",
+  "gate_sha256": "fe1291e85b6143763e60bce6fe792bcf16299ad5ee8d186b81b61a15fc2e45fa",
+  "scorer_sha256": "149b7537a237a03b7815474e96a2b6708deb2b337a9e69079fcbcf67b36eb111",
+  "layout_set_sha256": "2b4c902d8c9e14378650acb2b40181f1c5d5eecf990343efbca2b453b30c6242",
+  "selection": null,
+  "successes": 0,
+  "trials": 7,
+  "model_queries": 25,
+  "control_ticks": 1130,
+  "teacher_actions": 0,
+  "layouts": [
+    {
+      "layout_id": 0,
+      "seed": 4100,
+      "initial_state_sha256": "4c17a8cad070fa721c594efb1406e556debf7fe9df887a02a32e8220bea9bbff",
+      "success": false,
+      "reason": "reopened_before_hold",
+      "max_lift_m": 0.0,
+      "longest_hold_s": 0.0,
+      "model_queries": 1,
+      "control_ticks": 3,
+      "teacher_actions": 0,
+      "mcap_sha256": "d7b7e5c2ca108bd896f6c030619376f8889d25b042f5af29a55f3fea1ef7619e"
+    },
+    {
+      "layout_id": 1,
+      "seed": 4101,
+      "initial_state_sha256": "907a1e18814373e5e4a63b4ed6df68ec8a43414ce95bc95ec89a9618f6ac333d",
+      "success": false,
+      "reason": "timeout",
+      "max_lift_m": 0.0,
+      "longest_hold_s": 0.0,
+      "model_queries": 5,
+      "control_ticks": 240,
+      "teacher_actions": 0,
+      "mcap_sha256": "2a5e274911054c6b03a7a69d4bdc0d4ad1ff7a7f181ee83bcacbf48770ce01b4"
+    },
+    {
+      "layout_id": 2,
+      "seed": 4102,
+      "initial_state_sha256": "99190aa1376cb5959c6384a79f513c56e2350c4a92e15b7786a58d5cf64bf5a5",
+      "success": false,
+      "reason": "reopened_before_hold",
+      "max_lift_m": 0.0,
+      "longest_hold_s": 0.0,
+      "model_queries": 2,
+      "control_ticks": 80,
+      "teacher_actions": 0,
+      "mcap_sha256": "1f0174378108421f0202bcd702145e7de1e48ab8f9874d2dca1d5e761d0944a9"
+    },
+    {
+      "layout_id": 3,
+      "seed": 4103,
+      "initial_state_sha256": "2e359ef2e19456120c84f4b99e7bd82b63436dc110f63b89ca69a8c57fdebc24",
+      "success": false,
+      "reason": "reopened_before_hold",
+      "max_lift_m": 0.0,
+      "longest_hold_s": 0.0,
+      "model_queries": 2,
+      "control_ticks": 87,
+      "teacher_actions": 0,
+      "mcap_sha256": "784cc695e9c579d0a22e29080ba909a9e8d22705e83e895af85ab73163f863af"
+    },
+    {
+      "layout_id": 4,
+      "seed": 4104,
+      "initial_state_sha256": "ae953644c099840e9ee856bf93519040cbb085d2fc59070d4ee187490e58fd5d",
+      "success": false,
+      "reason": "timeout",
+      "max_lift_m": 0.005627305984215703,
+      "longest_hold_s": 0.0,
+      "model_queries": 5,
+      "control_ticks": 240,
+      "teacher_actions": 0,
+      "mcap_sha256": "95b3940079528632d6789de99cf8b7e81e0253c4a220d9343480cc089d1de56f"
+    },
+    {
+      "layout_id": 5,
+      "seed": 4105,
+      "initial_state_sha256": "c12dbc709a2ce08bb45b1401482bd62db3c4262a98dd56430821e6df009ab373",
+      "success": false,
+      "reason": "timeout",
+      "max_lift_m": 0.0,
+      "longest_hold_s": 0.0,
+      "model_queries": 5,
+      "control_ticks": 240,
+      "teacher_actions": 0,
+      "mcap_sha256": "cadc0353f0840d5c3c95a1c0243c8f6a300748820d75976170fecb4af83f004f"
+    },
+    {
+      "layout_id": 6,
+      "seed": 4106,
+      "initial_state_sha256": "2f8a24f05555751b81c4a42e7489be3e6cda4a50991e8b7e3d04e12fea14eeda",
+      "success": false,
+      "reason": "timeout",
+      "max_lift_m": 0.0,
+      "longest_hold_s": 0.0,
+      "model_queries": 5,
+      "control_ticks": 240,
+      "teacher_actions": 0,
+      "mcap_sha256": "63f38a5c316f4a0ac58487c782016068acddd629f1510d58e4732c0b6cc043ad"
+    }
+  ]
+}
