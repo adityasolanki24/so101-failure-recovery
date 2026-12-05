@@ -4,6 +4,13 @@ Each episode starts the SO-101 at home with a fixed scene, resets the model sess
 
 Use a recursive clone, the simulator dependencies and an activated Python 3.12 environment as described in the [project setup](../README.md). The evaluator requires a live, compatible SmolVLA service reachable through the configured model client. Obtain the exact served artifact SHA-256 for each model. Set the route to the matching deployment before each `run` or `reproduce` command.
 
+On the machine with the served checkpoint files, generate its camera, calibration and normalization receipt. Provide that receipt to the simulation process through `VOLO_SMOLVLA_CONTRACT`. Use the checkpoint directory that produced the pinned deployment. Set `VOLO_VLA_ENDPOINT` to the reachable inference endpoint and `VOLO_VLA_DEPLOYMENT` to its deployment name. Repeat when switching policies. [Receipt generator](../training/smolvla_contract.py) · [Policy client](../src/so101_recovery/volo/smolvla_client.py)
+
+```sh
+python training/smolvla_contract.py "$SERVED_CHECKPOINT" "$SERVED_ARTIFACT_PIN" > smolvla-contract.json
+export VOLO_SMOLVLA_CONTRACT="$PWD/smolvla-contract.json"
+```
+
 ## Development
 
 The following shell examples use `BASE_PIN` and `TUNED_PIN` for the respective `sha256:…` artifact identities. `development` runs the seven original development layouts. `original_ten` also includes the three previously opened benchmark layouts. Geometry, scorer, control rate and policy input sizes match the GR00T experiment. SmolVLA's native action horizon and camera/joint/normalization contract are recorded separately.

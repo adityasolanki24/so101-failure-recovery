@@ -38,6 +38,8 @@ def model_settings(policy):
     expected = {"family": "smolvla", "base_checkpoint": BASE_REPO, "base_revision": BASE_REV,
                 "action_hz": 30, "horizon": 50, "model_joints": profile["joint_names"],
                 "model_camera_map": dict(zip(("overhead", "wrist"), SERVER_CAMERAS, strict=True)),
+                "pretrained_camera_slots": {"overhead": "camera1", "wrist": "camera2"},
+                "action_representation": "absolute calibrated degrees and gripper percent; native MEAN_STD",
                 "unit_profile": profile["unit_profile"], "unit_profile_sha256": profile["unit_profile_sha256"]}
     if (any(m.get(k) != v for k, v in expected.items())
             or not re.fullmatch(r"[0-9a-f]{64}", m.get("normalization_sha256", ""))

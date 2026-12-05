@@ -24,6 +24,8 @@ def policy_metadata(digit):
             "model_contract": {"family": "smolvla", "base_checkpoint": alternative.BASE_REPO,
                 "base_revision": alternative.BASE_REV, "action_hz": 30, "horizon": 50,
                 "model_camera_map": dict(zip(("overhead", "wrist"), SERVER_CAMERAS, strict=True)),
+                "pretrained_camera_slots": {"overhead": "camera1", "wrist": "camera2"},
+                "action_representation": "absolute calibrated degrees and gripper percent; native MEAN_STD",
                 "model_joints": calibration["joint_names"], "unit_profile": calibration["unit_profile"],
                 "unit_profile_sha256": calibration["unit_profile_sha256"], "normalization_sha256": "b"*64}}
 
