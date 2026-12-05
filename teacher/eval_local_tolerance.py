@@ -89,7 +89,15 @@ def paired(settings, root):
         rows.append(entry)
     if len({row["initial_state_sha256"] for row in rows}) != 16:
         raise ValueError("Expected 16 distinct paired starting states")
-    return {"registration": settings["registration"], "totals": result["splits"][SPLIT], "layouts": rows}
+    def counts(subset):
+        return {"trials": len(subset), "original": sum(r["original"]["success"] for r in subset),
+                "v3": sum(r["v3"]["success"] for r in subset)}
+
+    return {"registration": settings["registration"], "totals": result["splits"][SPLIT],
+            "by_anchor": [{"anchor": anchor, **counts([r for r in rows if r["anchor"] == anchor])}
+                          for anchor in settings["registration"]["anchors"]],
+            "by_offset": [{"offset_mm": offset, **counts([r for r in rows if r["offset_mm"] == offset])}
+                          for offset in settings["registration"]["offsets_mm"]], "layouts": rows}
 
 
 if __name__ == "__main__":
