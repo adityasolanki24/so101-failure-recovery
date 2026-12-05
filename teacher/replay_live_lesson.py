@@ -22,7 +22,7 @@ ARCHIVE = ("gs://alloy-hack-so101-data/runs/so101-teach-20261205/calibrated/"
 ARCHIVE_SHA = "088c6ca6a7d86cdf27de83dcbaa720d461d239e39c4faa00da9b38c52dc07001"
 
 
-def replay(archive, attempt, scratch):
+def replay(archive, attempt, scratch, progress=None):
     def read(name):
         return archive.read(f"{attempt}/{name}")
 
@@ -51,6 +51,16 @@ def replay(archive, attempt, scratch):
         if judge.reason != source["reason"] or state_sha != source["terminal_integration_state_sha256"]:
             raise ValueError("The student controls produced a different takeover state")
         session = TeachingSession(Recovery(sim), scratch)
+        if progress:
+            progress(attempt, 0, 0., sim.frames())
+            record = session.record_step
+
+            def record_and_report(action):
+                record(action)
+                if session.sim.ticks % 12 == 0 or session.score.reason:
+                    progress(attempt, session.sim.ticks, session.score.max_lift_m, sim.frames())
+
+            session.record_step = record_and_report
         session.score = PickScore(z0)
         result = execute_program(session, code)
         session.finish()

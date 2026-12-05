@@ -93,4 +93,27 @@ function play(){if(timer){stop();return}if(index===stages.length-1)show(0);byId(
 byId("prev").onclick=()=>go(index-1);byId("next").onclick=()=>go(index+1);byId("play").onclick=play;
 document.addEventListener("keydown",e=>{if(e.altKey||e.ctrlKey||e.metaKey)return;if(e.key==="ArrowLeft"){e.preventDefault();go(index-1)}else if(e.key==="ArrowRight"){e.preventDefault();go(index+1)}else if(e.code==="Space"&&!["BUTTON","A"].includes(document.activeElement.tagName)){e.preventDefault();play()}});
 show(0);
+if(location.hostname==="127.0.0.1" && new URLSearchParams(location.search).get("live")==="1"){
+ const liveButton=document.createElement("button");liveButton.textContent="Run in MuJoCo";liveButton.className="play";document.querySelector(".step-controls").append(liveButton);
+ const badge=document.querySelector(".tag");badge.textContent="Workstation demo / ready to run";let watching=false,revision=-1;
+ async function poll(){
+  if(!watching)return;
+  try {
+   const response=await fetch("/status",{cache:"no-store"});if(!response.ok)throw Error("Local status unavailable");const state=await response.json();
+   if(state.stage!==undefined&&state.revision!==revision){
+    revision=state.revision;if(index!==state.stage)show(state.stage);
+    for(const [id,key] of [["stageTitle","title"],["detail","detail"],["payload","payload"]])byId(id).textContent=state[key];
+    if(state.frames){for(const cam of ["overhead","wrist"])byId(cam).src=state.frames[cam]}else if(state.frames===null){for(const cam of ["overhead","wrist"])byId(cam).src=shots.retest[cam]}
+    badge.textContent=state.running?"Workstation demo / running":"Workstation demo / finished";
+    if(!state.running){watching=false;liveButton.disabled=false;liveButton.textContent="Run again";return}
+   }
+   setTimeout(poll,450);
+  }catch(e){watching=false;liveButton.disabled=false;badge.textContent="Workstation connection interrupted"}
+ }
+ liveButton.onclick=async()=>{
+  stop();liveButton.disabled=true;
+  try {const result=await fetch("/start",{method:"POST"});if(!result.ok)throw Error("Could not start replay");watching=true;revision=-1;liveButton.textContent="Running…";poll()}
+  catch(e){liveButton.disabled=false;badge.textContent="Workstation could not start the replay"}
+ };
+}
 </script></body></html>

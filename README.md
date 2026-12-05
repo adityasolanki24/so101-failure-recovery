@@ -14,6 +14,15 @@ The separate single-task visual regression experiment checks the quality of the 
 
 ## Reproduce a model-authored recovery
 
+The [judge presentation](https://docs.google.com/presentation/d/1Y-k1T2ZbasOhRN37xfBVlWhwnXZf8b6bJ97VEg3eIB0/present) contains the recorded comparisons. Open the [interactive pipeline](docs/presentation/pipeline.html) locally or play the [36-second diagram](docs/presentation/pipeline.mp4). The workstation can also run the saved ASPIRE programs again in MuJoCo, query the original evidence in hosted Alloy, rebuild the LeRobot episode and replay the six measured student trials. The cloud training stage displays the completed A100 receipt. Start the local presenter from the team experiment checkout with the archived lesson and the two evaluation environments.
+
+```powershell
+$env:PYTHONPATH='.;src;antioch;upstream/volo-agent;teacher'
+.venv/Scripts/python teacher/present_pipeline.py --alloy-python ../physical-ai-hackathon/.venv-alloy/Scripts/python.exe --dataset-python ../physical-ai-hackathon/.venv-so101/Scripts/python.exe
+```
+
+Open the loopback address printed by the command and choose **Run in MuJoCo**. The offline diagram also works directly from the HTML file.
+
 The learned GR00T student runs through Aryan’s VoLo proxy in MuJoCo. On development layout 2 it reopened its gripper with zero lift. GPT-6.2 Astra wrote two recovery programs in succession. NVIDIA ASPIRE ran each from the same failed state. The revised program lifted the cube 47 mm and held it between both jaws for 0.4 seconds. The 217-frame LeRobot episode contains both cameras, observed joints and the teacher’s actual actions. Cloud training and teacher-off evaluation use separate processes. [Inspect the verified recovery in Alloy](https://aus.usealloy.ai/storage/data?modal=inspect&files=sdk-uploads%252Fso101%252Fteacher-off%252Fso101-teach-20261205%252Flive-aspire-v3%252Flayout-2%252Fattempt-2%252Freview.mcap&size=45323955) · [Live lesson and GPU training recipe](teacher/live_aspire.md)
 
 From a recursive checkout in the activated Python 3.12 simulation environment, run:
