@@ -99,7 +99,7 @@ class LiveLesson:
 
 def serve(args):
     live = LiveLesson(args)
-    page = (ROOT/"docs/presentation/pipeline.html").read_bytes()
+    page = ROOT/"docs/presentation/pipeline.html"
     local = f"127.0.0.1:{args.port}"
 
     class Handler(BaseHTTPRequestHandler):
@@ -114,7 +114,9 @@ def serve(args):
         def do_GET(self):
             path = urlsplit(self.path).path
             if path == "/":
-                self.reply(page,"text/html; charset=utf-8")
+                self.reply(page.read_bytes(),"text/html; charset=utf-8")
+            elif path == "/evidence/groot-local-tolerance-first-pick.mp4":
+                self.reply((EVIDENCE/"groot-local-tolerance-first-pick.mp4").read_bytes(),"video/mp4")
             elif path == "/status":
                 with live.lock:
                     body = json.dumps(live.state).encode()

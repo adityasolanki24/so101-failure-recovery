@@ -1,0 +1,92 @@
+{
+  "arm": "v5",
+  "pin": "sha256:b9e3285787df2da04e976b7b5d59b1f205f647ce6725e47dc8875592f7c1970f",
+  "successes": 0,
+  "trials": [
+    {
+      "slot": 1,
+      "source": {
+        "rule": "first simultaneous force-bearing jaw contact",
+        "source_mcap_sha256": "7756ffad2e38c9e564d4e7e200e68c634c8a43f50ab17edc59937e55f8042023",
+        "source_control_tick": 210,
+        "takeover_physics_sample": [
+          7.019999999999873,
+          0.009617492699030004,
+          true,
+          true,
+          0.014786935665390714
+        ],
+        "integration_sha256": "7ee03d4fa25641387020532bc8af4a7fc90e71d01a4b09b4b0a49506f1bef2b8"
+      },
+      "policy": "sha256:b9e3285787df2da04e976b7b5d59b1f205f647ce6725e47dc8875592f7c1970f",
+      "mcap_sha256": "0116f80865614ae3b530db53adbcef9f0a38ab8ffb9442562b8e2e1accacd52c",
+      "success": false,
+      "reason": "reopened_before_hold",
+      "max_lift_m": 0.004253216069831816,
+      "longest_hold_s": 0.0,
+      "teacher_actions": 0,
+      "model_queries": 2,
+      "control_ticks": 61,
+      "start_s": 7.019999999999873,
+      "end_absolute_s": 9.040000000000013,
+      "final_integration_sha256": "6f1f71a95c80b6faeef6bc25ebad7e1650250578d0e8d53532fb5d8ee7af9dfa"
+    },
+    {
+      "slot": 2,
+      "source": {
+        "rule": "first closure command in trial without bilateral contact",
+        "source_mcap_sha256": "2e615c4b52bec6694f60dc6e1974f38dcd9684430af14a7aa636974d9bfb11b6",
+        "source_control_tick": 290,
+        "takeover_physics_sample": [
+          9.670000000000112,
+          0.009873117548890885,
+          false,
+          false,
+          0.04826313934542917
+        ],
+        "integration_sha256": "60df04ac724253e374d3eb3d16f052ccfc8cadc173c48462289c787c24f15c32"
+      },
+      "policy": "sha256:b9e3285787df2da04e976b7b5d59b1f205f647ce6725e47dc8875592f7c1970f",
+      "mcap_sha256": "8f7a407f96be6f625ab3f39cb10b20de6625b6344a6775a631d34f8ea45d0652",
+      "success": false,
+      "reason": "reopened_before_hold",
+      "max_lift_m": 0.0,
+      "longest_hold_s": 0.0,
+      "teacher_actions": 0,
+      "model_queries": 4,
+      "control_ticks": 123,
+      "start_s": 9.670000000000112,
+      "end_absolute_s": 13.770000000000753,
+      "final_integration_sha256": "e924e6b835feb65b29fc0067835d8786aef29a48d26cfb78484ce370a8859338"
+    },
+    {
+      "slot": 3,
+      "source": {
+        "rule": "first simultaneous force-bearing jaw contact",
+        "source_mcap_sha256": "b63592ed716dae1aa39ffba7a93e64084947bd476c9e175db1ea08269a055c7c",
+        "source_control_tick": 213,
+        "takeover_physics_sample": [
+          7.13499999999987,
+          0.0058204011316558375,
+          true,
+          true,
+          0.0
+        ],
+        "integration_sha256": "d22b0430a7262fc03639d22090bed713bd1ee6de77a9c4da6e4c5d27e4010928"
+      },
+      "policy": "sha256:b9e3285787df2da04e976b7b5d59b1f205f647ce6725e47dc8875592f7c1970f",
+      "mcap_sha256": "25e935de6f127070386c18c634d34f8735522b2f9b1f45c81cfb50671e9983f3",
+      "success": false,
+      "reason": "reopened_before_hold",
+      "max_lift_m": 0.004280661081017363,
+      "longest_hold_s": 0.0,
+      "teacher_actions": 0,
+      "model_queries": 2,
+      "control_ticks": 51,
+      "start_s": 7.13499999999987,
+      "end_absolute_s": 8.804999999999977,
+      "final_integration_sha256": "b0dac87823834929847bcb13e9282a33a2dbb6d6166368cd370b1012b598b1e8"
+    }
+  ],
+  "recipe_sha256": "720eb6337c23e70b719311f8655137cc28108515be41204fbccef33aa864e22d"
+}

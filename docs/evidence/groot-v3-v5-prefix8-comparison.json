@@ -1,0 +1,207 @@
+{
+  "schema": "so101.live_lesson_matched_recovery_comparison.v1",
+  "protocol": {
+    "schema": "so101.live_lesson_teacher_off_prefix8.v1",
+    "arms": [
+      "v3",
+      "v5"
+    ],
+    "slots": [
+      1,
+      2,
+      3
+    ],
+    "parent_policy": "sha256:539008dd5a7d2a9fe2a2277c62557e58d3288af1aaa6847b789777213b6fb2b2",
+    "v3_run_sha256": "e02504fe84b26e1ee6a78b428ca6bb2e852770a14da968165b7de79a32014cbd",
+    "v3_episode_mcap_sha256": "fab0d4986b2d3b9848e52b6298156f6af3b79709ed9c57caf5e9102803c64f51",
+    "v3_snapshot_sha256": "a0c5b374ae7233eb1bab4fca0fed9f2933c0b6c82beca938f50993b77ae7aa8f",
+    "initial_integration_sha256": "beb48adaa16c05304b8a8405f4370f1cb586bc6318fdce7792258c77683c2d8d",
+    "initial_png_sha256": {
+      "overhead": "1422e8b51f85db2ddb6f0bd510983ce09898dbf7e9a9058af353f11af2f89335",
+      "wrist": "77f28097db593bcb2acc87ba9bfc20344fc45b8d3da00c20e35019cc3ed40b24"
+    },
+    "layout_id": 2,
+    "split": "development",
+    "source_absolute_s": 3.57,
+    "source_control_tick": 108,
+    "source_physics_tick": 714,
+    "original_red_z_m": 0.0101,
+    "recovery_horizon_s": 8.0,
+    "absolute_deadline_s": 11.57,
+    "nominal_first_control_s": 0.065,
+    "control_hz": 30,
+    "physics_dt_s": 0.005,
+    "model_chunk_size": 40,
+    "gate_sha256": "fe1291e85b6143763e60bce6fe792bcf16299ad5ee8d186b81b61a15fc2e45fa",
+    "instruction": "pick up the red block",
+    "action_source": "authenticated live LearnedPolicyClient only",
+    "teacher_actions": 0,
+    "policy_reset": "acknowledged reset before every trial; remote sampling RNG is not seedable",
+    "terminal_condition": "fresh closure and hold history; stop at first gate event or absolute deadline",
+    "scoring_unit": "three stochastic recovery trials at one identical snapshot per checkpoint",
+    "execute_steps": 8,
+    "discarded_per_complete_query": 32,
+    "comparison": "V3 and V5, same checkpoint pair, reobserve every eight commands",
+    "checkpoint_pins": {
+      "v3": "sha256:539008dd5a7d2a9fe2a2277c62557e58d3288af1aaa6847b789777213b6fb2b2",
+      "v5": "sha256:b9e3285787df2da04e976b7b5d59b1f205f647ce6725e47dc8875592f7c1970f"
+    }
+  },
+  "source_audit": {
+    "parent_controls": 108,
+    "parent_queries": 3,
+    "parent_reason": "reopened_before_hold",
+    "matched_initial_views": [
+      "overhead",
+      "wrist"
+    ],
+    "clock_probe_ms": {
+      "first": 65,
+      "middle": [
+        30,
+        35
+      ],
+      "last": 5,
+      "total": 8000
+    },
+    "protocol_sha256": "ae414cc7b5aeefaf0bd0933ae55639dd4e66ba1b4a81076beda112f614a032f3"
+  },
+  "arms": {
+    "v3": {
+      "arm": "v3",
+      "artifact_identity": "sha256:539008dd5a7d2a9fe2a2277c62557e58d3288af1aaa6847b789777213b6fb2b2",
+      "protocol_sha256": "ae414cc7b5aeefaf0bd0933ae55639dd4e66ba1b4a81076beda112f614a032f3",
+      "successes": 0,
+      "trials": [
+        {
+          "teacher_actions": 0,
+          "layout_id": 2,
+          "split": "development",
+          "initial_state_sha256": "beb48adaa16c05304b8a8405f4370f1cb586bc6318fdce7792258c77683c2d8d",
+          "gate_sha256": "fe1291e85b6143763e60bce6fe792bcf16299ad5ee8d186b81b61a15fc2e45fa",
+          "control_ticks": 240,
+          "model_queries": 30,
+          "physics_samples": 1600,
+          "first_command_duration_s": 0.065,
+          "elapsed_recovery_s": 8.0,
+          "end_absolute_s": 11.570000000000409,
+          "bilateral_contact_samples": 0,
+          "max_lift_m": 0.011986049043166176,
+          "longest_hold_s": 0.0,
+          "reason": "timeout",
+          "success": false,
+          "final_integration_sha256": "bfeba27fcd928c146eb7ceb4f0e2ee55c8f785f4e05a3db5eee2a6c2768445fa"
+        },
+        {
+          "teacher_actions": 0,
+          "layout_id": 2,
+          "split": "development",
+          "initial_state_sha256": "beb48adaa16c05304b8a8405f4370f1cb586bc6318fdce7792258c77683c2d8d",
+          "gate_sha256": "fe1291e85b6143763e60bce6fe792bcf16299ad5ee8d186b81b61a15fc2e45fa",
+          "control_ticks": 9,
+          "model_queries": 2,
+          "physics_samples": 60,
+          "first_command_duration_s": 0.065,
+          "elapsed_recovery_s": 0.3,
+          "end_absolute_s": 3.8699999999999397,
+          "bilateral_contact_samples": 0,
+          "max_lift_m": 0.002293714299358554,
+          "longest_hold_s": 0.0,
+          "reason": "reopened_before_hold",
+          "success": false,
+          "final_integration_sha256": "d3ea8a2681e5d53e7569b4026998ab15c305e6bf77f0981b27023e848355307a"
+        },
+        {
+          "teacher_actions": 0,
+          "layout_id": 2,
+          "split": "development",
+          "initial_state_sha256": "beb48adaa16c05304b8a8405f4370f1cb586bc6318fdce7792258c77683c2d8d",
+          "gate_sha256": "fe1291e85b6143763e60bce6fe792bcf16299ad5ee8d186b81b61a15fc2e45fa",
+          "control_ticks": 9,
+          "model_queries": 2,
+          "physics_samples": 60,
+          "first_command_duration_s": 0.065,
+          "elapsed_recovery_s": 0.3,
+          "end_absolute_s": 3.8699999999999397,
+          "bilateral_contact_samples": 0,
+          "max_lift_m": 0.00391682635958677,
+          "longest_hold_s": 0.0,
+          "reason": "reopened_before_hold",
+          "success": false,
+          "final_integration_sha256": "4fb77cc40ab606ad198af4c426ea0cf12e911d8bd6b77dbabdd905a7121296e7"
+        }
+      ]
+    },
+    "v5": {
+      "arm": "v5",
+      "artifact_identity": "sha256:b9e3285787df2da04e976b7b5d59b1f205f647ce6725e47dc8875592f7c1970f",
+      "protocol_sha256": "ae414cc7b5aeefaf0bd0933ae55639dd4e66ba1b4a81076beda112f614a032f3",
+      "successes": 0,
+      "trials": [
+        {
+          "teacher_actions": 0,
+          "layout_id": 2,
+          "split": "development",
+          "initial_state_sha256": "beb48adaa16c05304b8a8405f4370f1cb586bc6318fdce7792258c77683c2d8d",
+          "gate_sha256": "fe1291e85b6143763e60bce6fe792bcf16299ad5ee8d186b81b61a15fc2e45fa",
+          "control_ticks": 240,
+          "model_queries": 30,
+          "physics_samples": 1600,
+          "first_command_duration_s": 0.065,
+          "elapsed_recovery_s": 8.0,
+          "end_absolute_s": 11.570000000000409,
+          "bilateral_contact_samples": 0,
+          "max_lift_m": 0.004909309961056284,
+          "longest_hold_s": 0.0,
+          "reason": "timeout",
+          "success": false,
+          "final_integration_sha256": "70b21228dbaed2c77f92625c280744aa7fef043958437591b1dfc3d5140adc96"
+        },
+        {
+          "teacher_actions": 0,
+          "layout_id": 2,
+          "split": "development",
+          "initial_state_sha256": "beb48adaa16c05304b8a8405f4370f1cb586bc6318fdce7792258c77683c2d8d",
+          "gate_sha256": "fe1291e85b6143763e60bce6fe792bcf16299ad5ee8d186b81b61a15fc2e45fa",
+          "control_ticks": 113,
+          "model_queries": 15,
+          "physics_samples": 754,
+          "first_command_duration_s": 0.065,
+          "elapsed_recovery_s": 3.77,
+          "end_absolute_s": 7.339999999999866,
+          "bilateral_contact_samples": 1,
+          "max_lift_m": 0.004089514363400092,
+          "longest_hold_s": 0.0,
+          "reason": "reopened_before_hold",
+          "success": false,
+          "final_integration_sha256": "c53ee681df385abd847af5c783b616603136482685828abb5ecd27ef815ca5fd"
+        },
+        {
+          "teacher_actions": 0,
+          "layout_id": 2,
+          "split": "development",
+          "initial_state_sha256": "beb48adaa16c05304b8a8405f4370f1cb586bc6318fdce7792258c77683c2d8d",
+          "gate_sha256": "fe1291e85b6143763e60bce6fe792bcf16299ad5ee8d186b81b61a15fc2e45fa",
+          "control_ticks": 240,
+          "model_queries": 30,
+          "physics_samples": 1600,
+          "first_command_duration_s": 0.065,
+          "elapsed_recovery_s": 8.0,
+          "end_absolute_s": 11.570000000000409,
+          "bilateral_contact_samples": 0,
+          "max_lift_m": 0.0,
+          "longest_hold_s": 0.0,
+          "reason": "timeout",
+          "success": false,
+          "final_integration_sha256": "693cb1660dd97d6e0e52015259428c885c34e809e2cb7815e7f18ff370437106"
+        }
+      ]
+    }
+  },
+  "success_count_difference_v5_minus_v3": 0,
+  "checkpoint_summaries_sha256": {
+    "v3": "dd68335c3db77c46d63f592138e8ca5d04c503c429cbb915cce67cda3423f2c7",
+    "v5": "e47021c9a807f0e3629993f111541e3e0b6a8fe89468b8f4ccd0d157cb1e3c30"
+  },
+  "scope": "Three remote sampling draws per checkpoint at one development takeover state"
+}

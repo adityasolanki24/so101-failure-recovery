@@ -31,6 +31,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-off
 @media(max-width:490px){.workspace{gap:8px}.panel{display:block}.camera{max-width:305px}.counter,.wide{display:none}.controls{flex-wrap:wrap}.meter{min-width:95px}.node-name{font-size:19px}.tag{max-width:122px}}
 @media(prefers-reduced-motion:reduce){.node rect{transition:none}.signal{display:none}}
 @media print{.controls{display:none}.panel{min-height:auto}.workspace{grid-template-columns:1.65fr 1fr}}
+.student-results{margin:19px 0 0;border-top:1px solid var(--rule);padding:13px 0;font-size:14px;line-height:1.45}.student-results summary{cursor:pointer;color:var(--ink)}.student-results strong{color:var(--active)}.student-results p{max-width:78ch}.student-results video{width:min(100%,720px);display:block;aspect-ratio:2/1;background:#202520}
 </style>
 </head>
 <body><main>
@@ -47,6 +48,9 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-off
 <p class="payload" id="payload"></p><a class="source" id="source" target="_blank" rel="noopener">Inspect the evidence ↗</a></section>
 </div>
 <nav class="controls" aria-label="Replay controls"><div class="step-controls"><button id="prev" title="Previous step (left arrow)">←<span class="wide"> Back</span></button><button id="play" class="play" aria-pressed="false">▶ Play</button><button id="next" title="Next step (right arrow)">Next →</button></div><div class="meter" id="meter" aria-label="Select a step"></div><div class="counter" id="counter"></div></nav>
+<details class="student-results"><summary><strong>Teacher-off picks</strong> &nbsp; Original 0/7 → trained GR00T 2/7 on familiar starts · V3 picked 6/16 nearby positions</summary>
+<p>We moved the cube 3 or 6 mm around the two scenes where V3 had already succeeded. On the recorded pick below, GR00T lifted the cube 42.5 mm and held it between both jaws for 0.4 s. All 165 commands came from the student. Both the original and V3 scored 0/32 on the broader blind test.</p>
+<video controls preload="none" playsinline aria-label="Teacher-off GR00T pick after a 3 mm change in block position" src="../evidence/groot-local-tolerance-first-pick.mp4"></video></details>
 </main>
 <script>
 "use strict";

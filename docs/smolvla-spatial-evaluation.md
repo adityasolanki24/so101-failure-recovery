@@ -23,3 +23,19 @@ Once the separate spatial checkpoint service and its matching `VOLO_SMOLVLA_CONT
 python teacher/eval_alternative.py run --cohort spatial_development --artifact "$SPATIAL_PIN" --out outputs/spatial-smolvla-dev
 python teacher/eval_alternative.py audit outputs/spatial-smolvla-dev --out outputs/spatial-smolvla-dev-receipt.json
 ```
+
+## Reproduce the cloud training run
+
+Start with the 112 approved episodes and the pinned LeRobot 0.7.0 environment described in the [native SmolVLA training guide](../training/smolvla.md). Install its SmolVLA dependencies, including `num2words`, in the environment used by both the trainer and the policy server. The four dataset and checkpoint arguments below are local directories. The data converter derives its three extra observations from each recorded overhead image and retains the original six motor targets.
+
+```sh
+export PYTHONPATH="$PWD/src:${PYTHONPATH:-}"
+export HF_HOME="$PWD/smolvla-cache"
+python training/prepare_spatial_dataset.py dataset-calibrated-v4-expanded dataset-spatial112
+python training/prepare_smolvla.py dataset-spatial112 base-spatial112 --spatial
+export HF_HUB_OFFLINE=1
+python training/finetune_smolvla.py base-spatial112 dataset-spatial112 train-spatial112 \
+  --device cuda --steps 1500 --batch-size 16 --learning-rate 0.0001 --save-every 500
+```
+
+The run uses 19,989 recorded frames, two camera views and a native 50-action output. The planned comparisons use the original spatial checkpoint and the 500- and 1,500-update checkpoints. They use CPU inference for all three development arms. The original checkpoint scored 0/7. [Original spatial checkpoint trials](evidence/smolvla-spatial-base112-dev.json)
