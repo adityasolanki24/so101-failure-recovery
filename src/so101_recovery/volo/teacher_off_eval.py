@@ -112,9 +112,12 @@ class LearnedBackend:
 
 class PickTrial:
     """One fresh websocket and one deterministic scene per first attempt."""
-    def __init__(self, layout_id, directory):
+    def __init__(self, layout_id, directory, *, execute_steps=CHUNK):
         self.layout = LAYOUTS[layout_id]
         self.directory = directory
+        if type(execute_steps) is not int or not 1 <= execute_steps <= CHUNK:
+            raise ValueError(f"execute_steps must be 1..{CHUNK}")
+        self.execute_steps = execute_steps
 
     async def serve(self, host, port, handle):
         async def on_session(ws):
@@ -166,12 +169,13 @@ class PickTrial:
             if (reply.get("actor") != "learned_policy" or any(reply.get(f"orchestrator_{tool}") for tool in
                     ("grasp_tool", "place_tool", "tool_chain", "subgoals", "instruction", "flush_actions"))
                     or actions.ndim != 2 or actions.shape[1] != 6 or not 1 <= len(actions) <= CHUNK
+                    or (self.execute_steps < CHUNK and len(actions) != CHUNK)
                     or not np.isfinite(actions).all()):
                 raise ValueError("Invalid learned-policy response from the passthrough proxy")
             chunks += 1
             log.message("/so101/learned_chunk", start, obs_tick, {"tick": obs_tick, "state_rad": q.tolist(),
                         "instruction": GATE["instruction"], "actions_rad": actions.tolist()})
-            for index, action in enumerate(actions):
+            for index, action in enumerate(actions[:self.execute_steps]):
                 tick = sim.ticks
                 before = sim.env.data.qpos[:6].tolist()
                 start = float(sim.env.data.time)
@@ -192,12 +196,14 @@ class PickTrial:
             "max_lift_m": score.max_lift_m, "longest_hold_s": score.longest_hold_s,
             "duration_s": float(sim.env.data.time), "control_ticks": sim.ticks, "teacher_actions": 0,
             "model_queries": chunks, "clipped_ticks": clipped}
+        if self.execute_steps < CHUNK:
+            outcome["execute_steps"] = self.execute_steps
         log.message("/so101/pick_outcome", float(sim.env.data.time), sim.ticks, outcome)
         return outcome
 
 
-def contract():
-    return {"gate_sha256": GATE_SHA, "physics_dt_s": .005, "control_hz": HZ, "horizon_s": GATE["horizon_s"],
+def contract(execute_steps=CHUNK):
+    result = {"gate_sha256": GATE_SHA, "physics_dt_s": .005, "control_hz": HZ, "horizon_s": GATE["horizon_s"],
             "seeding": "deterministic scene; GR00T serving protocol does not expose a diffusion RNG seed",
             "camera": {"overhead": "overhead", "wrist": "wrist_cam", "rgb_hw": [HEIGHT, WIDTH]},
             "action_order": list(JOINTS), "action_units": "absolute radians", **unit_profile_metadata(), "teacher": "disabled",
@@ -207,9 +213,12 @@ def contract():
             "mujoco": mujoco.__version__, "sim_revision": revision(ROOT / "upstream/simulator"),
             "volo_revision": revision(ROOT / "upstream/volo-agent"),
             "scorer_sha256": sha(Path(__file__).with_name("pick_gate.py"))}
+    if execute_steps != CHUNK:
+        result.update(execute_steps=execute_steps, chunk_execution=f"apply first {execute_steps} returned actions before re-observing")
+    return result
 
 
-def run(directory, layout_ids, source):
+def run(directory, layout_ids, source, *, execute_steps=CHUNK):
     if len(set(layout_ids)) != len(layout_ids):
         raise ValueError("Each layout must be evaluated exactly once per run")
     meta = source.metadata
@@ -219,7 +228,7 @@ def run(directory, layout_ids, source):
             or meta.get("model_cameras") != ["observation.images.camera_0", "observation.images.camera_1"]):
         raise ValueError("Model admission does not match the frozen gate's rate, action semantics and camera inputs")
     directory.mkdir(parents=True, exist_ok=True)
-    settings = {"schema": "so101.teacher_off_run.v1", "gate": GATE, "contract": contract(), "policy": meta}
+    settings = {"schema": "so101.teacher_off_run.v1", "gate": GATE, "contract": contract(execute_steps), "policy": meta}
     manifest = directory / "run.json"
     if manifest.exists() and json.loads(manifest.read_text()) != settings:
         raise ValueError("Cannot mix different checkpoints or contracts in an existing run")
@@ -232,7 +241,7 @@ def run(directory, layout_ids, source):
             with tempfile.TemporaryDirectory(dir=directory) as tmp:
                 stage = Path(tmp) / target.name
                 stage.mkdir()
-                outcome = PickTrial(id_, stage).execute(source)
+                outcome = PickTrial(id_, stage, execute_steps=execute_steps).execute(source)
                 outcome.update({"run_sha256": digest(settings), "unit_profile": meta["unit_profile"],
                                 "unit_profile_sha256": meta["unit_profile_sha256"], "wall_s": time.monotonic() - t0,
                                 "mcap_sha256": sha(stage / "episode.mcap"), "final_state_sha256": sha(stage / "final_state.npz")})
@@ -247,7 +256,9 @@ def run(directory, layout_ids, source):
 def read_result(directory, id_, run_sha):
     target = directory / f"layout-{id_}"
     row = json.loads((target / "metadata.json").read_text())
+    run_contract = json.loads((directory / "run.json").read_text())["contract"]
     if (row["layout_id"] != id_ or row["seed"] != LAYOUTS[id_]["seed"] or row["split"] != LAYOUTS[id_]["split"]
+            or row.get("execute_steps") != run_contract.get("execute_steps")
             or row["teacher_actions"] != 0 or row["run_sha256"] != run_sha or row["mcap_sha256"] != sha(target / "episode.mcap")
             or row["final_state_sha256"] != sha(target / "final_state.npz")):
         raise ValueError(f"Evidence or provenance mismatch in {target}")
@@ -259,6 +270,10 @@ def audit_recording(path, report):
     """Recompute the score and trace each applied action back to its model query."""
     score = PickScore(report["initial_red_xyz_m"][2])
     query_at = None
+    actions = []
+    execute_steps = report.get("execute_steps", CHUNK)
+    if type(execute_steps) is not int or not 1 <= execute_steps <= CHUNK:
+        raise ValueError("Invalid execution horizon in recording")
     ticks = queries = 0
     views = {"overhead": [], "wrist": []}
     query_times = []
@@ -268,15 +283,23 @@ def audit_recording(path, report):
         if topic.startswith("/camera/"):
             views[topic.rsplit("/", 1)[1]].append(stamp)
         elif topic == "/so101/learned_chunk":
+            if query_at is not None and ticks - query_at != min(execute_steps, len(actions)):
+                raise ValueError("Model re-observed before executing the required prefix of the preceding chunk")
             query_at = row["tick"]
             if query_at != ticks or row["instruction"] != GATE["instruction"]:
                 raise ValueError("Model query was not paired with its control tick and instruction")
             actions = row["actions_rad"]
+            if (not 1 <= len(actions) <= CHUNK or (execute_steps < CHUNK and len(actions) != CHUNK)
+                    or (query_times and stamp != query_times[0] + round(last_time*1e9))):
+                raise ValueError("Invalid recorded model chunk or query time")
             query_times.append(stamp)
             queries += 1
         elif topic == "/so101/control":
+            if query_at is None:
+                raise ValueError("Action precedes the first model query")
             index = ticks - query_at
-            if (row["tick"] != ticks or row["chunk_index"] != index or row["observation_tick"] != query_at
+            if (not 0 <= index < min(len(actions), execute_steps) or row["tick"] != ticks
+                    or row["chunk_index"] != index or row["observation_tick"] != query_at
                     or row["requested_action_rad"] != actions[index] or row["start_s"] != last_time or score.reason):
                 raise ValueError("Control trace differs from its returned action chunk or timing")
             for sample in row["physics_samples"]:
@@ -284,7 +307,9 @@ def audit_recording(path, report):
                     raise ValueError("Missing or duplicated physics sample")
                 score.observe(*sample)
                 last_time = sample[0]
-            if last_time != row["end_s"]:
+            scheduled_end = round((ticks + 1) / (HZ * .005)) * .005
+            if (last_time != row["end_s"] or stamp != query_times[0] + round(last_time*1e9)
+                    or last_time > scheduled_end + 1e-9 or (not score.reason and abs(last_time - scheduled_end) > 1e-9)):
                 raise ValueError("Control end time differs from final physics sample")
             ticks += 1
         elif topic == "/so101/pick_outcome":
@@ -346,6 +371,8 @@ def main():
     evaluate = sub.add_parser("run")
     evaluate.add_argument("--out", type=Path, required=True)
     evaluate.add_argument("--layouts", nargs="+", type=int, choices=list(LAYOUTS), default=list(LAYOUTS))
+    evaluate.add_argument("--execute-steps", type=int, choices=range(1, CHUNK+1), default=CHUNK, metavar="1..40",
+                          help="Maximum returned actions applied per observation (default: full 40-action horizon)")
     audit = sub.add_parser("audit", help="Re-score and verify all ten completed recordings")
     audit.add_argument("run", type=Path)
     audit.add_argument("--out", type=Path)
@@ -364,7 +391,7 @@ def main():
     from .learned_client import LearnedPolicyClient
     source = LearnedPolicyClient()
     try:
-        run(args.out, args.layouts, source)
+        run(args.out, args.layouts, source, execute_steps=args.execute_steps)
     finally:
         source.close()
 
