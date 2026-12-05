@@ -18,6 +18,8 @@ NVIDIA’s real-world guide gives approximately 30 episodes as a possible starti
 
 The distinction between new scenes and repeated trajectories matters. In a large real-world manipulation study, varying objects and environments improved generalization more than repeatedly demonstrating the same setup after sufficient coverage. MimicGen showed that successful simulated demonstrations can be generated across new scenes and used for imitation learning. DAgger explains the other half of our collection loop: a learned controller visits states an expert demonstration may never encounter. We use these results to motivate two separate data sources, broad clean examples and corrections from actual student rollouts. Their experiments do not establish our SO-101 success rate. [Data scaling study](https://arxiv.org/abs/2410.18647) · [MimicGen](https://proceedings.mlr.press/v229/mandlekar23a.html) · [DAgger](https://proceedings.mlr.press/v15/ross11a.html)
 
+The first additional cohort produced 32 verified picks in 32 seeded scenes, split evenly across the two sides of the table. The teacher used 5,632 controls including 1,280 measured post-success hold controls. The added teacher program checks whether the target is visible before moving the arm to clear the overhead view. The original home-start teacher always clears the view. Training on the combined data therefore tests the effect of adding the entire collection, including its different approach trajectories. [Collection protocol](../teacher/aux_data.md) · [Auxiliary teacher program](../teacher/aux_pick.cap.py)
+
 ## Training system
 
 ```mermaid
