@@ -9,7 +9,7 @@ import pytest
 
 from so101_recovery.volo.episode_log import read_mcap
 from so101_recovery.volo.pick_gate import GATE, LAYOUTS, PickScene, PickScore
-from so101_recovery.volo.teacher_off_eval import PickTrial, audit_recording, compare
+from so101_recovery.volo.teacher_off_eval import CHUNK, PickTrial, audit_recording, compare, contract
 
 
 def test_layout_manifest_matches_existing_canonical_gate():
@@ -85,6 +85,51 @@ class _RecordingProbe:
         assert instruction == GATE["instruction"]
         self.obs = observation
         return np.array([[0., 0., 0., 0., 0., -.13], [0., 0., 0., 0., 0., .75]])
+
+
+class _ChunkProbe(_RecordingProbe):
+    def act(self, observation, instruction):
+        # With the shorter prefix, the second query opens the jaw and ends the attempt.
+        actions = np.tile(observation["observation.state"], (CHUNK, 1))
+        actions[:, 5] = .75
+        if not hasattr(self, "first_chunk"):
+            actions[:8, 5] = -.13
+            self.first_chunk = actions.copy()
+        return actions
+
+
+def test_short_execution_logs_full_chunks_and_audits_reobservation(tmp_path):
+    probe = _ChunkProbe()
+    result = PickTrial(0, tmp_path, execute_steps=8).execute(probe)
+    assert result["control_ticks"] == 9 and result["execute_steps"] == 8
+    assert result["reason"] == "reopened_before_hold"
+    path = tmp_path / "episode.mcap"
+    audit_recording(path, result)
+    rows = list(read_mcap(path, ["/so101/learned_chunk", "/so101/control"]))
+    chunks = [r for k, _, r in rows if k == "/so101/learned_chunk"]
+    assert [r["tick"] for r in chunks] == [0, 8]
+    assert [len(r["actions_rad"]) for r in chunks] == [40, 40]
+    np.testing.assert_array_equal(chunks[0]["actions_rad"], probe.first_chunk)
+    controls = [r for k, _, r in rows if k == "/so101/control"]
+    assert [r["chunk_index"] for r in controls] == [*range(8), 0]
+    with pytest.raises(ValueError, match="required prefix"):
+        audit_recording(path, {**result, "execute_steps": 40})
+
+
+def test_full_and_short_contracts_cannot_be_paired(tmp_path):
+    full = contract()
+    assert "execute_steps" not in full
+    short = contract(8)
+    policy = {k: full[k] for k in ("unit_profile", "joint_names", "model_signs", "model_offsets",
+                                    "gripper_ctrlrange_rad", "unit_profile_sha256")}
+    paths = []
+    for i, cfg in enumerate((full, short)):
+        path = tmp_path / str(i)
+        path.mkdir()
+        (path / "run.json").write_text(json.dumps({"contract": cfg, "policy": policy, "gate": GATE}))
+        paths.append(path)
+    with pytest.raises(ValueError, match="control contract"):
+        compare(*paths)
 
 
 def test_real_proxy_preserves_observation_and_applied_actions(tmp_path):

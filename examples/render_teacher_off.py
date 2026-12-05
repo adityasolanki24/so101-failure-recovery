@@ -13,14 +13,12 @@ from so101_recovery.volo.pick_gate import GATE, PickScene, PickScore
 from so101_recovery.volo.teacher_off_eval import HEIGHT, HZ, WIDTH, audit_recording, sha
 
 
-def render(episode, video, title):
-    report = json.loads((episode / "metadata.json").read_text())
+def learned_frames(episode, report):
+    """Yield verified pre-action images, then the terminal physics frame."""
     path = episode / "episode.mcap"
     if sha(path) != report["mcap_sha256"]:
         raise ValueError("Source MCAP hash differs from episode metadata")
     audit_recording(path, report)
-    if video.exists():
-        raise FileExistsError(video)
     images, controls, query_ticks = {}, [], {}
     for topic, stamp, row in read_mcap(path):
         if topic.startswith("/camera/"):
@@ -32,32 +30,45 @@ def render(episode, video, title):
             controls.append(row)
     sim = PickScene(report["layout_id"], hz=HZ, width=WIDTH, height=HEIGHT)
     score = PickScore(sim.object_pos(GATE["target"])[2])
+    try:
+        for row in controls:
+            rgb = sim.frames()
+            if row["tick"] in query_ticks:
+                for eye in rgb:
+                    actual = images[query_ticks[row["tick"]], eye]
+                    np.testing.assert_array_equal(rgb[eye], actual)
+            yield row["start_s"], rgb, score.max_lift_m
+            sim.step(row["requested_action_rad"], score)
+            np.testing.assert_allclose(sim.env.data.qpos[:6], row["state_after_rad"], rtol=0, atol=1e-10)
+            np.testing.assert_allclose(sim.object_pos(GATE["target"]), row["red_xyz_m"], rtol=0, atol=1e-10)
+        yield float(sim.env.data.time), sim.frames(), score.max_lift_m
+    finally:
+        sim.env.close()
+
+
+def render(episode, video, title):
+    report = json.loads((episode / "metadata.json").read_text())
     video.parent.mkdir(parents=True, exist_ok=True)
+    if video.exists():
+        raise FileExistsError(video)
     writer = imageio_ffmpeg.write_frames(str(video), (960, 480), fps=HZ, codec="libx264", pix_fmt_in="bgr24",
                                          output_params=["-movflags", "+faststart"])
     writer.send(None)
     try:
-        for row in controls:
-            rgb = sim.frames()
-            t = row["start_s"]
+        for t, rgb, lift in learned_frames(episode, report):
+            if t == report["duration_s"]:
+                continue
             canvas = np.full((480, 960, 3), 23, dtype=np.uint8)
             for x, eye in [(0, "overhead"), (480, "wrist")]:
-                if row["tick"] in query_ticks:
-                    actual = images[query_ticks[row["tick"]], eye]
-                    np.testing.assert_array_equal(rgb[eye], actual)
                 canvas[48:408, x:x+480] = cv2.resize(rgb[eye][..., ::-1], (480, 360), interpolation=cv2.INTER_AREA)
                 cv2.putText(canvas, eye.capitalize(), (x+14, 32), cv2.FONT_HERSHEY_SIMPLEX, .7, (238,238,238), 2)
-            line = f"{title}   |   Layout {report['layout_id']}   |   {t:.2f} s   |   Max lift {1000*score.max_lift_m:.1f} mm"
+            line = f"{title}   |   Layout {report['layout_id']}   |   {t:.2f} s   |   Max lift {1000*lift:.1f} mm"
             cv2.putText(canvas, line, (14, 444), cv2.FONT_HERSHEY_SIMPLEX, .63, (242,242,242), 2)
             writer.send(np.ascontiguousarray(canvas))
-            sim.step(row["requested_action_rad"], score)
-            np.testing.assert_allclose(sim.env.data.qpos[:6], row["state_after_rad"], rtol=0, atol=1e-10)
-            np.testing.assert_allclose(sim.object_pos(GATE["target"]), row["red_xyz_m"], rtol=0, atol=1e-10)
     finally:
         writer.close()
-        sim.env.close()
-    return {"frames": len(controls), "fps": HZ, "verified_camera_pairs": len(query_ticks),
-            "verified_control_states": len(controls), "sha256": sha(video)}
+    return {"frames": report["control_ticks"], "fps": HZ, "verified_camera_pairs": report["model_queries"],
+            "verified_control_states": report["control_ticks"], "sha256": sha(video)}
 
 
 if __name__ == "__main__":

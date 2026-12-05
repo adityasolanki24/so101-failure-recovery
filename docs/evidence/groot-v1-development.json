@@ -1,0 +1,171 @@
+{
+  "schema": "so101.groot_development_comparison.v1",
+  "candidate": "v1",
+  "training_updates": 300,
+  "training_receipt": "groot-v1-training.json",
+  "before_evidence": "groot-base-native-pick.json",
+  "artifact_identity": "sha256:10b979a199c2304ea68567c5f558e2ace0da8aa3dc2acc0c2648cbf3fb35d65c",
+  "base_artifact_identity": "sha256:04a1e21e24989cd7a80ba978dc6203462c37c0b8074dd815ec5d8a3e8f7bd3e2",
+  "unit_profile": "hqfang-molmoact2-so101-legacy-v1",
+  "unit_profile_sha256": "333db79e605f72b7a5003a36970d5e8422c08315abae6ef5d51253fc96b9bee8",
+  "gate_sha256": "fe1291e85b6143763e60bce6fe792bcf16299ad5ee8d186b81b61a15fc2e45fa",
+  "scope": "First teacher-off attempt on each of the seven development layouts used for demonstrations. Held-out layouts were not queried.",
+  "comparison": {
+    "layouts": 7,
+    "before": 0,
+    "after": 0,
+    "gained": 0,
+    "lost": 0
+  },
+  "teacher_actions": 0,
+  "measurement": "Peak rise is relative to the initial red center. Max XY displacement is the largest horizontal shift at a control tick. Jaw times sum positive red-block contact samples at 200 Hz, including contacts below the lift threshold.",
+  "layouts": [
+    {
+      "id": 0,
+      "reason": "timeout",
+      "peak_rise_mm": 7.13,
+      "max_xy_mm": 32.27,
+      "final_delta_xyz_mm": [
+        28.88,
+        -10.41,
+        -0.21
+      ],
+      "fixed_contact_s": 1.835,
+      "moving_contact_s": 0.0,
+      "both_jaws_s": 0.0,
+      "hold_over_30mm_s": 0.0,
+      "success": false,
+      "sim_time_s": 8.0,
+      "queries": 6,
+      "ticks": 240,
+      "clipped_ticks": 4,
+      "mcap_sha256": "549075b005afdcef6165647af841013d0ecd28748162c3f0ef400939b1018658"
+    },
+    {
+      "id": 1,
+      "reason": "reopened_before_hold",
+      "peak_rise_mm": 14.8,
+      "max_xy_mm": 69.32,
+      "final_delta_xyz_mm": [
+        -17.3,
+        60.49,
+        -0.21
+      ],
+      "fixed_contact_s": 1.535,
+      "moving_contact_s": 1.195,
+      "both_jaws_s": 1.11,
+      "hold_over_30mm_s": 0.0,
+      "success": false,
+      "sim_time_s": 7.84,
+      "queries": 6,
+      "ticks": 236,
+      "clipped_ticks": 0,
+      "mcap_sha256": "85cf720a68554cf4c0467fe934cb943bbcf4fa4b175033d093375b919c4c2118"
+    },
+    {
+      "id": 2,
+      "reason": "reopened_before_hold",
+      "peak_rise_mm": 6.96,
+      "max_xy_mm": 75.58,
+      "final_delta_xyz_mm": [
+        -3.82,
+        75.48,
+        4.52
+      ],
+      "fixed_contact_s": 0.195,
+      "moving_contact_s": 0.475,
+      "both_jaws_s": 0.175,
+      "hold_over_30mm_s": 0.0,
+      "success": false,
+      "sim_time_s": 6.94,
+      "queries": 6,
+      "ticks": 209,
+      "clipped_ticks": 52,
+      "mcap_sha256": "999640746de6a2b10e8d6f526c49377bd3292edc0c7d8cb2f840c1251b71a70a"
+    },
+    {
+      "id": 3,
+      "reason": "reopened_before_hold",
+      "peak_rise_mm": 0.0,
+      "max_xy_mm": 0.0,
+      "final_delta_xyz_mm": [
+        -0.0,
+        0.0,
+        -0.21
+      ],
+      "fixed_contact_s": 0.0,
+      "moving_contact_s": 0.0,
+      "both_jaws_s": 0.0,
+      "hold_over_30mm_s": 0.0,
+      "success": false,
+      "sim_time_s": 4.905,
+      "queries": 4,
+      "ticks": 148,
+      "clipped_ticks": 17,
+      "mcap_sha256": "33e9116bc7e60cbcf29cf6ae871e360d869a487a65cbaa320c53600998f0b352"
+    },
+    {
+      "id": 4,
+      "reason": "timeout",
+      "peak_rise_mm": 0.0,
+      "max_xy_mm": 0.0,
+      "final_delta_xyz_mm": [
+        0.0,
+        -0.0,
+        -0.21
+      ],
+      "fixed_contact_s": 0.0,
+      "moving_contact_s": 0.0,
+      "both_jaws_s": 0.0,
+      "hold_over_30mm_s": 0.0,
+      "success": false,
+      "sim_time_s": 8.0,
+      "queries": 6,
+      "ticks": 240,
+      "clipped_ticks": 41,
+      "mcap_sha256": "f4b9c813f7f3000247f5a2cacaae07524fd3bc815a81157717a052c4a7c51c85"
+    },
+    {
+      "id": 5,
+      "reason": "reopened_before_hold",
+      "peak_rise_mm": 0.0,
+      "max_xy_mm": 0.0,
+      "final_delta_xyz_mm": [
+        0.0,
+        0.0,
+        -0.21
+      ],
+      "fixed_contact_s": 0.0,
+      "moving_contact_s": 0.0,
+      "both_jaws_s": 0.0,
+      "hold_over_30mm_s": 0.0,
+      "success": false,
+      "sim_time_s": 6.405,
+      "queries": 5,
+      "ticks": 193,
+      "clipped_ticks": 41,
+      "mcap_sha256": "ff6467ba2e126905ce6a88c1abbee215daa227efa8315da9ae5b42a9a5339fcf"
+    },
+    {
+      "id": 6,
+      "reason": "reopened_before_hold",
+      "peak_rise_mm": 0.0,
+      "max_xy_mm": 0.0,
+      "final_delta_xyz_mm": [
+        0.0,
+        -0.0,
+        -0.21
+      ],
+      "fixed_contact_s": 0.0,
+      "moving_contact_s": 0.0,
+      "both_jaws_s": 0.0,
+      "hold_over_30mm_s": 0.0,
+      "success": false,
+      "sim_time_s": 6.67,
+      "queries": 6,
+      "ticks": 201,
+      "clipped_ticks": 50,
+      "mcap_sha256": "2bb8d79df7d117c5963074f69078d6e22bfb8ef24af1b98b76754db967e4da77"
+    }
+  ]
+}

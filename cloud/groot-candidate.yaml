@@ -1,0 +1,74 @@
+# Serve a locally trained hqfang/groot-so100_101 derivative on a separate GPU.
+# Install this repo's client in the simulation environment. On the GPU host
+# use the team's pinned LeRobot environment, or install lerobot[groot,remote]==0.7.0
+# with its compatible CUDA PyTorch build. The checkpoint directory must include
+# the saved policy, processors, normalization tensors and vlm_processor assets.
+# Its base_model_path must resolve locally, or through the Hugging Face cache.
+#
+# From the repo root on the GPU host, replace the path with the trained checkpoint:
+#   CHECKPOINT=/absolute/path/to/checkpoints/last/pretrained_model
+#   HF_HUB_OFFLINE=1 lerobot-policy-server --config_path=cloud/groot-candidate.yaml --model.repo_or_path="$CHECKPOINT"
+#
+# After "Policy server ready", discover its identity on that host without taking an
+# exclusive rollout session. Run these commands in a second shell:
+#   export VOLO_VLA_ENDPOINT=tcp/127.0.0.1:17447 VOLO_VLA_DEPLOYMENT=groot-candidate
+#   export VOLO_VLA_UNIT_PROFILE=hqfang-molmoact2-so101-legacy-v1
+#   python - <<'PY'
+#   import os
+#   from lerobot.inference import RemoteInferenceConfig
+#   from lerobot.remote_inference import RemoteClient
+#   client = RemoteClient.connect(RemoteInferenceConfig(
+#       endpoint=os.environ["VOLO_VLA_ENDPOINT"], deployment=os.environ["VOLO_VLA_DEPLOYMENT"],
+#       semantics="so101-degrees-gripper-percent-v1"))
+#   print(client.artifact_identity, client.instance_id)
+#   client.close()
+#   PY
+# Set VOLO_VLA_EXPECTED_ARTIFACT to the printed sha256:... for the frozen trial.
+# For simulation on another computer, set those four VOLO_VLA variables there.
+# Set VOLO_VLA_CLIENT_COMMAND to a JSON argv array such as
+# ["ssh","your-gpu-host","/path/to/venv/bin/python -u /path/to/learned_client.py --stdio"].
+# Use src/so101_recovery/volo/learned_client.py from this checkout on both hosts.
+#
+# All image and action fields below match the team's 30 Hz base service.
+# The unit profile above converts both directions between the MuJoCo joint frame
+# and the checkpoint's MolmoAct2 legacy calibration before/after this wire protocol.
+deployment: groot-candidate
+model:
+  repo_or_path: ""
+  revision: null
+  device: cuda
+execution:
+  supported_modes: [chunk]
+  action_fps: 30.0
+  action_deadline_s: 5.0
+  idle_timeout_s: 10.0
+  warmup_calls: 2
+language:
+  enabled: false
+zenoh:
+  mode: peer
+  listen_endpoints: [tcp/127.0.0.1:17447]
+semantics: so101-degrees-gripper-percent-v1
+robot_type: so101_follower
+features:
+  - name: observation.state
+    shape: [6]
+    dtype: float32
+    names: [shoulder_pan.pos, shoulder_lift.pos, elbow_flex.pos, wrist_flex.pos, wrist_roll.pos, gripper.pos]
+    semantics: so101-degrees-gripper-percent-v1
+  - name: observation.images.camera_0
+    shape: [480, 640, 3]
+    dtype: uint8
+    kind: rgb
+    semantics: rgb-front-table-v1
+  - name: observation.images.camera_1
+    shape: [480, 640, 3]
+    dtype: uint8
+    kind: rgb
+    semantics: rgb-wrist-v1
+action_feature:
+  name: action
+  shape: [6]
+  dtype: float32
+  names: [shoulder_pan.pos, shoulder_lift.pos, elbow_flex.pos, wrist_flex.pos, wrist_roll.pos, gripper.pos]
+  semantics: so101-degrees-gripper-percent-v1
