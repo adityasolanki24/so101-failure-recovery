@@ -1,0 +1,215 @@
+{
+  "schema": "so101.learned_baseline_evidence.v1",
+  "run": "so101-teach-20261205/baseline",
+  "task": "pick up the red block",
+  "checkpoint": {
+    "repo": "hqfang/groot-so100_101",
+    "revision": "f5e17af8948a647e4c23186a27927bf73d6d784e",
+    "deployment": "groot",
+    "artifact_identity": "sha256:04a1e21e24989cd7a80ba978dc6203462c37c0b8074dd815ec5d8a3e8f7bd3e2"
+  },
+  "simulator": {
+    "scene": "so101-blocks",
+    "mujoco": "4.1.0",
+    "revision": "51000db6100f6f4e3770ebc567a2f4ab3d760a97",
+    "volo_revision": "a082e528c188a92119a5b1fefcc9a21170232844"
+  },
+  "gate_sha256": "fe1291e85b6143763e60bce6fe792bcf16299ad5ee8d186b81b61a15fc2e45fa",
+  "scoring": "Rise of at least 30 mm with positive red-block contact force on both jaws for 0.4 uninterrupted seconds. First reopen after closing or 8-second horizon ends the attempt.",
+  "conditions": "30 Hz absolute joint targets; two 640x480 simulator RGB views (overhead, wrist). Deterministic layouts. GR00T service does not expose its diffusion RNG seed. Physical camera extrinsics are uncalibrated.",
+  "results": {
+    "development": {
+      "layouts": 7,
+      "success": 0,
+      "model_queries": 42,
+      "clipped_ticks": 627,
+      "control_ticks": 1680,
+      "teacher_actions": 0,
+      "wall_s": 80.8409999999567
+    },
+    "held_out": {
+      "layouts": 3,
+      "success": 0,
+      "model_queries": 18,
+      "clipped_ticks": 276,
+      "control_ticks": 720,
+      "teacher_actions": 0,
+      "wall_s": 34.23600000003353
+    }
+  },
+  "teacher_actions": 0,
+  "layouts": [
+    {
+      "layout": 0,
+      "split": "development",
+      "seed": 4100,
+      "success": false,
+      "reason": "timeout",
+      "max_lift_m": 0.0,
+      "longest_hold_s": 0.0,
+      "clipped_ticks": 200,
+      "alloy_file_id": "4447e53070e22fd2",
+      "alloy_url": "https://aus.usealloy.ai/storage/data?modal=inspect&files=sdk-uploads%252Fso101%252Fteacher-off%252Fso101-teach-20261205%252Fbaseline%252Flayout-0%252Fepisode.mcap&size=1113558",
+      "mcap_sha256": "a1bdee390e17ae98dc1b6fa0c4f6b3c498f77a0c7b17eb50c6cb04b46f4df1de",
+      "metadata_sha256": "be4ad02a3bfec9272eea8292987707bd08cf5f41faa972bfd066d0a8c6bbe2b1"
+    },
+    {
+      "layout": 1,
+      "split": "development",
+      "seed": 4101,
+      "success": false,
+      "reason": "timeout",
+      "max_lift_m": 0.0,
+      "longest_hold_s": 0.0,
+      "clipped_ticks": 32,
+      "alloy_file_id": "3c8ec747f7d460f0",
+      "alloy_url": "https://aus.usealloy.ai/storage/data?modal=inspect&files=sdk-uploads%252Fso101%252Fteacher-off%252Fso101-teach-20261205%252Fbaseline%252Flayout-1%252Fepisode.mcap&size=1282270",
+      "mcap_sha256": "fbfa3738a12a1bf065cdb511907ff66cd77cfe6a9977f6186aca1e25c1523eb9",
+      "metadata_sha256": "1407004d1ec5c37a88955ba671402e133a3c740b97acb83531d364f26d3651b0"
+    },
+    {
+      "layout": 2,
+      "split": "development",
+      "seed": 4102,
+      "success": false,
+      "reason": "timeout",
+      "max_lift_m": 0.0,
+      "longest_hold_s": 0.0,
+      "clipped_ticks": 53,
+      "alloy_file_id": "80edd49935ccc1f5",
+      "alloy_url": "https://aus.usealloy.ai/storage/data?modal=inspect&files=sdk-uploads%252Fso101%252Fteacher-off%252Fso101-teach-20261205%252Fbaseline%252Flayout-2%252Fepisode.mcap&size=1286571",
+      "mcap_sha256": "c8be7851cd564f1d4ae4634dd3ed2f72f8f5ba56aacd2e80239af0aa197bee50",
+      "metadata_sha256": "8877b411014cc0cf86765cbdaa382bf533c7f45851bd60c4897f2b0be144e331"
+    },
+    {
+      "layout": 3,
+      "split": "development",
+      "seed": 4103,
+      "success": false,
+      "reason": "timeout",
+      "max_lift_m": 0.0,
+      "longest_hold_s": 0.0,
+      "clipped_ticks": 49,
+      "alloy_file_id": "6dec9f0f8f971b6c",
+      "alloy_url": "https://aus.usealloy.ai/storage/data?modal=inspect&files=sdk-uploads%252Fso101%252Fteacher-off%252Fso101-teach-20261205%252Fbaseline%252Flayout-3%252Fepisode.mcap&size=1183733",
+      "mcap_sha256": "6a11ee21fc6381369dcc7dd95350cc2488cde2e032a11e585cbaef6cd1e34156",
+      "metadata_sha256": "5f82552587ee90adef35b45e670180a502cb4c35e68dc46877c348b955cd8858"
+    },
+    {
+      "layout": 4,
+      "split": "development",
+      "seed": 4104,
+      "success": false,
+      "reason": "timeout",
+      "max_lift_m": 0.0,
+      "longest_hold_s": 0.0,
+      "clipped_ticks": 98,
+      "alloy_file_id": "7a560e80a00ed30a",
+      "alloy_url": "https://aus.usealloy.ai/storage/data?modal=inspect&files=sdk-uploads%252Fso101%252Fteacher-off%252Fso101-teach-20261205%252Fbaseline%252Flayout-4%252Fepisode.mcap&size=1226436",
+      "mcap_sha256": "0bceb7d5c8f569f1add4e6eb438b15a1241f15fc05d41d054535e97b82a45666",
+      "metadata_sha256": "26e31b1b9ec0627dd1866ad8a7baab0af915a53a3e1abc5a357d0c862a2efbd7"
+    },
+    {
+      "layout": 5,
+      "split": "development",
+      "seed": 4105,
+      "success": false,
+      "reason": "timeout",
+      "max_lift_m": 0.0,
+      "longest_hold_s": 0.0,
+      "clipped_ticks": 181,
+      "alloy_file_id": "867cccc51cbe2687",
+      "alloy_url": "https://aus.usealloy.ai/storage/data?modal=inspect&files=sdk-uploads%252Fso101%252Fteacher-off%252Fso101-teach-20261205%252Fbaseline%252Flayout-5%252Fepisode.mcap&size=1177710",
+      "mcap_sha256": "3dac686c2adc634e02a6a5cbdcf9e7d5359b4adfad8fcfdffcaa6e2f9f2fae32",
+      "metadata_sha256": "1b8ee01ebc1afcdb2e971dd6284e8f4683cf88d5a40e5b53d6f91776d8d92576"
+    },
+    {
+      "layout": 6,
+      "split": "development",
+      "seed": 4106,
+      "success": false,
+      "reason": "timeout",
+      "max_lift_m": 0.0,
+      "longest_hold_s": 0.0,
+      "clipped_ticks": 14,
+      "alloy_file_id": "73cfbeb2218e270d",
+      "alloy_url": "https://aus.usealloy.ai/storage/data?modal=inspect&files=sdk-uploads%252Fso101%252Fteacher-off%252Fso101-teach-20261205%252Fbaseline%252Flayout-6%252Fepisode.mcap&size=1210193",
+      "mcap_sha256": "9315f83721fb00f16e63110361fe14cbe54702dc0b682694a7b8fc4d1bcc59d9",
+      "metadata_sha256": "230358d4d9dfaabb707b0a6adbb797857175fd3aad99350553a0ccd7b546f21b"
+    },
+    {
+      "layout": 7,
+      "split": "held_out",
+      "seed": 4107,
+      "success": false,
+      "reason": "timeout",
+      "max_lift_m": 0.0,
+      "longest_hold_s": 0.0,
+      "clipped_ticks": 101,
+      "alloy_file_id": "c792cdf5f3e2eb26",
+      "alloy_url": "https://aus.usealloy.ai/storage/data?modal=inspect&files=sdk-uploads%252Fso101%252Fteacher-off%252Fso101-teach-20261205%252Fbaseline%252Flayout-7%252Fepisode.mcap&size=1211644",
+      "mcap_sha256": "4bd84b0906f273e54804651edf8d4333f9c9590eaedcf02e4280af15deebbf3d",
+      "metadata_sha256": "6fab89af3d732812f0c134e9ba6102c108dfee5b4b5ddf26488280922706f5b3"
+    },
+    {
+      "layout": 8,
+      "split": "held_out",
+      "seed": 4108,
+      "success": false,
+      "reason": "timeout",
+      "max_lift_m": 0.0,
+      "longest_hold_s": 0.0,
+      "clipped_ticks": 36,
+      "alloy_file_id": "ec92202c915f0b54",
+      "alloy_url": "https://aus.usealloy.ai/storage/data?modal=inspect&files=sdk-uploads%252Fso101%252Fteacher-off%252Fso101-teach-20261205%252Fbaseline%252Flayout-8%252Fepisode.mcap&size=1339319",
+      "mcap_sha256": "284d88fe67acb79ee5dbd6ebceedcb47c1e4fecf39aaa9fd35a7578d8e099a68",
+      "metadata_sha256": "3148cb6fb9df15c03912c325140fdc0a459800f376692a7d90537b2140fe969e"
+    },
+    {
+      "layout": 9,
+      "split": "held_out",
+      "seed": 4109,
+      "success": false,
+      "reason": "timeout",
+      "max_lift_m": 0.0,
+      "longest_hold_s": 0.0,
+      "clipped_ticks": 139,
+      "alloy_file_id": "883d914968a193bf",
+      "alloy_url": "https://aus.usealloy.ai/storage/data?modal=inspect&files=sdk-uploads%252Fso101%252Fteacher-off%252Fso101-teach-20261205%252Fbaseline%252Flayout-9%252Fepisode.mcap&size=1204532",
+      "mcap_sha256": "c055b22bf54b5c3b03d8eee1730e27dd723e8f6b94f1b648c4dab247aabeaf89",
+      "metadata_sha256": "1a899ee0b06facf4d2ca9d35ccaf1c2873f1ea75a4d51265399ac28c0dd14350"
+    }
+  ],
+  "alloy": {
+    "storage_prefix": "uploads/sdk-uploads/so101/teacher-off/so101-teach-20261205/baseline",
+    "sha256_readback_verified_files": 22,
+    "sidecars": "layout-N/metadata.json. Original run.json and summary.json are stored in the parent prefix.",
+    "all_ingestion_status": "ready",
+    "hosted_sql_verified_outcomes": 10,
+    "indexed_messages_per_layout": {
+      "/so101/pick_outcome": 1,
+      "/camera/overhead": 6,
+      "/camera/wrist": 6,
+      "/so101/control": 240,
+      "/so101/learned_chunk": 6
+    },
+    "run_sha256": "92f603fbae2bb050e91a75a53efc38b7f6e9ab2c3b2da55e9d0911fbd4227f51",
+    "summary_sha256": "ac5caff9a579dd214db3f73306d00ae27d0970cc945c7e5f5bd07ed14c13d5e6"
+  },
+  "gcs": {
+    "uri": "gs://alloy-hack-so101-data/runs/so101-teach-20261205/baseline/groot-baseline-evidence.tar.gz",
+    "generation": "1796441844071354",
+    "size": 12227330,
+    "sha256_readback": "3a6951c543144db0649aa5053ebf40b356403886bd2b43d4982517bba8def296",
+    "includes": "Ten MCAPs, sidecars and resumable MuJoCo states; run and aggregate manifests."
+  },
+  "replay": {
+    "path": "groot-base-pick.mp4",
+    "layout": 0,
+    "fps": 30,
+    "frames": 240,
+    "duration_s": 8,
+    "sha256": "fec872458fe5260d623dce0e4113baca4784aacd446342c119d9678813cb84e3",
+    "validation": "All 240 regenerated states matched recorded joints and red XYZ within 1e-10. Both RGB images matched the six actual camera pairs pixel for pixel at policy queries."
+  }
+}
