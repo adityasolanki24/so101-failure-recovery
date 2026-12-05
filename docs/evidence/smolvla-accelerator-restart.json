@@ -1,0 +1,48 @@
+{
+  "schema": "so101.smolvla_restart_audit.v1",
+  "gce_instance_id": "5699708792124398028",
+  "accelerator": "NVIDIA A100-SXM4-40GB",
+  "operator_stop_requested_utc": "2026-12-05T06:43:20.719869Z",
+  "stopped_utc": "2026-12-05T06:44:17.279Z",
+  "restarted_utc": "2026-12-05T06:57:52.190Z",
+  "absolute_stop_utc": "2026-12-05T07:24:00Z",
+  "artifact_identity": "sha256:89ecaad9f557095c77a04f783140cec979c7b05a185e0e0a85a83c8ed7e81f14",
+  "optimizer_updates": 500,
+  "before": {
+    "service_instance": "cb9fda3f75824fbba2569472d392d520",
+    "physical_gpu_uuid_sha256": "6c8a1fea599c8ffe8eb2f4b14273cc9c3ece14b1bd71f5d92d8cf4a50a659faf"
+  },
+  "after": {
+    "service_instance": "1f6818fba4194dde95b3b8620d62fb7a",
+    "physical_gpu_uuid_sha256": "a95e25b8697b42419cad53ee5556ea764553c112c79c3a783b615652a0b6e481"
+  },
+  "source_server_log_sha256": "52a2d5f01699aa31a4b0870d2bcf8a9b4b4aafed83c01cd2f3b47325f18e7ab1",
+  "unfinalized_episodes": [
+    {
+      "session": "before_client_restart",
+      "successful_chunk_requests_in_progress_logs_at_least": 36,
+      "finalized_chunk_requests_by_layout": {
+        "30000": 5,
+        "30001": 5,
+        "30002": 5,
+        "30003": 5,
+        "30004": 5,
+        "30005": 5,
+        "30006": 5
+      },
+      "next_unfinalized_layout": 30007,
+      "requests_on_unfinalized_layout_at_least": 1
+    },
+    {
+      "session": "after_client_restart",
+      "successful_chunk_requests_in_progress_logs_at_least": 10,
+      "finalized_chunk_requests_by_layout": {
+        "30007": 3,
+        "30008": 5
+      },
+      "next_unfinalized_layout": 30009,
+      "requests_on_unfinalized_layout_at_least": 2
+    }
+  ],
+  "interpretation": "Layouts 30007 and 30009 each received model predictions in an interrupted first rollout. A completed rerun from either layout is a replay. The restarted service uses identical checkpoint and processor bytes on another physical A100 of the same model."
+}
