@@ -3,6 +3,8 @@ import argparse
 import json
 from pathlib import Path
 
+from scipy.stats import binomtest
+
 from eval_alternative import (
     BLIND, SPATIAL_DEV, digest, evaluate_layout_set, initial_views, manifest, read_manifest,
     read_result, reference_shape, registered_ids, write_json,
@@ -94,7 +96,7 @@ def compare_segments(original, directories):
             selected_rows.append({"layout_id": number, "seed": left["seed"], "initial_state_sha256": left["initial_state_sha256"],
                                   "initial_rgb_sha256": views, "selected_run_sha256": digest(settings),
                                   "base": {key: left[key] for key in fields}, "tuned": {key: right[key] for key in fields}})
-    return {"schema": "so101.smolvla_segmented_comparison.v1", "cohort": first["cohort"], "complete": len(selected_rows) == len(ids),
+    result = {"schema": "so101.smolvla_segmented_comparison.v1", "cohort": first["cohort"], "complete": len(selected_rows) == len(ids),
             "planned_layouts": len(ids), "paired_completed": len(selected_rows), "pending": list(ids[len(selected_rows):]),
             "base_all": {"trials": len(ids), "successes": sum(r["success"] for r in base_rows.values())},
             "matched": {arm: sum(r[arm]["success"] for r in selected_rows) for arm in ("base", "tuned")},
@@ -102,6 +104,16 @@ def compare_segments(original, directories):
             "base_run_sha256": digest(base), "selected_segments": [
                 {"run_sha256": digest(run), "instance": run["policy"].get("instance"), "execution_device": run["policy"]["execution_device"]}
                 for _, run in segments], "layouts": selected_rows}
+    if result["complete"]:
+        result["gained"] = sum(row["tuned"]["success"] and not row["base"]["success"] for row in selected_rows)
+        result["lost"] = sum(row["base"]["success"] and not row["tuned"]["success"] for row in selected_rows)
+        intervals = {}
+        for arm, count in result["matched"].items():
+            ci = binomtest(count, len(selected_rows)).proportion_ci(confidence_level=.95, method="exact")
+            intervals[arm] = [ci.low, ci.high]
+        result["binomial_95pct"] = intervals
+        result["interval_assumption"] = "Intervals assume independent starts with a common success probability. The paired counts apply to these fixed layouts."
+    return result
 
 
 if __name__ == "__main__":
