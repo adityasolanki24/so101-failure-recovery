@@ -75,10 +75,10 @@ def selection(base_run, tuned_run):
         raise ValueError("Matched checkpoints must be distinct")
     return {"schema": "so101.alternative_selection.v1", "artifacts": pins, "contract": manifests[0]["contract"],
             "split_sha256": digest(verified_manifest()), "layout_generator_sha256": sampler_sha(),
-            "gate_sha256": manifests[0]["contract"]["gate_sha256"]}
+            "gate_sha256": manifests[0]["contract"]["gate_sha256"], "blind_execution_device": "cuda"}
 
 
-def layouts_for(cohort, chosen, pin, settings):
+def layouts_for(cohort, chosen, policy, settings):
     if cohort == BLIND:
         seeds = verified_manifest()
         if (not isinstance(chosen, dict) or chosen.get("schema") != "so101.alternative_selection.v1"
@@ -88,8 +88,10 @@ def layouts_for(cohort, chosen, pin, settings):
             raise ValueError("Freeze the matched artifacts, mappings and split before constructing blind scenes")
         pins = chosen["artifacts"]
         if (set(pins) != {"base", "tuned"} or len({artifact_pin(v) for v in pins.values()}) != 2
-                or pin not in pins.values()):
+                or policy["artifact_identity"] not in pins.values()):
             raise ValueError("Served checkpoint is outside the selected pair")
+        if chosen.get("blind_execution_device") != "cuda" or policy.get("execution_device") != "cuda":
+            raise ValueError("Both blind arms require the matched CUDA execution backend")
         return [_sample(i, seed, seeds["first_layout_id"] + i, BLIND) for i, seed in enumerate(seeds["evaluation"])]
     if chosen is not None or cohort not in PROFILES:
         raise ValueError("Unrecognized cohort or misplaced blind selection")
@@ -98,7 +100,9 @@ def layouts_for(cohort, chosen, pin, settings):
 
 def manifest(policy, cohort, chosen=None):
     settings = model_settings(policy)
-    layouts = layouts_for(cohort, chosen, policy["artifact_identity"], settings)
+    if policy.get("execution_device") not in {"cpu", "cuda"}:
+        raise ValueError("Model receipt must declare the execution device")
+    layouts = layouts_for(cohort, chosen, policy, settings)
     return {"schema": RUN_SCHEMA, "gate": GATE, "contract": settings, "cohort": cohort,
             "selection": chosen, "layout_set_sha256": digest(layouts), "layouts": layouts, "policy": policy}
 
@@ -155,7 +159,7 @@ def verify_reproduction(source_dir, output, reference):
 def run(output, policy, cohort, chosen=None, reference=None):
     r = manifest(policy.metadata, cohort, chosen)
     if reference is not None and (reference_shape(reference) != reference_shape(r)
-                                  or reference["policy"]["artifact_identity"] != policy.metadata["artifact_identity"]):
+                                  or any(reference["policy"][k] != policy.metadata[k] for k in ("artifact_identity", "execution_device"))):
         raise ValueError("Reproduction differs from the reference run")
     with registered_ids(r) as ids:
         rows = evaluate_layout_set(output, ids, policy, r, execute_steps=r["contract"]["native_horizon"])
@@ -166,7 +170,8 @@ def compare(before, after):
     directories = (before, after)
     left, right = (read_manifest(d) for d in directories)
     pins = [r["policy"]["artifact_identity"] for r in (left, right)]
-    if pins[0] == pins[1] or reference_shape(left) != reference_shape(right):
+    if (pins[0] == pins[1] or reference_shape(left) != reference_shape(right)
+            or left["policy"]["execution_device"] != right["policy"]["execution_device"]):
         raise ValueError("Comparison requires distinct artifacts on identical scenes and model contracts")
     if left["cohort"] == BLIND and pins != [left["selection"]["artifacts"][k] for k in ("base", "tuned")]:
         raise ValueError("Expected selected base and tuned runs in that order")
@@ -178,10 +183,28 @@ def compare(before, after):
                 raise ValueError(f"Different initial physics on layout {id_}")
             trials.append({"layout_id": id_, "base": a, "tuned": b})
     return {"cohort": left["cohort"], "contract_sha256": digest(left["contract"]), "artifacts": pins,
+            "execution_device": left["policy"]["execution_device"],
             "trials": len(trials), "base": sum(row["base"]["success"] for row in trials),
             "tuned": sum(row["tuned"]["success"] for row in trials),
             "gained": sum(row["tuned"]["success"] and not row["base"]["success"] for row in trials),
             "lost": sum(row["base"]["success"] and not row["tuned"]["success"] for row in trials), "layouts": trials}
+
+
+def audit(directory):
+    r = read_manifest(directory)
+    with registered_ids(r) as ids:
+        rows = [read_result(directory, id_, digest(r)) for id_ in ids]
+    fields = ("layout_id", "seed", "initial_state_sha256", "success", "reason", "max_lift_m",
+              "longest_hold_s", "model_queries", "control_ticks", "teacher_actions", "mcap_sha256")
+    return {"schema": "so101.alternative_run_receipt.v1", "cohort": r["cohort"], "run_sha256": digest(r),
+            "artifact_identity": r["policy"]["artifact_identity"], "model_contract": r["contract"]["model_contract"],
+            "execution_device": r["policy"]["execution_device"],
+            "gate_sha256": r["contract"]["gate_sha256"], "scorer_sha256": r["contract"]["scorer_sha256"],
+            "layout_set_sha256": r["layout_set_sha256"], "selection": r["selection"],
+            "successes": sum(row["success"] for row in rows), "trials": len(rows),
+            "model_queries": sum(row["model_queries"] for row in rows), "control_ticks": sum(row["control_ticks"] for row in rows),
+            "teacher_actions": sum(row["teacher_actions"] for row in rows),
+            "layouts": [{k: row[k] for k in fields} for row in rows]}
 
 
 def main():
@@ -196,10 +219,12 @@ def main():
     freeze.add_argument("--tuned-run", required=True, type=Path)
     replay = ops.add_parser("reproduce")
     replay.add_argument("--from-run", required=True, type=Path)
+    verify = ops.add_parser("audit")
+    verify.add_argument("directory", type=Path)
     paired = ops.add_parser("compare")
     paired.add_argument("base", type=Path)
     paired.add_argument("tuned", type=Path)
-    for op in (run_p, freeze, replay, paired):
+    for op in (run_p, freeze, replay, paired, verify):
         op.add_argument("--out", required=True, type=Path)
     args = p.parse_args()
     if args.operation == "freeze":
@@ -208,8 +233,8 @@ def main():
         with args.out.open("x", encoding="utf8", newline="\n") as stream:
             stream.write(json.dumps(chosen, indent=2) + "\n")
         return
-    if args.operation == "compare":
-        result = compare(args.base, args.tuned)
+    if args.operation in ("compare", "audit"):
+        result = audit(args.directory) if args.operation == "audit" else compare(args.base, args.tuned)
         write_json(args.out, result)
         print(json.dumps({k: v for k, v in result.items() if k != "layouts"}, indent=2))
         return

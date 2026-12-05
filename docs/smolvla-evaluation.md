@@ -13,17 +13,20 @@ export VOLO_SMOLVLA_CONTRACT="$PWD/smolvla-contract.json"
 
 ## Development
 
+The calibrated pretrained base scored **0/7** on the original development layouts. The red block stayed at table height in every trial. Five attempts ended when the gripper reopened and two timed out. The CPU model supplied 19 chunks of 50 actions. The simulator executed 739 control ticks with the teacher disabled. [Per-layout results and recording hashes](evidence/smolvla-base112-dev.json)
+
 The following shell examples use `BASE_PIN` and `TUNED_PIN` for the respective `sha256:…` artifact identities. The base uses the pretrained network weights and the same dataset-derived state/action normalization as the tuned network. This pair measures the effect of updating the weights with that calibration fixed. `development` runs the seven original development layouts. `original_ten` also includes the three previously opened benchmark layouts. Geometry, scorer, control rate and policy input sizes match the GR00T experiment. SmolVLA's native action horizon and camera/joint/normalization contract are recorded separately.
 
 ```sh
 python teacher/eval_alternative.py run --cohort development --artifact "$BASE_PIN" --out outputs/smol-base-dev
 python teacher/eval_alternative.py run --cohort development --artifact "$TUNED_PIN" --out outputs/smol-tuned-dev
+python teacher/eval_alternative.py audit outputs/smol-base-dev --out outputs/smol-base-dev-receipt.json
 python teacher/eval_alternative.py compare outputs/smol-base-dev outputs/smol-tuned-dev --out outputs/smol-dev-comparison.json
 ```
 
 ## Freeze and grade the independent cohort
 
-The seed registration reserves 32 fresh layouts on the same stratified 4 × 8 grid. The evaluator checks for collisions with the ten original scene seeds, all 96 registered auxiliary training seeds and the previous 32 blind seeds. Pair selection records both checkpoints, the calibrated units, camera order, normalization hash, simulator/scorer, and seed manifest digest. Preserve that selection before requesting any blind prediction. [Seed assignments](../teacher/alternative_split.json)
+The seed registration reserves 32 fresh layouts on the same stratified 4 × 8 grid. The evaluator checks for collisions with the ten original scene seeds, all 96 registered auxiliary training seeds and the previous 32 blind seeds. Pair selection records both checkpoints, the calibrated units, camera order, normalization hash, simulator/scorer, and seed manifest digest. Both blind arms use the matched CUDA backend. Preserve the selection before requesting any blind prediction. [Seed assignments](../teacher/alternative_split.json)
 
 ```sh
 python teacher/eval_alternative.py freeze --base-run outputs/smol-base-dev --tuned-run outputs/smol-tuned-dev --out outputs/smol-pair-selection.json

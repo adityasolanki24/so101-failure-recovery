@@ -298,6 +298,8 @@ def read_result(directory, id_, run_sha):
     if (row["layout_id"] != id_ or row["seed"] != LAYOUTS[id_]["seed"] or row["split"] != LAYOUTS[id_]["split"]
             or row.get("execute_steps") != run_contract.get("execute_steps")
             or row.get("native_horizon") != run_contract.get("native_horizon")
+            or ("native_horizon" in run_contract and any(row.get(k) != run_contract.get(k)
+                for k in ("unit_profile", "unit_profile_sha256")))
             or row["teacher_actions"] != 0 or row["run_sha256"] != run_sha or row["mcap_sha256"] != sha(target / "episode.mcap")
             or row["final_state_sha256"] != sha(target / "final_state.npz")):
         raise ValueError(f"Evidence or provenance mismatch in {target}")

@@ -19,7 +19,7 @@ from so101_recovery.volo.teacher_off_eval import PickTrial, audit_recording, con
 
 def policy_metadata(digit):
     calibration = unit_profile_metadata()
-    return {"artifact_identity": "sha256:" + digit*64, "action_hz": 30, "horizon": 50,
+    return {"artifact_identity": "sha256:" + digit*64, "execution_device": "cpu", "action_hz": 30, "horizon": 50,
             "model_cameras": list(SERVER_CAMERAS), "semantics": SEMANTICS, **calibration,
             "model_contract": {"family": "smolvla", "base_checkpoint": alternative.BASE_REPO,
                 "base_revision": alternative.BASE_REV, "action_hz": 30, "horizon": 50,
@@ -46,6 +46,8 @@ def test_blind_selection_uses_seed_manifest_only(tmp_path, monkeypatch):
         alternative.manifest(policy_metadata("0"), alternative.BLIND)
     with pytest.raises(ValueError, match="outside the selected pair"):
         alternative.manifest(policy_metadata("2"), alternative.BLIND, chosen)
+    with pytest.raises(ValueError, match="matched CUDA"):
+        alternative.manifest(policy_metadata("0"), alternative.BLIND, chosen)
     altered = copy.deepcopy(json.loads(paths[1].read_text()))
     for m in (altered["policy"]["model_contract"], altered["contract"]["model_contract"]):
         m["normalization_sha256"] = "a"*64
@@ -90,7 +92,8 @@ def test_real_proxy_executes_and_audits_exact_fifty_action_horizon(tmp_path):
     # Exercise the from-run integrity check with one locally available reference episode.
     ref = alternative.manifest(policy_metadata("0"), "development")
     (source / "run.json").write_text(json.dumps(ref))
-    report = {**r, "run_sha256": digest(ref), "mcap_sha256": sha(episode / "episode.mcap"),
+    report = {**r, "unit_profile": ref["contract"]["unit_profile"], "unit_profile_sha256": ref["contract"]["unit_profile_sha256"],
+              "run_sha256": digest(ref), "mcap_sha256": sha(episode / "episode.mcap"),
               "final_state_sha256": sha(episode / "final_state.npz")}
     (episode / "metadata.json").write_text(json.dumps(report))
     replica = tmp_path / "replica"
