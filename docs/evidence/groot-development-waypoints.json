@@ -1,0 +1,649 @@
+{
+  "scope": "Development only. Time-aligned tool position from actual applied commands; task pass uses the separate frozen judge.",
+  "phases_ticks": {
+    "33": "camera_clear",
+    "78": "above_target",
+    "116": "end_descent",
+    "140": "end_close"
+  },
+  "control_hz": 30,
+  "summary": {
+    "groot-base-native": {
+      "camera_clear": {
+        "layouts": 7,
+        "mean_mm": 118.32
+      },
+      "above_target": {
+        "layouts": 7,
+        "mean_mm": 61.44
+      },
+      "end_descent": {
+        "layouts": 7,
+        "mean_mm": 78.02
+      },
+      "end_close": {
+        "layouts": 6,
+        "mean_mm": 90.4
+      }
+    },
+    "groot-native-v1": {
+      "camera_clear": {
+        "layouts": 7,
+        "mean_mm": 111.66
+      },
+      "above_target": {
+        "layouts": 7,
+        "mean_mm": 60.83
+      },
+      "end_descent": {
+        "layouts": 7,
+        "mean_mm": 62.36
+      },
+      "end_close": {
+        "layouts": 7,
+        "mean_mm": 66.2
+      }
+    },
+    "groot-native-v2": {
+      "camera_clear": {
+        "layouts": 7,
+        "mean_mm": 15.24
+      },
+      "above_target": {
+        "layouts": 7,
+        "mean_mm": 28.69
+      },
+      "end_descent": {
+        "layouts": 7,
+        "mean_mm": 34.49
+      },
+      "end_close": {
+        "layouts": 7,
+        "mean_mm": 47.25
+      }
+    }
+  },
+  "layouts": [
+    {
+      "layout": 0,
+      "run": "groot-base-native",
+      "phase": "camera_clear",
+      "tick": 33,
+      "distance_to_teacher_mm": 123.711758506207
+    },
+    {
+      "layout": 0,
+      "run": "groot-base-native",
+      "phase": "above_target",
+      "tick": 78,
+      "distance_to_teacher_mm": 70.36469407982189
+    },
+    {
+      "layout": 0,
+      "run": "groot-base-native",
+      "phase": "end_descent",
+      "tick": 116,
+      "distance_to_teacher_mm": 88.6255507794129
+    },
+    {
+      "layout": 0,
+      "run": "groot-base-native",
+      "phase": "end_close",
+      "tick": 140,
+      "distance_to_teacher_mm": 96.14091833034759
+    },
+    {
+      "layout": 0,
+      "run": "groot-native-v1",
+      "phase": "camera_clear",
+      "tick": 33,
+      "distance_to_teacher_mm": 96.8642333625057
+    },
+    {
+      "layout": 0,
+      "run": "groot-native-v1",
+      "phase": "above_target",
+      "tick": 78,
+      "distance_to_teacher_mm": 21.25022212291447
+    },
+    {
+      "layout": 0,
+      "run": "groot-native-v1",
+      "phase": "end_descent",
+      "tick": 116,
+      "distance_to_teacher_mm": 60.009975648924446
+    },
+    {
+      "layout": 0,
+      "run": "groot-native-v1",
+      "phase": "end_close",
+      "tick": 140,
+      "distance_to_teacher_mm": 27.762572241712604
+    },
+    {
+      "layout": 0,
+      "run": "groot-native-v2",
+      "phase": "camera_clear",
+      "tick": 33,
+      "distance_to_teacher_mm": 16.34169145842054
+    },
+    {
+      "layout": 0,
+      "run": "groot-native-v2",
+      "phase": "above_target",
+      "tick": 78,
+      "distance_to_teacher_mm": 14.724781761225646
+    },
+    {
+      "layout": 0,
+      "run": "groot-native-v2",
+      "phase": "end_descent",
+      "tick": 116,
+      "distance_to_teacher_mm": 13.551211081042197
+    },
+    {
+      "layout": 0,
+      "run": "groot-native-v2",
+      "phase": "end_close",
+      "tick": 140,
+      "distance_to_teacher_mm": 6.538260228360623
+    },
+    {
+      "layout": 1,
+      "run": "groot-base-native",
+      "phase": "camera_clear",
+      "tick": 33,
+      "distance_to_teacher_mm": 101.78423273443983
+    },
+    {
+      "layout": 1,
+      "run": "groot-base-native",
+      "phase": "above_target",
+      "tick": 78,
+      "distance_to_teacher_mm": 36.71570113606681
+    },
+    {
+      "layout": 1,
+      "run": "groot-base-native",
+      "phase": "end_descent",
+      "tick": 116,
+      "distance_to_teacher_mm": 54.60987024390313
+    },
+    {
+      "layout": 1,
+      "run": "groot-base-native",
+      "phase": "end_close",
+      "tick": 140,
+      "distance_to_teacher_mm": 64.40511898480794
+    },
+    {
+      "layout": 1,
+      "run": "groot-native-v1",
+      "phase": "camera_clear",
+      "tick": 33,
+      "distance_to_teacher_mm": 127.45975820616054
+    },
+    {
+      "layout": 1,
+      "run": "groot-native-v1",
+      "phase": "above_target",
+      "tick": 78,
+      "distance_to_teacher_mm": 59.8929700621258
+    },
+    {
+      "layout": 1,
+      "run": "groot-native-v1",
+      "phase": "end_descent",
+      "tick": 116,
+      "distance_to_teacher_mm": 48.42214188576971
+    },
+    {
+      "layout": 1,
+      "run": "groot-native-v1",
+      "phase": "end_close",
+      "tick": 140,
+      "distance_to_teacher_mm": 66.0618326531127
+    },
+    {
+      "layout": 1,
+      "run": "groot-native-v2",
+      "phase": "camera_clear",
+      "tick": 33,
+      "distance_to_teacher_mm": 9.784059460266038
+    },
+    {
+      "layout": 1,
+      "run": "groot-native-v2",
+      "phase": "above_target",
+      "tick": 78,
+      "distance_to_teacher_mm": 4.0650461611497555
+    },
+    {
+      "layout": 1,
+      "run": "groot-native-v2",
+      "phase": "end_descent",
+      "tick": 116,
+      "distance_to_teacher_mm": 4.5387899600583586
+    },
+    {
+      "layout": 1,
+      "run": "groot-native-v2",
+      "phase": "end_close",
+      "tick": 140,
+      "distance_to_teacher_mm": 4.03659299098352
+    },
+    {
+      "layout": 2,
+      "run": "groot-base-native",
+      "phase": "camera_clear",
+      "tick": 33,
+      "distance_to_teacher_mm": 128.5259347549307
+    },
+    {
+      "layout": 2,
+      "run": "groot-base-native",
+      "phase": "above_target",
+      "tick": 78,
+      "distance_to_teacher_mm": 50.45158409823962
+    },
+    {
+      "layout": 2,
+      "run": "groot-base-native",
+      "phase": "end_descent",
+      "tick": 116,
+      "distance_to_teacher_mm": 54.456064181396684
+    },
+    {
+      "layout": 2,
+      "run": "groot-base-native",
+      "phase": "end_close",
+      "tick": 140,
+      "distance_to_teacher_mm": 61.82012070023387
+    },
+    {
+      "layout": 2,
+      "run": "groot-native-v1",
+      "phase": "camera_clear",
+      "tick": 33,
+      "distance_to_teacher_mm": 132.57242459596182
+    },
+    {
+      "layout": 2,
+      "run": "groot-native-v1",
+      "phase": "above_target",
+      "tick": 78,
+      "distance_to_teacher_mm": 61.527809021987075
+    },
+    {
+      "layout": 2,
+      "run": "groot-native-v1",
+      "phase": "end_descent",
+      "tick": 116,
+      "distance_to_teacher_mm": 41.356210088310974
+    },
+    {
+      "layout": 2,
+      "run": "groot-native-v1",
+      "phase": "end_close",
+      "tick": 140,
+      "distance_to_teacher_mm": 29.48827402815747
+    },
+    {
+      "layout": 2,
+      "run": "groot-native-v2",
+      "phase": "camera_clear",
+      "tick": 33,
+      "distance_to_teacher_mm": 21.236474417989818
+    },
+    {
+      "layout": 2,
+      "run": "groot-native-v2",
+      "phase": "above_target",
+      "tick": 78,
+      "distance_to_teacher_mm": 38.85270974443222
+    },
+    {
+      "layout": 2,
+      "run": "groot-native-v2",
+      "phase": "end_descent",
+      "tick": 116,
+      "distance_to_teacher_mm": 98.28708009442477
+    },
+    {
+      "layout": 2,
+      "run": "groot-native-v2",
+      "phase": "end_close",
+      "tick": 140,
+      "distance_to_teacher_mm": 227.724298507173
+    },
+    {
+      "layout": 3,
+      "run": "groot-base-native",
+      "phase": "camera_clear",
+      "tick": 33,
+      "distance_to_teacher_mm": 99.06147830216092
+    },
+    {
+      "layout": 3,
+      "run": "groot-base-native",
+      "phase": "above_target",
+      "tick": 78,
+      "distance_to_teacher_mm": 143.96416183500423
+    },
+    {
+      "layout": 3,
+      "run": "groot-base-native",
+      "phase": "end_descent",
+      "tick": 116,
+      "distance_to_teacher_mm": 170.21530919445806
+    },
+    {
+      "layout": 3,
+      "run": "groot-base-native",
+      "phase": "end_close",
+      "tick": 140,
+      "distance_to_teacher_mm": 160.47604032735163
+    },
+    {
+      "layout": 3,
+      "run": "groot-native-v1",
+      "phase": "camera_clear",
+      "tick": 33,
+      "distance_to_teacher_mm": 92.25501795123128
+    },
+    {
+      "layout": 3,
+      "run": "groot-native-v1",
+      "phase": "above_target",
+      "tick": 78,
+      "distance_to_teacher_mm": 119.31767735341865
+    },
+    {
+      "layout": 3,
+      "run": "groot-native-v1",
+      "phase": "end_descent",
+      "tick": 116,
+      "distance_to_teacher_mm": 100.20747559097731
+    },
+    {
+      "layout": 3,
+      "run": "groot-native-v1",
+      "phase": "end_close",
+      "tick": 140,
+      "distance_to_teacher_mm": 89.08769845160555
+    },
+    {
+      "layout": 3,
+      "run": "groot-native-v2",
+      "phase": "camera_clear",
+      "tick": 33,
+      "distance_to_teacher_mm": 5.163277169411881
+    },
+    {
+      "layout": 3,
+      "run": "groot-native-v2",
+      "phase": "above_target",
+      "tick": 78,
+      "distance_to_teacher_mm": 11.040585487869654
+    },
+    {
+      "layout": 3,
+      "run": "groot-native-v2",
+      "phase": "end_descent",
+      "tick": 116,
+      "distance_to_teacher_mm": 13.2085865010096
+    },
+    {
+      "layout": 3,
+      "run": "groot-native-v2",
+      "phase": "end_close",
+      "tick": 140,
+      "distance_to_teacher_mm": 17.51241253156444
+    },
+    {
+      "layout": 4,
+      "run": "groot-base-native",
+      "phase": "camera_clear",
+      "tick": 33,
+      "distance_to_teacher_mm": 127.06464471639863
+    },
+    {
+      "layout": 4,
+      "run": "groot-base-native",
+      "phase": "above_target",
+      "tick": 78,
+      "distance_to_teacher_mm": 14.185290931473595
+    },
+    {
+      "layout": 4,
+      "run": "groot-base-native",
+      "phase": "end_descent",
+      "tick": 116,
+      "distance_to_teacher_mm": 46.87270556836612
+    },
+    {
+      "layout": 4,
+      "run": "groot-native-v1",
+      "phase": "camera_clear",
+      "tick": 33,
+      "distance_to_teacher_mm": 105.06064754380947
+    },
+    {
+      "layout": 4,
+      "run": "groot-native-v1",
+      "phase": "above_target",
+      "tick": 78,
+      "distance_to_teacher_mm": 45.7263817752737
+    },
+    {
+      "layout": 4,
+      "run": "groot-native-v1",
+      "phase": "end_descent",
+      "tick": 116,
+      "distance_to_teacher_mm": 43.766482636473356
+    },
+    {
+      "layout": 4,
+      "run": "groot-native-v1",
+      "phase": "end_close",
+      "tick": 140,
+      "distance_to_teacher_mm": 70.02364497232008
+    },
+    {
+      "layout": 4,
+      "run": "groot-native-v2",
+      "phase": "camera_clear",
+      "tick": 33,
+      "distance_to_teacher_mm": 23.54588024585502
+    },
+    {
+      "layout": 4,
+      "run": "groot-native-v2",
+      "phase": "above_target",
+      "tick": 78,
+      "distance_to_teacher_mm": 24.38450593755951
+    },
+    {
+      "layout": 4,
+      "run": "groot-native-v2",
+      "phase": "end_descent",
+      "tick": 116,
+      "distance_to_teacher_mm": 20.534325546860465
+    },
+    {
+      "layout": 4,
+      "run": "groot-native-v2",
+      "phase": "end_close",
+      "tick": 140,
+      "distance_to_teacher_mm": 16.236538275784866
+    },
+    {
+      "layout": 5,
+      "run": "groot-base-native",
+      "phase": "camera_clear",
+      "tick": 33,
+      "distance_to_teacher_mm": 143.81799194926822
+    },
+    {
+      "layout": 5,
+      "run": "groot-base-native",
+      "phase": "above_target",
+      "tick": 78,
+      "distance_to_teacher_mm": 87.27034946316252
+    },
+    {
+      "layout": 5,
+      "run": "groot-base-native",
+      "phase": "end_descent",
+      "tick": 116,
+      "distance_to_teacher_mm": 96.96668798920382
+    },
+    {
+      "layout": 5,
+      "run": "groot-base-native",
+      "phase": "end_close",
+      "tick": 140,
+      "distance_to_teacher_mm": 98.31731792812329
+    },
+    {
+      "layout": 5,
+      "run": "groot-native-v1",
+      "phase": "camera_clear",
+      "tick": 33,
+      "distance_to_teacher_mm": 135.92174180846018
+    },
+    {
+      "layout": 5,
+      "run": "groot-native-v1",
+      "phase": "above_target",
+      "tick": 78,
+      "distance_to_teacher_mm": 78.62401196442161
+    },
+    {
+      "layout": 5,
+      "run": "groot-native-v1",
+      "phase": "end_descent",
+      "tick": 116,
+      "distance_to_teacher_mm": 77.40741427076107
+    },
+    {
+      "layout": 5,
+      "run": "groot-native-v1",
+      "phase": "end_close",
+      "tick": 140,
+      "distance_to_teacher_mm": 77.32625087008168
+    },
+    {
+      "layout": 5,
+      "run": "groot-native-v2",
+      "phase": "camera_clear",
+      "tick": 33,
+      "distance_to_teacher_mm": 13.070034720876002
+    },
+    {
+      "layout": 5,
+      "run": "groot-native-v2",
+      "phase": "above_target",
+      "tick": 78,
+      "distance_to_teacher_mm": 82.93839957015398
+    },
+    {
+      "layout": 5,
+      "run": "groot-native-v2",
+      "phase": "end_descent",
+      "tick": 116,
+      "distance_to_teacher_mm": 51.068660693247736
+    },
+    {
+      "layout": 5,
+      "run": "groot-native-v2",
+      "phase": "end_close",
+      "tick": 140,
+      "distance_to_teacher_mm": 51.0241706711598
+    },
+    {
+      "layout": 6,
+      "run": "groot-base-native",
+      "phase": "camera_clear",
+      "tick": 33,
+      "distance_to_teacher_mm": 104.2913476381199
+    },
+    {
+      "layout": 6,
+      "run": "groot-base-native",
+      "phase": "above_target",
+      "tick": 78,
+      "distance_to_teacher_mm": 27.108742767879864
+    },
+    {
+      "layout": 6,
+      "run": "groot-base-native",
+      "phase": "end_descent",
+      "tick": 116,
+      "distance_to_teacher_mm": 34.40665507331309
+    },
+    {
+      "layout": 6,
+      "run": "groot-base-native",
+      "phase": "end_close",
+      "tick": 140,
+      "distance_to_teacher_mm": 61.25929948268862
+    },
+    {
+      "layout": 6,
+      "run": "groot-native-v1",
+      "phase": "camera_clear",
+      "tick": 33,
+      "distance_to_teacher_mm": 91.48577289952185
+    },
+    {
+      "layout": 6,
+      "run": "groot-native-v1",
+      "phase": "above_target",
+      "tick": 78,
+      "distance_to_teacher_mm": 39.500738056033754
+    },
+    {
+      "layout": 6,
+      "run": "groot-native-v1",
+      "phase": "end_descent",
+      "tick": 116,
+      "distance_to_teacher_mm": 65.37389560088889
+    },
+    {
+      "layout": 6,
+      "run": "groot-native-v1",
+      "phase": "end_close",
+      "tick": 140,
+      "distance_to_teacher_mm": 103.66682597881133
+    },
+    {
+      "layout": 6,
+      "run": "groot-native-v2",
+      "phase": "camera_clear",
+      "tick": 33,
+      "distance_to_teacher_mm": 17.566456727539947
+    },
+    {
+      "layout": 6,
+      "run": "groot-native-v2",
+      "phase": "above_target",
+      "tick": 78,
+      "distance_to_teacher_mm": 24.82772520019809
+    },
+    {
+      "layout": 6,
+      "run": "groot-native-v2",
+      "phase": "end_descent",
+      "tick": 116,
+      "distance_to_teacher_mm": 40.2395435238858
+    },
+    {
+      "layout": 6,
+      "run": "groot-native-v2",
+      "phase": "end_close",
+      "tick": 140,
+      "distance_to_teacher_mm": 7.683469269078099
+    }
+  ]
+}

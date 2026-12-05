@@ -48,6 +48,8 @@ For the physical SO-101, the laptop owns the cameras, USB connection, control an
 
 ## Seeded cloud run and broader deployment design
 
+[How GR00T learns from ASPIRE, which data to collect and how to test the next checkpoint](vla-training-design.md)
+
 ![SO-101 system architecture showing VoLo, the student VLA and ASPIRE, the robot execution and recording interfaces, Alloy review, and the teacher-off checkpoint release gate](architecture.png)
 
 [Zoomable vector diagram](architecture.svg) · [Editable diagrams.net source](architecture.drawio) · [Full-resolution PNG](architecture.png)

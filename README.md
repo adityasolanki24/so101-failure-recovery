@@ -6,6 +6,8 @@ VoLo watches a fast vision-language-action policy attempt a task, identifies a f
 
 [Real GR00T student, ASPIRE demonstrations and teacher-off experiment](docs/learned-pick.md)
 
+[How the VLA learns from complete picks and corrections](docs/vla-training-design.md)
+
 ## Reproduce the first miss
 
 Clone the repo with both pinned dependencies. The simulator is private and shared with the four teammates. The NVIDIA VoLoAgent fork is public.

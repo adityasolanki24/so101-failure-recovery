@@ -2,6 +2,16 @@
 
 The original student is GR00T N1.7, served in Singapore by LeRobot 0.7.0 under the deployment name `groot`. Its SO-101 weights are pinned to `hqfang/groot-so100_101` revision `f5e17af8948a647e4c23186a27927bf73d6d784e`. The client maps the overhead and wrist cameras to the two deployed views, converts five arm joints to degrees and the native gripper range to 0–100%, and applies the returned chunks through Aryan’s VoLo proxy. [Source checkpoint](https://huggingface.co/hqfang/groot-so100_101/tree/f5e17af8948a647e4c23186a27927bf73d6d784e)
 
+## Teacher-off results
+
+| Checkpoint | First-attempt development picks | Held-out picks | Best development lift |
+| --- | ---: | ---: | ---: |
+| Original GR00T, calibrated | 0/7 | 0/3 | 0 mm |
+| V1, six ASPIRE demonstrations | 0/7 | Unopened | 14.8 mm |
+| V2, twelve ASPIRE demonstrations | 0/7 | Unopened | 5.8 mm |
+
+These are the primary trials. Each checkpoint received the same 40-action execution horizon, and every movement came from the student. The held-out candidate trial follows model selection.
+
 ## Calibrating the original VLA
 
 The student receives “pick up the red block” and eight simulated seconds per frozen layout, with recovery disabled. The independent MuJoCo judge requires at least 30 mm of lift and positive contact from both jaws for 0.4 continuous seconds. [Frozen layouts and gate](../src/so101_recovery/volo/pick_gate.json)

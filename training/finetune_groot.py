@@ -1,4 +1,4 @@
-"""Fine-tune the action projections of the deployed two-camera GR00T checkpoint."""
+"""Fine-tune the deployed two-camera GR00T action head on verified demonstrations."""
 import argparse
 import hashlib
 import json
@@ -17,7 +17,8 @@ def sha256(path):
         return hashlib.file_digest(f, "sha256").hexdigest()
 
 
-def train(model, dataset, output, steps, batch_size, learning_rate=0.0003, tune_diffusion=False, parent_run=None):
+def train(model, dataset, output, steps, batch_size, learning_rate=0.0003, tune_diffusion=False, parent_run=None,
+          train_layout=None):
     model, dataset, output = (p.resolve() for p in (model, dataset, output))
     if output.exists():
         raise FileExistsError(output)
@@ -50,6 +51,13 @@ def train(model, dataset, output, steps, batch_size, learning_rate=0.0003, tune_
         "--log_freq=10", "--save_freq=0", "--env_eval_freq=0", "--trackio.enable=false",
         f"--output_dir={output}", "--job_name=so101-aspire-first-pick",
     ]
+    selected = provenance["sources"]
+    if train_layout is not None:
+        selected = [episode for episode in selected if episode["layout_id"] == train_layout]
+        if not selected or not any(episode.get("source_kind") == "first_attempt" for episode in selected):
+            raise ValueError("The single-scene control requires a verified home-start demonstration for that layout")
+        indices = [episode["episode_index"] for episode in selected]
+        args.append(f"--dataset.episodes={json.dumps(indices, separators=(',', ':'))}")
     start = time.monotonic()
     subprocess.run(args, check=True)
     checkpoint = output / "checkpoints" / "last" / "pretrained_model"
@@ -64,7 +72,10 @@ def train(model, dataset, output, steps, batch_size, learning_rate=0.0003, tune_
                "original_weights_sha256": WEIGHTS_SHA256, "parent_weights_sha256": parent_sha, "candidate_weights_sha256": weights,
                "source_manifest_sha256": sha256(dataset / "meta" / "teaching_sources.json"),
                "learning_rate": learning_rate, "tune_projector": True, "tune_diffusion_model": tune_diffusion,
-               "route": "LeRobot GR00T supervised fine-tuning"}
+               "route": "LeRobot GR00T supervised fine-tuning",
+               "train_layout_filter": train_layout,
+               "training_episode_indices": [episode["episode_index"] for episode in selected],
+               "training_episode_frames": sum(episode["frames"] for episode in selected)}
     (output / "training_receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
     package(model, output)
     return checkpoint
@@ -80,6 +91,7 @@ if __name__ == "__main__":
     parser.add_argument("--learning-rate", type=float, default=0.0003)
     parser.add_argument("--tune-diffusion", action="store_true", help="Also train the GR00T action diffusion transformer")
     parser.add_argument("--parent-run", type=Path, help="Continue from this previously verified run’s saved weights")
+    parser.add_argument("--train-layout", type=int, help="Restrict training to the named development layout for a reproduction control")
     args = parser.parse_args()
     print(train(args.model, args.dataset, args.output, args.steps, args.batch_size, args.learning_rate,
-                args.tune_diffusion, args.parent_run))
+                args.tune_diffusion, args.parent_run, args.train_layout))
