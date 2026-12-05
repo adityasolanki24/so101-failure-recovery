@@ -1,5 +1,13 @@
 {
   "schema": "so101.learned_baseline_evidence.v1",
+  "status": "wire_profile_diagnostic_only",
+  "diagnostic_review": {
+    "alloy_key": "uploads/sdk-uploads/so101/teacher-off/so101-teach-20261205/baseline/unit_profile_review_metadata.json",
+    "gcs_uri": "gs://alloy-hack-so101-data/runs/so101-teach-20261205/baseline/unit_profile_review_metadata.json",
+    "sha256": "6124a96724b508eda08d72a299cc9ca09b96b9a6bd7988ebfa66ce323b76e987"
+  },
+  "unit_profile": "menagerie-modern-degrees-v1",
+  "interpretation": "These historical measurements used unadjusted modern SO-101 shoulder and elbow conventions. The checkpoint training corpus uses different joint zero points and a different shoulder sign. Use the checkpoint-native profile for student performance comparisons.",
   "run": "so101-teach-20261205/baseline",
   "task": "pick up the red block",
   "checkpoint": {

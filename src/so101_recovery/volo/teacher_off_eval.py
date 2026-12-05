@@ -23,6 +23,7 @@ from vlm_orchestrator.utils import codec
 
 from .backend import JOINTS
 from .episode_log import IMAGE_SCHEMA, read_mcap
+from .learned_client import unit_profile_metadata
 from .pick_gate import GATE, GATE_SHA, LAYOUTS, PickScene, PickScore, digest
 
 HZ = 30
@@ -199,7 +200,7 @@ def contract():
     return {"gate_sha256": GATE_SHA, "physics_dt_s": .005, "control_hz": HZ, "horizon_s": GATE["horizon_s"],
             "seeding": "deterministic scene; GR00T serving protocol does not expose a diffusion RNG seed",
             "camera": {"overhead": "overhead", "wrist": "wrist_cam", "rgb_hw": [HEIGHT, WIDTH]},
-            "action_order": list(JOINTS), "action_units": "absolute radians", "teacher": "disabled",
+            "action_order": list(JOINTS), "action_units": "absolute radians", **unit_profile_metadata(), "teacher": "disabled",
             "chunk_execution": f"apply returned chunk (1..{CHUNK}) before re-observing",
             "physics_sample_order": ["t_s", "red_center_z_m", "fixed_jaw_positive_force",
                                      "moving_jaw_positive_force", "commanded_gripper_aperture"],
@@ -211,8 +212,14 @@ def contract():
 def run(directory, layout_ids, source):
     if len(set(layout_ids)) != len(layout_ids):
         raise ValueError("Each layout must be evaluated exactly once per run")
+    meta = source.metadata
+    if (meta.get("action_hz") != HZ or meta.get("horizon") != CHUNK or not meta.get("artifact_identity")
+            or any(meta.get(k) != v for k, v in unit_profile_metadata().items())
+            or meta.get("semantics") != "so101-degrees-gripper-percent-v1"
+            or meta.get("model_cameras") != ["observation.images.camera_0", "observation.images.camera_1"]):
+        raise ValueError("Model admission does not match the frozen gate's rate, action semantics and camera inputs")
     directory.mkdir(parents=True, exist_ok=True)
-    settings = {"schema": "so101.teacher_off_run.v1", "gate": GATE, "contract": contract(), "policy": source.metadata}
+    settings = {"schema": "so101.teacher_off_run.v1", "gate": GATE, "contract": contract(), "policy": meta}
     manifest = directory / "run.json"
     if manifest.exists() and json.loads(manifest.read_text()) != settings:
         raise ValueError("Cannot mix different checkpoints or contracts in an existing run")
@@ -226,7 +233,8 @@ def run(directory, layout_ids, source):
                 stage = Path(tmp) / target.name
                 stage.mkdir()
                 outcome = PickTrial(id_, stage).execute(source)
-                outcome.update({"run_sha256": digest(settings), "wall_s": time.monotonic() - t0,
+                outcome.update({"run_sha256": digest(settings), "unit_profile": meta["unit_profile"],
+                                "unit_profile_sha256": meta["unit_profile_sha256"], "wall_s": time.monotonic() - t0,
                                 "mcap_sha256": sha(stage / "episode.mcap"), "final_state_sha256": sha(stage / "final_state.npz")})
                 write_json(stage / "metadata.json", outcome)
                 stage.rename(target)
@@ -311,6 +319,8 @@ def summarize(directory):
 
 def compare(before, after, split="all"):
     runs = [json.loads((d / "run.json").read_text()) for d in (before, after)]
+    if not all(r["contract"].get(k) == r["policy"].get(k) == v for r in runs for k, v in unit_profile_metadata().items()):
+        raise ValueError("Candidate comparison requires the verified checkpoint-native joint unit profile in both manifests")
     if runs[0]["contract"] != runs[1]["contract"] or any(r["gate"] != GATE for r in runs):
         raise ValueError("Paired evaluation requires the same frozen gate, simulator, scoring and control contract")
     result = {"gate_sha256": GATE_SHA, "policies": [r["policy"] for r in runs], "splits": {}, "layouts": []}

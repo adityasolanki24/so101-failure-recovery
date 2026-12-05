@@ -1,4 +1,5 @@
 import base64
+import json
 import runpy
 from pathlib import Path
 
@@ -8,7 +9,7 @@ import pytest
 
 from so101_recovery.volo.episode_log import read_mcap
 from so101_recovery.volo.pick_gate import GATE, LAYOUTS, PickScene, PickScore
-from so101_recovery.volo.teacher_off_eval import PickTrial, audit_recording
+from so101_recovery.volo.teacher_off_eval import PickTrial, audit_recording, compare
 
 
 def test_layout_manifest_matches_existing_canonical_gate():
@@ -38,6 +39,19 @@ def test_physics_score_requires_unbroken_bilateral_lift_and_stops_on_reopen():
     failed.observe(1., .1, True, True, 0.)
     failed.observe(2., .1, True, True, 0.)
     assert failed.reason == "reopened_before_hold"
+
+
+def test_historical_profile_can_never_be_a_candidate_comparator(tmp_path):
+    profiles = (None, "hqfang-molmoact2-so101-legacy-v1")
+    runs = []
+    for i, profile in enumerate(profiles):
+        run = tmp_path / str(i)
+        run.mkdir()
+        manifest = {"contract": {"unit_profile": profile}, "policy": {"unit_profile": profile}, "gate": GATE}
+        (run / "run.json").write_text(json.dumps(manifest))
+        runs.append(run)
+    with pytest.raises(ValueError, match="checkpoint-native"):
+        compare(*runs)
 
 
 def test_layout_30hz_and_handoff_snapshot(tmp_path):

@@ -4,6 +4,8 @@ VoLo watches a fast vision-language-action policy attempt a task, identifies a f
 
 [Architecture diagram and team responsibilities](docs/architecture.md) · [Verified cloud pick and 14-second replay](docs/cloud-pick.md)
 
+[Real GR00T student, ASPIRE demonstrations and teacher-off experiment](docs/learned-pick.md)
+
 ## Reproduce the first miss
 
 Clone the repo with both pinned dependencies. The simulator is private and shared with the four teammates. The NVIDIA VoLoAgent fork is public.

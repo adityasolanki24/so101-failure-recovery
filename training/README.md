@@ -1,6 +1,23 @@
 # Cloud post-training
 
-The student is the VLA checkpoint that VoLo calls. This repo currently provides episode evidence, review decisions and an evaluation interface. The cloud fine-tuning entry point and its owner are still to be supplied.
+The student is the GR00T VLA checkpoint that VoLo calls. For this experiment, a cloud A100 fine-tunes its action projections using only simulator-verified teacher demonstrations from failed development starts. Evaluation reloads the saved candidate and gives it the same camera, joint and language inputs as the base checkpoint. [Experiment protocol and results](../docs/learned-pick.md)
+
+## GR00T first-attempt training
+
+Run the exporter in the dataset environment with LeRobot 0.4.4 and the team package installed. Each accepted teacher episode supplies two lossless RGB views, the pre-command joint state and the actual applied command at 30 Hz. The exporter verifies frame hashes, the frozen gate, the corrected base's failed recording and its initial state before writing a local LeRobot v3 dataset.
+
+```sh
+python training/export_pick_demos.py outputs/aspire-teaching-native/accepted outputs/teacher-off/groot-base-native dataset-calibrated-v1 --layouts 0 1 2 3 4 6
+```
+
+Copy the entire resulting dataset to the trainer. From the LeRobot 0.7.0 GPU environment, run the commands below. The preparation script verifies the original SO-101 weights and reconstructs the two-camera configuration used for inference. The fine-tuning entry point checks the dataset's checkpoint and calibration provenance, invokes LeRobot training, and returns the path to the final checkpoint. Serve this checkpoint in a separate deployment for evaluation.
+
+```sh
+python training/prepare_groot_base.py models
+python training/finetune_groot.py models/groot-so101-2cam dataset-calibrated-v1 candidate-v1 --steps 300 --batch-size 4
+```
+
+## Earlier scripted recovery example
 
 For the seeded simulated pick, [export_proxy_rescue.py](../examples/export_proxy_rescue.py) creates a teacher-only NumPy dataset and a machine-verified simulation manifest. It checks the proxy handoff, contiguous teacher ticks, final lift, bowl placement and synchronized cameras. The [integrated pick command](../README.md#which-volo-is-running) reproduces the source episode.
 

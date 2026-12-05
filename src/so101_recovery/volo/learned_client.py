@@ -8,6 +8,7 @@ Both paths use LeRobot's official client and send identical pixels and state.
 from __future__ import annotations
 
 import base64
+import hashlib
 import json
 import os
 import subprocess
@@ -29,24 +30,61 @@ IMAGE_SHAPE = (480, 640, 3)
 # The actual SO-101 Menagerie actuator ctrlrange, also used by the team's LeRobot rollout.
 GRIPPER_MIN, GRIPPER_MAX = -0.17453, 1.74533
 GRIPPER_SPAN = GRIPPER_MAX - GRIPPER_MIN
+LEGACY_PROFILE = "hqfang-molmoact2-so101-legacy-v1"
+MODERN_PROFILE = "menagerie-modern-degrees-v1"
+# The simulator's MJCF uses LeRobot's centered zero. The hqfang checkpoint was
+# trained on the legacy MolmoAct2 SO-100/101 corpus, and its saved processors
+# normalize those native values without a joint-frame step.
+# https://huggingface.co/docs/lerobot/main/en/molmoact2#joint-frame-transform-so-100101-zero-shot
+_PROFILES = {
+    LEGACY_PROFILE: ([1, -1, 1, 1, 1, 1], [0, 90, 90, 0, 0, 0]),
+    MODERN_PROFILE: ([1, 1, 1, 1, 1, 1], [0, 0, 0, 0, 0, 0]),
+}
 
 
-def to_model_units(radians):
-    """Convert an observation or label from simulator radians to checkpoint units."""
+def unit_profile_metadata(profile=LEGACY_PROFILE):
+    """Return the frame definition and digest for dataset and evaluation manifests."""
+    if profile not in _PROFILES:
+        raise ValueError(f"Unknown SO-101 unit profile {profile!r}")
+    signs, offsets = _PROFILES[profile]
+    values = {"unit_profile": profile, "joint_names": list(JOINTS),
+              "model_signs": signs, "model_offsets": offsets,
+              "gripper_ctrlrange_rad": [GRIPPER_MIN, GRIPPER_MAX]}
+    digest = hashlib.sha256(json.dumps(values, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+    return dict(values, unit_profile_sha256=digest)
+
+
+def modern_to_model_units(values, *, profile=LEGACY_PROFILE):
+    """Map modern LeRobot degrees/percent to checkpoint-native degrees/percent."""
+    if profile not in _PROFILES:
+        raise ValueError(f"Unknown SO-101 unit profile {profile!r}")
+    values = np.asarray(values, dtype=np.float32)
+    if values.ndim == 0 or values.shape[-1] != 6 or not np.isfinite(values).all():
+        raise ValueError("Expected six finite modern LeRobot joints per sample")
+    signs, offsets = _PROFILES[profile]
+    return values * np.asarray(signs, np.float32) + np.asarray(offsets, np.float32)
+
+
+def to_model_units(radians, *, profile=LEGACY_PROFILE):
+    """Convert a simulator observation or absolute action label to model-native units."""
     q = np.asarray(radians, dtype=np.float32)
     if q.ndim == 0 or q.shape[-1] != 6 or not np.isfinite(q).all():
         raise ValueError("Expected six finite simulator joints per sample")
     model = np.rad2deg(q)
     model[..., 5] = 100 * (q[..., 5] - GRIPPER_MIN) / GRIPPER_SPAN
-    return model
+    return modern_to_model_units(model, profile=profile)
 
 
-def to_sim_units(model):
+def to_sim_units(model, *, profile=LEGACY_PROFILE):
+    if profile not in _PROFILES:
+        raise ValueError(f"Unknown SO-101 unit profile {profile!r}")
     model = np.asarray(model, dtype=np.float32)
     if model.ndim == 0 or model.shape[-1] != 6 or not np.isfinite(model).all():
         raise ValueError("Expected six finite model joints per sample")
-    radians = np.deg2rad(model)
-    radians[..., 5] = GRIPPER_MIN + np.clip(model[..., 5], 0, 100) * GRIPPER_SPAN / 100
+    signs, offsets = _PROFILES[profile]
+    modern = (model - np.asarray(offsets, np.float32)) * np.asarray(signs, np.float32)
+    radians = np.deg2rad(modern)
+    radians[..., 5] = GRIPPER_MIN + np.clip(modern[..., 5], 0, 100) * GRIPPER_SPAN / 100
     return radians
 
 
@@ -58,10 +96,12 @@ def _frame(obs, key):
 
 
 class _RemotePolicy:
-    def __init__(self, endpoint, deployment, expected_artifact):
+    def __init__(self, endpoint, deployment, expected_artifact, unit_profile):
         from lerobot.inference import FeatureSpec, RemoteInferenceConfig
         from lerobot.remote_inference import RemoteClient
 
+        self.profile = unit_profile
+        profile_info = unit_profile_metadata(unit_profile)
         config = RemoteInferenceConfig(endpoint=endpoint, deployment=deployment, mode="chunk",
                                       semantics=SEMANTICS, chunk_merge="append",
                                       expected_artifact=expected_artifact)
@@ -77,7 +117,7 @@ class _RemotePolicy:
                 "deployment": deployment, "instance": self.client.instance_id,
                 "artifact_identity": self.client.artifact_identity,
                 "action_hz": 30, "horizon": self.client.capabilities.execution_steps,
-                "semantics": SEMANTICS, "gripper_ctrlrange_rad": [GRIPPER_MIN, GRIPPER_MAX],
+                "semantics": SEMANTICS, **profile_info,
                 "model_cameras": list(SERVER_CAMERAS),
                 "client_software": self.client.descriptor.get("software"),
             }
@@ -93,7 +133,7 @@ class _RemotePolicy:
         from lerobot.inference import ChunkRequest, ExecutionMode, ObservationSnapshot
         from lerobot.policies import QueueSnapshot
 
-        state = to_model_units(obs[STATE])
+        state = to_model_units(obs[STATE], profile=self.profile)
         if state.shape != (6,):
             raise ValueError("Expected one six-joint observation")
         features = {STATE: state, **{dst: _frame(obs, src) for src, dst in zip(CAMERAS, SERVER_CAMERAS)}}
@@ -104,7 +144,7 @@ class _RemotePolicy:
         queue = QueueSnapshot(generation=generation, cursor=0, index=0, model_actions=None,
                               canonical_actions=None, provenance=())
         chunk = self.client.infer(ChunkRequest(frame, queue, request_id, generation, ExecutionMode.CHUNK, 0, now))
-        return to_sim_units(chunk.canonical_actions.detach().cpu().numpy())
+        return to_sim_units(chunk.canonical_actions.detach().cpu().numpy(), profile=self.profile)
 
     def close(self):
         self.client.close()
@@ -115,9 +155,16 @@ class LearnedPolicyClient:
     name = "groot_lerobot_remote"
     needs_images = True
 
-    def __init__(self, endpoint=None, deployment=None, *, expected_artifact=None):
+    def __init__(self, endpoint=None, deployment=None, *, expected_artifact=None, unit_profile=None):
+        deployment = deployment or os.getenv("VOLO_VLA_DEPLOYMENT", "groot")
+        unit_profile = unit_profile or os.getenv("VOLO_VLA_UNIT_PROFILE")
+        if unit_profile is None:
+            if deployment not in {"groot", "groot-candidate"}:
+                raise ValueError(f"Set a checkpoint-specific unit profile for deployment {deployment!r}")
+            unit_profile = LEGACY_PROFILE
+        profile_info = unit_profile_metadata(unit_profile)
         opts = dict(endpoint=endpoint or os.getenv("VOLO_VLA_ENDPOINT", "tcp/100.114.92.99:7447"),
-                    deployment=deployment or os.getenv("VOLO_VLA_DEPLOYMENT", "groot"),
+                    deployment=deployment, unit_profile=unit_profile,
                     expected_artifact=expected_artifact or os.getenv("VOLO_VLA_EXPECTED_ARTIFACT"))
         self._process = self._policy = None
         command = os.getenv("VOLO_VLA_CLIENT_COMMAND")
@@ -128,6 +175,8 @@ class LearnedPolicyClient:
             self._process = subprocess.Popen(argv, stdin=subprocess.PIPE, stdout=subprocess.PIPE)
             try:
                 self.metadata = self._exchange({"operation": "open", **opts})
+                if self.metadata.get("unit_profile_sha256") != profile_info["unit_profile_sha256"]:
+                    raise ValueError("The stdio worker's calibration profile differs from the local client")
             except BaseException:
                 self.close()
                 raise
