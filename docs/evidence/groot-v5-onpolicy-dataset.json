@@ -1,0 +1,147 @@
+{
+  "source_policy": "sha256:b9e3285787df2da04e976b7b5d59b1f205f647ce6725e47dc8875592f7c1970f",
+  "episodes": 3,
+  "frames": 528,
+  "source_manifest_sha256": "99c6b1966565c8bc842d4fa337a873cc19b05c57d19284011475ad8bbc7ca3c1",
+  "archive": "gs://alloy-hack-so101-data/runs/so101-teach-20261205/calibrated/v5-onpolicy-regrasps/lerobot-three-regrasps.tar#1796451413927491",
+  "bytes": 142967808,
+  "sha256": "d81fe732793841f36cbdb2a2ba958fdfb753cf79bd8f1a55f8dfb8944585e984",
+  "gcs_md5_base64": "4OfM1EYtAJkLTI1bRZk+8w==",
+  "raw_diagnostic_archive": "gs://alloy-hack-so101-data/runs/so101-teach-20261205/calibrated/live-aspire-v3-layout2/evaluation/v5-grasp-branch-v1-evidence.zip#1796450469424648",
+  "sources": [
+    {
+      "episode_index": 0,
+      "source_kind": "verified_v5_camera_regrasp",
+      "layout_id": 2,
+      "split": "development",
+      "frames": 177,
+      "source_policy": "sha256:b9e3285787df2da04e976b7b5d59b1f205f647ce6725e47dc8875592f7c1970f",
+      "initial_observation_time_s": 7.064999999999872,
+      "source_mcap_sha256": "7756ffad2e38c9e564d4e7e200e68c634c8a43f50ab17edc59937e55f8042023",
+      "takeover_state_sha256": "7ee03d4fa25641387020532bc8af4a7fc90e71d01a4b09b4b0a49506f1bef2b8",
+      "program_sha256": "4e519ec81af895b9bf8d0c00ddf7ce8483e842bf2ab9b3e4c074388dbf12c931",
+      "source_manifest_sha256": "d91ec601cb620134457a32256849bc87d9b42e185f2689ccc8034814336b7483",
+      "alloy_file_id": "da42dfcdc8cf5f10",
+      "alloy_inspect": "https://aus.usealloy.ai/storage/data?modal=inspect&files=sdk-uploads%252Fso101%252Fteacher-off%252Fso101-teach-20261205%252Fv5-onpolicy-teaching%252Ftrial-1%252Freview.mcap&size=43979966",
+      "omitted_takeover_controls": 1,
+      "approved_teacher_controls": 178
+    },
+    {
+      "episode_index": 1,
+      "source_kind": "verified_v5_camera_regrasp",
+      "layout_id": 2,
+      "split": "development",
+      "frames": 174,
+      "source_policy": "sha256:b9e3285787df2da04e976b7b5d59b1f205f647ce6725e47dc8875592f7c1970f",
+      "initial_observation_time_s": 9.735000000000122,
+      "source_mcap_sha256": "2e615c4b52bec6694f60dc6e1974f38dcd9684430af14a7aa636974d9bfb11b6",
+      "takeover_state_sha256": "60df04ac724253e374d3eb3d16f052ccfc8cadc173c48462289c787c24f15c32",
+      "program_sha256": "4e519ec81af895b9bf8d0c00ddf7ce8483e842bf2ab9b3e4c074388dbf12c931",
+      "source_manifest_sha256": "96fff163d8d8b3b631d17dff12fba3f4e8da1f36d3fc465374fb45a49f470b30",
+      "alloy_file_id": "c1ac36217c9d9a83",
+      "alloy_inspect": "https://aus.usealloy.ai/storage/data?modal=inspect&files=sdk-uploads%252Fso101%252Fteacher-off%252Fso101-teach-20261205%252Fv5-onpolicy-teaching%252Ftrial-2%252Freview.mcap&size=44182163",
+      "omitted_takeover_controls": 1,
+      "approved_teacher_controls": 175
+    },
+    {
+      "episode_index": 2,
+      "source_kind": "verified_v5_camera_regrasp",
+      "layout_id": 2,
+      "split": "development",
+      "frames": 177,
+      "source_policy": "sha256:b9e3285787df2da04e976b7b5d59b1f205f647ce6725e47dc8875592f7c1970f",
+      "initial_observation_time_s": 7.1649999999998695,
+      "source_mcap_sha256": "b63592ed716dae1aa39ffba7a93e64084947bd476c9e175db1ea08269a055c7c",
+      "takeover_state_sha256": "d22b0430a7262fc03639d22090bed713bd1ee6de77a9c4da6e4c5d27e4010928",
+      "program_sha256": "4e519ec81af895b9bf8d0c00ddf7ce8483e842bf2ab9b3e4c074388dbf12c931",
+      "source_manifest_sha256": "b816f99a4d60673a5acc1a22917262293fbe13ecc8a4d0166ec7a5cef3db0598",
+      "alloy_file_id": "5d82cd48e5377438",
+      "alloy_inspect": "https://aus.usealloy.ai/storage/data?modal=inspect&files=sdk-uploads%252Fso101%252Fteacher-off%252Fso101-teach-20261205%252Fv5-onpolicy-teaching%252Ftrial-3%252Freview.mcap&size=45351705",
+      "omitted_takeover_controls": 1,
+      "approved_teacher_controls": 178
+    }
+  ],
+  "hosted": [
+    {
+      "file_id": "da42dfcdc8cf5f10",
+      "outcome": {
+        "lift_m": 0.04757979836739146,
+        "hold_s": 0.4000000000000626,
+        "ticks": 178,
+        "first_pick": false,
+        "source_manifest_sha256": "d91ec601cb620134457a32256849bc87d9b42e185f2689ccc8034814336b7483",
+        "base_mcap_sha256": "7756ffad2e38c9e564d4e7e200e68c634c8a43f50ab17edc59937e55f8042023",
+        "success": true,
+        "reason": "lifted_and_held",
+        "model": "gpt-6.2-astra",
+        "program_sha256": "4e519ec81af895b9bf8d0c00ddf7ce8483e842bf2ab9b3e4c074388dbf12c931"
+      },
+      "topic_counts": {
+        "/camera/overhead": 178,
+        "/camera/wrist": 178,
+        "/so101/review/teacher_action": 178
+      },
+      "hosted_readback_sha256": {
+        "review.mcap": "4b0d1f834bda5af46578e4236a25a0af6e34fb128a235c4860547b60c3d8e856",
+        "manifest.json": "d91ec601cb620134457a32256849bc87d9b42e185f2689ccc8034814336b7483",
+        "model-program.json": "96b3f2777da1e6af5c49e178020f4fcce6fff4aeedae731f3991ce25cca08844"
+      },
+      "source_archive_sha256": "5661636c317c0e68b2f337735a3df8ac47f15cf51ee66b9a4b3c7273d8e42c5e",
+      "inspect": "https://aus.usealloy.ai/storage/data?modal=inspect&files=sdk-uploads%252Fso101%252Fteacher-off%252Fso101-teach-20261205%252Fv5-onpolicy-teaching%252Ftrial-1%252Freview.mcap&size=43979966"
+    },
+    {
+      "file_id": "c1ac36217c9d9a83",
+      "outcome": {
+        "lift_m": 0.049787815333955515,
+        "hold_s": 0.4000000000000626,
+        "ticks": 175,
+        "first_pick": false,
+        "source_manifest_sha256": "96fff163d8d8b3b631d17dff12fba3f4e8da1f36d3fc465374fb45a49f470b30",
+        "base_mcap_sha256": "2e615c4b52bec6694f60dc6e1974f38dcd9684430af14a7aa636974d9bfb11b6",
+        "success": true,
+        "reason": "lifted_and_held",
+        "model": "gpt-6.2-astra",
+        "program_sha256": "4e519ec81af895b9bf8d0c00ddf7ce8483e842bf2ab9b3e4c074388dbf12c931"
+      },
+      "topic_counts": {
+        "/camera/overhead": 175,
+        "/camera/wrist": 175,
+        "/so101/review/teacher_action": 175
+      },
+      "hosted_readback_sha256": {
+        "review.mcap": "5929fd2449417c11bfe6c2d092159befbc72432698ca8746d4e84189387181f0",
+        "manifest.json": "96fff163d8d8b3b631d17dff12fba3f4e8da1f36d3fc465374fb45a49f470b30",
+        "model-program.json": "ce01959032f5ce7c5fe7cccc8715a92e668d010b41cdd05327aee06f5ec7898e"
+      },
+      "source_archive_sha256": "3aa0b802bed010f35fca5aa5d858b4e35e4ccd976042524672194bf845f05c42",
+      "inspect": "https://aus.usealloy.ai/storage/data?modal=inspect&files=sdk-uploads%252Fso101%252Fteacher-off%252Fso101-teach-20261205%252Fv5-onpolicy-teaching%252Ftrial-2%252Freview.mcap&size=44182163"
+    },
+    {
+      "file_id": "5d82cd48e5377438",
+      "outcome": {
+        "lift_m": 0.04705047663891937,
+        "hold_s": 0.4000000000000626,
+        "ticks": 178,
+        "first_pick": false,
+        "source_manifest_sha256": "b816f99a4d60673a5acc1a22917262293fbe13ecc8a4d0166ec7a5cef3db0598",
+        "base_mcap_sha256": "b63592ed716dae1aa39ffba7a93e64084947bd476c9e175db1ea08269a055c7c",
+        "success": true,
+        "reason": "lifted_and_held",
+        "model": "gpt-6.2-astra",
+        "program_sha256": "4e519ec81af895b9bf8d0c00ddf7ce8483e842bf2ab9b3e4c074388dbf12c931"
+      },
+      "topic_counts": {
+        "/camera/overhead": 178,
+        "/camera/wrist": 178,
+        "/so101/review/teacher_action": 178
+      },
+      "hosted_readback_sha256": {
+        "review.mcap": "1518350769b9ecccedc484acffb0a171c169bc83a721ed4b89c13c7851f7ed81",
+        "manifest.json": "b816f99a4d60673a5acc1a22917262293fbe13ecc8a4d0166ec7a5cef3db0598",
+        "model-program.json": "61c2225039d781b369b5edbf2c68446ae310ce2c85ba9725505436fa81e8be85"
+      },
+      "source_archive_sha256": "84b3a6e934a48f52b1ec2dde48de08859b62c493eb5a09c49edbb4076bb00d44",
+      "inspect": "https://aus.usealloy.ai/storage/data?modal=inspect&files=sdk-uploads%252Fso101%252Fteacher-off%252Fso101-teach-20261205%252Fv5-onpolicy-teaching%252Ftrial-3%252Freview.mcap&size=45351705"
+    }
+  ]
+}

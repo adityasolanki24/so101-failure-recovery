@@ -16,7 +16,7 @@ from publish_pick_evaluation import file_digest, put
 def publish(directory, prefix):
     manifest = json.loads((directory / "manifest.json").read_bytes())
     checksums = json.loads((directory / "checksums.json").read_bytes())
-    live = manifest["schema"] == "so101.live_model_aspire_recovery.v1"
+    live = manifest["schema"] in ("so101.live_model_aspire_recovery.v1", "so101.grasp_branch_demo.v1")
     ticks = manifest["teacher_ticks"] if live else manifest["ticks"]
     config = credentials()
     for name in ("review.mcap", "manifest.json", "source.zip"):

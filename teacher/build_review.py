@@ -18,7 +18,8 @@ from so101_recovery.volo.teacher_off_eval import sha
 
 def build(source, output):
     manifest = json.loads((source / "manifest.json").read_text())
-    live = manifest["schema"] == "so101.live_model_aspire_recovery.v1"
+    branch = manifest["schema"] == "so101.grasp_branch_demo.v1"
+    live = branch or manifest["schema"] == "so101.live_model_aspire_recovery.v1"
     if manifest["split"] != "development" or not (live or (manifest["schema"] == "so101.aspire_pick.v1" and manifest["approved"])):
         raise ValueError("Expected an ASPIRE development demonstration or a recorded model-authored recovery")
     ticks = manifest["teacher_ticks"] if live else manifest["ticks"]
@@ -40,6 +41,9 @@ def build(source, output):
                 public = ("manifest.json", "authorship.json", "failure.json", "failure_overhead.png", "failure_wrist.png",
                           "response.json", "prompt.txt", "program.py", "aspire_trace.json", "rgb_sha256.json",
                           "physics.npy", "transitions.npz", "v3_final_state.npz")
+                if branch:
+                    public = ("manifest.json", "authorship.json", "failure.json", "response.json", "program.py",
+                              "aspire_trace.json", "rgb_sha256.json", "physics.npy", "transitions.npz", "takeover.npz")
                 paths = [source / name for name in public]
             else:
                 paths = sorted(f for f in source.rglob("*") if f.is_file())
