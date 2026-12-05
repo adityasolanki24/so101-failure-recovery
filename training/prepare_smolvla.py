@@ -29,7 +29,7 @@ def digest(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-def prepare(dataset, destination):
+def prepare(dataset, destination, *, spatial=False):
     if __version__ != "0.7.0" or destination.exists():
         raise ValueError("Requires a new output directory and LeRobot 0.7.0")
     source = Path(
@@ -56,10 +56,21 @@ def prepare(dataset, destination):
     manifest = json.loads(manifest_file.read_text())
     verify_training_episodes(dataset, manifest)
     meta = LeRobotDatasetMetadata("local/so101-aspire-first-pick", root=dataset)
+    state_names = list(JOINTS)
+    conditioning = manifest.get("spatial_conditioning")
+    if bool(conditioning) != spatial:
+        raise ValueError("Use --spatial only with a verified object-conditioned dataset")
+    if spatial:
+        from so101_recovery.volo import spatial_target
+        transform = hashlib.sha256(Path(spatial_target.__file__).read_text(encoding="utf8").encode()).hexdigest()
+        if (conditioning["transform_sha256"] != transform or conditioning["version"] != spatial_target.VERSION
+                or conditioning["names"] != list(spatial_target.NAMES)):
+            raise ValueError("Dataset and serving RGB feature definitions differ")
+        state_names.extend(spatial_target.NAMES)
     if (
         manifest["unit_profile_sha256"] != PROFILE
         or meta.fps != 30
-        or any(meta.features[key]["names"] != JOINTS for key in ("action", "observation.state"))
+        or meta.features["action"]["names"] != JOINTS or meta.features["observation.state"]["names"] != state_names
         or any(tuple(meta.features[key]["shape"]) != (480, 640, 3) for key in CAMERAS)
     ):
         raise ValueError("Unexpected demonstration camera or joint contract")
@@ -69,7 +80,7 @@ def prepare(dataset, destination):
     }
     for key in ("observation.state", "action"):
         if (
-            stats[key]["mean"].shape != (6,)
+            stats[key]["mean"].shape != ((len(state_names) if key == "observation.state" else 6),)
             or not torch.isfinite(stats[key]["mean"]).all()
             or not torch.all(stats[key]["std"] > 0)
         ):
@@ -83,6 +94,8 @@ def prepare(dataset, destination):
         "observation.state": raw["input_features"]["observation.state"],
         **{key: {"type": "VISUAL", "shape": [3, 480, 640]} for key in CAMERAS},
     }
+    if spatial:
+        raw["input_features"]["observation.state"]["shape"] = [len(state_names)]
     raw["push_to_hub"] = False
     destination.parent.mkdir(exist_ok=True, parents=True)
     with tempfile.TemporaryDirectory(dir=destination.parent) as temp:
@@ -116,6 +129,8 @@ def prepare(dataset, destination):
             "action_mean": stats["action"]["mean"].tolist(),
             "action_std": stats["action"]["std"].tolist(),
         }
+        if spatial:
+            receipt["spatial_conditioning"] = conditioning
         (root / "smolvla_adaptation.json").write_text(json.dumps(receipt, indent=2) + "\n")
         root.rename(destination)
     return receipt
@@ -125,5 +140,6 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("dataset", type=Path)
     cli.add_argument("output", type=Path)
+    cli.add_argument("--spatial", action="store_true")
     args = cli.parse_args()
-    print(json.dumps(prepare(args.dataset.resolve(), args.output.resolve()), indent=2))
+    print(json.dumps(prepare(args.dataset.resolve(), args.output.resolve(), spatial=args.spatial), indent=2))
