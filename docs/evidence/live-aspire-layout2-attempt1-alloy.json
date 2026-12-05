@@ -1,0 +1,27 @@
+{
+  "file_id": "784ea6018dd45f33",
+  "outcome": {
+    "lift_m": 0.012007413883419644,
+    "hold_s": 0.0,
+    "ticks": 187,
+    "first_pick": false,
+    "source_manifest_sha256": "1cbde9b1b92440f07be8d9ae417e9521694959806b28fcaea7e9da08d7fd99a2",
+    "base_mcap_sha256": "fab0d4986b2d3b9848e52b6298156f6af3b79709ed9c57caf5e9102803c64f51",
+    "success": false,
+    "reason": "program_finished_without_hold",
+    "model": "gpt-6.2-astra",
+    "program_sha256": "9f163abe34a1fad8fe62f3407191e778c51c30930a35d117069266b3d98988f9"
+  },
+  "topic_counts": {
+    "/camera/overhead": 187,
+    "/camera/wrist": 187,
+    "/so101/review/teacher_action": 187
+  },
+  "hosted_readback_sha256": {
+    "review.mcap": "4d9bc6d9929b4bd12d4aa0f57390c63617888ceb04664280dc393efef6787089",
+    "manifest.json": "1cbde9b1b92440f07be8d9ae417e9521694959806b28fcaea7e9da08d7fd99a2",
+    "model-program.json": "6232c06fee21b6fadbd105d2e4f7ffc3d2411cff0914c6b924be713e59364ffe"
+  },
+  "source_archive_sha256": "2178644346eb1aea3b85e331f96486ad3add35002a09784dcc8da097ab7aae2e",
+  "inspect": "https://aus.usealloy.ai/storage/data?modal=inspect&files=sdk-uploads%252Fso101%252Fteacher-off%252Fso101-teach-20261205%252Flive-aspire-v3%252Flayout-2%252Fattempt-1%252Freview.mcap&size=48142043"
+}

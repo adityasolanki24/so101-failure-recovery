@@ -13,6 +13,8 @@ The original student is GR00T N1.7, served in Singapore by LeRobot 0.7.0 under t
 
 These are the primary trials. Each checkpoint received the same 40-action execution horizon, and every movement came from the student. V3 passed on layouts 0 and 1, where the calibrated original timed out. It was then frozen for the original three unseen layouts and missed all three. In the layout-0 replay, the original times out at 8.00 seconds, the ASPIRE demonstration passes at 5.71 seconds, and V3 picks the block independently at 5.39 seconds. [Nine-second synchronized replay](evidence/groot-v3-pick.mp4) · [Paired results](evidence/groot-v3-evaluation.json) · [All ten hosted Alloy outcomes](evidence/groot-v3-alloy.json)
 
+The layout-0 trace crosses the 30 mm threshold with force at both jaws at 4.990 seconds and maintains it through 5.390 seconds, spanning applied control ticks 149–161. Layout 1 maintains it from 5.130 through 5.530 seconds, spanning ticks 153–165. These intervals locate the physical evidence for the verdict. The earlier commands show how the student approached the block and closed its jaws. [Inspect layout 0 in Alloy](https://aus.usealloy.ai/storage/data?modal=inspect&files=sdk-uploads%252Fso101%252Fteacher-off%252Fso101-teach-20261205%252Fcandidate-v3-full%252Flayout-0%252Fepisode.mcap&size=1213271)
+
 ## Calibrating the original VLA
 
 The student receives “pick up the red block” and eight simulated seconds per frozen layout, with recovery disabled. The independent MuJoCo judge requires at least 30 mm of lift and positive contact from both jaws for 0.4 continuous seconds. [Frozen layouts and gate](../src/so101_recovery/volo/pick_gate.json)
