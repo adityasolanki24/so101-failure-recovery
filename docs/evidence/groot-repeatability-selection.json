@@ -1,0 +1,36 @@
+{
+  "schema": "so101.groot_post_selected_repeatability.v1",
+  "control_contract_sha256": "a8033a13199114ec8be1f3e8d3fb0e68e98b5398a4151851d39681a35be95b28",
+  "gate_sha256": "fe1291e85b6143763e60bce6fe792bcf16299ad5ee8d186b81b61a15fc2e45fa",
+  "unit_profile_sha256": "333db79e605f72b7a5003a36970d5e8422c08315abae6ef5d51253fc96b9bee8",
+  "primary_receipt_sha256": "af6b013c82dab2ec92fd7dc2222e1a1156187499ba757cbd6bdc24db78ee1309",
+  "artifacts": {
+    "v3": "sha256:539008dd5a7d2a9fe2a2277c62557e58d3288af1aaa6847b789777213b6fb2b2",
+    "original": "sha256:04a1e21e24989cd7a80ba978dc6203462c37c0b8074dd815ec5d8a3e8f7bd3e2"
+  },
+  "arm_order": [
+    "v3",
+    "original"
+  ],
+  "layout_order_per_arm": [
+    0,
+    1,
+    1,
+    0,
+    0,
+    1
+  ],
+  "layout_origins": {
+    "0": {
+      "initial_state_sha256": "4c17a8cad070fa721c594efb1406e556debf7fe9df887a02a32e8220bea9bbff",
+      "original_mcap_sha256": "d45b2a0383097c9bd1780668f6140c5e148f3ee7a19f186ab47b2d4f14f3098b",
+      "v3_mcap_sha256": "3bc121162dd9a45d297f70a81f5cc37ee032232ed3ac67dcf40eb9c0a28a100c"
+    },
+    "1": {
+      "initial_state_sha256": "907a1e18814373e5e4a63b4ed6df68ec8a43414ce95bc95ec89a9618f6ac333d",
+      "original_mcap_sha256": "18af81bc8f7a87e9d05ebe9563aec1ad71472615d2f87fa3d6bebef4fd89019c",
+      "v3_mcap_sha256": "5256e6457615773635101c8a2732b155209662a743a52fa8882806c04aed1464"
+    }
+  },
+  "analysis": "All fresh outcomes and success counts per policy per layout. The two layouts were selected because V3 succeeded in its original development trial. Inference sampling is stochastic and the server exposes no RNG seed. The four primary observations are excluded. This check concerns repetition on these two fixed initial states."
+}
