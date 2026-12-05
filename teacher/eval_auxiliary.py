@@ -105,6 +105,22 @@ def compare(directories, settings):
             "results":results}
 
 
+def public_receipt(comparison):
+    """Keep paired first-attempt outcomes and recording hashes for independent lookup."""
+    receipt = {k: v for k, v in comparison.items() if k != "results"}
+    receipt["schema"] = "so101.auxiliary_blind_receipt.v1"
+    receipt["full_comparison_sha256"] = digest(comparison)
+    receipt["layouts"] = []
+    for result in comparison["results"]:
+        entry = {"layout_id": result["original"]["layout_id"], "seed": result["seed"],
+                 "initial_state_sha256": result["original"]["initial_state_sha256"]}
+        for name in NAMES:
+            r = result[name]
+            entry[name] = {k: r[k] for k in ("reason", "max_lift_m", "longest_hold_s", "teacher_actions", "mcap_sha256")}
+        receipt["layouts"].append(entry)
+    return receipt
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="operation", required=True)
@@ -120,6 +136,7 @@ def main():
         paired.add_argument(name, type=Path)
     paired.add_argument("--selection", required=True, type=Path)
     paired.add_argument("--out", required=True, type=Path)
+    paired.add_argument("--receipt", type=Path, help="Compact paired outcomes and MCAP digests")
     args = parser.parse_args()
     if args.operation == "freeze":
         chosen = selection(args.v4_artifact)
@@ -143,6 +160,8 @@ def main():
     else:
         comparison = compare({name:getattr(args,name) for name in NAMES}, settings)
         write_json(args.out, comparison)
+        if args.receipt:
+            write_json(args.receipt, public_receipt(comparison))
         print(json.dumps(comparison["totals"], indent=2))
 
 
