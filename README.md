@@ -8,6 +8,19 @@ VoLo watches a fast vision-language-action policy attempt a task, identifies a f
 
 [How the VLA learns from complete picks and corrections](docs/vla-training-design.md)
 
+## Reproduce a model-authored recovery
+
+The learned GR00T student runs through Aryan’s VoLo proxy in MuJoCo. On development layout 2 it reopened its gripper with zero lift. GPT-6.2 Astra wrote two recovery programs in succession. NVIDIA ASPIRE ran each from the same failed state. The revised program lifted the cube 47 mm and held it between both jaws for 0.4 seconds. The 217-frame LeRobot episode contains both cameras, observed joints and the teacher’s actual actions. Cloud training and teacher-off evaluation use separate processes. [Inspect the verified recovery in Alloy](https://aus.usealloy.ai/storage/data?modal=inspect&files=sdk-uploads%252Fso101%252Fteacher-off%252Fso101-teach-20261205%252Flive-aspire-v3%252Flayout-2%252Fattempt-2%252Freview.mcap&size=45323955) · [Live lesson and GPU training recipe](teacher/live_aspire.md)
+
+From a recursive checkout in the activated Python 3.12 simulation environment, run:
+
+```sh
+python -m pip install -r requirements-sim.txt -r teacher/requirements.txt
+python teacher/replay_live_lesson.py
+```
+
+The command fetches the team’s immutable 103 MB source recording with authenticated `gcloud`. Supply `--archive PATH` to use a local copy. It replays the student actions in MuJoCo, runs the two original model responses through the ASPIRE executor, regenerates both camera streams and compares every applied control and physics sample. A fresh model invocation and checkpoint training have separate commands in the [lesson guide](teacher/live_aspire.md). The independently trained V3 student previously picked from home on two of seven development layouts. The three original held-out layouts produced zero picks. [Paired student results](docs/learned-pick.md)
+
 ## Reproduce the first miss
 
 Clone the repo with both pinned dependencies. The simulator is private and shared with the four teammates. The NVIDIA VoLoAgent fork is public.
@@ -94,7 +107,7 @@ Choose a new destination for each upload. To query the recording from Claude Cod
 | Coding agent for the real recovery | Leo and Aniela | [Teacher interface](teacher/README.md) |
 | Post-training and checkpoint evaluation | Owner to confirm | [Training handoff](training/README.md) |
 
-The MuJoCo workflow uses a simulated policy and scripted rescue. The hardware client and remote-policy adapter are present. A complete physical rescue, live learned-policy run and trained checkpoint are pending. The optional Antioch project provides an Isaac scene, a simulated arm server and fixed-layout evaluation tools.
+The examples above include the original scripted demo and the learned-policy MuJoCo experiment. The Singapore worker serves learned student checkpoints. The simulation workstation executes and records actions, and the cloud training job consumes verified demonstrations. Leo and Aniela’s hosted recovery service and a full physical SO-101 trial remain open integration steps. The optional Antioch project provides an Isaac scene, a simulated arm server and fixed-layout evaluation tools.
 
 ## Sources
 

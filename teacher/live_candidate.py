@@ -54,6 +54,15 @@ def check_program(code):
     return code
 
 
+def execute_program(session, code):
+    tools = registry.ToolRegistry(public_extension_allowlist=[])
+    for action in (session.localize_object, session.move_to_pose):
+        tools.register(action, layer="embodiment", capability="so101_sim", public=True)
+    tools.register(lambda: {"tool_position_m": session.sim.tool_pos().tolist()}, name="get_robot_state",
+                   layer="embodiment", capability="so101_kinematics", public=True)
+    return runtime.ProgramExecutor(tools).execute_program(check_program(code))
+
+
 def run(source, out, skill_checkout, model, previous=None, resume=False):
     if resume:
         proof = json.loads((out / "authorship.json").read_bytes())
@@ -139,10 +148,10 @@ Actual failed observation:\n""" + json.dumps(observation) + "\n\nPinned upstream
         schema = {"type": "object", "properties": {"decision": {"type": "string"}, "program": {"type": "string"}},
                   "additionalProperties": False, "required": ["decision", "program"]}
         write_json(out / "response_schema.json", schema)
-        cli = shutil.which("codex.exe")
-        if not cli:
+        cli = shutil.which("codex.exe") or shutil.which("codex")
+        if not cli and not resume:
             raise RuntimeError("Authenticated native Codex CLI is unavailable")
-        version = subprocess.check_output([cli, "--version"], text=True).strip()
+        version = proof["cli_version"] if resume else subprocess.check_output([cli, "--version"], text=True).strip()
         with TemporaryDirectory() as cwd:
             argv = [cli, "exec", "--ignore-user-config", "--ephemeral", "--skip-git-repo-check", "--sandbox", "read-only",
                     "--disable", "apps", "-c", 'approval_policy="never"', "--model", model, "-C", cwd, "--json",
@@ -174,12 +183,7 @@ Actual failed observation:\n""" + json.dumps(observation) + "\n\nPinned upstream
         write_json(out / "response.json", answer)
         code = check_program(answer["program"])
         (out / "program.py").write_text(code, encoding="utf8")
-        tools = registry.ToolRegistry(public_extension_allowlist=[])
-        for action in (session.localize_object, session.move_to_pose):
-            tools.register(action, layer="embodiment", capability="so101_sim", public=True)
-        tools.register(lambda: {"tool_position_m": sim.tool_pos().tolist()}, name="get_robot_state",
-                       layer="embodiment", capability="so101_kinematics", public=True)
-        result = runtime.ProgramExecutor(tools).execute_program(code)
+        result = execute_program(session, code)
         session.finish()
         write_json(out / "aspire_trace.json", {"calls": [{"tool": c.tool, "ok": c.ok, "inputs": dict(c.inputs_summary),
                    "error": c.error_message} for c in result.calls], "localizations": session.localizations,

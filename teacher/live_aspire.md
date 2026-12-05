@@ -17,7 +17,34 @@ The separately frozen auxiliary training cohorts use one Codex-authored program 
 
 At takeover, the student had stopped partway through a control period. The first expert command ran from 3.570 to 3.635 seconds. The raw recording preserves that 65 ms command. The 30 Hz learning sequence begins at the next real observation, at 3.635 seconds, and includes the remaining 177 expert commands. We then measured 40 control periods at the final closed-jaw target, through 10.865 seconds. The block stayed at least 46.37 mm above its initial height with positive contact on both jaws in all 267 additional physics samples.
 
-The standalone LeRobot episode contains 217 synchronized observations and applied actions, with 178 complete 40-action windows. Each row has both standard LeRobot time and the exact absolute MuJoCo observation and action-end times. Its evidence directory preserves the original clock, omitted transition, source V3 state, live CLI provenance and measured hold. The episode is available for a future training run. [Hold recorder](live_hold.py) · [Standalone exporter](../training/export_live_recovery.py) · [Private dataset receipt](https://console.cloud.google.com/storage/browser/_details/alloy-hack-so101-data/runs/so101-teach-20261205/calibrated/live-aspire-v3-layout2/training/dataset-v1-receipt.json?project=alloy-hack-so101)
+The standalone LeRobot episode contains 217 synchronized observations and applied actions, with 178 complete 40-action windows. Each row has both standard LeRobot time and the exact absolute MuJoCo observation and action-end times. Its evidence directory preserves the original clock, omitted transition, source V3 state, live CLI provenance and measured hold. [Hold recorder](live_hold.py) · [Standalone exporter](../training/export_live_recovery.py) · [Private dataset receipt](https://console.cloud.google.com/storage/browser/_details/alloy-hack-so101-data/runs/so101-teach-20261205/calibrated/live-aspire-v3-layout2/training/dataset-v1-receipt.json?project=alloy-hack-so101)
+
+## Run the experiment again
+
+From the simulation environment, `python teacher/replay_live_lesson.py` reproduces both published teacher attempts from the original V3 commands, source programs and camera views. Supply `--archive PATH` to run offline. The archived programs, simulator and judge are deterministic on the original software stack, including MuJoCo 4.1.0. [Pinned source archive](https://console.cloud.google.com/storage/browser/_details/alloy-hack-so101-data/runs/so101-teach-20261205/calibrated/live-aspire-v3-layout2/source.zip?project=alloy-hack-so101)
+
+For fresh model proposals, use an authenticated Codex CLI and the pinned ASPIRE skill checkout. Substitute the V3 run directory containing the verified layout-2 miss for `SOURCE`. Each invocation receives new or revised image evidence. Keep every outcome. Export a lesson when its independent physics check passes.
+
+```sh
+git clone https://github.com/NVlabs/ASPIRE outputs/aspire-source
+git -C outputs/aspire-source checkout fa00f0ef2bc1d91d594b9aa502c22133c9f538f7
+python teacher/live_candidate.py SOURCE outputs/new-lesson/attempt-1 outputs/aspire-source
+python teacher/live_candidate.py SOURCE outputs/new-lesson/attempt-2 outputs/aspire-source --previous outputs/new-lesson/attempt-1
+python teacher/live_hold.py outputs/new-lesson/attempt-2 outputs/new-lesson/hold
+# In the LeRobot 0.4.4 dataset environment with the team package installed
+python training/export_live_recovery.py outputs/new-lesson/attempt-2 outputs/new-lesson/hold outputs/new-lesson/dataset
+```
+
+To repeat the frozen V5 training experiment, use the released dataset and V3 parent with LeRobot 0.7.0 on the A100. From the experiment workspace:
+
+```sh
+gcloud storage cp gs://alloy-hack-so101-data/runs/so101-teach-20261205/calibrated/live-aspire-v3-layout2/training/lerobot-live-recovery-v1.tgz .
+echo 'bf5d17f9bf5d3d5298fff162f3c0183ae6f25caeaa19b9efb2510b9044851a82  lerobot-live-recovery-v1.tgz' | sha256sum -c -
+tar -xzf lerobot-live-recovery-v1.tgz
+python training/finetune_groot.py candidate-v3/checkpoints/last/pretrained_model lerobot-live-recovery-v1 candidate-v5-repeat --parent-run candidate-v3 --steps 1600 --batch-size 4 --learning-rate 0.00005 --tune-diffusion
+```
+
+The command writes a new checkpoint and a receipt identifying the training sources and parent weights. Serve that checkpoint with the [candidate worker](../cloud/groot-candidate.yaml) and use its reported artifact identity in the teacher-off comparison below. Model sampling can produce different actions on repeated live trials. [Frozen protocol](../docs/evidence/groot-live-lesson-protocol.json)
 
 ## Teacher-off recovery comparison
 
