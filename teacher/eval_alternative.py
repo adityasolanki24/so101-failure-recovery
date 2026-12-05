@@ -13,6 +13,7 @@ import numpy as np
 from scipy.stats import binomtest
 
 from alternative_seeds import verified_manifest
+from prefix10_transfer_seeds import verified_transfer
 import aux_scenes
 from aux_scenes import _sample
 from eval_auxiliary import registered
@@ -29,12 +30,13 @@ BLIND = "alternative_blind32"
 SPATIAL_DEV = "spatial_development"
 PI05_DEV = "pi05_development"
 PREFIX10_DEV = "smolvla_prefix10_development"
+PREFIX10_TRANSFER = "smolvla_prefix10_transfer16"
 STEP500_PIN = "sha256:89ecaad9f557095c77a04f783140cec979c7b05a185e0e0a85a83c8ed7e81f14"
 NATIVE_MODEL_CONTRACT_SHA = "f4f35abe3e8af7d827b97cf651eacb80b4449fe7e9c8c8adbecfe13dd1c42c2f"
 PI05_SOURCE_SHA = "f7933e0dee20706b49b4ba52cb4d23cd195a2f8e6e24fbb706a5ab17c636ed81"
 PI05_NORMALIZATION_SHA = "50e41f07d5517552d9428e79f7dcf44549ac050731fcef35af3521cc9b0087e7"
 PI05_SOURCE_INDICES = [16, 17, 18, 19, 24, 25, 26, 27, 32, 33, 34, 35, 40, 41, 42, 43]
-PROFILES = ("development", "original_ten", BLIND, SPATIAL_DEV, PI05_DEV, PREFIX10_DEV)
+PROFILES = ("development", "original_ten", BLIND, SPATIAL_DEV, PI05_DEV, PREFIX10_DEV, PREFIX10_TRANSFER)
 SAMPLER_SHA = "1b31f91383cb55091cfcc43fa88c9bebc3abf7978c66ec262552ebb6c764d245"
 ANALYSIS = "Paired successes, gains and losses across all 32 fixed layouts; per-arm exact binomial 95% intervals."
 SELECTION_PROTOCOL = Path(__file__).resolve().parents[1] / "training/smolvla_experiment.json"
@@ -114,6 +116,38 @@ def prefix10_protocol():
                         "A transfer claim requires a separately frozen cohort and the same execution mode for both policies."}
 
 
+def transfer_release(base, tuned):
+    paired = compare(base, tuned)
+    if paired["cohort"] != PREFIX10_DEV or paired["trials"] != 7 or paired["tuned"] <= paired["base"]:
+        raise ValueError("The seven matched prefix-10 development layouts have not met the positive release condition")
+    evidence = []
+    for row in paired["layouts"]:
+        evidence.append({"layout_id": row["layout_id"], "initial_state_sha256": row["base"]["initial_state_sha256"],
+                         **{arm: {k: row[arm][k] for k in ("success", "mcap_sha256")} for arm in ("base", "tuned")}})
+    return {"schema": "so101.prefix10_transfer_release.v1", "prefix10_protocol": prefix10_protocol(),
+            "split_sha256": digest(verified_transfer()), "development_comparison_sha256": digest(paired),
+            "development_evidence": evidence}
+
+
+def transfer_geometry(chosen):
+    reg = verified_transfer()
+    if (not isinstance(chosen, dict) or chosen.get("schema") != "so101.prefix10_transfer_release.v1"
+            or chosen.get("prefix10_protocol") != prefix10_protocol() or chosen.get("split_sha256") != digest(reg)
+            or not re.fullmatch(r"[0-9a-f]{64}", chosen.get("development_comparison_sha256", ""))):
+        raise ValueError("Transfer requires a frozen release with the complete measured development comparison")
+    rows = chosen["development_evidence"]
+    if ([r["layout_id"] for r in rows] != list(range(7))
+            or any(type(r[a]["success"]) is not bool for r in rows for a in ("base", "tuned"))
+            or any(not re.fullmatch(r"[0-9a-f]{64}", r["initial_state_sha256"]) for r in rows)
+            or any(not re.fullmatch(r"[0-9a-f]{64}", r[a]["mcap_sha256"]) for r in rows for a in ("base", "tuned"))
+            or len({r[a]["mcap_sha256"] for r in rows for a in ("base", "tuned")}) != 14
+            or sum(r["tuned"]["success"] for r in rows) <= sum(r["base"]["success"] for r in rows)):
+        raise ValueError("Both transfer arms stay sealed until a positive paired development result")
+    if sampler_sha() != reg["source_sampler_sha256"]:
+        raise ValueError("Transfer scene generator changed")
+    return [_sample(a["sampler_index"], a["seed"], a["layout_id"], PREFIX10_TRANSFER) for a in reg["assignments"]]
+
+
 def winner(scores):
     if ([r["optimizer_updates"] for r in scores] != list(MILESTONES)
             or len({artifact_pin(r["artifact_identity"]) for r in scores}) != len(MILESTONES)
@@ -160,13 +194,16 @@ def selection(base_run, milestone_runs):
 
 
 def layouts_for(cohort, chosen, policy, settings):
-    if cohort == PREFIX10_DEV:
-        if chosen != prefix10_protocol() or policy["artifact_identity"] not in chosen["artifacts"].values():
+    if cohort in (PREFIX10_DEV, PREFIX10_TRANSFER):
+        frozen = chosen.get("prefix10_protocol") if cohort == PREFIX10_TRANSFER and isinstance(chosen, dict) else chosen
+        if frozen != prefix10_protocol() or policy["artifact_identity"] not in frozen["artifacts"].values():
             raise ValueError("Prefix-10 requires the frozen base/500 pair")
-        if (policy.get("execution_device") != chosen["execution_device"]
-                or digest(settings["model_contract"]) != chosen["model_contract_sha256"]
+        if (policy.get("execution_device") != frozen["execution_device"]
+                or digest(settings["model_contract"]) != frozen["model_contract_sha256"]
                 or (policy["artifact_identity"] == STEP500_PIN and policy.get("optimizer_updates") != 500)):
             raise ValueError("Prefix-10 requires matching CUDA deployment, native model contract and update provenance")
+        if cohort == PREFIX10_TRANSFER:
+            return transfer_geometry(chosen)
         return [row for row in GATE["layouts"] if row["id"] in chosen["layouts"]]
     if cohort == BLIND:
         seeds = verified_manifest()
@@ -194,7 +231,7 @@ def layouts_for(cohort, chosen, policy, settings):
 
 def manifest(policy, cohort, chosen=None):
     settings = model_settings(policy, spatial=cohort == SPATIAL_DEV, pi05=cohort == PI05_DEV)
-    if cohort == PREFIX10_DEV:
+    if cohort in (PREFIX10_DEV, PREFIX10_TRANSFER):
         settings.update(execute_steps=10, chunk_execution="apply first 10 returned actions before re-observing")
     if policy.get("execution_device") not in {"cpu", "cuda"}:
         raise ValueError("Model receipt must declare the execution device")
@@ -211,7 +248,7 @@ def read_manifest(path):
 
 
 def registered_ids(r):
-    if r["cohort"] == BLIND:
+    if r["cohort"] in (BLIND, PREFIX10_TRANSFER):
         return registered(r["layouts"])
     return nullcontext([l["id"] for l in r["layouts"]])
 
@@ -271,6 +308,8 @@ def compare(before, after):
         raise ValueError("Comparison requires distinct artifacts on identical scenes and model contracts")
     if left["cohort"] in (BLIND, PREFIX10_DEV) and pins != [left["selection"]["artifacts"][k] for k in ("base", "tuned")]:
         raise ValueError("Expected selected base and tuned runs in that order")
+    if left["cohort"] == PREFIX10_TRANSFER and pins != [prefix10_protocol()["artifacts"][k] for k in ("base", "tuned")]:
+        raise ValueError("Expected preregistered prefix-10 base then tuned")
     trials = []
     with registered_ids(left) as ids:
         for id_ in ids:
@@ -318,6 +357,9 @@ def main():
     run_p.add_argument("--selection", type=Path)
     freeze = ops.add_parser("freeze")
     freeze_prefix = ops.add_parser("freeze-prefix")
+    release = ops.add_parser("release-prefix-transfer")
+    release.add_argument("base", type=Path)
+    release.add_argument("tuned", type=Path)
     freeze.add_argument("--base-run", required=True, type=Path)
     for step in MILESTONES:
         freeze.add_argument(f"--updates-{step}", required=True, type=Path)
@@ -328,12 +370,16 @@ def main():
     paired = ops.add_parser("compare")
     paired.add_argument("base", type=Path)
     paired.add_argument("tuned", type=Path)
-    for op in (run_p, freeze, freeze_prefix, replay, paired, verify):
+    for op in (run_p, freeze, freeze_prefix, release, replay, paired, verify):
         op.add_argument("--out", required=True, type=Path)
     args = p.parse_args()
-    if args.operation in ("freeze", "freeze-prefix"):
-        chosen = (prefix10_protocol() if args.operation == "freeze-prefix"
-                  else selection(args.base_run, {s: getattr(args, f"updates_{s}") for s in MILESTONES}))
+    if args.operation in ("freeze", "freeze-prefix", "release-prefix-transfer"):
+        if args.operation == "release-prefix-transfer":
+            chosen = transfer_release(args.base, args.tuned)
+        elif args.operation == "freeze-prefix":
+            chosen = prefix10_protocol()
+        else:
+            chosen = selection(args.base_run, {s: getattr(args, f"updates_{s}") for s in MILESTONES})
         args.out.parent.mkdir(parents=True, exist_ok=True)
         with args.out.open("x", encoding="utf8", newline="\n") as stream:
             stream.write(json.dumps(chosen, indent=2) + "\n")

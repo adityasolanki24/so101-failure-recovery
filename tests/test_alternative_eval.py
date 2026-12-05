@@ -1,5 +1,6 @@
 """Synthetic test clients exercise the evaluator only. No model serving or blind scenes."""
 import copy
+from collections import Counter
 import json
 from pathlib import Path
 import shutil
@@ -11,6 +12,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "teacher"))
 import eval_alternative as alternative
 from alternative_seeds import verified_manifest
+from prefix10_transfer_seeds import verified_transfer
 from so101_recovery.volo.episode_log import read_mcap
 from so101_recovery.volo.learned_client import SEMANTICS, SERVER_CAMERAS, unit_profile_metadata
 from so101_recovery.volo.pick_gate import digest
@@ -133,6 +135,26 @@ def test_registered_smol_prefix10_preserves_all_fifty_and_reobserves_at_ten(tmp_
     audit_recording(path, r)
     assert r["control_ticks"] == 11 and r["model_queries"] == 2 and r["execute_steps"] == 10
     assert [(q["tick"], len(q["actions_rad"])) for _, _, q in read_mcap(path, ["/so101/learned_chunk"])] == [(0, 50), (10, 50)]
+
+
+def test_prefix10_transfer_stays_sealed_without_a_complete_net_gain(monkeypatch):
+    reg = verified_transfer()
+    assignments = reg["assignments"]
+    assert digest(reg) == "0bbd6b9298fefc99d35d24f4e11455a267c0b787c235f5a04f07ac75e44ad957"
+    assert list(Counter(a["grid_cell"][0] for a in assignments).values()) == [4]*4
+    assert list(Counter(a["grid_cell"][1] for a in assignments).values()) == [2]*8
+    assert set(a["seed"] for a in assignments).isdisjoint(verified_manifest()["evaluation"])
+    rows = [{"layout_id": i, "initial_state_sha256": format(i, "064x"),
+             "base": {"success": False, "mcap_sha256": format(2*i, "064x")},
+             "tuned": {"success": False, "mcap_sha256": format(2*i+1, "064x")}} for i in range(7)]
+    chosen = {"schema": "so101.prefix10_transfer_release.v1", "prefix10_protocol": alternative.prefix10_protocol(),
+              "split_sha256": digest(reg), "development_comparison_sha256": "a"*64, "development_evidence": rows}
+    monkeypatch.setattr(alternative, "_sample", lambda *_: pytest.fail("sealed transfer geometry was generated"))
+    with pytest.raises(ValueError, match="stay sealed"):
+        alternative.transfer_geometry(chosen)
+    monkeypatch.setattr(alternative, "compare", lambda *_: {"cohort": alternative.PREFIX10_DEV, "trials": 7, "base": 0, "tuned": 0})
+    with pytest.raises(ValueError, match="positive release condition"):
+        alternative.transfer_release(None, None)
 
 
 def test_real_proxy_executes_and_audits_exact_fifty_action_horizon(tmp_path):
