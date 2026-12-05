@@ -3,16 +3,11 @@ import argparse
 import base64
 import hashlib
 import json
+import shutil
 import subprocess
 import tarfile
 import time
 from pathlib import Path
-
-from safetensors import safe_open
-
-from prepare_pi05 import PILOT, WEIGHTS, require, sha
-from serve_pi05 import model_contract
-from serve_smolvla import verified_optimizer_updates
 
 SLOTS = (43, 128, 214, 299)
 PREFIX = "gs://alloy-hack-so101-data/runs/so101-teach-20261205/calibrated/pi05-pilot16"
@@ -22,17 +17,23 @@ def private_put(path, suffix):
     uri = PREFIX + "/" + suffix
     with path.open("rb") as f:
         md5 = base64.b64encode(hashlib.file_digest(f, "md5").digest()).decode()
-    args = ["gcloud", "storage"]
+    args = [shutil.which("gcloud.cmd") or shutil.which("gcloud"), "storage"]
     attempt = subprocess.run(args + ["cp", "--if-generation-match=0", "--content-md5=" + md5,
                                      "--project=alloy-hack-so101", str(path), uri], check=False)
     records = json.loads(subprocess.check_output(args + ["ls", "--json", "--project=alloy-hack-so101", uri]))
     info = records[0]["metadata"]
-    require(info["md5Hash"] == md5 and int(info["size"]) == path.stat().st_size,
-            f"Private upload mismatch (copy status {attempt.returncode})")
-    return {"uri": records[0]["url"], "bytes": path.stat().st_size, "sha256": sha(path), "crc32c": info["crc32c"]}
+    if info["md5Hash"] != md5 or int(info["size"]) != path.stat().st_size:
+        raise ValueError(f"Private upload mismatch (copy status {attempt.returncode})")
+    with path.open("rb") as f:
+        digest = hashlib.file_digest(f, "sha256").hexdigest()
+    return {"uri": records[0]["url"], "bytes": path.stat().st_size, "sha256": digest, "crc32c": info["crc32c"]}
 
 
 def archive(pilot, step, accumulation):
+    from safetensors import safe_open
+    from prepare_pi05 import PILOT, WEIGHTS, require, sha
+    from serve_pi05 import model_contract
+    from serve_smolvla import verified_optimizer_updates
     folder = pilot / "train-v1/checkpoints"
     candidates = [p for p in folder.iterdir() if p.name.isdigit() and int(p.name) == step * accumulation]
     if len(candidates) != 1:
@@ -70,6 +71,8 @@ def archive(pilot, step, accumulation):
 
 
 def archive_setup(pilot):
+    from prepare_pi05 import PILOT, WEIGHTS
+    from serve_pi05 import model_contract
     out = pilot / "publication"
     out.mkdir(exist_ok=True)
     archive_path = out / "zero-update-setup.tgz"
