@@ -96,7 +96,7 @@ def test_pi05_accepts_its_masked_third_slot_and_pilot_only_quantiles_on_developm
     del m["pretrained_camera_slots"]
     m.update(family="pi05", base_checkpoint="lerobot/pi05_base", base_revision="22c30e5b34f9e7ab738b1b34fc2fc5ecfe2d28f0",
              camera_slots=["overhead", "wrist", "masked"], source_manifest_sha256=alternative.PI05_SOURCE_SHA,
-             source_episode_indices=alternative.PI05_SOURCE_INDICES,
+             source_episode_indices=alternative.PI05_SOURCE_INDICES, normalization_sha256=alternative.PI05_NORMALIZATION_SHA,
              action_representation="absolute calibrated degrees and gripper percent; native QUANTILES")
     r = alternative.manifest(p, alternative.PI05_DEV)
     assert [l["id"] for l in r["layouts"]] == list(range(7))

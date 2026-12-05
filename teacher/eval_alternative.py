@@ -32,6 +32,7 @@ PREFIX10_DEV = "smolvla_prefix10_development"
 STEP500_PIN = "sha256:89ecaad9f557095c77a04f783140cec979c7b05a185e0e0a85a83c8ed7e81f14"
 NATIVE_MODEL_CONTRACT_SHA = "f4f35abe3e8af7d827b97cf651eacb80b4449fe7e9c8c8adbecfe13dd1c42c2f"
 PI05_SOURCE_SHA = "f7933e0dee20706b49b4ba52cb4d23cd195a2f8e6e24fbb706a5ab17c636ed81"
+PI05_NORMALIZATION_SHA = "50e41f07d5517552d9428e79f7dcf44549ac050731fcef35af3521cc9b0087e7"
 PI05_SOURCE_INDICES = [16, 17, 18, 19, 24, 25, 26, 27, 32, 33, 34, 35, 40, 41, 42, 43]
 PROFILES = ("development", "original_ten", BLIND, SPATIAL_DEV, PI05_DEV, PREFIX10_DEV)
 SAMPLER_SHA = "1b31f91383cb55091cfcc43fa88c9bebc3abf7978c66ec262552ebb6c764d245"
@@ -63,6 +64,7 @@ def model_settings(policy, *, spatial=False, pi05=False):
     if pi05:
         expected.update(family="pi05", base_checkpoint="lerobot/pi05_base",
                         base_revision="22c30e5b34f9e7ab738b1b34fc2fc5ecfe2d28f0",
+                        normalization_sha256=PI05_NORMALIZATION_SHA,
                         camera_slots=["overhead", "wrist", "masked"],
                         action_representation="absolute calibrated degrees and gripper percent; native QUANTILES")
         if (m.get("source_episode_indices") != PI05_SOURCE_INDICES or m.get("source_manifest_sha256") != PI05_SOURCE_SHA):
