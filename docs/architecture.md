@@ -2,6 +2,8 @@
 
 The learning experiment tests one instruction, “pick up the red block.” VoLo calls GR00T, which produces the arm commands. ASPIRE can demonstrate a full pick or start at the state where the student missed. A separate cloud training job uses those demonstrations to update GR00T's weights. At evaluation, only the student controls the arm. [Paired experiment and evidence](learned-pick.md)
 
+In the measured experiment, Codex authored the teacher programs. The pinned NVIDIA ASPIRE executor ran those programs, using RGB-D localization and inverse-kinematics tools to control the simulated arm. The coordinated stages ran as separate jobs. The learned-policy evaluation uses Aryan’s VoLo proxy in passthrough mode, with planning and recovery disabled on purpose. The wider runtime design also supports handing a live miss to Leo and Aniela's coding-agent service; connecting that service is still pending. Hosted Alloy contains the student MCAPs, both camera views, the applied commands and the independently measured outcomes. [Teacher implementation](../teacher/README.md) · [Evaluation path](../src/so101_recovery/volo/teacher_off_eval.py) · [Hosted Alloy trial verification](evidence/groot-v3-alloy.json)
+
 ```mermaid
 flowchart TB
     subgraph Runtime["Online control and recording"]
