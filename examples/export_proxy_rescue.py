@@ -8,9 +8,45 @@ import tempfile
 
 import cv2
 import numpy as np
+from mcap.writer import Writer
 
 from so101_recovery.volo.backend import JOINTS
 from so101_recovery.volo.episode_log import read_mcap
+
+
+def write_review(manifest, arrays, output):
+    """Index the verified interval in Alloy while preserving the source episode byte for byte."""
+    base = {"episode_id": manifest["episode_id"], "source_mcap_sha256": manifest["source_mcap_sha256"]}
+    reference = {name: {"type": "string"} for name in base}
+    numbers = {"type": "array", "items": {"type": "number"}}
+    topics = {
+        "outcome": {**reference, "first_failure": {"type": "string"}, "quality_check": {"type": "string"},
+                    "subgoal": {"type": "string"}, "teacher_ticks": {"type": "integer"},
+                    "start_s": {"type": "number"}, "end_s": {"type": "number"},
+                    "block_lift_m": {"type": "number"}, "goal_ok": {"type": "boolean"}},
+        "teacher_action": {**reference, "tick": {"type": "integer"}, "joints_rad": numbers,
+                           "applied_action_rad": numbers, "observation_ns": {"type": "integer"},
+                           "action_end_ns": {"type": "integer"}},
+    }
+    ns = arrays["action_end_time_ns"]
+    with output.open("xb") as f:
+        writer = Writer(f)
+        writer.start(library="so101-recovery")
+        channels = {}
+        for topic, properties in topics.items():
+            schema = {"type": "object", "properties": properties}
+            sid = writer.register_schema(f"so101.review.{topic}", "jsonschema", json.dumps(schema).encode())
+            channels[topic] = writer.register_channel(f"/so101/review/{topic}", "json", sid)
+        for i, (obs, end) in enumerate(zip(arrays["observation_time_ns"], ns, strict=True)):
+            row = {**base, "tick": i, "observation_ns": int(obs), "action_end_ns": int(end),
+                   "joints_rad": arrays["observation.state"][i].tolist(), "applied_action_rad": arrays["action"][i].tolist()}
+            writer.add_message(channels["teacher_action"], int(end), json.dumps(row).encode(), int(end), sequence=i)
+        outcome = {**base, "first_failure": manifest["first_failure"], "quality_check": manifest["review"],
+                   "goal_ok": manifest["goal_ok"], "subgoal": manifest["instruction"], "teacher_ticks": manifest["ticks"],
+                   "start_s": manifest["observed_start_s"], "end_s": manifest["control_end_s"],
+                   "block_lift_m": manifest["block_lift_m"]}
+        writer.add_message(channels["outcome"], int(ns[-1]), json.dumps(outcome).encode(), int(ns[-1]))
+        writer.finish()
 
 
 def export(episode, destination):
@@ -58,6 +94,7 @@ def export(episode, destination):
     if np.any(np.abs(intervals - 40_000_000) > 1):
         raise ValueError("Expected synchronized 25 Hz control data")
     manifest = {"schema": "so101.sim_verified_rescue.v1", "source": "mujoco_scripted_teacher",
+                "first_failure": meta["first_failure"], "goal_ok": meta["goal_ok"],
                 "run_id": meta["run_id"], "episode_id": meta["episode_id"], "instruction": recovered[0]["instruction"],
                 "episode_ref": f"so101/episodes/{meta['run_id']}/{meta['episode_id']}", "step": step,
                 "review": "passed simulated handoff, lift and final bowl placement", "ticks": len(indices),
@@ -71,6 +108,7 @@ def export(episode, destination):
         staging = Path(tmp) / "segment"
         staging.mkdir()
         np.savez_compressed(staging / "teacher.npz", **arrays)
+        write_review(manifest, arrays, staging / "review.mcap")
         (staging / "training_metadata.json").write_text(json.dumps(manifest, indent=2) + "\n")
         staging.rename(destination)
     return manifest

@@ -1,0 +1,95 @@
+{
+  "task": "put the red block in the bowl",
+  "seed": 0,
+  "run_id": "so101-aryan-proxy-20261205025417",
+  "passed": true,
+  "host": "pah-aditya-volo-pick",
+  "mujoco": "4.1.0",
+  "trajectory_parity_at_1e-6": {
+    "passthrough": true,
+    "supervised": true
+  },
+  "trials": {
+    "direct": {
+      "first_failure": "missed_grasp",
+      "goal_ok": true,
+      "rescued_steps": 1,
+      "student_pick_max_lift_m": 0.0001399999999999995,
+      "teacher_max_lift_m": 0.05712999999999999,
+      "final_block_xyz_m": [
+        0.2101,
+        -0.11796,
+        0.00989
+      ],
+      "control_ticks": 352,
+      "teacher_range_s": [
+        3.04,
+        10.2
+      ],
+      "teacher_completed_step": 0,
+      "handoffs": [],
+      "episode_id": "so101-aryan-proxy-20261205025417-direct",
+      "proxy_action_counts": {}
+    },
+    "passthrough": {
+      "first_failure": "missed_grasp",
+      "goal_ok": true,
+      "rescued_steps": 1,
+      "student_pick_max_lift_m": 0.0001399999999999995,
+      "teacher_max_lift_m": 0.05712999999999999,
+      "final_block_xyz_m": [
+        0.2101,
+        -0.11796,
+        0.00989
+      ],
+      "control_ticks": 352,
+      "teacher_range_s": [
+        3.04,
+        10.2
+      ],
+      "teacher_completed_step": 0,
+      "handoffs": [],
+      "episode_id": "so101-aryan-proxy-20261205025417-passthrough",
+      "proxy_action_counts": {
+        "student": 172,
+        "teacher": 0
+      }
+    },
+    "supervised": {
+      "first_failure": "missed_grasp",
+      "goal_ok": true,
+      "rescued_steps": 1,
+      "student_pick_max_lift_m": 0.0001399999999999995,
+      "teacher_max_lift_m": 0.05712999999999999,
+      "final_block_xyz_m": [
+        0.2101,
+        -0.11796,
+        0.00989
+      ],
+      "control_ticks": 352,
+      "teacher_range_s": [
+        3.04,
+        10.2
+      ],
+      "teacher_completed_step": 0,
+      "handoffs": [
+        {
+          "index": 0,
+          "skill": "pick",
+          "object": "red_block",
+          "target": null,
+          "instruction": "pick up the red block",
+          "status": "handoff",
+          "route": "teacher",
+          "owner": "PickSupervisor",
+          "reason": "gripper closed fully (opening 0.00): nothing grasped"
+        }
+      ],
+      "episode_id": "so101-aryan-proxy-20261205025417-supervised",
+      "proxy_action_counts": {
+        "student": 172,
+        "teacher": 180
+      }
+    }
+  }
+}

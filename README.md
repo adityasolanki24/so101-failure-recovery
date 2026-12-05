@@ -2,7 +2,7 @@
 
 VoLo watches a fast vision-language-action policy attempt a task, identifies a failed step, and hands the same scene to a recovery agent. Alloy holds the original attempt and the evidence for reviewing the correction. The team's learning objective is to improve the VLA's first-attempt success on unseen layouts with the teacher switched off.
 
-[Architecture diagram and team responsibilities](docs/architecture.md)
+[Architecture diagram and team responsibilities](docs/architecture.md) · [Verified cloud pick and 14-second replay](docs/cloud-pick.md)
 
 ## Reproduce the first miss
 

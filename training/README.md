@@ -10,6 +10,8 @@ To write the selected segment as a local LeRobot v3 episode, run the following i
 python examples/lerobot_proxy_rescue.py outputs/proxy-pick/my-first-proxy-pick/teacher-segment outputs/proxy-pick/my-first-proxy-pick/lerobot
 ```
 
+The segment export also writes `review.mcap` for Alloy. Its `/so101/review/outcome` topic links the source recording hash to the verified subgoal and time range. Its `/so101/review/teacher_action` topic holds one row per selected command with the preceding joint observation and both timestamps. The original MCAP retains the two camera views. [Cloud example and recording](../docs/cloud-pick.md)
+
 1. Select approved episode references with `python -m so101_recovery.volo approved` in the environment connected to Alloy. Use the same store for upload and review.
 2. Within each approved episode, select successful teacher-controlled ranges. The MCAP contains policy labels, step summaries, timestamps, joint state and camera frames. Align observed images and joint state with the teacher action actually executed. Preserve episode ID, run ID, source, units and time range. Verify camera coverage and action units against the checkpoint's dataset schema.
 3. Mix verified corrections with earlier successful demonstrations, fine-tune on the cloud GPU and save a versioned checkpoint. The included seed-42 offset pick contains only a failure and is marked ineligible.

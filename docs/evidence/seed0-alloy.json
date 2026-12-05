@@ -1,0 +1,58 @@
+{
+  "alloy_url": "https://aus.usealloy.ai/storage/data?modal=inspect&files=sdk-uploads%252Fso101%252Fepisodes%252Fso101-aryan-proxy-20261205025417%252Fso101-aryan-proxy-20261205025417-supervised%252Fepisode.mcap&size=911559",
+  "review_url": "https://aus.usealloy.ai/storage/data?modal=inspect&files=sdk-uploads%252Fso101%252Freviews%252Fso101-aryan-proxy-20261205025417%252Fso101-aryan-proxy-20261205025417-supervised%252Freview.mcap&size=21566",
+  "verified_files": {
+    "uploads/sdk-uploads/so101/episodes/so101-aryan-proxy-20261205025417/so101-aryan-proxy-20261205025417-direct/metadata.json": {
+      "bytes": 3691,
+      "sha256": "dacfaaec7919332cd234e2a755d91193e3f4e4fba8b4c9b36a26d878482ff020"
+    },
+    "uploads/sdk-uploads/so101/episodes/so101-aryan-proxy-20261205025417/so101-aryan-proxy-20261205025417-direct/episode.mcap": {
+      "bytes": 911878,
+      "sha256": "afa044e12357a1356e848a02acaec12fbd70ce30131ef7054b1a361ee7cf9c20"
+    },
+    "uploads/sdk-uploads/so101/episodes/so101-aryan-proxy-20261205025417/so101-aryan-proxy-20261205025417-passthrough/metadata.json": {
+      "bytes": 3779,
+      "sha256": "51d250e38098fa6e81eac341a2307974d3bd0ee67990dab792c9c2e82cbea46c"
+    },
+    "uploads/sdk-uploads/so101/episodes/so101-aryan-proxy-20261205025417/so101-aryan-proxy-20261205025417-passthrough/episode.mcap": {
+      "bytes": 911539,
+      "sha256": "772c2e13c9ad766e3c6dc523b21d5eb6cfddf932875a29b3778247b3afad1ab8"
+    },
+    "uploads/sdk-uploads/so101/episodes/so101-aryan-proxy-20261205025417/so101-aryan-proxy-20261205025417-supervised/metadata.json": {
+      "bytes": 3771,
+      "sha256": "421cb97a93154e3f6e7f1c5d18b48c63293eadd193bbc8a037da12da220df9a0"
+    },
+    "uploads/sdk-uploads/so101/episodes/so101-aryan-proxy-20261205025417/so101-aryan-proxy-20261205025417-supervised/episode.mcap": {
+      "bytes": 911559,
+      "sha256": "d30679b2e32fb27d3d8c59ffda3988b649908f850d3fcb9a15b6167da1536e12"
+    },
+    "uploads/sdk-uploads/so101/reviews/so101-aryan-proxy-20261205025417/so101-aryan-proxy-20261205025417-supervised/training_metadata.json": {
+      "bytes": 846,
+      "sha256": "9b548b624fdb74a4332e9263cc9528e9090eb67ff8a35788ee15e21d5acb3a77"
+    },
+    "uploads/sdk-uploads/so101/reviews/so101-aryan-proxy-20261205025417/so101-aryan-proxy-20261205025417-supervised/review.mcap": {
+      "bytes": 21566,
+      "sha256": "e2cb0d3930aa7280fa730c114d2a9be58cd5d2b9d7201e6a5537e93e9a52d1b4"
+    }
+  },
+  "supervised_file_id": "2c00bc96c3389e7f",
+  "ingestion_status": "ready",
+  "indexed_topic_counts": {
+    "/camera/overhead": 352,
+    "/camera/wrist": 352,
+    "/so101/joint_states": 352,
+    "/volo/failure": 1,
+    "/volo/step": 7,
+    "/volo/step_summary": 3,
+    "/volo/snapshot": 12
+  },
+  "review_file_id": "5fa942386d883d16",
+  "verdict": {
+    "source_hash": "d30679b2e32fb27d3d8c59ffda3988b649908f850d3fcb9a15b6167da1536e12",
+    "first_failure": "missed_grasp",
+    "goal_ok": true,
+    "ticks": 180,
+    "lift": 0.0568
+  },
+  "teacher_actions_read_back_and_verified": 180
+}
