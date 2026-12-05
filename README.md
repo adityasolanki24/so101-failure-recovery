@@ -8,6 +8,8 @@ VoLo watches a fast vision-language-action policy attempt a task, identifies a f
 
 [How the VLA learns from complete picks and corrections](docs/vla-training-design.md)
 
+[32/32 independent picks by a single-task visual student trained on 96 ASPIRE demonstrations](docs/visual-imitation.md) · [Four-second replay of the first evaluation scene](docs/evidence/visual-imitation-layout20000.mp4)
+
 ## Reproduce a model-authored recovery
 
 The learned GR00T student runs through Aryan’s VoLo proxy in MuJoCo. On development layout 2 it reopened its gripper with zero lift. GPT-6.2 Astra wrote two recovery programs in succession. NVIDIA ASPIRE ran each from the same failed state. The revised program lifted the cube 47 mm and held it between both jaws for 0.4 seconds. The 217-frame LeRobot episode contains both cameras, observed joints and the teacher’s actual actions. Cloud training and teacher-off evaluation use separate processes. [Inspect the verified recovery in Alloy](https://aus.usealloy.ai/storage/data?modal=inspect&files=sdk-uploads%252Fso101%252Fteacher-off%252Fso101-teach-20261205%252Flive-aspire-v3%252Flayout-2%252Fattempt-2%252Freview.mcap&size=45323955) · [Live lesson and GPU training recipe](teacher/live_aspire.md)

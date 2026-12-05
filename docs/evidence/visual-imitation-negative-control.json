@@ -1,0 +1,300 @@
+{
+  "test": "Destroy episode-wise correspondence between RGB target position and teacher trajectory during fitting. Keep all 96 training episodes, view distribution, label distribution, estimator, simulator and evaluation settings identical.",
+  "shuffle": "Derangement from NumPy PCG64 seed 4100",
+  "matched_model_sha256": "8c60cf7fd8ecb158061337ff20581de56eb44031fab3a43726d3315fe818c227",
+  "shuffled_model_sha256": "5f1b23bfa1c270fdcdf4bad4aeb1e358cf8e78471273154ad4e5c3fd9fa06324",
+  "aligned_successes": 32,
+  "shuffled_successes": 0,
+  "trials": 32,
+  "teacher_actions": 0,
+  "rows": [
+    {
+      "layout_id": 20000,
+      "initial_state_sha256": "72d3c23269a50597e2e9db1ecdd526d4ecf0db17c41649a7e8e2954d50f6ea09",
+      "success": false,
+      "reason": "timeout",
+      "max_lift_m": 0.0,
+      "longest_hold_s": 0.0,
+      "mcap_sha256": "f1b5b0d74fa9992089922828a09893f3ddf7e3369cc48507217d773e4677996c"
+    },
+    {
+      "layout_id": 20001,
+      "initial_state_sha256": "b74df9c5a8709e1d9d4ff5ea74dc2e36e87a899570ed4bf19df93d251e6c2d0c",
+      "success": false,
+      "reason": "timeout",
+      "max_lift_m": 0.0,
+      "longest_hold_s": 0.0,
+      "mcap_sha256": "5f0016ab63efa79e27cb64a845f3405b2958a8c675209cb3f063a47736df6735"
+    },
+    {
+      "layout_id": 20002,
+      "initial_state_sha256": "461e06a5e847af5a535219f294fa61a9b81efb35c8d6e4898ad0bc8cf06f271a",
+      "success": false,
+      "reason": "timeout",
+      "max_lift_m": 0.0,
+      "longest_hold_s": 0.0,
+      "mcap_sha256": "3c6a368ffb77bee1b5dca3711ce5853b98ea62ca2fdda41efe6cdff93b2aba49"
+    },
+    {
+      "layout_id": 20003,
+      "initial_state_sha256": "81d7b9694d45312587bd0310a1aef66724b0aaaac8e86b8c535a0700afc6eb11",
+      "success": false,
+      "reason": "timeout",
+      "max_lift_m": 0.0,
+      "longest_hold_s": 0.0,
+      "mcap_sha256": "cab2f2fd2a6ae742a1eec5c89a2b9c5292c0d98a992041e73e0be5bd38e153d5"
+    },
+    {
+      "layout_id": 20004,
+      "initial_state_sha256": "204fae5f06a3075004e7ef283c5b49eb79a62ddc9e77db3a5d310da765fb1bb8",
+      "success": false,
+      "reason": "timeout",
+      "max_lift_m": 0.0,
+      "longest_hold_s": 0.0,
+      "mcap_sha256": "8c29f5b04bd2a11767ab805495794c939eddb8654ebee43436e96155cd6759ec"
+    },
+    {
+      "layout_id": 20005,
+      "initial_state_sha256": "90defcad27c473fdaaf66df0d90cb272e855885d980518b5b83203bc91dc4609",
+      "success": false,
+      "reason": "timeout",
+      "max_lift_m": 0.0,
+      "longest_hold_s": 0.0,
+      "mcap_sha256": "a7a8983e62962d2477780cea0ce7661ccb3b7043bce1f3cac584363494a563c3"
+    },
+    {
+      "layout_id": 20006,
+      "initial_state_sha256": "ba58ca0c4a71107dfcbbe58872bba695bad6cc768a0cda3036a919b746c671d3",
+      "success": false,
+      "reason": "timeout",
+      "max_lift_m": 0.0,
+      "longest_hold_s": 0.0,
+      "mcap_sha256": "890e84214c57b2845f7d64e60eb7390e22b4ff4bde9a5aad0d1823aa493a9d5e"
+    },
+    {
+      "layout_id": 20007,
+      "initial_state_sha256": "049d8947ac3bce3f2dfaa156acf057a6df0901db54264ceca3f05c027371b0a3",
+      "success": false,
+      "reason": "timeout",
+      "max_lift_m": 0.0024843394574911477,
+      "longest_hold_s": 0.0,
+      "mcap_sha256": "c1487af5786c9d611a9a157589d253573e94b1828e2d55722b1cf0d396a5ba1e"
+    },
+    {
+      "layout_id": 20008,
+      "initial_state_sha256": "3071a0cf59af792709c9932afbec08ff0eda8cc13ecc11267e06711309ac1227",
+      "success": false,
+      "reason": "timeout",
+      "max_lift_m": 0.0,
+      "longest_hold_s": 0.0,
+      "mcap_sha256": "2f8dedc0877325c270f9116f311bfc4132c87816ce0f0b93f28bc1c8fb357ae7"
+    },
+    {
+      "layout_id": 20009,
+      "initial_state_sha256": "6457eac845b12b48b2107ea01aaf19941a6d93d5b27f2fe503862b1b0fe2faa0",
+      "success": false,
+      "reason": "timeout",
+      "max_lift_m": 0.0,
+      "longest_hold_s": 0.0,
+      "mcap_sha256": "20bdef94174242d6d483470188cbddb53e92f6d687bbdb2812ba63c79660f69d"
+    },
+    {
+      "layout_id": 20010,
+      "initial_state_sha256": "9b92a68684b72349aa0dee906f1efc6fd249995ea58bad8a9d8e68d537449767",
+      "success": false,
+      "reason": "timeout",
+      "max_lift_m": 0.0,
+      "longest_hold_s": 0.0,
+      "mcap_sha256": "d11ec598c1f5ea9e78b1de8fbed3ea7f153cf04618b188f66993198401c77dcb"
+    },
+    {
+      "layout_id": 20011,
+      "initial_state_sha256": "fbf728473696c12d413e457441563859351ff00b9516f72411e8abac1e059453",
+      "success": false,
+      "reason": "timeout",
+      "max_lift_m": 0.001527681226359212,
+      "longest_hold_s": 0.0,
+      "mcap_sha256": "75ab7287914e670f90aef7d57ed42c507a66978495bead3c0100298ed605dd8f"
+    },
+    {
+      "layout_id": 20012,
+      "initial_state_sha256": "76ef0e3ddcd52583215478a9a6f83ce712f4f0ed6d0ddbf71311a0a739b6dc12",
+      "success": false,
+      "reason": "timeout",
+      "max_lift_m": 0.0,
+      "longest_hold_s": 0.0,
+      "mcap_sha256": "db926c32e5bb44ba64105093166eb371c81381ea79bdd2566f0aa36dc24464a6"
+    },
+    {
+      "layout_id": 20013,
+      "initial_state_sha256": "ed584d3d5d00d1ca017237b6c75bccafdc2212dba4dc9181bb19d84954a48ad6",
+      "success": false,
+      "reason": "timeout",
+      "max_lift_m": 0.0,
+      "longest_hold_s": 0.0,
+      "mcap_sha256": "e1543330769b194dce7f4615d7b9bba905692e2d5784c4663fdcd7a93c879a0a"
+    },
+    {
+      "layout_id": 20014,
+      "initial_state_sha256": "57b2d44db498d34f56a1dc3509074ff3912fd26458920cca8ec116a605ed4d64",
+      "success": false,
+      "reason": "timeout",
+      "max_lift_m": 0.0,
+      "longest_hold_s": 0.0,
+      "mcap_sha256": "1676d70bfbb5eddeab4441ce4205bba98ed06acfe71d469013d74b4d17c3ed7f"
+    },
+    {
+      "layout_id": 20015,
+      "initial_state_sha256": "61b90e60bcbaa7656f896579b9d14117ece55bbdf0a568e5940b62b4ed4d2d4d",
+      "success": false,
+      "reason": "timeout",
+      "max_lift_m": 0.0024063706451470084,
+      "longest_hold_s": 0.0,
+      "mcap_sha256": "ca07a00a1fd7702aa939f6b5a5d8ecf808d2bea68627b396fb931f0ebada49a6"
+    },
+    {
+      "layout_id": 20016,
+      "initial_state_sha256": "d23b38cd0f2af54182944a3a24593bf4004c3790f6fbdfe19ee70ee6413ee2bf",
+      "success": false,
+      "reason": "timeout",
+      "max_lift_m": 0.0,
+      "longest_hold_s": 0.0,
+      "mcap_sha256": "5bdfd48911d16ee5f1785ea6885b6e45ae9a567d6718de159de8a6485a9177d7"
+    },
+    {
+      "layout_id": 20017,
+      "initial_state_sha256": "aed92bdcf4a15a5a70c84cf947414ce6cfb91c861a6516f4ee8f38855e0c185f",
+      "success": false,
+      "reason": "timeout",
+      "max_lift_m": 0.0,
+      "longest_hold_s": 0.0,
+      "mcap_sha256": "fb53179203d996ce4ae3bdf383b5fa16726a71bb2adf508e1307a8621419259e"
+    },
+    {
+      "layout_id": 20018,
+      "initial_state_sha256": "7b4ac80af317a88c24e14670c3426d7eda17150848dfb6685fb1e7c6d9a10234",
+      "success": false,
+      "reason": "timeout",
+      "max_lift_m": 0.0,
+      "longest_hold_s": 0.0,
+      "mcap_sha256": "38b1bd2376591942fba84fa66b403b1e1e3372fe41c75b6a2b9517e1818f7bb6"
+    },
+    {
+      "layout_id": 20019,
+      "initial_state_sha256": "84ee83606ceee5dbd17dfae95d2cb066e1d406facbce9a3a86645453d35a89f2",
+      "success": false,
+      "reason": "timeout",
+      "max_lift_m": 0.0,
+      "longest_hold_s": 0.0,
+      "mcap_sha256": "0f1a76c587500f00ca3c6ef84c11d3c941b384531cdfedda2ddb90f6408eba46"
+    },
+    {
+      "layout_id": 20020,
+      "initial_state_sha256": "aafc4883ec866c552265b939c42ec42b3da1ffa4823ec8256a85933fe63223c0",
+      "success": false,
+      "reason": "timeout",
+      "max_lift_m": 0.0,
+      "longest_hold_s": 0.0,
+      "mcap_sha256": "b8a87be5486ff47edc8b670cb008849c12331b91a3b1269c81046e8a8482cfeb"
+    },
+    {
+      "layout_id": 20021,
+      "initial_state_sha256": "c9b6db1dd28051924f6433cd94fff004f31b7a5fc18ee547afa9b4ee2288d2b9",
+      "success": false,
+      "reason": "timeout",
+      "max_lift_m": 0.0,
+      "longest_hold_s": 0.0,
+      "mcap_sha256": "ef73a1d2bebcae3273d8d7f0b3d979ac32af14e34ba581446a81a5492671921d"
+    },
+    {
+      "layout_id": 20022,
+      "initial_state_sha256": "d863dc1fef46315b0d54a6946429dc1ab3b500d36bbd711d91fde9a1093dafa3",
+      "success": false,
+      "reason": "timeout",
+      "max_lift_m": 0.002028501011702169,
+      "longest_hold_s": 0.0,
+      "mcap_sha256": "81fa701333dc0a2c5a4a1aa1480dc0d0239d80c1ef3617314c5270318db3c5ff"
+    },
+    {
+      "layout_id": 20023,
+      "initial_state_sha256": "6228926c877505edc25f1c57686b61ac5faef5213f60883872fc6e08b99c1022",
+      "success": false,
+      "reason": "timeout",
+      "max_lift_m": 0.0,
+      "longest_hold_s": 0.0,
+      "mcap_sha256": "463f58a58ddfd285fbe3f9b39bde65bef87c9f78bffe9bb3605d5ee3f96049a3"
+    },
+    {
+      "layout_id": 20024,
+      "initial_state_sha256": "d15b5c5768ccbed526474ceeb8b1ca2cf17b461d911a1efb6b7f4486f9b85134",
+      "success": false,
+      "reason": "timeout",
+      "max_lift_m": 0.0,
+      "longest_hold_s": 0.0,
+      "mcap_sha256": "8b3070427d858a13dd98ab27ddf5b0cc99606d6d430719391fc491e447095e9b"
+    },
+    {
+      "layout_id": 20025,
+      "initial_state_sha256": "b01115428151f7b70001f574f56b34b9641b53f0c760393eedacf39af063cfe5",
+      "success": false,
+      "reason": "timeout",
+      "max_lift_m": 0.0,
+      "longest_hold_s": 0.0,
+      "mcap_sha256": "f51a2b02959cadbb8188f1021fd74c029dd6782dbc34b6014d501b82b9b4c272"
+    },
+    {
+      "layout_id": 20026,
+      "initial_state_sha256": "aaa4586c24c3606b89a42ae532e1cf838b16d6711816961b187d048e8898394b",
+      "success": false,
+      "reason": "timeout",
+      "max_lift_m": 0.0,
+      "longest_hold_s": 0.0,
+      "mcap_sha256": "48cd112f206e21470a4aa665982fc8dad720a3b223304892172d456704fca3b5"
+    },
+    {
+      "layout_id": 20027,
+      "initial_state_sha256": "231c363d0c6474a0b668db85d99dfd4877ec074f7252c541355f5c1e25ac4ff1",
+      "success": false,
+      "reason": "timeout",
+      "max_lift_m": 0.0,
+      "longest_hold_s": 0.0,
+      "mcap_sha256": "759eedbaf08399365b2ff0f0659c59f249fa674a39db05060a13ec6a0e78237e"
+    },
+    {
+      "layout_id": 20028,
+      "initial_state_sha256": "8a46ec3823a6076aa04a507b4f98810c6d6994d063ed934a6c11bf63365cdc0e",
+      "success": false,
+      "reason": "timeout",
+      "max_lift_m": 0.0,
+      "longest_hold_s": 0.0,
+      "mcap_sha256": "7a8c43cb1ae5c4c8f9be2196eafa79929189f9ba31a485c50d4186dcad5f02e7"
+    },
+    {
+      "layout_id": 20029,
+      "initial_state_sha256": "628aae4f999c0402ed7a8a711cdc412769014c425b11ae75e9ef6ee0a5642c70",
+      "success": false,
+      "reason": "timeout",
+      "max_lift_m": 0.0,
+      "longest_hold_s": 0.0,
+      "mcap_sha256": "abec1d392f8b4d991cb7adb61c34cc094b02b7281a54f7b9420d22f56ecb460a"
+    },
+    {
+      "layout_id": 20030,
+      "initial_state_sha256": "ed5e53e6f5a0fe701c801812ec73333dcafd752f3708c4fc757a7081a33bb72a",
+      "success": false,
+      "reason": "timeout",
+      "max_lift_m": 0.0,
+      "longest_hold_s": 0.0,
+      "mcap_sha256": "fed0609dfbf1480c0ad29dad612535c3414e02ad84befa7b291aed21d755ea95"
+    },
+    {
+      "layout_id": 20031,
+      "initial_state_sha256": "d476093c504ac1bb30ed8ec854d91787a1d42be2e75f82b1ef8499644fdaac62",
+      "success": false,
+      "reason": "timeout",
+      "max_lift_m": 0.0,
+      "longest_hold_s": 0.0,
+      "mcap_sha256": "9544500f8f3f7d8b411c014d082af1465a6c14cc7fa3e5b62842ade50250ada6"
+    }
+  ]
+}

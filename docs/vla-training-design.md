@@ -1,4 +1,14 @@
-# Teaching GR00T to pick
+# Teaching a student policy to pick
+
+## Which model to train next
+
+The chart supplied by the team comes from a study comparing six VLAs on four LIBERO suites. Each point is the best checkpoint success rate for a demonstration budget, evaluated on 400 rollouts. π0.5 used two to five times fewer demonstrations than π0 for comparable performance in that study. The budget runs used AdamW with effective batch size 48 and roughly six to eight passes over the data. The robot, images and action representation differ from the SO-101 setup. [Original paper, protocol and plots](https://arxiv.org/html/2611.09964v1)
+
+We chose native **SmolVLA** as the first alternative. Its 450-million-parameter checkpoint has a published SO-100 pick-and-place recipe, and we can measure development results quickly on the existing compute. For a matched comparison, the original and fine-tuned weights share the same two assigned camera views, six-joint action scaling, training-cohort normalization, task text and 50-action execution horizon. A separate 32-layout cohort was committed before either model predicted on it. [Hugging Face model and pick recipe](https://huggingface.co/docs/lerobot/smolvla) · [Team evaluation protocol](smolvla-evaluation.md)
+
+The ASPIRE data also supports a single-task visual imitation experiment. A ridge regression trained on 96 verified demonstrations picked from home on 32/32 separate table layouts with the teacher disabled. The original GR00T, V3 and V4 each scored 0/32 from those exact starting states. This shows that the demonstrations contain an image-to-action mapping sufficient for this fixed station. It focuses the VLA experiment on visual grounding, dose of training and action representation. [Single-task model, results and reproduction](visual-imitation.md)
+
+## Diagnosing GR00T
 
 The simulator results point to a particular weakness. GR00T V2 learned the shared opening motion across seven development layouts. After 1.1 seconds, its gripper averaged 15 mm from the teacher’s pose, compared with 118 mm for the original VLA. At the end of the teacher’s descent, V2 averaged 34 mm from the teacher, and at the end of closure it averaged 47 mm. The block is about 20 mm wide. Different policies can complete a pick along different paths, so these time-aligned distances help diagnose the problem. The independent lift-and-hold judge measures success. V2 scored 0/7. [Measured waypoints](evidence/groot-development-waypoints.json) · [Teacher-off results](learned-pick.md)
 
