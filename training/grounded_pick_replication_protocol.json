@@ -1,0 +1,10 @@
+{
+  "schema": "so101.grounded_pick_replication.v1",
+  "seed_domain": "recoverarm-grounded-independent64-20261205",
+  "layouts": 64,
+  "layout_rule": "SHA-256 of domain/blind/index, first four bytes big endian. Use the original geometry sampler with index 0–63, hence two cycles of the 32 grid cells.",
+  "checkpoints_sha256": "65dd9f0b622730682e105293098823fa47bdf7e2ecfe14d53ba19e4efc564680",
+  "rgb_head_sha256": "8c9e8e3166ed5b8e3459ed7b7f398f60d31f4b6a3b5673da5656dad5dd73c769",
+  "comparison": "Load the public after-blue and calibrated states. Evaluate each in an untouched scene for each of red, green and blue from identical resets. No training or threshold changes.",
+  "primary": "All-three-correct layouts, paired two-sided exact test. Report per-color retention and all discordant outcomes. This is an independent replication on the same simulation distribution."
+}
