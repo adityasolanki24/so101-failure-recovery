@@ -111,7 +111,7 @@ def serve(args):
     settings["execution"].update(n_action_steps=50, warmup_calls=1, action_deadline_s=180., idle_timeout_s=300.)
     cfg.device = args.device
     cfg.validate_features()
-    pin = artifact_identity(paths, _inference_identity(draccus.decode(ServerConfig, settings), cfg))
+    identity_settings = _inference_identity(draccus.decode(ServerConfig, settings), cfg)
     out.mkdir(parents=True, exist_ok=False)
     (out / "server.yaml").write_text(yaml.safe_dump(settings))
     argv = [sys.executable, __file__, "worker", str(pilot), str(checkpoint), str(args.template.resolve()), str(out),
@@ -121,6 +121,9 @@ def serve(args):
     (out / "server.pid").write_text(str(child.pid))
     try:
         until = time.monotonic() + 750
+        # Hash the immutable checkpoint independently while the native policy
+        # initializes its 4B-parameter base. Discovery still requires this exact pin.
+        pin = artifact_identity(paths, identity_settings)
         while "Policy server ready" not in (out / "server.log").read_text(errors="replace"):
             require(child.poll() is None and time.monotonic() < until, "Server failed to warm. Inspect server.log")
             time.sleep(2)
