@@ -12,6 +12,8 @@ VoLo watches a fast vision-language-action policy attempt a task, identifies a f
 
 **The fine-tuned GR00T picked the block on its own.** Training on 16 ASPIRE episodes took GR00T from **0/7 to 2/7** development picks. Across six fresh attempts on those two successful layouts, the original scored **0/6** and V3 scored **2/6**, picking once in each layout. We then moved the cube 3 or 6 mm around those two successful starting layouts. V3 lifted and held it on **6/16** new positions, with every action coming from the student. The original scored **0/16** on the same 16 starts, a **37.5-percentage-point** increase on this local test. On the broader blind set, original GR00T and V3 each scored **0/32**. [Watch both models on the same shifted cube](docs/evidence/groot-local-tolerance-paired-pick.mp4) · [All 16 paired results](docs/evidence/groot-local-tolerance.json) · [Pick map](docs/presentation/teacher-off-pick-map.png) · [Broader blind results](docs/evidence/groot-blind32-comparison.json)
 
+On SmolVLA's separate blind cohort, the original scored **0/32**. The first nine completed pairs gave **0/9 original and 1/9 fine-tuned**. The one pick followed an interrupted slot and reached 57.18 mm of lift with a 0.4-second hold. Excluding that slot, both models scored 0/8. [Blind trial evidence and replay](docs/smolvla-evaluation.md)
+
 The separate single-task visual regression experiment checks the quality of the demonstrations. Its scores are excluded from the VLA results. [Data-quality experiment](docs/visual-imitation.md)
 
 ## Reproduce a model-authored recovery
