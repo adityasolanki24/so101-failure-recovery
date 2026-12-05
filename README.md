@@ -14,6 +14,8 @@ VoLo watches a fast vision-language-action policy attempt a task, identifies a f
 
 On SmolVLA's separate blind cohort, the original scored **0/32** and the 500-update checkpoint **1/32** across all finalized recordings. Its 57.18 mm pick occurred when a trial restarted after an interruption. Across the **30 uninterrupted first attempts, both models scored 0/30**. [Blind trial evidence and replay](docs/smolvla-evaluation.md)
 
+A second SmolVLA used the red block’s position and visible area measured from the overhead camera. On seven familiar layouts, the calibrated original scored **0/7** and the 1,500-update student **1/7**. It lifted the cube **47.96 mm** and held for **0.4 s** with zero teacher actions. [Paired development outcomes](docs/evidence/smolvla-spatial-1500-paired.json) · [Watch the pick](docs/evidence/smolvla-spatial-development-pick.mp4)
+
 The separate single-task visual regression experiment checks the quality of the demonstrations. Its scores are excluded from the VLA results. [Data-quality experiment](docs/visual-imitation.md)
 
 ## Reproduce a model-authored recovery

@@ -26,6 +26,10 @@ python teacher/eval_alternative.py audit outputs/smol-base-dev --out outputs/smo
 python teacher/eval_alternative.py compare outputs/smol-base-dev outputs/smol-tuned-dev --out outputs/smol-dev-comparison.json
 ```
 
+## Spatially conditioned SmolVLA
+
+The policy receives both RGB images, six joints, and the red target’s centroid and area measured from the overhead RGB image. All six motor commands come from the native policy. With the same 112 training episodes, the calibrated original and 500-update checkpoint each scored **0/7** on development. The 1,500-update checkpoint scored **1/7**. In layout 3 it raised the cube **47.96 mm** and held it for **0.4 s** on its first attempt, with the teacher off. Both models started from matching physics states and camera images. [500-update comparison](evidence/smolvla-spatial-500-paired.json) · [1,500-update comparison](evidence/smolvla-spatial-1500-paired.json) · [Alloy verdict](evidence/smolvla-spatial-1500-d3-alloy.json) · [Training archives](evidence/smolvla-spatial-training-archive.json) · [Recorded pick](evidence/smolvla-spatial-development-pick.mp4)
+
 ## Freeze and grade the independent cohort
 
 The separate prefix-10 development experiment uses the calibrated base and the 500-update candidate. Both CUDA policies return 50 commands, and the simulator applies ten before updating both camera views and all six joint readings. Run `teacher/eval_alternative.py run --cohort smolvla_prefix10_development --selection docs/evidence/smolvla-prefix10-selection.json --artifact "$PIN" --out "$OUTPUT"` once per served artifact. The native full-50 selection below uses its original CPU development trials. [Frozen prefix-10 protocol](evidence/smolvla-prefix10-selection.json) · [SmolVLA execution-length ablation, Table 13](https://arxiv.org/html/2506.01844v1#S4.T13)
