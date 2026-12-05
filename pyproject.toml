@@ -21,5 +21,8 @@ so101-recovery = "so101_recovery.volo.cli:main"
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.setuptools.package-data]
+"so101_recovery.volo" = ["pick_gate.json"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
