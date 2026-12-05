@@ -9,7 +9,7 @@
       "next_layout": 30007,
       "completed_layouts_before": 7,
       "cause": "Local workstation interruption disconnected the selected policy session. Seven complete episodes were present. No complete verdict or recording for 30007 existed at resume.",
-      "prior_action_sampling": "Unknown. The recorded trial for 30007 is the first finalized one; a prior unfinalized stochastic draw cannot be ruled out.",
+      "prior_action_sampling": "Confirmed. The first seven finalized layouts consumed 35 chunks; the exclusive worker logged at least 36 successful predictions. Therefore at least one chunk had already been drawn for 30007 before the workstation interruption. Its finalized 57.18 mm pick occurred on the restarted trial.",
       "recovery": "The identical A100 service instance and checkpoint resumed from 30007. The seven committed episodes were re-audited without re-execution.",
       "completed_30007_mcap_sha256": "4c0485e004849048d274cd192f0043a611dbe7d139c2ac2857f045278c07689c"
     },
@@ -17,10 +17,29 @@
       "next_layout": 30009,
       "completed_layouts_before": 9,
       "cause": "The GCE A100 was stopped at 06:44:17 UTC on 2026-12-05. The local client lost its SSH connection during the unfinished 30009 slot and exited without a verdict. Nine completed MCAPs remained.",
-      "prior_action_sampling": "Inference had started for 30009, but its attempted episode did not finalize.",
+      "prior_action_sampling": "Confirmed. Before shutdown the second exclusive session logged at least ten successful predictions. Its finalized 30007 and 30008 consumed eight; at least two were previously drawn for 30009.",
       "recovery": "Any later continuation evaluates only missing IDs in the registered order under a separate, truthful server-instance manifest."
     }
   ],
-  "interim_interpretation": "Of the nine matched finalized episodes, the original had zero picks and the selected model had one. Excluding 30007, where prior sampling is unknown, both had zero picks on the other eight. The remaining 23 selected-policy outcomes were unknown at the interim check."
+  "interim_interpretation": "The first nine finalized matched pairs yielded original 0/9 and selected 1/9. The selected success was a restarted attempt. Both had 0/8 among uninterrupted finalized first attempts. The original arm separately finished 0/32. Twenty-three selected outcomes were pending at this point.",
+  "worker_log": {
+    "sha256": "52a2d5f01699aa31a4b0870d2bcf8a9b4b4aafed83c01cd2f3b47325f18e7ab1",
+    "selected_instance": "cb9fda3f75824fbba2569472d392d520",
+    "sessions": [
+      {
+        "admission_utc": "06:36:52",
+        "last_progress_utc": "06:38:16",
+        "minimum_inferred_chunks": 36,
+        "completed_layout_chunks": 35,
+        "minimum_chunks_in_unfinalized_slot": 1
+      },
+      {
+        "admission_utc": "06:43:28",
+        "last_progress_utc": "06:43:54",
+        "minimum_inferred_chunks": 10,
+        "completed_layout_chunks": 8,
+        "minimum_chunks_in_unfinalized_slot": 2
+      }
+    ]
+  }
 }
-
