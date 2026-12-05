@@ -6,6 +6,19 @@ VoLo watches a fast vision-language-action policy attempt a task, identifies a f
 
 [Real GR00T student, ASPIRE demonstrations and teacher-off experiment](docs/learned-pick.md)
 
+## Standalone ASPIRE-inspired recovery demo
+
+[The standalone demo](aspire_demo/README.md) generates a restricted Python recovery program with one vision-capable LLM, restores the same failed-state snapshot for every candidate, verifies the physical outcome and saves successful perception-based skills. It includes a native MuJoCo viewer, streamed code, top/wrist cameras and an architecture flowchart. Its configuration and dependencies are isolated in `aspire_demo/`.
+
+```sh
+cd aspire_demo
+./run_demo.sh --manual --seed 7 --test-seeds 8 9 10
+# For real LLM generation, copy .env.example to .env and set your key first.
+./run_demo.sh --live --seed 7 --max-attempts 3
+```
+
+Real local runs recovered seed 7 and passed three new-state replays. Revision after a physical LLM-candidate failure, broader generalization and hardware recovery remain unverified. See [local evidence and limits](aspire_demo/EVIDENCE.md); historical logs and generated skills are not bundled.
+
 ## Reproduce the first miss
 
 Clone the repo with both pinned dependencies. The simulator is private and shared with the four teammates. The NVIDIA VoLoAgent fork is public.
