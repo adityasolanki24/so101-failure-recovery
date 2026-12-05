@@ -2,11 +2,13 @@
 import argparse
 import hashlib
 import json
+from io import BytesIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from PIL import Image
 import numpy as np
+import pyarrow.parquet as pq
 from lerobot.datasets.lerobot_dataset import LeRobotDataset
 
 from so101_recovery.volo.learned_client import (
@@ -17,6 +19,38 @@ from so101_recovery.volo.learned_client import (
 def sha_file(path):
     with path.open("rb") as f:
         return hashlib.file_digest(f, "sha256").hexdigest()
+
+
+def audit_saved_data(root, accepted, sources):
+    """Compare saved Parquet rows with each original transition, including decoded pixels."""
+    expected = {}
+    for source in sources:
+        base = accepted / f"layout-{source['layout_id']}"
+        with np.load(base / "transitions.npz", allow_pickle=False) as z:
+            expected[source["episode_index"]] = (
+                to_model_units(z["observation.state"], profile=LEGACY_PROFILE),
+                to_model_units(z["action"], profile=LEGACY_PROFILE),
+                json.loads((base / "rgb_sha256.json").read_text()),
+            )
+    seen = {index: 0 for index in expected}
+    columns = ["episode_index", "frame_index", "observation.state", "action", *SERVER_CAMERAS]
+    for file in sorted((root / "data").rglob("*.parquet")):
+        for batch in pq.ParquetFile(file).iter_batches(batch_size=16, columns=columns):
+            for row in batch.to_pylist():
+                index, tick = row["episode_index"], row["frame_index"]
+                state, action, hashes = expected[index]
+                if tick != seen[index]:
+                    raise ValueError(f"Unexpected saved frame at episode {index}, tick {tick}")
+                np.testing.assert_array_equal(row["observation.state"], state[tick])
+                np.testing.assert_array_equal(row["action"], action[tick])
+                for name, key in zip(("overhead", "wrist"), SERVER_CAMERAS, strict=True):
+                    with Image.open(BytesIO(row[key]["bytes"])) as img:
+                        actual = hashlib.sha256(img.convert("RGB").tobytes()).hexdigest()
+                    if actual != hashes[tick][f"{name}/frame_{tick:06d}.png"]:
+                        raise ValueError(f"Saved {name} image changed at episode {index}, tick {tick}")
+                seen[index] += 1
+    if any(seen[index] != len(state) for index, (state, _, _) in expected.items()):
+        raise ValueError("Incomplete saved episode")
 
 
 def export(accepted, before, gate_path, output, layouts=None):
@@ -103,6 +137,7 @@ def export(accepted, before, gate_path, output, layouts=None):
         if len(saved) != sum(s["frames"] for s in sources) or saved.num_episodes != len(sources):
             raise ValueError("Saved dataset does not contain every selected episode")
         del saved
+        audit_saved_data(root, accepted, sources)
         provenance = {"schema": "so101.groot_training_sources.v2", "gate_sha256": gate_hash,
                       "baseline_run_sha256": run_hash, "baseline_artifact": run["policy"]["artifact_identity"], **profile,
                       "joint_semantics": SEMANTICS, "camera_order": ["overhead", "wrist"], "sources": sources}
