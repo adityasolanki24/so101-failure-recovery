@@ -22,6 +22,16 @@ These are the primary trials. Each checkpoint received the same 40-action execut
 
 The layout-0 trace crosses the 30 mm threshold with force at both jaws at 4.990 seconds and maintains it through 5.390 seconds, spanning applied control ticks 149–161. Layout 1 maintains it from 5.130 through 5.530 seconds, spanning ticks 153–165. These intervals locate the physical evidence for the verdict. The earlier commands show how the student approached the block and closed its jaws. [Inspect layout 0 in Alloy](https://aus.usealloy.ai/storage/data?modal=inspect&files=sdk-uploads%252Fso101%252Fteacher-off%252Fso101-teach-20261205%252Fcandidate-v3-full%252Flayout-0%252Fepisode.mcap&size=1213271)
 
+## Repeating the two V3 development picks
+
+The two development layouts where V3 initially succeeded have a separate repeatability registration. Each policy gets three new attempts per layout from the same initial state, using the original full-40 protocol. Prior observations are excluded. The wrapper checks every new MCAP and rejects reused recordings. Start with the V3 route, then change to the original route before the second command. [Frozen slot order and checkpoint pins](evidence/groot-repeatability-selection.json)
+
+```sh
+python teacher/eval_repeatability.py run --policy v3 --root outputs/teacher-off/groot-repeatability
+python teacher/eval_repeatability.py run --policy original --root outputs/teacher-off/groot-repeatability
+python teacher/eval_repeatability.py audit --root outputs/teacher-off/groot-repeatability --out outputs/groot-repeatability.json
+```
+
 ## Calibrating the original VLA
 
 The student receives “pick up the red block” and eight simulated seconds per frozen layout, with recovery disabled. The independent MuJoCo judge requires at least 30 mm of lift and positive contact from both jaws for 0.4 continuous seconds. [Frozen layouts and gate](../src/so101_recovery/volo/pick_gate.json)
