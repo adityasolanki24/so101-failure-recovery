@@ -4,7 +4,13 @@ Can a robot learn from the pick it just missed? On a simulated SO-101 arm, GR00T
 
 **[Project page and replay](https://adityasolanki24.github.io/so101-failure-recovery/)** · [Full report](https://adityasolanki24.github.io/so101-failure-recovery/report.html) · [Pitch deck (PDF)](docs/presentation/Teach-the-Miss.pdf) · [Browse the evidence](docs/evidence/README.md)
 
-## What the student learned
+## Latest teacher-off results
+
+On **32 fresh simulated layouts**, training a color detector from 20 failed picks increased the number of layouts where the arm could pick all three requested colors from **14/32 to 28/32**. The same robot went from **75/96 to 92/96** individual picks. An earlier round taught green and then blue while retaining red. These experiments used a task-specific visual student with a fixed motor decoder. [Study, checkpoints and reproduction](docs/continual-learning.md) · [Paired trial results](docs/evidence/grounded-calibration-fresh32.json) · [Replay](https://adityasolanki24.github.io/so101-failure-recovery/evidence/continual-grounding-three-targets.mp4)
+
+On the original wide GR00T test, a visual fallback recovered **30/32** native V3 misses from their actual end states with eight additional seconds per attempt. A three-lesson recovery adapter scored **28/32** on the same misses. [Continuous replay audit](docs/evidence/groot-two-stage-replay.json) · [Recovery comparison](docs/evidence/recovery-transfer.json)
+
+## Native VLA results
 
 After training on 16 ASPIRE episodes, GR00T V3 picked the block on two familiar layouts. It also picked at six nearby cube positions. The gain stopped at the wider blind test. A pick required at least 30 mm of lift with force from both jaws for 0.4 continuous seconds.
 

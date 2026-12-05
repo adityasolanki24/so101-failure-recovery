@@ -4,6 +4,16 @@ Each row links an experimental question to its recorded outcomes. The videos sho
 
 [Project page](https://adityasolanki24.github.io/so101-failure-recovery/) · [Full report](https://adityasolanki24.github.io/so101-failure-recovery/report.html) · [Run and reproduce](../reproduction.md)
 
+## Continual learning and recovery
+
+| Experiment | Teacher-off result | Evidence |
+| --- | --- | --- |
+| Learn color words sequentially on one set of 32 unseen layouts | Red/green/blue picks progressed from 32/0/0 to 32/20/0 to 32/20/11. Swapped words yielded 0/96. | [384 trials](continual-grounding-fresh32.json) · [Replay](continual-grounding-three-targets.mp4) |
+| Learn color masks from 20 misses and test on another 32 unseen layouts | All three colors correct on 14/32 layouts before training and 28/32 after. Total picks rose from 75/96 to 92/96. | [192 trials](grounded-calibration-fresh32.json) · [RGB head](grounded-pick-rgb-head.npz) · [Checkpoints](grounded-pick-checkpoints.json) |
+| Recover from 32 recorded V3 misses with up to eight extra seconds | 30/32 with the released visual fallback. The three-lesson adapter recovered 28/32. | [Continuous replay](groot-two-stage-replay.json) · [Paired trials](recovery-transfer.json) · [Adapter](recovery-transfer-adapter.npz) |
+
+[Study and reproduction](../continual-learning.md) · [Private raw archive receipts](continual-research-archives.json)
+
 ## GR00T with the teacher switched off
 
 | Starting condition | Outcome | Evidence |

@@ -1,0 +1,4322 @@
+{
+  "protocol": "training/grounded_pick_calibration_protocol.json",
+  "rgb_head_sha256": "8c9e8e3166ed5b8e3459ed7b7f398f60d31f4b6a3b5673da5656dad5dd73c769",
+  "scores": {
+    "red": {
+      "before": 32,
+      "after": 32,
+      "n": 32,
+      "gains": 0,
+      "losses": 0,
+      "exact_p_two_sided": 1.0
+    },
+    "green": {
+      "before": 25,
+      "after": 32,
+      "n": 32,
+      "gains": 7,
+      "losses": 0,
+      "exact_p_two_sided": 0.015625
+    },
+    "blue": {
+      "before": 18,
+      "after": 28,
+      "n": 32,
+      "gains": 11,
+      "losses": 1,
+      "exact_p_two_sided": 0.00634765625
+    }
+  },
+  "all_three": {
+    "before": 14,
+    "after": 28,
+    "n": 32,
+    "gains": 15,
+    "losses": 1,
+    "exact_p_two_sided": 0.000518798828125
+  },
+  "verified_acquisition_misses": 20,
+  "views": 140,
+  "lessons": [
+    {
+      "scene": 81001,
+      "target": "blue",
+      "source_miss_trace": "57de36218ee0936d417e163fcdb5181da2666e5fb370c874540470a9916bfba6",
+      "views": [
+        {
+          "tick": 0,
+          "visible_target_pixels": 369,
+          "normal_rgb": "56ab5e47fa9dfb18bf64d5bb1686d418b150eb2069d25da992461b29d163dec2",
+          "mask_sha256": "7f0e312e079c09642fe81ced0a3bb3402b36f55ce9a584a60b20d16fbb5b1582"
+        },
+        {
+          "tick": 10,
+          "visible_target_pixels": 369,
+          "normal_rgb": "dd5b9b9283009ad83607af7dd377b80549cbc825abb6e0fdad73391a52f5b358",
+          "mask_sha256": "1381b3dfdd438d0466ac68ec2cfd6b52f7bf83c72f412a354a09cff6c539a434"
+        },
+        {
+          "tick": 20,
+          "visible_target_pixels": 157,
+          "normal_rgb": "19766f692aa1570b38d235ca57fce783107779bb2c9504d0e78d7e66611715ff",
+          "mask_sha256": "60f2332a2aa53f087f09493d445ff618f4c3f88150e745505051250f92abcbe4"
+        },
+        {
+          "tick": 30,
+          "visible_target_pixels": 269,
+          "normal_rgb": "8dd0b3bdb61ba6408154071dff7304d819487fe78cc3bda03952123ad5cadcf6",
+          "mask_sha256": "4bd6b606e2a2bf15535926a907916f5c906cfc321d5fe26c92d0f600c4cd76f9"
+        },
+        {
+          "tick": 40,
+          "visible_target_pixels": 5,
+          "normal_rgb": "f816324b8f701e8d3bcac80c44d52d9bb8046673a99ab2dbc2bf953fd76f3c30",
+          "mask_sha256": "fcf3e8e114cb47d1c429ca4c08e95feb208893bf2646b9d2571feca8ee871a39"
+        },
+        {
+          "tick": 60,
+          "visible_target_pixels": 0,
+          "normal_rgb": "7ee6e646305acc97af346f241002a0414766de71bd68d6a660135743e1944988",
+          "mask_sha256": "7818f5542a0404157573be6cffc0e0c8e68ce3c0f5d17d07ccdd9313fb700baf"
+        },
+        {
+          "tick": 90,
+          "visible_target_pixels": 0,
+          "normal_rgb": "c9a5835ceb78054df676113eb2a5f01868f3ec09d911b22512446c080b343b52",
+          "mask_sha256": "7818f5542a0404157573be6cffc0e0c8e68ce3c0f5d17d07ccdd9313fb700baf"
+        }
+      ],
+      "histogram_sha256": "c391626e4f6dd74cc97a8e5fc5e244148540e028c0217554b5cb2fc966b9d186"
+    },
+    {
+      "scene": 81011,
+      "target": "blue",
+      "source_miss_trace": "bd9f37a9d7af2905932692b122a378e18908e529bd67c8707c0e09fe68831d7c",
+      "views": [
+        {
+          "tick": 0,
+          "visible_target_pixels": 265,
+          "normal_rgb": "2c890f25f5988054f91d32c6c428fd81eaa21fc12c5a527a50ca945ec3ac824a",
+          "mask_sha256": "1a41b50310376e1963cc9a04b3f61c5671b9ee1a643c5a613bd6d80720bdcb45"
+        },
+        {
+          "tick": 10,
+          "visible_target_pixels": 0,
+          "normal_rgb": "588bb71e1b97ae3d03b0e62933e851ff2ce8a47c4c0f5623f99f2a91002da657",
+          "mask_sha256": "7818f5542a0404157573be6cffc0e0c8e68ce3c0f5d17d07ccdd9313fb700baf"
+        },
+        {
+          "tick": 20,
+          "visible_target_pixels": 355,
+          "normal_rgb": "1f6ed324b9f54dbf6e0ea14c3e160ec2de2bfb3c879922631d9b566b36854330",
+          "mask_sha256": "2120e4d2532de2174f37177a6ffeabd1be77dc64c6c6717f614501b9059b9653"
+        },
+        {
+          "tick": 30,
+          "visible_target_pixels": 355,
+          "normal_rgb": "c2dca09c7937bdb6cecfadd59ddedab7e8c28c201241e992e830a8d944781311",
+          "mask_sha256": "2120e4d2532de2174f37177a6ffeabd1be77dc64c6c6717f614501b9059b9653"
+        },
+        {
+          "tick": 40,
+          "visible_target_pixels": 355,
+          "normal_rgb": "bc31451c29acd4dc6588d1e2f960fd917073e83bce9dd0c46d3b0cdc8b8b19f6",
+          "mask_sha256": "2120e4d2532de2174f37177a6ffeabd1be77dc64c6c6717f614501b9059b9653"
+        },
+        {
+          "tick": 60,
+          "visible_target_pixels": 15,
+          "normal_rgb": "ada14597beb16ad46b706cbad19e89185a992a7a37935e28c6fdf1967f747d75",
+          "mask_sha256": "c91a766cd4d4979ad1f2b79fde55d056bee1648a08d3eed830e456cbd13e599f"
+        },
+        {
+          "tick": 90,
+          "visible_target_pixels": 0,
+          "normal_rgb": "b2008287aced515a05c3e14efa8fbb8b245a0097f4d95200fea7c872d38ade0e",
+          "mask_sha256": "7818f5542a0404157573be6cffc0e0c8e68ce3c0f5d17d07ccdd9313fb700baf"
+        }
+      ],
+      "histogram_sha256": "63b7f3afcbb43c8718d34f8d7069c7e1016131a605e6f1d7afafc598b5a0ff0e"
+    },
+    {
+      "scene": 81013,
+      "target": "blue",
+      "source_miss_trace": "bb80034cb54b5476410182bce23d976050463c759c1fd3d39a6764910855de15",
+      "views": [
+        {
+          "tick": 0,
+          "visible_target_pixels": 357,
+          "normal_rgb": "1c07f4497868d2e73e1c1541dda75957daeba33d4840623a7a247dc51e42e383",
+          "mask_sha256": "5ad3489d4dca4979ec854aaa2ccdb9bc2f7d670fd0151f825c64713019a56d4e"
+        },
+        {
+          "tick": 10,
+          "visible_target_pixels": 356,
+          "normal_rgb": "c48b5c483e061d9c465cf82aa1bdaf65cf1bbf058f5eac26250cf737ae50dd53",
+          "mask_sha256": "c96a0cf0913f8cdda5efab82095bf878043a3288efab0aa0ea37a507ff55f204"
+        },
+        {
+          "tick": 20,
+          "visible_target_pixels": 0,
+          "normal_rgb": "b99b186d68699a1650d256f89f6ac1990e56c2df40213e4bec437212f573b9ab",
+          "mask_sha256": "7818f5542a0404157573be6cffc0e0c8e68ce3c0f5d17d07ccdd9313fb700baf"
+        },
+        {
+          "tick": 30,
+          "visible_target_pixels": 0,
+          "normal_rgb": "4e74ebbeee75a257d11410d170579d98cb893cca4e37dc8c8948ffdb78b4377e",
+          "mask_sha256": "7818f5542a0404157573be6cffc0e0c8e68ce3c0f5d17d07ccdd9313fb700baf"
+        },
+        {
+          "tick": 40,
+          "visible_target_pixels": 294,
+          "normal_rgb": "700d16c996dc47545a96f469d35c5b8f9018b3662f8194882dcec0df5fe9aed2",
+          "mask_sha256": "693915481db76fb61c204554d1c9f91548bdb5ac135165c722cf007160218a88"
+        },
+        {
+          "tick": 60,
+          "visible_target_pixels": 356,
+          "normal_rgb": "02524146e06b27ac6f6a3fe98dc7c8bed44798ce8ead056156a54335f85cff5f",
+          "mask_sha256": "c96a0cf0913f8cdda5efab82095bf878043a3288efab0aa0ea37a507ff55f204"
+        },
+        {
+          "tick": 90,
+          "visible_target_pixels": 356,
+          "normal_rgb": "60946f404d4c05c5eeb45a8da57a6b90e0c92a91d9af7283cafe52ffa4dec9ff",
+          "mask_sha256": "c96a0cf0913f8cdda5efab82095bf878043a3288efab0aa0ea37a507ff55f204"
+        }
+      ],
+      "histogram_sha256": "310a8e2ed036ea2e78ac709daf01572d38a24f848359ef8fc0cd4f0bc037c397"
+    },
+    {
+      "scene": 81013,
+      "target": "green",
+      "source_miss_trace": "bb80034cb54b5476410182bce23d976050463c759c1fd3d39a6764910855de15",
+      "views": [
+        {
+          "tick": 0,
+          "visible_target_pixels": 0,
+          "normal_rgb": "1c07f4497868d2e73e1c1541dda75957daeba33d4840623a7a247dc51e42e383",
+          "mask_sha256": "7818f5542a0404157573be6cffc0e0c8e68ce3c0f5d17d07ccdd9313fb700baf"
+        },
+        {
+          "tick": 10,
+          "visible_target_pixels": 154,
+          "normal_rgb": "c48b5c483e061d9c465cf82aa1bdaf65cf1bbf058f5eac26250cf737ae50dd53",
+          "mask_sha256": "bf9ed03581f3bbe9e7822974970148f4e9877f04287522c8018f42eb6f446ad1"
+        },
+        {
+          "tick": 20,
+          "visible_target_pixels": 348,
+          "normal_rgb": "b99b186d68699a1650d256f89f6ac1990e56c2df40213e4bec437212f573b9ab",
+          "mask_sha256": "2b5d0c29154e02e9e545f00db5525c264deafb9ab4490fadc924b32355dcf1ab"
+        },
+        {
+          "tick": 30,
+          "visible_target_pixels": 348,
+          "normal_rgb": "4e74ebbeee75a257d11410d170579d98cb893cca4e37dc8c8948ffdb78b4377e",
+          "mask_sha256": "2b5d0c29154e02e9e545f00db5525c264deafb9ab4490fadc924b32355dcf1ab"
+        },
+        {
+          "tick": 40,
+          "visible_target_pixels": 348,
+          "normal_rgb": "700d16c996dc47545a96f469d35c5b8f9018b3662f8194882dcec0df5fe9aed2",
+          "mask_sha256": "2b5d0c29154e02e9e545f00db5525c264deafb9ab4490fadc924b32355dcf1ab"
+        },
+        {
+          "tick": 60,
+          "visible_target_pixels": 348,
+          "normal_rgb": "02524146e06b27ac6f6a3fe98dc7c8bed44798ce8ead056156a54335f85cff5f",
+          "mask_sha256": "2b5d0c29154e02e9e545f00db5525c264deafb9ab4490fadc924b32355dcf1ab"
+        },
+        {
+          "tick": 90,
+          "visible_target_pixels": 348,
+          "normal_rgb": "60946f404d4c05c5eeb45a8da57a6b90e0c92a91d9af7283cafe52ffa4dec9ff",
+          "mask_sha256": "2b5d0c29154e02e9e545f00db5525c264deafb9ab4490fadc924b32355dcf1ab"
+        }
+      ],
+      "histogram_sha256": "4967399894b03958cf5094b08b8885100089c4031914dd65c8137f4f7cd8814a"
+    },
+    {
+      "scene": 81014,
+      "target": "blue",
+      "source_miss_trace": "bf858e8432ec8ef87d2becc45ec34d6b3f07da88b10b1d84b63cb8afa5db0fed",
+      "views": [
+        {
+          "tick": 0,
+          "visible_target_pixels": 353,
+          "normal_rgb": "96e09174e021296b77417ecb6b8c37f85469fce4c70bc6d839220018162bf399",
+          "mask_sha256": "83635a7e535d10eaaabaa50277d1e6112bb5113c901ca819d8085e3e521aa91e"
+        },
+        {
+          "tick": 10,
+          "visible_target_pixels": 222,
+          "normal_rgb": "373cf9851d2b2412b636056f003be61b3ad31fbde88545b264b23000586082ef",
+          "mask_sha256": "467f15e1a0c47eb26f0a0a75357d55c3d2a5db985862a2a3a1c6bb78eb11d63a"
+        },
+        {
+          "tick": 20,
+          "visible_target_pixels": 0,
+          "normal_rgb": "2b447ae09584d5960ba8e2205711f29615e5bc24b2f0f8ff409bd219f2f4b91c",
+          "mask_sha256": "7818f5542a0404157573be6cffc0e0c8e68ce3c0f5d17d07ccdd9313fb700baf"
+        },
+        {
+          "tick": 30,
+          "visible_target_pixels": 0,
+          "normal_rgb": "a4169256e6f7c73308abdf8a5d4ffeb197afa273cd8cb4d20bf9566d707e33ca",
+          "mask_sha256": "7818f5542a0404157573be6cffc0e0c8e68ce3c0f5d17d07ccdd9313fb700baf"
+        },
+        {
+          "tick": 40,
+          "visible_target_pixels": 0,
+          "normal_rgb": "9b4c9b7d550a7fb9a3c27629875c03aad508aecf1057f83daa2f00d013577e76",
+          "mask_sha256": "7818f5542a0404157573be6cffc0e0c8e68ce3c0f5d17d07ccdd9313fb700baf"
+        },
+        {
+          "tick": 60,
+          "visible_target_pixels": 351,
+          "normal_rgb": "6968e2b3554f74b5d3a7ee352f99bd3a46dba9b774a6cdd706114b26eecc51ca",
+          "mask_sha256": "2adc63a54153303ea9ebd77d6f22bea3fea51157adcc7f8f59cab41a5fba30e4"
+        },
+        {
+          "tick": 90,
+          "visible_target_pixels": 351,
+          "normal_rgb": "5779e7d26ae3501a72c155ccfe75fe939c00b97fb7f4994790c36550e6085ddd",
+          "mask_sha256": "2adc63a54153303ea9ebd77d6f22bea3fea51157adcc7f8f59cab41a5fba30e4"
+        }
+      ],
+      "histogram_sha256": "ec15f6b08081a23f62c8892c9b3dd3e9a0ad8e816eed38fe484d1321c60f5112"
+    },
+    {
+      "scene": 81014,
+      "target": "green",
+      "source_miss_trace": "bf858e8432ec8ef87d2becc45ec34d6b3f07da88b10b1d84b63cb8afa5db0fed",
+      "views": [
+        {
+          "tick": 0,
+          "visible_target_pixels": 0,
+          "normal_rgb": "96e09174e021296b77417ecb6b8c37f85469fce4c70bc6d839220018162bf399",
+          "mask_sha256": "7818f5542a0404157573be6cffc0e0c8e68ce3c0f5d17d07ccdd9313fb700baf"
+        },
+        {
+          "tick": 10,
+          "visible_target_pixels": 24,
+          "normal_rgb": "373cf9851d2b2412b636056f003be61b3ad31fbde88545b264b23000586082ef",
+          "mask_sha256": "3df5f9bbf84f8295fd7cc007078e7a313fd12e478ce565c6012b34d7c3f30982"
+        },
+        {
+          "tick": 20,
+          "visible_target_pixels": 348,
+          "normal_rgb": "2b447ae09584d5960ba8e2205711f29615e5bc24b2f0f8ff409bd219f2f4b91c",
+          "mask_sha256": "32ee61d772396e0f01aa97d37961655eab8aad441afee09c2f31a6b270aeebd1"
+        },
+        {
+          "tick": 30,
+          "visible_target_pixels": 351,
+          "normal_rgb": "a4169256e6f7c73308abdf8a5d4ffeb197afa273cd8cb4d20bf9566d707e33ca",
+          "mask_sha256": "d61f2bdb7fc4f94aa284645b914a989642c8c58b04b4c266a6d449c1d7810f0a"
+        },
+        {
+          "tick": 40,
+          "visible_target_pixels": 164,
+          "normal_rgb": "9b4c9b7d550a7fb9a3c27629875c03aad508aecf1057f83daa2f00d013577e76",
+          "mask_sha256": "7437943cf254161bcf55a3e86b480a85a879e1f70caeaf1b5cbd8a182412f33d"
+        },
+        {
+          "tick": 60,
+          "visible_target_pixels": 358,
+          "normal_rgb": "6968e2b3554f74b5d3a7ee352f99bd3a46dba9b774a6cdd706114b26eecc51ca",
+          "mask_sha256": "0c40f9f3b031351f914e469a5e893d75578a47865511f9baf26a444e3219e95a"
+        },
+        {
+          "tick": 90,
+          "visible_target_pixels": 358,
+          "normal_rgb": "5779e7d26ae3501a72c155ccfe75fe939c00b97fb7f4994790c36550e6085ddd",
+          "mask_sha256": "0c40f9f3b031351f914e469a5e893d75578a47865511f9baf26a444e3219e95a"
+        }
+      ],
+      "histogram_sha256": "b1b1a3e5c366d730742c650075b448fab58f38e7d664862438095b9d12bd5d50"
+    },
+    {
+      "scene": 81015,
+      "target": "blue",
+      "source_miss_trace": "8a1e7f991419fd3d66d49835344a211f2085b00b01b8f8163f9644eb55ab91ba",
+      "views": [
+        {
+          "tick": 0,
+          "visible_target_pixels": 352,
+          "normal_rgb": "4347321ab028432c82918900a2a297fdbc91fffb54d689ad7d9ac9873468ae74",
+          "mask_sha256": "be7bd872dc699ff1269bc17a574b30bbc8e6b70ddd1f6142db7bccb1a7e9c9c0"
+        },
+        {
+          "tick": 10,
+          "visible_target_pixels": 353,
+          "normal_rgb": "ded41edc594aff5066d77385a5816e956e59dddc617740c6cfa03bf57c7821d3",
+          "mask_sha256": "d181f0625f051864e3924192a05fad83a3fb13850b6f287f00989822b37bbcc3"
+        },
+        {
+          "tick": 20,
+          "visible_target_pixels": 240,
+          "normal_rgb": "7efcc4886725843c6745ca3812ea04b6a260a811f73eda88cda06bedab3da738",
+          "mask_sha256": "52ade2936b42aa807cd2a30833546277e3769348cc0cae0f955ce608079fd947"
+        },
+        {
+          "tick": 30,
+          "visible_target_pixels": 302,
+          "normal_rgb": "1ae52a267a673dbff81e33737f20b5596fdf56716c3f4a062696eb85b81323db",
+          "mask_sha256": "a05b41aabd5d505a8e2a2733b20407ff315410ce616d3723341af6c5675ad740"
+        },
+        {
+          "tick": 40,
+          "visible_target_pixels": 69,
+          "normal_rgb": "26155c53e3986f185c201c06de7c81e215aee080e308faf2ef1c8e8b7a2a9784",
+          "mask_sha256": "31f4c8143d618255717f4e1dc8227e7bfb112ab23ae75715ffc4b2d3a1a88cb5"
+        },
+        {
+          "tick": 60,
+          "visible_target_pixels": 0,
+          "normal_rgb": "375003210b717bdd1ab3870ef91699b97b4957fb6c83d2e09d007d2ffd6f87d3",
+          "mask_sha256": "7818f5542a0404157573be6cffc0e0c8e68ce3c0f5d17d07ccdd9313fb700baf"
+        },
+        {
+          "tick": 90,
+          "visible_target_pixels": 0,
+          "normal_rgb": "bc473eed71a262ed948f6c338eaca18dff52e813f49acff5a47e4195f4275b4c",
+          "mask_sha256": "7818f5542a0404157573be6cffc0e0c8e68ce3c0f5d17d07ccdd9313fb700baf"
+        }
+      ],
+      "histogram_sha256": "0e734fbadb4fdcc37ea310a234c28889b8d4d3c66379bed7f1ebfa271747ada2"
+    },
+    {
+      "scene": 81015,
+      "target": "green",
+      "source_miss_trace": "469fb02d9cfac0d51e39533fba71686213e701148eaa10989c937622a2eadd12",
+      "views": [
+        {
+          "tick": 0,
+          "visible_target_pixels": 355,
+          "normal_rgb": "4347321ab028432c82918900a2a297fdbc91fffb54d689ad7d9ac9873468ae74",
+          "mask_sha256": "c4c2fd4474e2a076a7e489adc3281b775660f5d7a3c5239572c36caef8c6e4e5"
+        },
+        {
+          "tick": 10,
+          "visible_target_pixels": 355,
+          "normal_rgb": "ded41edc594aff5066d77385a5816e956e59dddc617740c6cfa03bf57c7821d3",
+          "mask_sha256": "f099eff980a8437d84cd8c2bc456267931597c93395d5b1e63aa3ae71e4f7337"
+        },
+        {
+          "tick": 20,
+          "visible_target_pixels": 0,
+          "normal_rgb": "7efcc4886725843c6745ca3812ea04b6a260a811f73eda88cda06bedab3da738",
+          "mask_sha256": "7818f5542a0404157573be6cffc0e0c8e68ce3c0f5d17d07ccdd9313fb700baf"
+        },
+        {
+          "tick": 30,
+          "visible_target_pixels": 0,
+          "normal_rgb": "1ae52a267a673dbff81e33737f20b5596fdf56716c3f4a062696eb85b81323db",
+          "mask_sha256": "7818f5542a0404157573be6cffc0e0c8e68ce3c0f5d17d07ccdd9313fb700baf"
+        },
+        {
+          "tick": 40,
+          "visible_target_pixels": 0,
+          "normal_rgb": "63020b99ecc850cda95d5324c66ad2a3c403400deb3debb06ee1dfd35a7658ba",
+          "mask_sha256": "7818f5542a0404157573be6cffc0e0c8e68ce3c0f5d17d07ccdd9313fb700baf"
+        },
+        {
+          "tick": 60,
+          "visible_target_pixels": 0,
+          "normal_rgb": "13404fe8329a3e97315a2d7ea2038df9f69673fb03114ed6a0ba5a50781f9305",
+          "mask_sha256": "7818f5542a0404157573be6cffc0e0c8e68ce3c0f5d17d07ccdd9313fb700baf"
+        },
+        {
+          "tick": 90,
+          "visible_target_pixels": 0,
+          "normal_rgb": "5268e1cc181f213f4f6794cc70ed309ea16e4042b43a61329ea7687200d1d4d8",
+          "mask_sha256": "7818f5542a0404157573be6cffc0e0c8e68ce3c0f5d17d07ccdd9313fb700baf"
+        }
+      ],
+      "histogram_sha256": "b23c5939380e5d299e6213520a465ccc66612104e2cf6e63f7ad1632ceb6306e"
+    },
+    {
+      "scene": 81016,
+      "target": "green",
+      "source_miss_trace": "39c947f70a553008df4d2bf9afb0f0368ba4137a609899f35cfdd14672bf3874",
+      "views": [
+        {
+          "tick": 0,
+          "visible_target_pixels": 362,
+          "normal_rgb": "383e8003301a45e75fdca893242d911d9977f2b4de35720298972ef704805ad3",
+          "mask_sha256": "c7abf5551ccc1c0eff94fbb83e1ab1edbe8516171b9112802b48b5b61e5508f8"
+        },
+        {
+          "tick": 10,
+          "visible_target_pixels": 361,
+          "normal_rgb": "e469f51a3015ed5d83493a55df2a5ad4ac045c4b029dedc6ad677f2e34239e37",
+          "mask_sha256": "a91b23f88ee31f495c45be7ca8a70863a5c2df95a1ff1a10d8f812e494366f39"
+        },
+        {
+          "tick": 20,
+          "visible_target_pixels": 361,
+          "normal_rgb": "b1a0877d044594c871f7901721c248cb3c18ad03199f3758ccab726de2018d79",
+          "mask_sha256": "a91b23f88ee31f495c45be7ca8a70863a5c2df95a1ff1a10d8f812e494366f39"
+        },
+        {
+          "tick": 30,
+          "visible_target_pixels": 0,
+          "normal_rgb": "709a20e8944ba95dbc9126dd00c344fc5db8c9ec01e9ffcda6ed9712998ade39",
+          "mask_sha256": "7818f5542a0404157573be6cffc0e0c8e68ce3c0f5d17d07ccdd9313fb700baf"
+        },
+        {
+          "tick": 40,
+          "visible_target_pixels": 0,
+          "normal_rgb": "7666f20a454b89827a7e842eb8101012eb06de81473ac88cbcd0e64e249fa3f1",
+          "mask_sha256": "7818f5542a0404157573be6cffc0e0c8e68ce3c0f5d17d07ccdd9313fb700baf"
+        },
+        {
+          "tick": 60,
+          "visible_target_pixels": 0,
+          "normal_rgb": "8738192a954032a9864265e4f6d82ebd2a97de682f6af8e88dae1b0142c1deea",
+          "mask_sha256": "7818f5542a0404157573be6cffc0e0c8e68ce3c0f5d17d07ccdd9313fb700baf"
+        },
+        {
+          "tick": 90,
+          "visible_target_pixels": 0,
+          "normal_rgb": "9a2f92b43364b071412afe3c40eae7610428db712a938f7d32418683e9aa6d4e",
+          "mask_sha256": "7818f5542a0404157573be6cffc0e0c8e68ce3c0f5d17d07ccdd9313fb700baf"
+        }
+      ],
+      "histogram_sha256": "3ed8ff9ac734909ffcf35aba2088198a4f47ea2313e3c164c8b98f4842e899c5"
+    },
+    {
+      "scene": 81017,
+      "target": "blue",
+      "source_miss_trace": "8ff0a29ed38621a23de13e08f043f8cb9de0666455d221630ae4c45b6e9b391a",
+      "views": [
+        {
+          "tick": 0,
+          "visible_target_pixels": 18,
+          "normal_rgb": "8e6a0b982dac5b7c76afbd5aad7abddd3f37344f286acca5549078949dbd2a5b",
+          "mask_sha256": "1443c7c8a895aeb79858e441672a53c86c9e84a0585edf398f01b8658ab27e79"
+        },
+        {
+          "tick": 10,
+          "visible_target_pixels": 0,
+          "normal_rgb": "79011dcde74cf820da590a46f6d295f158aa79f2690950000a11a9099495ca3b",
+          "mask_sha256": "7818f5542a0404157573be6cffc0e0c8e68ce3c0f5d17d07ccdd9313fb700baf"
+        },
+        {
+          "tick": 20,
+          "visible_target_pixels": 340,
+          "normal_rgb": "abd6ee26e0124f8070069ae398356f0c5d6a1c7ae65974935cf514e2b0d901e5",
+          "mask_sha256": "a84a5e1baefdce2501ed4730a4658813903e53d42232d0b22835fb3f1f7a07c7"
+        },
+        {
+          "tick": 30,
+          "visible_target_pixels": 340,
+          "normal_rgb": "1bf2a772f980ee29b6e8ea8fca7b0f1cab723eba035de4046d8c1fc61066f726",
+          "mask_sha256": "a84a5e1baefdce2501ed4730a4658813903e53d42232d0b22835fb3f1f7a07c7"
+        },
+        {
+          "tick": 40,
+          "visible_target_pixels": 340,
+          "normal_rgb": "d85de76c4831bb06e0be45d5a9206b722645b42e6b1b5a6e246778f9fce086ac",
+          "mask_sha256": "a84a5e1baefdce2501ed4730a4658813903e53d42232d0b22835fb3f1f7a07c7"
+        },
+        {
+          "tick": 60,
+          "visible_target_pixels": 0,
+          "normal_rgb": "c461c63c9a8537993338552e6063a73312b36064b770e821c81f4c16dcb0865b",
+          "mask_sha256": "7818f5542a0404157573be6cffc0e0c8e68ce3c0f5d17d07ccdd9313fb700baf"
+        },
+        {
+          "tick": 90,
+          "visible_target_pixels": 0,
+          "normal_rgb": "5fcbdfe41653a97c1ea77ad77967ff51a7e9cd30e7c6c49a70d1af6af1b1478f",
+          "mask_sha256": "7818f5542a0404157573be6cffc0e0c8e68ce3c0f5d17d07ccdd9313fb700baf"
+        }
+      ],
+      "histogram_sha256": "7a87178e917720d1c3ef6e210daba4561b63db1685cf5148935ab38adafa9481"
+    },
+    {
+      "scene": 81017,
+      "target": "green",
+      "source_miss_trace": "b355e25e5d165fbb5d02dae34c253fb4f1083a091399f8c314db19b2daa2e536",
+      "views": [
+        {
+          "tick": 0,
+          "visible_target_pixels": 359,
+          "normal_rgb": "8e6a0b982dac5b7c76afbd5aad7abddd3f37344f286acca5549078949dbd2a5b",
+          "mask_sha256": "ef2545c4904243f0ce2809775a0cc0b2d911a3017169b8fce2e3be816cda5ea8"
+        },
+        {
+          "tick": 10,
+          "visible_target_pixels": 134,
+          "normal_rgb": "79011dcde74cf820da590a46f6d295f158aa79f2690950000a11a9099495ca3b",
+          "mask_sha256": "c1b83d8003331df1d0db08e6a1652fa6d80267ef44651efc0170b8fbd1120340"
+        },
+        {
+          "tick": 20,
+          "visible_target_pixels": 0,
+          "normal_rgb": "abd6ee26e0124f8070069ae398356f0c5d6a1c7ae65974935cf514e2b0d901e5",
+          "mask_sha256": "7818f5542a0404157573be6cffc0e0c8e68ce3c0f5d17d07ccdd9313fb700baf"
+        },
+        {
+          "tick": 30,
+          "visible_target_pixels": 0,
+          "normal_rgb": "1bf2a772f980ee29b6e8ea8fca7b0f1cab723eba035de4046d8c1fc61066f726",
+          "mask_sha256": "7818f5542a0404157573be6cffc0e0c8e68ce3c0f5d17d07ccdd9313fb700baf"
+        },
+        {
+          "tick": 40,
+          "visible_target_pixels": 0,
+          "normal_rgb": "caf29b5009b3df9e0eeedfeeb61917f3465f59265c29c5503e8d165da5e9b7fb",
+          "mask_sha256": "7818f5542a0404157573be6cffc0e0c8e68ce3c0f5d17d07ccdd9313fb700baf"
+        },
+        {
+          "tick": 60,
+          "visible_target_pixels": 0,
+          "normal_rgb": "6e1e19092e78c4544593e7a3263be5292c992cc4ec194b585a78125466e1257e",
+          "mask_sha256": "7818f5542a0404157573be6cffc0e0c8e68ce3c0f5d17d07ccdd9313fb700baf"
+        },
+        {
+          "tick": 90,
+          "visible_target_pixels": 0,
+          "normal_rgb": "f8dba2460e42ab64fc4c89419ccef2e5f26f946be521a48eabc976b3e31f2071",
+          "mask_sha256": "7818f5542a0404157573be6cffc0e0c8e68ce3c0f5d17d07ccdd9313fb700baf"
+        }
+      ],
+      "histogram_sha256": "177ec69282c4c54716815dc1912561b11757d8d566ec809db03f544c1861fa72"
+    },
+    {
+      "scene": 81018,
+      "target": "green",
+      "source_miss_trace": "c66fca97c16105f1ea9065a9c14e1dccb8f561ea91bf35fd1fbe196c189d756e",
+      "views": [
+        {
+          "tick": 0,
+          "visible_target_pixels": 0,
+          "normal_rgb": "5a13dccf1f8582e066da1e1cee9c839b7426d20bf7616bd1f5e79f98784dece8",
+          "mask_sha256": "7818f5542a0404157573be6cffc0e0c8e68ce3c0f5d17d07ccdd9313fb700baf"
+        },
+        {
+          "tick": 10,
+          "visible_target_pixels": 130,
+          "normal_rgb": "289aa80e209ec81c4bf2c1d4bf95c55f7020bfc5e1de7cae1aae2c8bf1a41314",
+          "mask_sha256": "31eb9d61dd0388460771a90994fac0bc24557aba87efca0a13eb0b941fbd225c"
+        },
+        {
+          "tick": 20,
+          "visible_target_pixels": 338,
+          "normal_rgb": "bbf0e262bd2530c4d6bbf8448e57c968ac253bcdd29b24a58a92415462b20140",
+          "mask_sha256": "9ac3336d33048fe2f128b97308f3da367b773b1d7ab1b13228c04a2bf49982f1"
+        },
+        {
+          "tick": 30,
+          "visible_target_pixels": 338,
+          "normal_rgb": "73cbe75eef49d1fd27d80bdf94573d25a5e579b7c107143bcc8e6bd9213ed9fa",
+          "mask_sha256": "9ac3336d33048fe2f128b97308f3da367b773b1d7ab1b13228c04a2bf49982f1"
+        },
+        {
+          "tick": 40,
+          "visible_target_pixels": 339,
+          "normal_rgb": "f7a629a7cc5f6084f83c6500a8b1884241675d17639872c5c696a619c423dbeb",
+          "mask_sha256": "9afa788a1895d50c3fddb78cb739164149167c340d0c86c3542fbbe3771c7472"
+        },
+        {
+          "tick": 60,
+          "visible_target_pixels": 339,
+          "normal_rgb": "3b4dd8e398cc01d3fe21ff3e5e7a77125c7ee2812c4f08c27beff5a2bb462f7d",
+          "mask_sha256": "9afa788a1895d50c3fddb78cb739164149167c340d0c86c3542fbbe3771c7472"
+        },
+        {
+          "tick": 90,
+          "visible_target_pixels": 339,
+          "normal_rgb": "1f68e58af567e5dfcfba5e651a8ec56ab166c8d56505a94d3051d8dc26a79d46",
+          "mask_sha256": "9afa788a1895d50c3fddb78cb739164149167c340d0c86c3542fbbe3771c7472"
+        }
+      ],
+      "histogram_sha256": "8b6563f08702ac2371c11bc98acfa6726d1a414fb0d68c4e61ff174d89a5d06c"
+    },
+    {
+      "scene": 81002,
+      "target": "blue",
+      "source_miss_trace": "e90f3bf94595e19f99830483c9d3eaa2045dd73c809021c2e30f71a6eab6d8b7",
+      "views": [
+        {
+          "tick": 0,
+          "visible_target_pixels": 362,
+          "normal_rgb": "67c579f7874eb336e5ca6ad33c8c2b1216b0bd1a5998284da05d068e3657daec",
+          "mask_sha256": "6af7545a302a3796a2fd210850f3e42acee457565b7dc915b5d4f983102d1308"
+        },
+        {
+          "tick": 10,
+          "visible_target_pixels": 163,
+          "normal_rgb": "32f291597b6c6506a5370e6658b04f42d99c22f8dcfa7b2d018c0c3663af44c3",
+          "mask_sha256": "636d30222799df40af4b6e2089c290ee70a7b912d9e8c7429cfaa2f480aee423"
+        },
+        {
+          "tick": 20,
+          "visible_target_pixels": 0,
+          "normal_rgb": "1bed69fd7636aee87a7744026c78ab0327bc1a390ef1c17d01e4f6c338f53d81",
+          "mask_sha256": "7818f5542a0404157573be6cffc0e0c8e68ce3c0f5d17d07ccdd9313fb700baf"
+        },
+        {
+          "tick": 30,
+          "visible_target_pixels": 0,
+          "normal_rgb": "e2f5b1250ce61b57f16bb402d1c4c50f01f89403f6f584b8d24e8f672ca575c9",
+          "mask_sha256": "7818f5542a0404157573be6cffc0e0c8e68ce3c0f5d17d07ccdd9313fb700baf"
+        },
+        {
+          "tick": 40,
+          "visible_target_pixels": 0,
+          "normal_rgb": "79480d17fe40904ff55bdef2432886e2a791dde5c4aac5a5f1c5af71763c9684",
+          "mask_sha256": "7818f5542a0404157573be6cffc0e0c8e68ce3c0f5d17d07ccdd9313fb700baf"
+        },
+        {
+          "tick": 60,
+          "visible_target_pixels": 363,
+          "normal_rgb": "1e74f195b597eacf25d6c9378f462526f155e2ac36a20e4a0240e4db8e8df617",
+          "mask_sha256": "5f83f988790f6db458ee6c69c1af66efa2f994aa1fd10c6e0adcd9d2b6242397"
+        },
+        {
+          "tick": 90,
+          "visible_target_pixels": 363,
+          "normal_rgb": "85ecb8da00bed65ce55dff1c9f3cfc9d91c2184593b974aa33d595bff29c8737",
+          "mask_sha256": "5f83f988790f6db458ee6c69c1af66efa2f994aa1fd10c6e0adcd9d2b6242397"
+        }
+      ],
+      "histogram_sha256": "026ca9c3b10d8c4ef56092a6275df0743479b4452afc281ce2c50596810801af"
+    },
+    {
+      "scene": 81021,
+      "target": "green",
+      "source_miss_trace": "2203a310edfd62b0e272af1cae889e92ffd38257c4f79fff8e7c523662af4208",
+      "views": [
+        {
+          "tick": 0,
+          "visible_target_pixels": 365,
+          "normal_rgb": "356a946064b271f32973ce5d20901b33acd04260a1d16953083d62618956c4be",
+          "mask_sha256": "afc27f7f16910832b4db813e88123e24eb981e5399d0783a7d987568f9611eb7"
+        },
+        {
+          "tick": 10,
+          "visible_target_pixels": 367,
+          "normal_rgb": "a96b1789ebc4486f99567a3dccaff90b6bf611d419cfea56823333dfe5b31838",
+          "mask_sha256": "f87f173fa8030f7491888129d0f8c4fbb59eed3a7f90c0bd4a189fe236054fb2"
+        },
+        {
+          "tick": 20,
+          "visible_target_pixels": 367,
+          "normal_rgb": "8f3488bde44baa9118e3c501dd019c62f5d9b0843d4ddcba19b521e214e67a4f",
+          "mask_sha256": "f87f173fa8030f7491888129d0f8c4fbb59eed3a7f90c0bd4a189fe236054fb2"
+        },
+        {
+          "tick": 30,
+          "visible_target_pixels": 0,
+          "normal_rgb": "e04bbf6cd65292df7cf43f4c5b9214be47eac178a969c85e46619848426a9b33",
+          "mask_sha256": "7818f5542a0404157573be6cffc0e0c8e68ce3c0f5d17d07ccdd9313fb700baf"
+        },
+        {
+          "tick": 40,
+          "visible_target_pixels": 0,
+          "normal_rgb": "029240738b829e2589e4146785fd0845ce131d2e73a34bec95bf2c150e614cf5",
+          "mask_sha256": "7818f5542a0404157573be6cffc0e0c8e68ce3c0f5d17d07ccdd9313fb700baf"
+        },
+        {
+          "tick": 60,
+          "visible_target_pixels": 0,
+          "normal_rgb": "8039e4f45b59d298ddbd7e75172dee0f6f27b9a2ef9f00ec488e7c7ae5f14111",
+          "mask_sha256": "7818f5542a0404157573be6cffc0e0c8e68ce3c0f5d17d07ccdd9313fb700baf"
+        },
+        {
+          "tick": 90,
+          "visible_target_pixels": 0,
+          "normal_rgb": "5850d2f73d4d596244c6e3793a662df67d41d642507d8ef1857bc36839c01c4a",
+          "mask_sha256": "7818f5542a0404157573be6cffc0e0c8e68ce3c0f5d17d07ccdd9313fb700baf"
+        }
+      ],
+      "histogram_sha256": "25925ac8e17fe5880d0ea8dfc19c48c7b13d3c1ad5603c38798dfae6f73c5754"
+    },
+    {
+      "scene": 81022,
+      "target": "blue",
+      "source_miss_trace": "025934185f732a9025d562ea84684b31c0611249b04f0a642408b03bc598f5ce",
+      "views": [
+        {
+          "tick": 0,
+          "visible_target_pixels": 285,
+          "normal_rgb": "47a8dad421a43577118c1afafd8d4f146d8ffa52400f2aa2983bf9d4396a5750",
+          "mask_sha256": "4ecb3c114b51a5e4a3d23219ac84a84fcb6d002be2474d34643f75195d8fb265"
+        },
+        {
+          "tick": 10,
+          "visible_target_pixels": 0,
+          "normal_rgb": "77922469cce96a55cfe98906ac150d1c4b1f1c4c9e52d35c147c4833e3543e0b",
+          "mask_sha256": "7818f5542a0404157573be6cffc0e0c8e68ce3c0f5d17d07ccdd9313fb700baf"
+        },
+        {
+          "tick": 20,
+          "visible_target_pixels": 352,
+          "normal_rgb": "a40a252155e2e38fe049c69d90cccdd6b16d6c8ff65aa14e3f90fe1ec4a6846a",
+          "mask_sha256": "89d1cd89d55d7aa63aa2ee8e119f53ed4d77b41bbd93efce4dce9e053365072d"
+        },
+        {
+          "tick": 30,
+          "visible_target_pixels": 353,
+          "normal_rgb": "f12984f18554bb8a4e715609a81b95b66c551d617faca8d35724c7cc2dc5318e",
+          "mask_sha256": "99ed5a4f056ad07da6132e131cefba8c3eb725c306cac7c7ab4436bd206b7d27"
+        },
+        {
+          "tick": 40,
+          "visible_target_pixels": 352,
+          "normal_rgb": "0535f8e1b01a3832c35f93a7e59b7dfbb96a97d7cb2664857a232c8f4473f26b",
+          "mask_sha256": "89d1cd89d55d7aa63aa2ee8e119f53ed4d77b41bbd93efce4dce9e053365072d"
+        },
+        {
+          "tick": 60,
+          "visible_target_pixels": 6,
+          "normal_rgb": "88bbe5cf5df6dde1de12b826196a812e08df5be42ac4dbfdad64c578265db679",
+          "mask_sha256": "3d2ab20c7eca4b9e827ff0c0fe0fce20739831d93d4c1580007dd603dee99c47"
+        },
+        {
+          "tick": 90,
+          "visible_target_pixels": 0,
+          "normal_rgb": "7647bf2c4b5b74d94db51f17b964728d46e8258e9eadee47e937ffa060a160a1",
+          "mask_sha256": "7818f5542a0404157573be6cffc0e0c8e68ce3c0f5d17d07ccdd9313fb700baf"
+        }
+      ],
+      "histogram_sha256": "7950a21c0fb20b454cd7c0302e15d8a3f51f0d99231dff30c1047e6013a4deba"
+    },
+    {
+      "scene": 81004,
+      "target": "green",
+      "source_miss_trace": "8dd36e6e9fc5bbe402932d46e871afce547ecec2b31a93ad2cafd336ff3c3b78",
+      "views": [
+        {
+          "tick": 0,
+          "visible_target_pixels": 366,
+          "normal_rgb": "8c2c1e3bd992701483cbfe4358ca601b71fd6149741248573c80ea1a3eb15ddc",
+          "mask_sha256": "8b0af11d1f287a070b4786eb82021ea990df67cc12adfc0e3e02e2c921046599"
+        },
+        {
+          "tick": 10,
+          "visible_target_pixels": 366,
+          "normal_rgb": "2d5f9a45bc5fa2223e3bafb179bb1efe067adbe9426e98b6e91bedbb0cf084d3",
+          "mask_sha256": "8b0af11d1f287a070b4786eb82021ea990df67cc12adfc0e3e02e2c921046599"
+        },
+        {
+          "tick": 20,
+          "visible_target_pixels": 366,
+          "normal_rgb": "65918238eab2eadbb3261ea68b87d0bd6232936cf332c2452530538026ca27a7",
+          "mask_sha256": "8b0af11d1f287a070b4786eb82021ea990df67cc12adfc0e3e02e2c921046599"
+        },
+        {
+          "tick": 30,
+          "visible_target_pixels": 0,
+          "normal_rgb": "b2087a5eb351ce161b696ad66dcd6eea1dbd79a7ea927c85d308300376106e73",
+          "mask_sha256": "7818f5542a0404157573be6cffc0e0c8e68ce3c0f5d17d07ccdd9313fb700baf"
+        },
+        {
+          "tick": 40,
+          "visible_target_pixels": 0,
+          "normal_rgb": "0a359706f5ea72f2174376a6fabc674e75d34a7eab49e891c1136c44ace079c3",
+          "mask_sha256": "7818f5542a0404157573be6cffc0e0c8e68ce3c0f5d17d07ccdd9313fb700baf"
+        },
+        {
+          "tick": 60,
+          "visible_target_pixels": 0,
+          "normal_rgb": "e9d48c0715fe4a99fcca82a9d0b3cd2bf9b66227ce8fc06557261effa0c35c13",
+          "mask_sha256": "7818f5542a0404157573be6cffc0e0c8e68ce3c0f5d17d07ccdd9313fb700baf"
+        },
+        {
+          "tick": 90,
+          "visible_target_pixels": 0,
+          "normal_rgb": "7d1e5a424e2d946d6eb40e5a99653c001388b2f981786643233e2c0925f56774",
+          "mask_sha256": "7818f5542a0404157573be6cffc0e0c8e68ce3c0f5d17d07ccdd9313fb700baf"
+        }
+      ],
+      "histogram_sha256": "f1b0a062a81e28efbe467164ff884670706c994aa557d38e0245a2d0a40ea507"
+    },
+    {
+      "scene": 81006,
+      "target": "blue",
+      "source_miss_trace": "1b291a9d8c6884ee580dbd9e25b1ab20b2a6231a3f19ee3526e9f9e5c9c54621",
+      "views": [
+        {
+          "tick": 0,
+          "visible_target_pixels": 366,
+          "normal_rgb": "a442146b7a7d94bff922025386bdf471253ea9de74e9d83fe5aff1aadd2b063b",
+          "mask_sha256": "26d74faf897ea00cbca44894657de78a486495f6ec116b4053d33a46dc385cff"
+        },
+        {
+          "tick": 10,
+          "visible_target_pixels": 226,
+          "normal_rgb": "398243ebe3c4af87c75f82ae48a5e6f8f8e977b56febafea34bc8b899bdb9df0",
+          "mask_sha256": "8bb313d1fe5b65c5257e6782be4a9b0edc3b46e311a1683907cbcf4025d6ab4b"
+        },
+        {
+          "tick": 20,
+          "visible_target_pixels": 0,
+          "normal_rgb": "7a80aab06edd7e3a409cd53f71e5ea117761102dba77b7763a4d165a1e86322f",
+          "mask_sha256": "7818f5542a0404157573be6cffc0e0c8e68ce3c0f5d17d07ccdd9313fb700baf"
+        },
+        {
+          "tick": 30,
+          "visible_target_pixels": 0,
+          "normal_rgb": "8fb887a78c875eb84368cfb2670ba73528eaf4df062a0951f78c96c17e34e434",
+          "mask_sha256": "7818f5542a0404157573be6cffc0e0c8e68ce3c0f5d17d07ccdd9313fb700baf"
+        },
+        {
+          "tick": 40,
+          "visible_target_pixels": 0,
+          "normal_rgb": "d4748542dfef8eeefa843be031047f89a1b3a5574baa2ba8afbcff31f17bdcd2",
+          "mask_sha256": "7818f5542a0404157573be6cffc0e0c8e68ce3c0f5d17d07ccdd9313fb700baf"
+        },
+        {
+          "tick": 60,
+          "visible_target_pixels": 0,
+          "normal_rgb": "271035b5ed04378a0ba36842c1402c4b57c084d5a40a0211a0f2c2b1cb441e1c",
+          "mask_sha256": "7818f5542a0404157573be6cffc0e0c8e68ce3c0f5d17d07ccdd9313fb700baf"
+        },
+        {
+          "tick": 90,
+          "visible_target_pixels": 0,
+          "normal_rgb": "d583e0504e2be8c5801d5e6ee3fe9790e95d99143902e31c0402303bbf868f0f",
+          "mask_sha256": "7818f5542a0404157573be6cffc0e0c8e68ce3c0f5d17d07ccdd9313fb700baf"
+        }
+      ],
+      "histogram_sha256": "54be92b5522fc9bb11468a9cd1ca0b076b9d41825a7ec2383e6df6414b7f6c23"
+    },
+    {
+      "scene": 81007,
+      "target": "blue",
+      "source_miss_trace": "fafa01734e61761ba58944317ed993ec962ced7e554958ba6c86722136764a6e",
+      "views": [
+        {
+          "tick": 0,
+          "visible_target_pixels": 352,
+          "normal_rgb": "eaa7a82766a32153ac3f67ad1d09765ed9a654123757750f812b8fb8fb912b1e",
+          "mask_sha256": "259d861ffef3ca149fca2c312bac05af97edaf7534dbee61f92f90556286afde"
+        },
+        {
+          "tick": 10,
+          "visible_target_pixels": 0,
+          "normal_rgb": "ada02fcf0103eb14561f4b5b1f54fecfcd7b9ec309896280146bc59ae8468388",
+          "mask_sha256": "7818f5542a0404157573be6cffc0e0c8e68ce3c0f5d17d07ccdd9313fb700baf"
+        },
+        {
+          "tick": 20,
+          "visible_target_pixels": 125,
+          "normal_rgb": "c83428d8d86e69b374bae5677cfd3fef7c9992ba5caaec6c6bbdab32cdb11eb8",
+          "mask_sha256": "13d7561379323f31a0aa293d515175c1927ef7dcda2277e4c727a2ab20716a9c"
+        },
+        {
+          "tick": 30,
+          "visible_target_pixels": 238,
+          "normal_rgb": "7660815ae13e2177c1f5230b7dae190f53e8db741cd1240ef79607eedc897390",
+          "mask_sha256": "bc13702fff1ec3e1efcba5c2f17c82b5fb299219c4f977fd06c36f1a99063fd3"
+        },
+        {
+          "tick": 40,
+          "visible_target_pixels": 161,
+          "normal_rgb": "b8d3125a2981bd5b6bce7b87e07212f529b0357cde873eda75cdbd0734c6dc1e",
+          "mask_sha256": "91e835d1f0fb615403a882019577a35d330d81a33921077c36457bc4abaf7dcf"
+        },
+        {
+          "tick": 60,
+          "visible_target_pixels": 0,
+          "normal_rgb": "c83560b4408cfd37483d7edcf52298cbd6e9e87040fa0636f733f3f331ee76e5",
+          "mask_sha256": "7818f5542a0404157573be6cffc0e0c8e68ce3c0f5d17d07ccdd9313fb700baf"
+        },
+        {
+          "tick": 90,
+          "visible_target_pixels": 0,
+          "normal_rgb": "8af0aea6d0e1624778521b3f17eeeee7a21f7acf6fc9a35e0d7cd03e5a081989",
+          "mask_sha256": "7818f5542a0404157573be6cffc0e0c8e68ce3c0f5d17d07ccdd9313fb700baf"
+        }
+      ],
+      "histogram_sha256": "fdbd339fa6c4f6ba27d1af2fd3525a3a795cef667cc0ad9d80c7bf3a81790df7"
+    },
+    {
+      "scene": 81008,
+      "target": "blue",
+      "source_miss_trace": "7e8aa32f1bee2377ed4b401a0bd7a2abe4b122db909c7a96b66fa8b3a3bb09a9",
+      "views": [
+        {
+          "tick": 0,
+          "visible_target_pixels": 365,
+          "normal_rgb": "45c56e11f5b86862b88e8ec2be778821456243e01c55c483edbee3992d66fd17",
+          "mask_sha256": "f92cc6e13b2deca517684eca486940e627b3e146bcdbda104196f4f180759f07"
+        },
+        {
+          "tick": 10,
+          "visible_target_pixels": 364,
+          "normal_rgb": "e3a13481ed235e08d2f5f8b6bbd486fb2460df31359a8644c9dd6f07c834f9cc",
+          "mask_sha256": "8b3f85ebe8102ab9fe70666f366b9a7910332b18bc19770f6dbe942c692134d5"
+        },
+        {
+          "tick": 20,
+          "visible_target_pixels": 320,
+          "normal_rgb": "95735ce2ae3116c7e1f4af92a0e4af6c63fa792bca6e8959b3273a3166374696",
+          "mask_sha256": "6fb296b16003aa937f7377f276cc8a5c8bc27d4c006c8b579ebe9b4e2f289eeb"
+        },
+        {
+          "tick": 30,
+          "visible_target_pixels": 356,
+          "normal_rgb": "dbd7b844113cdcbc4330c929e13ae1b937ee201aae832404d687a26d354ec449",
+          "mask_sha256": "ae2f83db5418c24cf11320ece6ec025f466643893b94ebc2ac6bc85b8e24ad3a"
+        },
+        {
+          "tick": 40,
+          "visible_target_pixels": 247,
+          "normal_rgb": "8fbb43980072a3d252ded4b82f51280221f848ade7d63bc460af1923122a9961",
+          "mask_sha256": "c430b90a4afb9d457a1d354056ec4714ab343d6dc83e944fa6d2aa925ddc986a"
+        },
+        {
+          "tick": 60,
+          "visible_target_pixels": 0,
+          "normal_rgb": "0c51692e08c32500e0b24ad5dec9a00f4ee793628c1fd27487d1010bb49e834a",
+          "mask_sha256": "7818f5542a0404157573be6cffc0e0c8e68ce3c0f5d17d07ccdd9313fb700baf"
+        },
+        {
+          "tick": 90,
+          "visible_target_pixels": 0,
+          "normal_rgb": "6c4ee08817d4280f078de57188f8896dde2b8763db748845b666ad2d29ec5608",
+          "mask_sha256": "7818f5542a0404157573be6cffc0e0c8e68ce3c0f5d17d07ccdd9313fb700baf"
+        }
+      ],
+      "histogram_sha256": "f96c65f1bd4e2977e41857bac032c98b0de2eb11d379a45c561a428b6fde7b2c"
+    },
+    {
+      "scene": 81009,
+      "target": "blue",
+      "source_miss_trace": "2ec8622753ab1ce944f091afbc53c701d3582e839cc19963f7cba0657240cf5f",
+      "views": [
+        {
+          "tick": 0,
+          "visible_target_pixels": 355,
+          "normal_rgb": "6b5cd5c9d7255610d0460311cc0b81158a723cfa8d9f107f67e80613f7e7cff1",
+          "mask_sha256": "910bfdc0c9453c9268c731e4a4d05dc5c60ecbe27d0bca396744f94499d9c6db"
+        },
+        {
+          "tick": 10,
+          "visible_target_pixels": 227,
+          "normal_rgb": "a80c6673b164c62e5d32e8f874819f49b9489c5e1e7deeef64fb20a06833cf2c",
+          "mask_sha256": "19006cabc3f81aed2fc46afaf235333b2d7e0958a5b752af139c2adcdb337f32"
+        },
+        {
+          "tick": 20,
+          "visible_target_pixels": 0,
+          "normal_rgb": "4a5d46bd76aaae9a27291744d9349ff6133caa21a67af806300370bdeaf606c0",
+          "mask_sha256": "7818f5542a0404157573be6cffc0e0c8e68ce3c0f5d17d07ccdd9313fb700baf"
+        },
+        {
+          "tick": 30,
+          "visible_target_pixels": 0,
+          "normal_rgb": "9ec6dbe063601f1d420cde9a672e90083508fd5142dcc2724e19f55e7a669048",
+          "mask_sha256": "7818f5542a0404157573be6cffc0e0c8e68ce3c0f5d17d07ccdd9313fb700baf"
+        },
+        {
+          "tick": 40,
+          "visible_target_pixels": 0,
+          "normal_rgb": "bc2513f3fe804b4485256c29d28f81efb0c629e172383e965da0854b3da9eb7e",
+          "mask_sha256": "7818f5542a0404157573be6cffc0e0c8e68ce3c0f5d17d07ccdd9313fb700baf"
+        },
+        {
+          "tick": 60,
+          "visible_target_pixels": 0,
+          "normal_rgb": "a1ab664ff727d3b9641fc84b23a025e1df6a32862bcf97496ab4d0d479d86204",
+          "mask_sha256": "7818f5542a0404157573be6cffc0e0c8e68ce3c0f5d17d07ccdd9313fb700baf"
+        },
+        {
+          "tick": 90,
+          "visible_target_pixels": 0,
+          "normal_rgb": "4f54f974dc539ea4863f9afe8ff9fb5fc6a524eb4dcec9919a6056172a6e34bc",
+          "mask_sha256": "7818f5542a0404157573be6cffc0e0c8e68ce3c0f5d17d07ccdd9313fb700baf"
+        }
+      ],
+      "histogram_sha256": "58223904015df8e1e358f80ef0c7eecebf8eeb2a8bcb33487806af2144272581"
+    }
+  ],
+  "trials": [
+    {
+      "layout": {
+        "id": 82000,
+        "seed": 1355552286,
+        "split": "blind",
+        "blocks_xy_yaw": {
+          "red_block": [
+            0.20322802249787122,
+            -0.10004018596303377,
+            0.502193529545925
+          ],
+          "blue_block": [
+            0.1798556302040399,
+            0.10785465625796656,
+            -0.04794995826412207
+          ],
+          "green_block": [
+            0.22341894876052162,
+            0.06812021993962095,
+            -0.3112900996982773
+          ]
+        },
+        "bowl_xy": [
+          0.23747644668238893,
+          -0.02584798491800576
+        ],
+        "grid_cell": [
+          0,
+          0
+        ],
+        "index": 0
+      },
+      "arms": {
+        "before": {
+          "red": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 54.391398167886436,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "119aa45d4577b767150e689ec8441615411dc66870bbfe85ca067d81f296caeb",
+            "cubes_picked": [
+              "red"
+            ]
+          },
+          "green": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 54.630137786855464,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "2de4734e3b7ec5925dc08b3759d7b34ab80846b4e5d475de12be5aec512e5f8d",
+            "cubes_picked": [
+              "green"
+            ]
+          },
+          "blue": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.26984946806811,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "3cd4fdcf287e9cbfc5de80fa58085f58d3e2668ef5ef4e2651e63e949d6b2f5b",
+            "cubes_picked": [
+              "blue"
+            ]
+          }
+        },
+        "after": {
+          "red": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 54.391398167886436,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "119aa45d4577b767150e689ec8441615411dc66870bbfe85ca067d81f296caeb",
+            "cubes_picked": [
+              "red"
+            ]
+          },
+          "green": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 54.503971387404775,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "40394cd06ab51e72091924a5d16806bb86fc95a3adebffbd9ddfe244c395f081",
+            "cubes_picked": [
+              "green"
+            ]
+          },
+          "blue": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.26160547009346,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "1af98864cad86565ad51d6147d2f9e6ff47ee2426295d324715bf582d5b7e78d",
+            "cubes_picked": [
+              "blue"
+            ]
+          }
+        }
+      },
+      "initial_state_and_camera_digests": [
+        "5c4ea398d22389d884cc270b33828faf1f49173a244dbae7d0451b1a8779604c",
+        "f6c71c313d6deddb5a747de2996a6d2df1cdfebacfa2f21b3514aadbc41402bc",
+        "ed6a3d1f62510cbb34f610d521db244551df82267fcd41f028e7418c3d2dc51f"
+      ]
+    },
+    {
+      "layout": {
+        "id": 82001,
+        "seed": 439287456,
+        "split": "blind",
+        "blocks_xy_yaw": {
+          "red_block": [
+            0.22323956861594677,
+            -0.006466662884135332,
+            -0.6165570774839996
+          ],
+          "blue_block": [
+            0.2677867420771135,
+            0.13969858284076583,
+            -0.529917546168786
+          ],
+          "green_block": [
+            0.24437646642921446,
+            -0.05486033464992128,
+            -0.6227698374005426
+          ]
+        },
+        "bowl_xy": [
+          0.19852099331390163,
+          0.08962459150885874
+        ],
+        "grid_cell": [
+          1,
+          3
+        ],
+        "index": 1
+      },
+      "arms": {
+        "before": {
+          "red": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.53113579546292,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "43a2511ddc56a8a2795d5c8c8b29439fb8315bc617544910fbbf98cee60a51b8",
+            "cubes_picked": [
+              "red"
+            ]
+          },
+          "green": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.20895616307065,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "b0c05be7c8f9da4fc3a53e456839d1755978ef726375ea155d67d869f5aa2005",
+            "cubes_picked": [
+              "green"
+            ]
+          },
+          "blue": {
+            "success": false,
+            "reason": "timeout",
+            "peak_lift_mm": 3.918380710284667,
+            "hold_s": 0.0,
+            "trace_sha256": "9c09b46de9faa1763628a4432a0d713cef0fec0328540e768272edcffb1ac218",
+            "cubes_picked": []
+          }
+        },
+        "after": {
+          "red": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.53113579546292,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "43a2511ddc56a8a2795d5c8c8b29439fb8315bc617544910fbbf98cee60a51b8",
+            "cubes_picked": [
+              "red"
+            ]
+          },
+          "green": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.287279176242876,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "05b8a2050f59f81450496d090f5663424879bc5af14f1080777f7762b92245ec",
+            "cubes_picked": [
+              "green"
+            ]
+          },
+          "blue": {
+            "success": false,
+            "reason": "timeout",
+            "peak_lift_mm": 3.937461145805423,
+            "hold_s": 0.0,
+            "trace_sha256": "5c6caa2deb2996b28b1755b01dd2924197416bcd18d9204f4b1d8415dfe1e26b",
+            "cubes_picked": []
+          }
+        }
+      },
+      "initial_state_and_camera_digests": [
+        "2580b4eb018d7024b93b21793ba47d086c77d0e28588ec8ad4c53276b1a3ba2d",
+        "28e3a4cfe9d92e8d67c3cbfc68cdf74747da4b65aab797fbe3c084858eb28f81",
+        "4efcc03f6c199069e0c32ffab0f5435b33a7f75f2e2cfc913b0a9f236729e039"
+      ]
+    },
+    {
+      "layout": {
+        "id": 82002,
+        "seed": 3751050493,
+        "split": "blind",
+        "blocks_xy_yaw": {
+          "red_block": [
+            0.2332201941148414,
+            0.09717929747521778,
+            0.6923265631668267
+          ],
+          "blue_block": [
+            0.26801343837856273,
+            -0.09093027438493492,
+            -0.35179939967042995
+          ],
+          "green_block": [
+            0.20720274705915465,
+            -0.043169998414046395,
+            -0.3375333667860821
+          ]
+        },
+        "bowl_xy": [
+          0.1822960381093521,
+          -0.1265356865040493
+        ],
+        "grid_cell": [
+          2,
+          6
+        ],
+        "index": 2
+      },
+      "arms": {
+        "before": {
+          "red": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.142248154353425,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "de6d5599ee37dd2caf545289f898c803c47bf6d3939f4e9cfd70a59402214fed",
+            "cubes_picked": [
+              "red"
+            ]
+          },
+          "green": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 52.63741612800676,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "8540a45d3ffa181235e839d48993a706e99cbea671cb222d75783c6eea9122cc",
+            "cubes_picked": [
+              "green"
+            ]
+          },
+          "blue": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.82058393117714,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "f3834deefe1c446002e85ab57ef8c58b840906710469bd7070ec42dd90b18466",
+            "cubes_picked": [
+              "blue"
+            ]
+          }
+        },
+        "after": {
+          "red": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.142248154353425,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "de6d5599ee37dd2caf545289f898c803c47bf6d3939f4e9cfd70a59402214fed",
+            "cubes_picked": [
+              "red"
+            ]
+          },
+          "green": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 52.61167383135624,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "cc93f496f1027603ac1f5145ca0fe3f81445d9c0b7e6faa4d65a74a867858a9c",
+            "cubes_picked": [
+              "green"
+            ]
+          },
+          "blue": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 54.044722070997366,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "f4123905b8ea7adcdc2bdd986c46ba182d94ea9a5b2a29d76af281c320f8e973",
+            "cubes_picked": [
+              "blue"
+            ]
+          }
+        }
+      },
+      "initial_state_and_camera_digests": [
+        "afa985375d99b3c64b404b07d2b0f9b98a204b3a2916726c8a691bacd9013b98",
+        "b5a58e57bd1761c78e516f995a6a99468b2815e5005474f9954bedd61582999e",
+        "6ec3f13af97f61c3b7b1e73020ede68523e741aae42511338524515070cbc20c"
+      ]
+    },
+    {
+      "layout": {
+        "id": 82003,
+        "seed": 1945778992,
+        "split": "blind",
+        "blocks_xy_yaw": {
+          "red_block": [
+            0.27341641705423186,
+            -0.08038411199345336,
+            0.5586930799438474
+          ],
+          "blue_block": [
+            0.20139529452087762,
+            0.09876249336747903,
+            0.6730274213029477
+          ],
+          "green_block": [
+            0.25905024189636616,
+            0.013924738850502244,
+            -0.19370548683851174
+          ]
+        },
+        "bowl_xy": [
+          0.1837736262022851,
+          0.007124623363433974
+        ],
+        "grid_cell": [
+          3,
+          1
+        ],
+        "index": 3
+      },
+      "arms": {
+        "before": {
+          "red": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.61040706004586,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "38beca90ce2b75db9d030d5d6866acc42259a0b612ccda3c46ac65fdb254d00c",
+            "cubes_picked": [
+              "red"
+            ]
+          },
+          "green": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.670411510428494,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "79ff5b2aa6569fa17e0f62e93ccfe46fd0836c363ae6616f46c27ab3d54bde27",
+            "cubes_picked": [
+              "green"
+            ]
+          },
+          "blue": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.89990252895193,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "92fd6798540f95bd99c05ab84d3ea520985d52e1411e9fee6f386d1bc66389cc",
+            "cubes_picked": [
+              "blue"
+            ]
+          }
+        },
+        "after": {
+          "red": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.61040706004586,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "38beca90ce2b75db9d030d5d6866acc42259a0b612ccda3c46ac65fdb254d00c",
+            "cubes_picked": [
+              "red"
+            ]
+          },
+          "green": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.02856883271838,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "66a56533cec61bb324f808cc3767c56b4c5cee0ee01ab031c3baf92cb144beef",
+            "cubes_picked": [
+              "green"
+            ]
+          },
+          "blue": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.99964187923435,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "eec4777b9be92fb4a7d1ab4755969bee74a850cc5f7b7f533f8bc12d01296217",
+            "cubes_picked": [
+              "blue"
+            ]
+          }
+        }
+      },
+      "initial_state_and_camera_digests": [
+        "4e8be617a7953f3d0a58549f0decaf7b3d6949f97be227efce710943d5d223e0",
+        "ef4e18ef23e63b41aa90bdfd986e8829416e69843aaaa07482568699eaded633",
+        "e875346bde3e521943325feccfc5d03910624cc5402e8895cc627ea405e48f06"
+      ]
+    },
+    {
+      "layout": {
+        "id": 82004,
+        "seed": 1145584736,
+        "split": "blind",
+        "blocks_xy_yaw": {
+          "red_block": [
+            0.19853409924036358,
+            -0.08075235483755022,
+            0.49052422858332245
+          ],
+          "blue_block": [
+            0.24582028525903238,
+            0.03775750089394578,
+            0.5519628614395338
+          ],
+          "green_block": [
+            0.19563840828356688,
+            0.07932941027777918,
+            0.302112036035719
+          ]
+        },
+        "bowl_xy": [
+          0.25710032135023675,
+          0.13552816259882552
+        ],
+        "grid_cell": [
+          0,
+          1
+        ],
+        "index": 4
+      },
+      "arms": {
+        "before": {
+          "red": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.68702265219062,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "42adb0bd1eabcc0a2bd8aee23324e07e3b3524b21c9786c82cb08153b52d84a2",
+            "cubes_picked": [
+              "red"
+            ]
+          },
+          "green": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.89602881301807,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "60573d2f3c26ee99075cff267b08dd44b274d5126c3591d3500905e9ad55172c",
+            "cubes_picked": [
+              "green"
+            ]
+          },
+          "blue": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.538536134994416,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "f976a88c0da4076a795b847970072329a700192011b70be66fdee5877d9b50e8",
+            "cubes_picked": [
+              "blue"
+            ]
+          }
+        },
+        "after": {
+          "red": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.68702265219062,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "42adb0bd1eabcc0a2bd8aee23324e07e3b3524b21c9786c82cb08153b52d84a2",
+            "cubes_picked": [
+              "red"
+            ]
+          },
+          "green": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.909259354766576,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "7edc15e1cec86c786f097b142c94c2c8245b6930948974ec2bf0da89203b0cd6",
+            "cubes_picked": [
+              "green"
+            ]
+          },
+          "blue": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 54.50216372666115,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "fb955d72f5b153697ec8d1047f4144120c59c40d7d533d65eeb87201440e3c81",
+            "cubes_picked": [
+              "blue"
+            ]
+          }
+        }
+      },
+      "initial_state_and_camera_digests": [
+        "1d04c74acc58a4f586552da63c5dc6dc42135b4fefc4da46b2a998e305d5da0e",
+        "dff1d16d73cb49b321b7b8d003823847c8c5a0d59846dc26cbf2904fbebf7887",
+        "22f581af6fddb6d49be33be1cffb9bfe0db69c3cd1fb45a7184c40cc8843c65e"
+      ]
+    },
+    {
+      "layout": {
+        "id": 82005,
+        "seed": 86706397,
+        "split": "blind",
+        "blocks_xy_yaw": {
+          "red_block": [
+            0.21758740264817095,
+            0.0006462007318076279,
+            0.17547589043117973
+          ],
+          "blue_block": [
+            0.19627407140982922,
+            -0.13095801915540745,
+            -0.11460262705159385
+          ],
+          "green_block": [
+            0.27203825358015016,
+            0.061736325635943834,
+            0.5987887593676604
+          ]
+        },
+        "bowl_xy": [
+          0.19035257451872417,
+          0.07984428206672267
+        ],
+        "grid_cell": [
+          1,
+          4
+        ],
+        "index": 5
+      },
+      "arms": {
+        "before": {
+          "red": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.242849556817724,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "67db2e496a7a1dc6bbf47022972235c49fdd8fc6a6a68dc12ce1511027180ec9",
+            "cubes_picked": [
+              "red"
+            ]
+          },
+          "green": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 54.3278028647564,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "a646d9a79c1e1623f683fef62f58e6b6055348e6786ee45e22cbe8f496099f80",
+            "cubes_picked": [
+              "green"
+            ]
+          },
+          "blue": {
+            "success": false,
+            "reason": "timeout",
+            "peak_lift_mm": 0.0,
+            "hold_s": 0.0,
+            "trace_sha256": "bfa31a726c75ad75373ee6f397f3a6970310b7e23ed8c5bc408cbe20f987087f",
+            "cubes_picked": []
+          }
+        },
+        "after": {
+          "red": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.242849556817724,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "67db2e496a7a1dc6bbf47022972235c49fdd8fc6a6a68dc12ce1511027180ec9",
+            "cubes_picked": [
+              "red"
+            ]
+          },
+          "green": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.95894092334395,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "77d7132e2eef9c1961e7a2de1d2bdda2a0c5a4e6ea8666e6d021da847064b190",
+            "cubes_picked": [
+              "green"
+            ]
+          },
+          "blue": {
+            "success": false,
+            "reason": "timeout",
+            "peak_lift_mm": 2.2631126977250804,
+            "hold_s": 0.0,
+            "trace_sha256": "7cd12e707face7aa79bf00b69ae4d2c2fe8200249104c7a8a84afd56c4181fe9",
+            "cubes_picked": []
+          }
+        }
+      },
+      "initial_state_and_camera_digests": [
+        "b1d21483b8595f242527995cbb14157c4a74a9b54c268cb9f94a4ddaccc5968c",
+        "f0392471db02064bfb64e3c2af93724e439acac2e17e52c077d28e72e4887981",
+        "dcf3f8054357fadcc93396349455f316a526cb79b600cd12852fdaa52368cc71"
+      ]
+    },
+    {
+      "layout": {
+        "id": 82006,
+        "seed": 2002884146,
+        "split": "blind",
+        "blocks_xy_yaw": {
+          "red_block": [
+            0.2519788390373324,
+            0.11586926453451371,
+            0.5141827638804146
+          ],
+          "blue_block": [
+            0.17243851402411692,
+            -0.143349773422266,
+            0.46497934159991305
+          ],
+          "green_block": [
+            0.20997430468389,
+            -0.06711773937647864,
+            0.48763434570346464
+          ]
+        },
+        "bowl_xy": [
+          0.17762898559248808,
+          0.046653664006972684
+        ],
+        "grid_cell": [
+          2,
+          7
+        ],
+        "index": 6
+      },
+      "arms": {
+        "before": {
+          "red": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.68189093252465,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "0f979497eeedc3a423252d3751e3dceb69f7dd0e15d161a51edf4686e63ab439",
+            "cubes_picked": [
+              "red"
+            ]
+          },
+          "green": {
+            "success": false,
+            "reason": "timeout",
+            "peak_lift_mm": 2.4065687296370064,
+            "hold_s": 0.0,
+            "trace_sha256": "0519015b42b0e7d06f2842ef29dd529a4fa04f9d6776bcb01446f91b204b0f28",
+            "cubes_picked": []
+          },
+          "blue": {
+            "success": false,
+            "reason": "timeout",
+            "peak_lift_mm": 0.0,
+            "hold_s": 0.0,
+            "trace_sha256": "64a9dc1e081400d163fafdacc709c6a35ac79fbe6fed66ffebf5f2f99baa6e41",
+            "cubes_picked": []
+          }
+        },
+        "after": {
+          "red": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.68189093252465,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "0f979497eeedc3a423252d3751e3dceb69f7dd0e15d161a51edf4686e63ab439",
+            "cubes_picked": [
+              "red"
+            ]
+          },
+          "green": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.23627320176341,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "09d60bba406586bcfc9512e62f4be5d2a493570e1df432dd1b4c245e192f35cb",
+            "cubes_picked": [
+              "green"
+            ]
+          },
+          "blue": {
+            "success": false,
+            "reason": "timeout",
+            "peak_lift_mm": 2.3415453305101317,
+            "hold_s": 0.0,
+            "trace_sha256": "1c3967007a6fb30da4ab1414fdc85b7762aeffe81b3295f6204d7c0f69382470",
+            "cubes_picked": []
+          }
+        }
+      },
+      "initial_state_and_camera_digests": [
+        "bf6912dc6b138a7cfa8623b084de247e60b805afd00fb37d3f9d7a4260646926",
+        "e366a83f2aaad8b9a42529f814d3e6aa1c620b772f808105defe7aab1aacc8ce",
+        "fe73d4bccfdf6f94f2cd09f6499fa04e35b6f9aba4e6063908cc28d76d3f4f77"
+      ]
+    },
+    {
+      "layout": {
+        "id": 82007,
+        "seed": 3847373271,
+        "split": "blind",
+        "blocks_xy_yaw": {
+          "red_block": [
+            0.26440649745170247,
+            -0.05242991535182666,
+            -0.2517750103882137
+          ],
+          "blue_block": [
+            0.2841152029085354,
+            0.027336100301014327,
+            -0.10185319585678898
+          ],
+          "green_block": [
+            0.20959681041496867,
+            0.011377800821481654,
+            -0.3590237072386877
+          ]
+        },
+        "bowl_xy": [
+          0.240865887616042,
+          0.13779584111899576
+        ],
+        "grid_cell": [
+          3,
+          2
+        ],
+        "index": 7
+      },
+      "arms": {
+        "before": {
+          "red": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.48747876584502,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "6212dcba744550b639fdac4338ac812ce15ea9b0db077f1599a048c614bc28ac",
+            "cubes_picked": [
+              "red"
+            ]
+          },
+          "green": {
+            "success": false,
+            "reason": "timeout",
+            "peak_lift_mm": 4.310419312943343,
+            "hold_s": 0.0,
+            "trace_sha256": "c6564bbf1849cb64cebc9d31e89e89330a8081d9f1f14a9e8741ce805bfe12ff",
+            "cubes_picked": []
+          },
+          "blue": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.01598734229548,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "e4705648ae6ced0f3b685672c00ad7860028ee26bdbb8349da5116668eb70175",
+            "cubes_picked": [
+              "blue"
+            ]
+          }
+        },
+        "after": {
+          "red": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.48747876584502,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "6212dcba744550b639fdac4338ac812ce15ea9b0db077f1599a048c614bc28ac",
+            "cubes_picked": [
+              "red"
+            ]
+          },
+          "green": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.15857051696417,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "61d643e81c33de9d0ac878413bf1b215527254d7ff072d43ea45aceebc007639",
+            "cubes_picked": [
+              "green"
+            ]
+          },
+          "blue": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.013927860335876,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "bb8a09992a060748d477fb6505f9339c14d82fec8b86eedecd0545da9f1a716b",
+            "cubes_picked": [
+              "blue"
+            ]
+          }
+        }
+      },
+      "initial_state_and_camera_digests": [
+        "f3fee9a43fc7d59ab561b166f6f3d824330d4e8d29c80ec5a75f416b7512f32c",
+        "61e6e73ca72445336d6b06fb1c472da650bda4b5a21ba1da482bdcda1313e20e",
+        "f46a659f40be26601ede9d0ac6241b15b85b309019b0b3823a9b901d0a318960"
+      ]
+    },
+    {
+      "layout": {
+        "id": 82008,
+        "seed": 615718776,
+        "split": "blind",
+        "blocks_xy_yaw": {
+          "red_block": [
+            0.20119142061690568,
+            -0.058283795571269836,
+            -0.5171046209383916
+          ],
+          "blue_block": [
+            0.17043824275043076,
+            0.06400573562018058,
+            0.34866078613456386
+          ],
+          "green_block": [
+            0.23339361078317666,
+            0.032531041194307886,
+            -0.4764833030554354
+          ]
+        },
+        "bowl_xy": [
+          0.24380185356162967,
+          0.11234646722675115
+        ],
+        "grid_cell": [
+          0,
+          2
+        ],
+        "index": 8
+      },
+      "arms": {
+        "before": {
+          "red": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.35319456785635,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "13304dfedea8cbed6abd2beab3fada843025c96034ea44f2bf6b9a0da1bccd25",
+            "cubes_picked": [
+              "red"
+            ]
+          },
+          "green": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.378693735573414,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "224faf39bbd8a706a5d40d150160e1888f3601ad2aaf2942a17d80be4e054f17",
+            "cubes_picked": [
+              "green"
+            ]
+          },
+          "blue": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 55.46410840303914,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "5f7fcea770ca6e4ddde2f50f8d3e39e7cb7ef2ee1fe978a858ee889832eff601",
+            "cubes_picked": [
+              "blue"
+            ]
+          }
+        },
+        "after": {
+          "red": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.35319456785635,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "13304dfedea8cbed6abd2beab3fada843025c96034ea44f2bf6b9a0da1bccd25",
+            "cubes_picked": [
+              "red"
+            ]
+          },
+          "green": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 54.74196466441324,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "d9938ada66befa02ce5fb572cd491aa6aa75f2f605a4727a95d5440e247b8110",
+            "cubes_picked": [
+              "green"
+            ]
+          },
+          "blue": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 55.70847121538176,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "a707bed4862c15e9a5b9f028dea3057b63ddefa981b4bb83ddd1262138c33181",
+            "cubes_picked": [
+              "blue"
+            ]
+          }
+        }
+      },
+      "initial_state_and_camera_digests": [
+        "3b6768f5a4c1e8bd658b91a730313e05ad2a6386297a3542acba4a9d84a5dcc9",
+        "4a950b05a8dc26968856e2b7ad77424a942010c2b1f050946db7ba48d64b333d",
+        "cd0b268c2f53c2608c0a14829b33d0644480824e6557b0538b97c48e080efe98"
+      ]
+    },
+    {
+      "layout": {
+        "id": 82009,
+        "seed": 3402545953,
+        "split": "blind",
+        "blocks_xy_yaw": {
+          "red_block": [
+            0.2295706335629712,
+            0.06465908595676964,
+            0.3672302863879606
+          ],
+          "blue_block": [
+            0.23280729088993446,
+            -0.00136673911330068,
+            -0.11143663107665569
+          ],
+          "green_block": [
+            0.18258791540050284,
+            0.13184186275558493,
+            -0.5074934217960567
+          ]
+        },
+        "bowl_xy": [
+          0.2017763528270372,
+          -0.10263915770938745
+        ],
+        "grid_cell": [
+          1,
+          5
+        ],
+        "index": 9
+      },
+      "arms": {
+        "before": {
+          "red": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.61118581368342,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "5b154741fcb4f3567857f719d1dfa46562196e0676c325586fe97fcf0f532892",
+            "cubes_picked": [
+              "red"
+            ]
+          },
+          "green": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 52.47219604432471,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "90a4e77cad71400bf3254becf8d79d1e02a219185d6f825690b3f8e2adb2e3ac",
+            "cubes_picked": [
+              "green"
+            ]
+          },
+          "blue": {
+            "success": false,
+            "reason": "timeout",
+            "peak_lift_mm": 2.340027290095935,
+            "hold_s": 0.0,
+            "trace_sha256": "41f60efa6bcb25ee99e8bbf9ab19064d9edff287f4f7a0aef3464d4485c9c674",
+            "cubes_picked": []
+          }
+        },
+        "after": {
+          "red": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.61118581368342,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "5b154741fcb4f3567857f719d1dfa46562196e0676c325586fe97fcf0f532892",
+            "cubes_picked": [
+              "red"
+            ]
+          },
+          "green": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 52.420828613510594,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "16aa18a0aaed6bfa0abddc54e6c3733bc42b64e7916db1eebdda27351d53bf71",
+            "cubes_picked": [
+              "green"
+            ]
+          },
+          "blue": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.66412989017376,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "e5f968b477857024c28ca30184ff8b480e278e69e973ce70621910552a2d00b6",
+            "cubes_picked": [
+              "blue"
+            ]
+          }
+        }
+      },
+      "initial_state_and_camera_digests": [
+        "5930cd80e3117bcb61191fc42bd53faa6c1d736515f1ca621dc5cf16a9679af9",
+        "307f24fddc46b33112e068fc7aa28f17547e23922b717e34fc929fea255c5060",
+        "13f9ea61074f8ba34691eba79e57c98e7b5c2eede87ec6c8e17bdb3bf8f39d3d"
+      ]
+    },
+    {
+      "layout": {
+        "id": 82010,
+        "seed": 4242121531,
+        "split": "blind",
+        "blocks_xy_yaw": {
+          "red_block": [
+            0.251305164031671,
+            -0.10595897216844061,
+            0.44624861598078946
+          ],
+          "blue_block": [
+            0.18420897251155158,
+            0.02076576235322794,
+            -0.6582678503055043
+          ],
+          "green_block": [
+            0.21163586073137006,
+            0.09715028245621815,
+            -0.7725087902553317
+          ]
+        },
+        "bowl_xy": [
+          0.26441870652408844,
+          -0.01095707418487335
+        ],
+        "grid_cell": [
+          2,
+          0
+        ],
+        "index": 10
+      },
+      "arms": {
+        "before": {
+          "red": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.55831458607281,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "d36826a5d5dd9e644e99d1bd5fc7591afe9c87051befb9132f204b78fcc42451",
+            "cubes_picked": [
+              "red"
+            ]
+          },
+          "green": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.57855113249156,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "2fc82532c819e4cf6ecca9107b113550e3ce6b2eaa214030672fae7360ee4374",
+            "cubes_picked": [
+              "green"
+            ]
+          },
+          "blue": {
+            "success": false,
+            "reason": "timeout",
+            "peak_lift_mm": 4.601649038031168,
+            "hold_s": 0.0,
+            "trace_sha256": "2be67c06f22d5df1c4d52b712b1aaabafbd1f76a53361e67927f589cfc6455f4",
+            "cubes_picked": []
+          }
+        },
+        "after": {
+          "red": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.55831458607281,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "d36826a5d5dd9e644e99d1bd5fc7591afe9c87051befb9132f204b78fcc42451",
+            "cubes_picked": [
+              "red"
+            ]
+          },
+          "green": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 54.039090616236614,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "03940a1c5cb478caf3a747b7476c2455f05cd425aff6b35f86adc9bf27951537",
+            "cubes_picked": [
+              "green"
+            ]
+          },
+          "blue": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.801537094017334,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "e7f236f642475a52b3bb6ac162855c9e83fe423f72ca7fede08f48bb11fccbc6",
+            "cubes_picked": [
+              "blue"
+            ]
+          }
+        }
+      },
+      "initial_state_and_camera_digests": [
+        "88e50fd1d59b76bd63414bb16dec23e9067669a4e7be0442eb146a8284186799",
+        "9a1a8bd768bc644742d640b4fabd76ae368a2207c97002864bc04e2dedffd5a0",
+        "6f0144897c1a6d5d692c8899529b04d2613a23e19030e1b6adce75cc99e7e300"
+      ]
+    },
+    {
+      "layout": {
+        "id": 82011,
+        "seed": 3672793509,
+        "split": "blind",
+        "blocks_xy_yaw": {
+          "red_block": [
+            0.2545315197798439,
+            -0.004748514221705524,
+            0.3248938893733193
+          ],
+          "blue_block": [
+            0.17730286297334985,
+            0.02178061553941027,
+            -0.06549702743863306
+          ],
+          "green_block": [
+            0.19594079884097987,
+            -0.05701381757406733,
+            -0.73589397427548
+          ]
+        },
+        "bowl_xy": [
+          0.188752149430536,
+          0.1245591373150973
+        ],
+        "grid_cell": [
+          3,
+          3
+        ],
+        "index": 11
+      },
+      "arms": {
+        "before": {
+          "red": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.0037885033784,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "5c62d1a9e451b4792942bc17ff3d7129780d3d68bc0398a1debef47fdb377742",
+            "cubes_picked": [
+              "red"
+            ]
+          },
+          "green": {
+            "success": false,
+            "reason": "timeout",
+            "peak_lift_mm": 0.4928506933112708,
+            "hold_s": 0.0,
+            "trace_sha256": "1c5fdb2893016698022fece941a3e764d13d2fbae2225365bf4e2987949e9dfa",
+            "cubes_picked": []
+          },
+          "blue": {
+            "success": false,
+            "reason": "timeout",
+            "peak_lift_mm": 4.572417935713719,
+            "hold_s": 0.0,
+            "trace_sha256": "2e138935606d021ac92651a582c9c8b30268d21b9f2a649dfc6f7f336a05bba2",
+            "cubes_picked": []
+          }
+        },
+        "after": {
+          "red": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.0037885033784,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "5c62d1a9e451b4792942bc17ff3d7129780d3d68bc0398a1debef47fdb377742",
+            "cubes_picked": [
+              "red"
+            ]
+          },
+          "green": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.61156015946229,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "8313a6c530271e22c7d2bfb6f7b1847c45a582242698249b483ce98427059ee7",
+            "cubes_picked": [
+              "green"
+            ]
+          },
+          "blue": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 54.31947037166932,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "1cc87dde131a561a317fe6269761e57dbc8e74c9c9801c5b016b7440e0e795ed",
+            "cubes_picked": [
+              "blue"
+            ]
+          }
+        }
+      },
+      "initial_state_and_camera_digests": [
+        "3c00785e1d24f651baf0c3bfcc98877bae2d85a6f6ef72d6857c73312f7cb7b9",
+        "44153735b70d0b6939db510c809a1ee452a236df922b716ea07dee1b483bf0cc",
+        "e5dfef871cdc703a60a57b063c797eeeeada6c11d1db9f00629cbe1e0a2cc767"
+      ]
+    },
+    {
+      "layout": {
+        "id": 82012,
+        "seed": 2895874213,
+        "split": "blind",
+        "blocks_xy_yaw": {
+          "red_block": [
+            0.20335269181550827,
+            -0.028835032322406445,
+            0.5646587607074942
+          ],
+          "blue_block": [
+            0.27329208253766735,
+            -0.10064068822765629,
+            0.7810244404568987
+          ],
+          "green_block": [
+            0.2387027653167922,
+            0.1419634890716057,
+            -0.39880257833581684
+          ]
+        },
+        "bowl_xy": [
+          0.19751366204303392,
+          0.046014423029987844
+        ],
+        "grid_cell": [
+          0,
+          3
+        ],
+        "index": 12
+      },
+      "arms": {
+        "before": {
+          "red": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.75497284724204,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "dc0010b3a899a6909ebe630bc3277f9ba5a03b070b4a675ccd9f491a905f8d8e",
+            "cubes_picked": [
+              "red"
+            ]
+          },
+          "green": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 52.99172178182057,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "9a01575040d88fb510d8458494fb2d725be2f868c058da766ac58f0143a8dbb2",
+            "cubes_picked": [
+              "green"
+            ]
+          },
+          "blue": {
+            "success": false,
+            "reason": "timeout",
+            "peak_lift_mm": 1.9633259051756273,
+            "hold_s": 0.0,
+            "trace_sha256": "f9d6c284de0ece5ca0f44f0b6bc9038f3e1d8581617589be3dcc3050419c664e",
+            "cubes_picked": []
+          }
+        },
+        "after": {
+          "red": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.75497284724204,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "dc0010b3a899a6909ebe630bc3277f9ba5a03b070b4a675ccd9f491a905f8d8e",
+            "cubes_picked": [
+              "red"
+            ]
+          },
+          "green": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.45276290835339,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "0c6dad36ccfcb87240b97403a45e0d20b84a7f092945f50e475856767ffff941",
+            "cubes_picked": [
+              "green"
+            ]
+          },
+          "blue": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 54.31792186318303,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "e04514a3903ca3030bcfb98fc733c533f0d1c5af2d0c6595be80977aab22ec8e",
+            "cubes_picked": [
+              "blue"
+            ]
+          }
+        }
+      },
+      "initial_state_and_camera_digests": [
+        "66e7b27323d6f36326bd84ca965180a595d34e3a38c82dab47760b99f1e7cf52",
+        "3db956909cd77d796ee791f81cebd5961d502754b77ffe07af3256ecdf800f70",
+        "249ce162b052d30ecdce5d0a91992b55bc442a7f3a4c1b7e68746d837e5ce454"
+      ]
+    },
+    {
+      "layout": {
+        "id": 82013,
+        "seed": 926970510,
+        "split": "blind",
+        "blocks_xy_yaw": {
+          "red_block": [
+            0.20868609512226025,
+            0.09332968039121839,
+            0.2233713016979333
+          ],
+          "blue_block": [
+            0.2094438187192516,
+            -0.11021189613793256,
+            -0.4462620810809741
+          ],
+          "green_block": [
+            0.2635788627848838,
+            0.11147086832950451,
+            0.2474809822547095
+          ]
+        },
+        "bowl_xy": [
+          0.19972531289946444,
+          -0.013126151581084156
+        ],
+        "grid_cell": [
+          1,
+          6
+        ],
+        "index": 13
+      },
+      "arms": {
+        "before": {
+          "red": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.73157933182767,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "9c896fd6426c4f138d70a30bb663cedc89879e778ef4854ab90ca1dac702921c",
+            "cubes_picked": [
+              "red"
+            ]
+          },
+          "green": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 52.925053959887336,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "274e3c8d6f9b2217a0dbff99508d33bede0a13f818d81d21a38ed92f3c4861a1",
+            "cubes_picked": [
+              "green"
+            ]
+          },
+          "blue": {
+            "success": false,
+            "reason": "timeout",
+            "peak_lift_mm": 0.0,
+            "hold_s": 0.0,
+            "trace_sha256": "df42013bc2d3eaa6ca478cdf7c6c57a02c906e4feb6413690190b886076eb7a0",
+            "cubes_picked": []
+          }
+        },
+        "after": {
+          "red": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.73157933182767,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "9c896fd6426c4f138d70a30bb663cedc89879e778ef4854ab90ca1dac702921c",
+            "cubes_picked": [
+              "red"
+            ]
+          },
+          "green": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 52.95944924759173,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "1214c216f918bdf0686cf97aa2be84a94b53e9746f47d3a7d42692d1d4412709",
+            "cubes_picked": [
+              "green"
+            ]
+          },
+          "blue": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 54.220626512745035,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "0b682108af5a2dbe57ba8545cf267d696c417e8b62ce19ca6e40af65daf7ac47",
+            "cubes_picked": [
+              "blue"
+            ]
+          }
+        }
+      },
+      "initial_state_and_camera_digests": [
+        "d86a90d11b16e7906205d4ec7d64d9bcedaf3590b64e2c44fe9f8d4a34f93f14",
+        "d2d336f85f1b655df3dc6f8654b37044ab5ea6d572bfd1406d9575788f2f2d1a",
+        "beca723b6dd80d0d894e818340173de0af5c95ba9e2aa9f49769054135fa81b0"
+      ]
+    },
+    {
+      "layout": {
+        "id": 82014,
+        "seed": 3575926865,
+        "split": "blind",
+        "blocks_xy_yaw": {
+          "red_block": [
+            0.2409254821911133,
+            -0.06776745783682422,
+            -0.5371203640270763
+          ],
+          "blue_block": [
+            0.22629968118486488,
+            0.0019910396732302493,
+            -0.504565961362085
+          ],
+          "green_block": [
+            0.21446059660153688,
+            -0.13913675442764417,
+            -0.5914094027921126
+          ]
+        },
+        "bowl_xy": [
+          0.1818936004255821,
+          0.13551409878404438
+        ],
+        "grid_cell": [
+          2,
+          1
+        ],
+        "index": 14
+      },
+      "arms": {
+        "before": {
+          "red": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.80780437011597,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "c5d9b2c614fb2e137988cfbea86697a21ccfc6fd5f4359fc27ec1c1d30fe21b2",
+            "cubes_picked": [
+              "red"
+            ]
+          },
+          "green": {
+            "success": false,
+            "reason": "timeout",
+            "peak_lift_mm": 6.249776536296053,
+            "hold_s": 0.0,
+            "trace_sha256": "6cdfc69ad70d9c7b32c0e797de55979a35ce1a239e8e54b099646674868ef27b",
+            "cubes_picked": []
+          },
+          "blue": {
+            "success": false,
+            "reason": "timeout",
+            "peak_lift_mm": 1.6641762789978525,
+            "hold_s": 0.0,
+            "trace_sha256": "ba7c1dfdf4fd068e138facb1101da15bcdd85426cdd1953ac08daca08726cf11",
+            "cubes_picked": []
+          }
+        },
+        "after": {
+          "red": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.80780437011597,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "c5d9b2c614fb2e137988cfbea86697a21ccfc6fd5f4359fc27ec1c1d30fe21b2",
+            "cubes_picked": [
+              "red"
+            ]
+          },
+          "green": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 54.314965431548096,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "f4fe51e7b8f7caa1039127fa23ec2a1f86b14edf9f52d60f13acb9aaf8f3d2f1",
+            "cubes_picked": [
+              "green"
+            ]
+          },
+          "blue": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.875219086927636,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "aac9c213b25c10d6da2e269bfef7d20d0c9ac77037071891fe2d774d071d0ff0",
+            "cubes_picked": [
+              "blue"
+            ]
+          }
+        }
+      },
+      "initial_state_and_camera_digests": [
+        "559c220ee7b322babd0e3a3db5e3f8351d346147c4fa45524f290306f3cd68d4",
+        "a6a3e3c8e633b075e3abbffad60b77dbef08e22cef8ad1d05b1dad06b95bb72b",
+        "effee6326abb02bb68d3137a5ff6c5a64b8986b8bae1227bd35c809e4d2f3650"
+      ]
+    },
+    {
+      "layout": {
+        "id": 82015,
+        "seed": 250411515,
+        "split": "blind",
+        "blocks_xy_yaw": {
+          "red_block": [
+            0.26595316878566294,
+            0.0039643280140380655,
+            0.7413468971702006
+          ],
+          "blue_block": [
+            0.22655033709014474,
+            -0.053621938577165934,
+            -0.4100655710889792
+          ],
+          "green_block": [
+            0.2375869268676794,
+            0.04273915747549317,
+            -0.010557323776932415
+          ]
+        },
+        "bowl_xy": [
+          0.2590012547157184,
+          0.13968328104308989
+        ],
+        "grid_cell": [
+          3,
+          4
+        ],
+        "index": 15
+      },
+      "arms": {
+        "before": {
+          "red": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.647088224918996,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "416e9c7c2582ccefa704c0df7f3345523b586cb1b212625108dfafe7bf3bc96a",
+            "cubes_picked": [
+              "red"
+            ]
+          },
+          "green": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.40928163499151,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "d41ee4bb037938abe9f696eeccd4cde186c1e33207b4e871cb49de8d5c605faf",
+            "cubes_picked": [
+              "green"
+            ]
+          },
+          "blue": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.20176329631253,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "3f2ec7dc0f1f67e6a0401b8fa0fbc93db0b43651e7f424a103dc5d5c972506ef",
+            "cubes_picked": [
+              "blue"
+            ]
+          }
+        },
+        "after": {
+          "red": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.647088224918996,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "416e9c7c2582ccefa704c0df7f3345523b586cb1b212625108dfafe7bf3bc96a",
+            "cubes_picked": [
+              "red"
+            ]
+          },
+          "green": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.42746725673366,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "06a4d555b53c4032b1e8af492f26756b72b6b31b01564304698d96867d72d8f1",
+            "cubes_picked": [
+              "green"
+            ]
+          },
+          "blue": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.32065149256045,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "531ab201be6ce031c4a88bf29aa63031e8ef7ab6e718dfce8289982cab19289d",
+            "cubes_picked": [
+              "blue"
+            ]
+          }
+        }
+      },
+      "initial_state_and_camera_digests": [
+        "0968a014b02be1aa0cabcee627f1854786b9f20bf379e0526a0a765d3b4305f9",
+        "967e9a8403ca876dacff1d8c8bdd4ad355fab41fca7022f34d08033d1c25cf7f",
+        "17d3a4998f27ad8558f5584fa840e4d8b3f949e762653de5516f32259cf87375"
+      ]
+    },
+    {
+      "layout": {
+        "id": 82016,
+        "seed": 788498229,
+        "split": "blind",
+        "blocks_xy_yaw": {
+          "red_block": [
+            0.20118354241625835,
+            0.009073234577417016,
+            0.17186590878610175
+          ],
+          "blue_block": [
+            0.2446521215833928,
+            0.12217808398982646,
+            0.5783833508774534
+          ],
+          "green_block": [
+            0.1811437615649661,
+            -0.09920913463324314,
+            -0.7675056014887017
+          ]
+        },
+        "bowl_xy": [
+          0.25993336993083405,
+          -0.053393986884912106
+        ],
+        "grid_cell": [
+          0,
+          4
+        ],
+        "index": 16
+      },
+      "arms": {
+        "before": {
+          "red": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.300922999628476,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "33c71e7c9218856146f9743c26e2d4bfa001611a347c0b2cf2df6689bd17b80d",
+            "cubes_picked": [
+              "red"
+            ]
+          },
+          "green": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 54.809388836131404,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "2563734e374b8d8921ed8489f6923f68b2b56fc4a492679c90ceba29236440b1",
+            "cubes_picked": [
+              "green"
+            ]
+          },
+          "blue": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.334496711957236,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "d7b5b0e6e7c4def26c41020caf9704f53bf8817f71fa5cedc45a2a0d045f539d",
+            "cubes_picked": [
+              "blue"
+            ]
+          }
+        },
+        "after": {
+          "red": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.300922999628476,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "33c71e7c9218856146f9743c26e2d4bfa001611a347c0b2cf2df6689bd17b80d",
+            "cubes_picked": [
+              "red"
+            ]
+          },
+          "green": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 56.31068507668202,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "be99580c33256f5a9aed7f0cbc2aa57c3a4b8020616a1a2ce9e8b315bd31ca37",
+            "cubes_picked": [
+              "green"
+            ]
+          },
+          "blue": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.406280196883124,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "2a0420756ab0efd753b1f5e126abe160cdb42e8462b9ba037e9565b3bdc96f85",
+            "cubes_picked": [
+              "blue"
+            ]
+          }
+        }
+      },
+      "initial_state_and_camera_digests": [
+        "d6d789dd7483c1b92706be351e190a590ac2578ed8bf2f42bbdd23e8b8e6e206",
+        "5e4abc6e61a6e3f19af347f08c0f9cbdc8a575c541b64014ce745541e196880f",
+        "f6c67b37f5e97abe8e43f1122aeedac36fdf629489b90c335042c8a2f01f16c1"
+      ]
+    },
+    {
+      "layout": {
+        "id": 82017,
+        "seed": 3236482458,
+        "split": "blind",
+        "blocks_xy_yaw": {
+          "red_block": [
+            0.21767875138573828,
+            0.11250814913305557,
+            0.15197652796996974
+          ],
+          "blue_block": [
+            0.229105079017741,
+            -0.0069756742231274205,
+            -0.04460981266561603
+          ],
+          "green_block": [
+            0.2822370230138776,
+            0.10328236399165636,
+            -0.182415141880508
+          ]
+        },
+        "bowl_xy": [
+          0.23302455787493875,
+          -0.1116395040052703
+        ],
+        "grid_cell": [
+          1,
+          7
+        ],
+        "index": 17
+      },
+      "arms": {
+        "before": {
+          "red": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.44682685551934,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "568b098b5672e01855c414a18d2e9cffc95d180671dc90aacfc1d273b1ff499a",
+            "cubes_picked": [
+              "red"
+            ]
+          },
+          "green": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 54.84087827280978,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "1335db57f5c6235aca51825f72c565f694e852303ebc92775173ef3fbd25faba",
+            "cubes_picked": [
+              "green"
+            ]
+          },
+          "blue": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 52.901167105246174,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "1666c94e0fcbb63a4247b23df7a61d6b7894552f9324bd35475fd9b10c73edd6",
+            "cubes_picked": [
+              "blue"
+            ]
+          }
+        },
+        "after": {
+          "red": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.44682685551934,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "568b098b5672e01855c414a18d2e9cffc95d180671dc90aacfc1d273b1ff499a",
+            "cubes_picked": [
+              "red"
+            ]
+          },
+          "green": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.60880378562968,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "aeb953a8552b41e4656edda19760e830ad560eee14156347c22e4043e77a7b9f",
+            "cubes_picked": [
+              "green"
+            ]
+          },
+          "blue": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.61033471283555,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "3d0ead4d538cbfa2fd6702e3144c563829245a7364ad4ce492a1623afb0f90f6",
+            "cubes_picked": [
+              "blue"
+            ]
+          }
+        }
+      },
+      "initial_state_and_camera_digests": [
+        "999e2a12c71a8131e85555fe91ea1efd3d047e8c818b694a480358eaf4cf11e9",
+        "aab5737671892c09f69b88516a16babac1d47eb8d19bf058e1b47569193fe56b",
+        "bf62d1cb9deae4a33b78cd8e2dfb1957a630ee840570697d6b75d36319d0d467"
+      ]
+    },
+    {
+      "layout": {
+        "id": 82018,
+        "seed": 876741685,
+        "split": "blind",
+        "blocks_xy_yaw": {
+          "red_block": [
+            0.23982454032518452,
+            -0.04762262815139737,
+            0.20980376983771087
+          ],
+          "blue_block": [
+            0.25395723360302636,
+            0.08429213803665514,
+            -0.7729959055696748
+          ],
+          "green_block": [
+            0.18394059953239317,
+            -0.034564324776543365,
+            -0.1455742024122294
+          ]
+        },
+        "bowl_xy": [
+          0.2053197609227706,
+          -0.13392317631670336
+        ],
+        "grid_cell": [
+          2,
+          2
+        ],
+        "index": 18
+      },
+      "arms": {
+        "before": {
+          "red": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.80198536698595,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "fa6187a589d9189fec1c9a0b95581e1cf7306cb3103a105e7b19500f4340d07b",
+            "cubes_picked": [
+              "red"
+            ]
+          },
+          "green": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 54.155759994953286,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "b4458a398b60d1ca8b2583de9cb2bb33fdbcd95f588aea6228824b19d36d7f7c",
+            "cubes_picked": [
+              "green"
+            ]
+          },
+          "blue": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.55382083683051,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "ff7cd4be008254594dd8fe3148c30ed7959e7e719e66a06e1d465f057911de4c",
+            "cubes_picked": [
+              "blue"
+            ]
+          }
+        },
+        "after": {
+          "red": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.80198536698595,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "fa6187a589d9189fec1c9a0b95581e1cf7306cb3103a105e7b19500f4340d07b",
+            "cubes_picked": [
+              "red"
+            ]
+          },
+          "green": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 54.88603277408143,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "fa4d17294abe39b4c9251d80e62662d8d04c3112ef33b89fc8c5c9ad3139323d",
+            "cubes_picked": [
+              "green"
+            ]
+          },
+          "blue": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.55305730857829,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "b217db9447e9f4976b393cc00c78b43c058aa9b2d6c470cc8b99175e544b26d6",
+            "cubes_picked": [
+              "blue"
+            ]
+          }
+        }
+      },
+      "initial_state_and_camera_digests": [
+        "3ffc7b3d20dfbe02335a8b047c785e9defee1c6800324017517f52302d3a52a1",
+        "7dc29f007bd6b38552874ffedeecd150982313c5843c232087b605704d96cc17",
+        "0c5f3dde21000e4fc52d37d612e6466e9af0a2a1d55fe7f1b46044efdb40c895"
+      ]
+    },
+    {
+      "layout": {
+        "id": 82019,
+        "seed": 4153569945,
+        "split": "blind",
+        "blocks_xy_yaw": {
+          "red_block": [
+            0.2638752775464988,
+            0.038678590898241966,
+            -0.7520197438897824
+          ],
+          "blue_block": [
+            0.21140951679737177,
+            0.10756150805342732,
+            -0.5198798377271412
+          ],
+          "green_block": [
+            0.1928267681213391,
+            -9.300623913002792e-05,
+            -0.7241737183703849
+          ]
+        },
+        "bowl_xy": [
+          0.20625576982582755,
+          -0.08166879262940797
+        ],
+        "grid_cell": [
+          3,
+          5
+        ],
+        "index": 19
+      },
+      "arms": {
+        "before": {
+          "red": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.331558118180205,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "15a3e25ef26076ac43b67dbac5c27272cab92383aa330ccd98de1006a8eed8c2",
+            "cubes_picked": [
+              "red"
+            ]
+          },
+          "green": {
+            "success": false,
+            "reason": "timeout",
+            "peak_lift_mm": 0.0,
+            "hold_s": 0.0,
+            "trace_sha256": "84cd3f61fd07825d063da3c02a8f592acb9a96df639c9555338db3ad0185f6ca",
+            "cubes_picked": []
+          },
+          "blue": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 54.45388926545715,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "549cdae5686f15959a47f6413404ed6453d27ed25bf563fb3b28d6fb080c7892",
+            "cubes_picked": [
+              "blue"
+            ]
+          }
+        },
+        "after": {
+          "red": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.331558118180205,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "15a3e25ef26076ac43b67dbac5c27272cab92383aa330ccd98de1006a8eed8c2",
+            "cubes_picked": [
+              "red"
+            ]
+          },
+          "green": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 52.818493352835134,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "4ae788772f714802bc7af6cb9ebc30539c145abfe36f5ef85138b802366dceb1",
+            "cubes_picked": [
+              "green"
+            ]
+          },
+          "blue": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.35289755930928,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "c930b9efdc98da6bc3328cf5236dc75077b34e81140bc6dbe84ff77463fd7e4d",
+            "cubes_picked": [
+              "blue"
+            ]
+          }
+        }
+      },
+      "initial_state_and_camera_digests": [
+        "6521b5d01bb760496b06316bc4a03a1b0690b05a7c8c51d01780112c9c8c80f0",
+        "4021cc21960be0c9295a56efaecc0bcfeb8c882b690b11b38b2395b76a0209b4",
+        "4d597f2c145f77b7a9a146abd60f1544770692f037cb4d8cd04f5fa39057b6e4"
+      ]
+    },
+    {
+      "layout": {
+        "id": 82020,
+        "seed": 3510393517,
+        "split": "blind",
+        "blocks_xy_yaw": {
+          "red_block": [
+            0.20375436277601341,
+            0.037392803403610064,
+            0.13732473602303596
+          ],
+          "blue_block": [
+            0.26769687444209544,
+            0.026376780744136574,
+            -0.7629919366656027
+          ],
+          "green_block": [
+            0.21063389762145723,
+            -0.09185764368945878,
+            0.5303637100201626
+          ]
+        },
+        "bowl_xy": [
+          0.20705756278944537,
+          0.11689195717258857
+        ],
+        "grid_cell": [
+          0,
+          5
+        ],
+        "index": 20
+      },
+      "arms": {
+        "before": {
+          "red": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.330554941433014,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "80ebec97c3114cfac45eadf7be3ce087c8e2e7ee56e530c9e40dc22787526cc2",
+            "cubes_picked": [
+              "red"
+            ]
+          },
+          "green": {
+            "success": false,
+            "reason": "timeout",
+            "peak_lift_mm": 3.675605484018589,
+            "hold_s": 0.0,
+            "trace_sha256": "47ed1889fb7fc1d190dd83b7ea80704c1a449c12da822b4d052d938aa6bcf434",
+            "cubes_picked": []
+          },
+          "blue": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.13046918779548,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "b3ecc65136043c17a1f3e7fd7ee9ddfb1a80f238610d112dabfcc9461c1ac47e",
+            "cubes_picked": [
+              "blue"
+            ]
+          }
+        },
+        "after": {
+          "red": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.330554941433014,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "80ebec97c3114cfac45eadf7be3ce087c8e2e7ee56e530c9e40dc22787526cc2",
+            "cubes_picked": [
+              "red"
+            ]
+          },
+          "green": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.41250912539702,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "c9c843676586c8d4f16e6ae24a01f1e59903a9ba5d0d5398473873c10d189e63",
+            "cubes_picked": [
+              "green"
+            ]
+          },
+          "blue": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.44605522819899,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "1fececde8e6f8fadd722676ef3403c04c857a6eebdd5cb85057314ca9187613c",
+            "cubes_picked": [
+              "blue"
+            ]
+          }
+        }
+      },
+      "initial_state_and_camera_digests": [
+        "e878fb016535f93aa63b7156b943a3dce6ab59c39f50a1921008b0ca9d22909b",
+        "9a5ab823c518eb0af8686877d4f3776c1e0688d64e8633d62907dd00b25f3644",
+        "b97ac5315e44b7a221507908d631bc0feadabcba0c9d32da4c3db8e38cd1a2af"
+      ]
+    },
+    {
+      "layout": {
+        "id": 82021,
+        "seed": 1179245685,
+        "split": "blind",
+        "blocks_xy_yaw": {
+          "red_block": [
+            0.2253890834157785,
+            -0.11073827700025304,
+            -0.3648252255475357
+          ],
+          "blue_block": [
+            0.2255866717904598,
+            0.013448744466231566,
+            -0.6447922729287855
+          ],
+          "green_block": [
+            0.28431222822518004,
+            0.09084267498181506,
+            -0.5156127272328604
+          ]
+        },
+        "bowl_xy": [
+          0.17699543971417903,
+          0.13943199734270736
+        ],
+        "grid_cell": [
+          1,
+          0
+        ],
+        "index": 21
+      },
+      "arms": {
+        "before": {
+          "red": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.754174323924794,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "40fa32da267f7c7a00ddb95c2025a102143e513d2bf9c621e0e3c5e1d744f58b",
+            "cubes_picked": [
+              "red"
+            ]
+          },
+          "green": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 54.52887620189102,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "5430f2e1f94eaefe186584fb30069a4977bbad379a150578a27633b670d2af10",
+            "cubes_picked": [
+              "green"
+            ]
+          },
+          "blue": {
+            "success": false,
+            "reason": "timeout",
+            "peak_lift_mm": 3.1328902083279044,
+            "hold_s": 0.0,
+            "trace_sha256": "e781658a1fae0ad6dde142531ecf17531a2f18b9efa9687733ae779248819498",
+            "cubes_picked": []
+          }
+        },
+        "after": {
+          "red": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.754174323924794,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "40fa32da267f7c7a00ddb95c2025a102143e513d2bf9c621e0e3c5e1d744f58b",
+            "cubes_picked": [
+              "red"
+            ]
+          },
+          "green": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 54.19193316765081,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "4d02612a2a7709e3352bb7e258508cad089bbe60b0c695436378ab3f6c6f3087",
+            "cubes_picked": [
+              "green"
+            ]
+          },
+          "blue": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 54.178489104568264,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "cc7f63848412c2867aded3a9b254003d888da52e4e26f04c3549ddb3c435ddee",
+            "cubes_picked": [
+              "blue"
+            ]
+          }
+        }
+      },
+      "initial_state_and_camera_digests": [
+        "4dc983bc1d42eae5a06f012a2e839cb6fa6358f5b96d1c317e64fdea6a601144",
+        "7f261bd80be4ced24cebc92cfeeff526dda08274369789760267b6612c2e7b86",
+        "2027f01cd5855fd0d87ee7bbd7075fb004ef38e5e33d28a186d96d6d5085fe4c"
+      ]
+    },
+    {
+      "layout": {
+        "id": 82022,
+        "seed": 4089885421,
+        "split": "blind",
+        "blocks_xy_yaw": {
+          "red_block": [
+            0.25243348504869434,
+            -0.028775538947486495,
+            0.09577692701506435
+          ],
+          "blue_block": [
+            0.18023024292802067,
+            0.038033537175658494,
+            0.14221074107104414
+          ],
+          "green_block": [
+            0.20661576672443938,
+            0.1161660809665048,
+            -0.5628563354802866
+          ]
+        },
+        "bowl_xy": [
+          0.25995392880898316,
+          0.06196494190186655
+        ],
+        "grid_cell": [
+          2,
+          3
+        ],
+        "index": 22
+      },
+      "arms": {
+        "before": {
+          "red": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.02378929799437,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "68d6c3041e1d8a5d5ff12db11df8991937d04df0faa677b2aed9ab7019b5fdd3",
+            "cubes_picked": [
+              "red"
+            ]
+          },
+          "green": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 54.37528299660352,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "595c283b043dccae20b2bfeffcaff18ed3f9572500574d28aab3248a8fa1025c",
+            "cubes_picked": [
+              "green"
+            ]
+          },
+          "blue": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 54.59247893797156,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "2185ff39ba69f7641cf7457e97674070d4651007487b5537d3a68bdf0af48129",
+            "cubes_picked": [
+              "blue"
+            ]
+          }
+        },
+        "after": {
+          "red": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.02378929799437,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "68d6c3041e1d8a5d5ff12db11df8991937d04df0faa677b2aed9ab7019b5fdd3",
+            "cubes_picked": [
+              "red"
+            ]
+          },
+          "green": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 54.430221986653926,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "62f9737496501e39c123c40a0815709a207b5e20e4569b009dc61c39a5e60ebe",
+            "cubes_picked": [
+              "green"
+            ]
+          },
+          "blue": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.81097198673092,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "df83a985c28f78e190564aca52b115eb1c1911f31e7a541a019d0dc926a655cd",
+            "cubes_picked": [
+              "blue"
+            ]
+          }
+        }
+      },
+      "initial_state_and_camera_digests": [
+        "7a7816a18c9bcc11871099055bd693794b741125169b2dc9837ebafb20b589e9",
+        "fc4b164cd27732208a6844703da25f61430cf6d0779acf36dc634c61badc37e7",
+        "87be7962cd9360d8adf35fbc7761b39e1f8d90b5796ffe55e45dc71b6c4ee025"
+      ]
+    },
+    {
+      "layout": {
+        "id": 82023,
+        "seed": 1030556898,
+        "split": "blind",
+        "blocks_xy_yaw": {
+          "red_block": [
+            0.2718992836726185,
+            0.08707688927133925,
+            0.6977336559123755
+          ],
+          "blue_block": [
+            0.17888145810886083,
+            -0.06067256872195277,
+            -0.5509681648081507
+          ],
+          "green_block": [
+            0.27081979335598766,
+            0.005323060277469677,
+            -0.7092663501324014
+          ]
+        },
+        "bowl_xy": [
+          0.20505089817717553,
+          0.05009686674502589
+        ],
+        "grid_cell": [
+          3,
+          6
+        ],
+        "index": 23
+      },
+      "arms": {
+        "before": {
+          "red": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.93438945294612,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "ead33af9e302f68780a6e35b707bb90257e5cbb95fe4f0247f3343b7cac45ca7",
+            "cubes_picked": [
+              "red"
+            ]
+          },
+          "green": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 54.347250622029236,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "48f525ecccfb87bf7014e8fa77988ad80380f8804064222552277996068dae60",
+            "cubes_picked": [
+              "green"
+            ]
+          },
+          "blue": {
+            "success": false,
+            "reason": "timeout",
+            "peak_lift_mm": 1.1686107983964953,
+            "hold_s": 0.0,
+            "trace_sha256": "6a32c7d85c0cc0acffa7e2e92c9d5667afa0256369c7339108b74db5f12e32ca",
+            "cubes_picked": []
+          }
+        },
+        "after": {
+          "red": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.93438945294612,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "ead33af9e302f68780a6e35b707bb90257e5cbb95fe4f0247f3343b7cac45ca7",
+            "cubes_picked": [
+              "red"
+            ]
+          },
+          "green": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 54.10139960080336,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "e1da09ad81f55a93d6f293c26c147d3eea21c415cd555f6b117600a17d08cf1d",
+            "cubes_picked": [
+              "green"
+            ]
+          },
+          "blue": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 56.404942109421974,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "b25ece83a3b8168d58006dedd00a81cafa9e1598634f67ce155ee7b64331770d",
+            "cubes_picked": [
+              "blue"
+            ]
+          }
+        }
+      },
+      "initial_state_and_camera_digests": [
+        "995a4621c13601ea55a8ac3af61edb5e5592afad899346c333f581cfa3b4a302",
+        "a7f1e4e0f01e8ac22f50215ca731186c3c435476f9cb6c782a8f88b18d125dbf",
+        "19ec1d419f5f4fe142c8b81df06d20872d7627e18d5b36da03110d6d7b11adee"
+      ]
+    },
+    {
+      "layout": {
+        "id": 82024,
+        "seed": 3946386813,
+        "split": "blind",
+        "blocks_xy_yaw": {
+          "red_block": [
+            0.19142502753656243,
+            0.09470698136049854,
+            0.19445665384038824
+          ],
+          "blue_block": [
+            0.2550308548200796,
+            -0.03864208228849998,
+            -0.028994043580986006
+          ],
+          "green_block": [
+            0.2531602677772051,
+            -0.10480966823106094,
+            -0.1483589378424256
+          ]
+        },
+        "bowl_xy": [
+          0.179098194405802,
+          -0.07876943153568304
+        ],
+        "grid_cell": [
+          0,
+          6
+        ],
+        "index": 24
+      },
+      "arms": {
+        "before": {
+          "red": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 52.93950913020363,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "858bba0574a6eef26335e8d1f536b93490c4da0f6512330b2f625dd2b3b1048d",
+            "cubes_picked": [
+              "red"
+            ]
+          },
+          "green": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 54.26967405635083,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "69ae732b65b853e682a7e2250340b92fb3223b0b61afed2cbe8263d030d33c20",
+            "cubes_picked": [
+              "green"
+            ]
+          },
+          "blue": {
+            "success": false,
+            "reason": "timeout",
+            "peak_lift_mm": 1.2983877331472389,
+            "hold_s": 0.0,
+            "trace_sha256": "0c0591885c1f2b8ca7aea51834ab56c984cadd8d97d154c5db9f9a7ac14d61fe",
+            "cubes_picked": []
+          }
+        },
+        "after": {
+          "red": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 52.93950913020363,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "858bba0574a6eef26335e8d1f536b93490c4da0f6512330b2f625dd2b3b1048d",
+            "cubes_picked": [
+              "red"
+            ]
+          },
+          "green": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.97707015854658,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "ee651633af5b18a1b419953a5d8d4cdbd59ccd0148f0df8e4b750e111c2696f6",
+            "cubes_picked": [
+              "green"
+            ]
+          },
+          "blue": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.4050401382526,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "ecdecf3b944f1626a8c5b8a3684e1e119f6ea98644e3cd7a53826295d586d2b9",
+            "cubes_picked": [
+              "blue"
+            ]
+          }
+        }
+      },
+      "initial_state_and_camera_digests": [
+        "142782b8daec8e9028225b9d82c111a0b829d676f1fc0a3b8ee3155eca4ca40f",
+        "52eaf94d630bc06fa7ad5dabad6f96bd4b86ec768846348ff78d85e83f30723b",
+        "ecada58c0eb23349f89e137456124c016636eb706cbc493651f31e76d794bf63"
+      ]
+    },
+    {
+      "layout": {
+        "id": 82025,
+        "seed": 3916679136,
+        "split": "blind",
+        "blocks_xy_yaw": {
+          "red_block": [
+            0.21649170811080937,
+            -0.06529062590239737,
+            0.4220817467619975
+          ],
+          "blue_block": [
+            0.17053382367057712,
+            -0.0025165653166536184,
+            -0.28462778812100265
+          ],
+          "green_block": [
+            0.2362914227713532,
+            0.13051671487656943,
+            0.6299808057515448
+          ]
+        },
+        "bowl_xy": [
+          0.25412798683070725,
+          0.025880085361036892
+        ],
+        "grid_cell": [
+          1,
+          1
+        ],
+        "index": 25
+      },
+      "arms": {
+        "before": {
+          "red": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 52.60270007076082,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "04488da77612ac803d9179782b100991229ea5723939bdf182828e9a203c4f1b",
+            "cubes_picked": [
+              "red"
+            ]
+          },
+          "green": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.37506991430463,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "cd9e20943a680ac1d93f5d4ab83c2b1f0a482a5303350d9b9ea02f88fbe4fa52",
+            "cubes_picked": [
+              "green"
+            ]
+          },
+          "blue": {
+            "success": false,
+            "reason": "timeout",
+            "peak_lift_mm": 4.018652331366628,
+            "hold_s": 0.0,
+            "trace_sha256": "d4ff1d79ae439e466f3deb01284db0da8b02bdd58cc6e962e82239a2f1eaf427",
+            "cubes_picked": []
+          }
+        },
+        "after": {
+          "red": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 52.60270007076082,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "04488da77612ac803d9179782b100991229ea5723939bdf182828e9a203c4f1b",
+            "cubes_picked": [
+              "red"
+            ]
+          },
+          "green": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.37674401333045,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "d7054b130806c5c9988c1fd98dad85326df783e68c3e19003e224397f6deef65",
+            "cubes_picked": [
+              "green"
+            ]
+          },
+          "blue": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 56.799224642930454,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "9954cfd766bb2ca685d87e223019f46d6bfe5a3a0bee458925a2af59e23c2edd",
+            "cubes_picked": [
+              "blue"
+            ]
+          }
+        }
+      },
+      "initial_state_and_camera_digests": [
+        "5fb17846f2295164a3307a40a8c7077eada9b4783d13b916ddb381c19572707a",
+        "3f6340b3dbab9206ab4e56a6ff159c44c1b657f0fbc5ff2bae3375be988bed61",
+        "880fe3732d72f5b82cdd99ac719b07ecd32ba8a714f971edb0c692ce8276a93a"
+      ]
+    },
+    {
+      "layout": {
+        "id": 82026,
+        "seed": 2535821439,
+        "split": "blind",
+        "blocks_xy_yaw": {
+          "red_block": [
+            0.2441072275301676,
+            0.005214548411165282,
+            -0.4463121170620904
+          ],
+          "blue_block": [
+            0.1850501069331627,
+            -0.05029377406992262,
+            0.7474618681162548
+          ],
+          "green_block": [
+            0.2635597504770989,
+            -0.11677426805816238,
+            0.6148748455344333
+          ]
+        },
+        "bowl_xy": [
+          0.25915096470022975,
+          0.1366667176746825
+        ],
+        "grid_cell": [
+          2,
+          4
+        ],
+        "index": 26
+      },
+      "arms": {
+        "before": {
+          "red": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 54.26474904203951,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "d9121911d154b090a8f72033695d27a44f3cf0684a5e9c63d843110735df8fbf",
+            "cubes_picked": [
+              "red"
+            ]
+          },
+          "green": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 52.93535457223113,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "ef71faef12bfd1dadb7fac8a5424490909c260a8395d25fa2ed1176522cb7f51",
+            "cubes_picked": [
+              "green"
+            ]
+          },
+          "blue": {
+            "success": false,
+            "reason": "timeout",
+            "peak_lift_mm": 3.747078283629012,
+            "hold_s": 0.0,
+            "trace_sha256": "10cef222542281b7c14371a09ea44f7eb159f7f946ac4d00f24342a097d145ab",
+            "cubes_picked": []
+          }
+        },
+        "after": {
+          "red": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 54.26474904203951,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "d9121911d154b090a8f72033695d27a44f3cf0684a5e9c63d843110735df8fbf",
+            "cubes_picked": [
+              "red"
+            ]
+          },
+          "green": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.000672978429144,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "b34f46fa828af557c71447595cc27a406573a23a98dbe26136fe307af8ae9c83",
+            "cubes_picked": [
+              "green"
+            ]
+          },
+          "blue": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.952947366405965,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "19de5e28a8e3479b4bd554902aad1e2ef9888cedec9ac2a246b219ba7086b927",
+            "cubes_picked": [
+              "blue"
+            ]
+          }
+        }
+      },
+      "initial_state_and_camera_digests": [
+        "76c1f6723546718b99bf24a7defba034e38d9da58b9849052c392f7acc6c2d63",
+        "d7f800c0fcbc3ff7125d3255594bfd8841260006f7501c961a62e743a50a415c",
+        "a386daee5769af14fa5e1f25cd8ba48456135bfd2faa84b79b36b16494ad2670"
+      ]
+    },
+    {
+      "layout": {
+        "id": 82027,
+        "seed": 3936044285,
+        "split": "blind",
+        "blocks_xy_yaw": {
+          "red_block": [
+            0.2594529752283565,
+            0.1118514595322713,
+            -0.2978545312722932
+          ],
+          "blue_block": [
+            0.2725839577727972,
+            -0.0017068362004877546,
+            0.7042556546177003
+          ],
+          "green_block": [
+            0.2593914799904199,
+            -0.09877537616960125,
+            -0.7211756737629949
+          ]
+        },
+        "bowl_xy": [
+          0.18206168295821507,
+          -0.0873015574552507
+        ],
+        "grid_cell": [
+          3,
+          7
+        ],
+        "index": 27
+      },
+      "arms": {
+        "before": {
+          "red": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.8551469355172,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "9816b18cf742f013c37262f72682b00e5aa4df05e50840dd4667829d3147a45c",
+            "cubes_picked": [
+              "red"
+            ]
+          },
+          "green": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 54.68159041374893,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "581272345c41edd283a4cc79f09e16742cdba232bc7f2138722abcfa4d60bd20",
+            "cubes_picked": [
+              "green"
+            ]
+          },
+          "blue": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 54.02358402176914,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "56e1b42e1fdd8b589e2c2072c8c8775b6ac17622455a5eef75b37c87c9498a88",
+            "cubes_picked": [
+              "blue"
+            ]
+          }
+        },
+        "after": {
+          "red": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.8551469355172,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "9816b18cf742f013c37262f72682b00e5aa4df05e50840dd4667829d3147a45c",
+            "cubes_picked": [
+              "red"
+            ]
+          },
+          "green": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 54.55669824172156,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "035c4a8009d2b6da7533155267cbaa7e0a7ca990967ce1596a8df605a371d32d",
+            "cubes_picked": [
+              "green"
+            ]
+          },
+          "blue": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 54.12614551437174,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "69fe6587d0c7edd32cbc386d0c05c43aa431a69a52f5e99d00d69f42f3259595",
+            "cubes_picked": [
+              "blue"
+            ]
+          }
+        }
+      },
+      "initial_state_and_camera_digests": [
+        "b4c6a479aabfdc8e9d6e3589d4cd977469d78cabc68ce7376e1d0c8c66694608",
+        "81e11202d0189a81a61804fa467db14eac30bf6a097b9d0675a148a6b7769a90",
+        "2822abdf35941416f011c37a1ce5882116258e355cc7466b94489139ff7e8733"
+      ]
+    },
+    {
+      "layout": {
+        "id": 82028,
+        "seed": 338930840,
+        "split": "blind",
+        "blocks_xy_yaw": {
+          "red_block": [
+            0.20692618859656975,
+            0.10398097731316325,
+            0.7113432135519964
+          ],
+          "blue_block": [
+            0.263016373574109,
+            0.13394503929570037,
+            0.032957989787150255
+          ],
+          "green_block": [
+            0.2729798897433037,
+            -0.10091912609075315,
+            0.318463569170538
+          ]
+        },
+        "bowl_xy": [
+          0.197273769966604,
+          -0.05413618166088367
+        ],
+        "grid_cell": [
+          0,
+          7
+        ],
+        "index": 28
+      },
+      "arms": {
+        "before": {
+          "red": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 54.12206814878022,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "ec9216271e2c36b0624ef19054047b86f7b24f6ca8bf9970aea177fbee5829b0",
+            "cubes_picked": [
+              "red"
+            ]
+          },
+          "green": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.81463136874175,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "f8603b05fd7c6bb44a8e656ab472cd3d7e3d3eb13b1689a3b7e8a90149140c65",
+            "cubes_picked": [
+              "green"
+            ]
+          },
+          "blue": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 54.142386107054726,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "430a518e1e59701d820f465bac91e4b1a2fb1384b29f037b0751cde97b76bfef",
+            "cubes_picked": [
+              "blue"
+            ]
+          }
+        },
+        "after": {
+          "red": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 54.12206814878022,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "ec9216271e2c36b0624ef19054047b86f7b24f6ca8bf9970aea177fbee5829b0",
+            "cubes_picked": [
+              "red"
+            ]
+          },
+          "green": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.93007218406615,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "2dab18222d9c147dcecc6ddd519276036b665dd92f589ea36e95cc4c706b3dae",
+            "cubes_picked": [
+              "green"
+            ]
+          },
+          "blue": {
+            "success": false,
+            "reason": "timeout",
+            "peak_lift_mm": 5.138608242969852,
+            "hold_s": 0.0,
+            "trace_sha256": "9371505b6aee4a8ec0309f043b8747ee87391d4472de724f6d4a53348d7ced57",
+            "cubes_picked": []
+          }
+        }
+      },
+      "initial_state_and_camera_digests": [
+        "0b6b4cd34eda2fe103906fa5cdb270ddc44806a4453d63b254909db98a410759",
+        "b2d29fe4ced4345a4157a0477bc557ff79a4c6981a03933bf023be9825738d23",
+        "788214214dd9789186501022d6f2688a762c45741b8b38634451391d302d0c79"
+      ]
+    },
+    {
+      "layout": {
+        "id": 82029,
+        "seed": 1668783635,
+        "split": "blind",
+        "blocks_xy_yaw": {
+          "red_block": [
+            0.22811085069127146,
+            -0.03294543022128042,
+            -0.6186899789681497
+          ],
+          "blue_block": [
+            0.24734310462704806,
+            0.13536142263084808,
+            0.35690366123405126
+          ],
+          "green_block": [
+            0.19085830522125152,
+            -0.10477550456693574,
+            0.36559959658127084
+          ]
+        },
+        "bowl_xy": [
+          0.19548698305475343,
+          0.05682439426465399
+        ],
+        "grid_cell": [
+          1,
+          2
+        ],
+        "index": 29
+      },
+      "arms": {
+        "before": {
+          "red": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 52.863188527665486,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "b8a6b1c02c9296bf57f2c86ba913f2a0690a267706eb8221db43fdebf68b303e",
+            "cubes_picked": [
+              "red"
+            ]
+          },
+          "green": {
+            "success": false,
+            "reason": "timeout",
+            "peak_lift_mm": 2.2771407530747747,
+            "hold_s": 0.0,
+            "trace_sha256": "500a8adb18f44d918446a7ba2c153690cc2864eb57f31740dc2f32e5f4d6a5aa",
+            "cubes_picked": []
+          },
+          "blue": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 52.96674038710283,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "61ed6a469ef6e1860447263a29aa7d09605683f2103f8e36af52bfb054f11358",
+            "cubes_picked": [
+              "blue"
+            ]
+          }
+        },
+        "after": {
+          "red": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 52.863188527665486,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "b8a6b1c02c9296bf57f2c86ba913f2a0690a267706eb8221db43fdebf68b303e",
+            "cubes_picked": [
+              "red"
+            ]
+          },
+          "green": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 54.024190483637696,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "e006c36d8e426d9582ae31821ad9c0727ab40209292b4a8cf3607cb22df4874c",
+            "cubes_picked": [
+              "green"
+            ]
+          },
+          "blue": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 52.93896206480786,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "66d8baa9f78200123e6099c897f774b4ab341d17b35ad67c43e3c9da37e5a0c4",
+            "cubes_picked": [
+              "blue"
+            ]
+          }
+        }
+      },
+      "initial_state_and_camera_digests": [
+        "6b4016b09505b3f1540bde8526d719e231bce2b72ff4b09a19dda1682d453346",
+        "0bc9417497f5fc1ff0d475880bcf9c8a2aeeb3d5d40f2471bf64adfde6481286",
+        "434a3786f40215c0e7f933f876ee8988891d65e824eaafa4e0da1dfa43eb9332"
+      ]
+    },
+    {
+      "layout": {
+        "id": 82030,
+        "seed": 2906467887,
+        "split": "blind",
+        "blocks_xy_yaw": {
+          "red_block": [
+            0.244494321930834,
+            0.06332780623920287,
+            0.2566148778395294
+          ],
+          "blue_block": [
+            0.1743276059958954,
+            0.1310119374240852,
+            -0.6883031076171835
+          ],
+          "green_block": [
+            0.22143441392015953,
+            0.1421317739766342,
+            0.09581475040492582
+          ]
+        },
+        "bowl_xy": [
+          0.19288309799101336,
+          -0.032194145683620695
+        ],
+        "grid_cell": [
+          2,
+          5
+        ],
+        "index": 30
+      },
+      "arms": {
+        "before": {
+          "red": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.44414893922445,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "c245824306fbbb9e08377eb536a8353ca2f50622c3d187a986e4ac7fd0e59471",
+            "cubes_picked": [
+              "red"
+            ]
+          },
+          "green": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.19938959926095,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "f353a326385b67857068367e3655bbdbb696762d5887bcc74466854b7cecf9cc",
+            "cubes_picked": [
+              "green"
+            ]
+          },
+          "blue": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 52.90269550519976,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "00d6dd3e4b78f173a3d48ca408303e72a5dc96508e386a40600d416222bb3bfe",
+            "cubes_picked": [
+              "blue"
+            ]
+          }
+        },
+        "after": {
+          "red": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.44414893922445,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "c245824306fbbb9e08377eb536a8353ca2f50622c3d187a986e4ac7fd0e59471",
+            "cubes_picked": [
+              "red"
+            ]
+          },
+          "green": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.34758010919095,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "83b2e726bb37ad45cd6dd18bf9e8c5cf04d414138417b22d71f074e1bb1a2aad",
+            "cubes_picked": [
+              "green"
+            ]
+          },
+          "blue": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 52.74565035261429,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "5956f3c60d58b528de74d4581b3ac771deadfda14b9b26153dfced81c09e70d6",
+            "cubes_picked": [
+              "blue"
+            ]
+          }
+        }
+      },
+      "initial_state_and_camera_digests": [
+        "52ede4365c608e267a688d31c3b568ab45e9d213ea8a9b25a3a0a210f05a4f3a",
+        "325b96c7f5f5e8056d8a87fcb19a72dff42981fe94cd6b6671a9da9a69d15279",
+        "806a99f94f7d35445257297afb33be05d3dbc93b68264390cdf23c3538c19421"
+      ]
+    },
+    {
+      "layout": {
+        "id": 82031,
+        "seed": 3073612493,
+        "split": "blind",
+        "blocks_xy_yaw": {
+          "red_block": [
+            0.2572946383294171,
+            -0.11539723477571226,
+            0.728467713799082
+          ],
+          "blue_block": [
+            0.24945226862238923,
+            0.07297901914020255,
+            0.7094528830772746
+          ],
+          "green_block": [
+            0.17888653534073637,
+            -0.04014492836671828,
+            -0.7208929969456079
+          ]
+        },
+        "bowl_xy": [
+          0.252272172356612,
+          -0.01196314785293956
+        ],
+        "grid_cell": [
+          3,
+          0
+        ],
+        "index": 31
+      },
+      "arms": {
+        "before": {
+          "red": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 54.18960578521418,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "a5d94f93533f6512a98810cb4d9a97e734bb49311e2958ae73ecd4824a607141",
+            "cubes_picked": [
+              "red"
+            ]
+          },
+          "green": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 55.619634838235456,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "bbffbc523e001c2a74eda6e531908604e14d5c04008f941dcd4b21b023e190f2",
+            "cubes_picked": [
+              "green"
+            ]
+          },
+          "blue": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.1480369146073,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "d0fb2707b247ac16ca10e804aa6dd9676ac2042153d5f8986d12bd1162510d72",
+            "cubes_picked": [
+              "blue"
+            ]
+          }
+        },
+        "after": {
+          "red": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 54.18960578521418,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "a5d94f93533f6512a98810cb4d9a97e734bb49311e2958ae73ecd4824a607141",
+            "cubes_picked": [
+              "red"
+            ]
+          },
+          "green": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 54.253556098479095,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "28dc3612c18763058a98c11033fa04c8ad2a065c90f80b4e9e137e3fdce75037",
+            "cubes_picked": [
+              "green"
+            ]
+          },
+          "blue": {
+            "success": true,
+            "reason": "lifted_and_held",
+            "peak_lift_mm": 53.078807905448016,
+            "hold_s": 0.3999999999999915,
+            "trace_sha256": "eed8b9e1e2d904bb9d236f007684d211623567152180cab89a1037bc2007f2de",
+            "cubes_picked": [
+              "blue"
+            ]
+          }
+        }
+      },
+      "initial_state_and_camera_digests": [
+        "4a4e8db2751a0ac771f4014db0169627a5c8c060622e572dbf355c3c473a9a30",
+        "6b60696511205f9711417ea360c3c8d77557f4c8895bf4295117b2aedb0d97dd",
+        "07c1f58caa1e29610db8dc717855ae2c090e083759ea2a8d7e75cbde7a4255a0"
+      ]
+    }
+  ]
+}

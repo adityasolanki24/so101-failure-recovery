@@ -1,0 +1,1616 @@
+{
+  "protocol": "training/recovery_transfer_protocol.json",
+  "adapter_sha256": "49657b7041e5355fa1beab2a24a0528bbb59a897bb581349e32f31fc28a0613a",
+  "scores": {
+    "fit-check": {
+      "before": 2,
+      "after": 3,
+      "n": 3,
+      "gains": 1,
+      "losses": 0,
+      "exact_p_two_sided": 1.0
+    },
+    "earlier": {
+      "before": 0,
+      "after": 1,
+      "n": 1,
+      "gains": 1,
+      "losses": 0,
+      "exact_p_two_sided": 1.0
+    },
+    "transfer": {
+      "before": 30,
+      "after": 28,
+      "n": 32,
+      "gains": 2,
+      "losses": 4,
+      "exact_p_two_sided": 0.6875
+    }
+  },
+  "trials": [
+    {
+      "parent": {
+        "cohort": "fit-check",
+        "index": 0,
+        "layout": 2,
+        "arm": "parent",
+        "source_snapshot": "d85e487f985eb5cbb755cca16157876c899eb39efa2ac331fdc3eb5b8b38a22f",
+        "initial_state_sha256": "7ee03d4fa25641387020532bc8af4a7fc90e71d01a4b09b4b0a49506f1bef2b8",
+        "first_camera_sha256": [
+          "45652d57a189683c131fed7973edbffcc1878a0d21ab821696676412dfb70db7",
+          "dfb4547149dc55c2b8e431fe3283c631d04f2d61d4f381dea184e252fa9de5ef"
+        ],
+        "original_z": 0.0101,
+        "success": true,
+        "reason": "lifted_and_held",
+        "peak_lift_mm": 55.599367626451375,
+        "hold_s": 0.40000000000006253,
+        "recovery_ticks": 156,
+        "teacher_actions": 0,
+        "decoder": null,
+        "trace_sha256": "2f24d9450711bf5d6763661ba1fb5b0c780daa3ab10abf18e7c784f95133e2bf"
+      },
+      "taught": {
+        "cohort": "fit-check",
+        "index": 0,
+        "layout": 2,
+        "arm": "taught",
+        "source_snapshot": "d85e487f985eb5cbb755cca16157876c899eb39efa2ac331fdc3eb5b8b38a22f",
+        "initial_state_sha256": "7ee03d4fa25641387020532bc8af4a7fc90e71d01a4b09b4b0a49506f1bef2b8",
+        "first_camera_sha256": [
+          "45652d57a189683c131fed7973edbffcc1878a0d21ab821696676412dfb70db7",
+          "dfb4547149dc55c2b8e431fe3283c631d04f2d61d4f381dea184e252fa9de5ef"
+        ],
+        "original_z": 0.0101,
+        "success": true,
+        "reason": "lifted_and_held",
+        "peak_lift_mm": 47.579798367391454,
+        "hold_s": 0.40000000000006253,
+        "recovery_ticks": 178,
+        "teacher_actions": 0,
+        "decoder": "local-demonstrations",
+        "trace_sha256": "c30c419ec3cb372b19c27b42161430a08fc8f2fa722d1af28ab7b52355e71d46"
+      }
+    },
+    {
+      "parent": {
+        "cohort": "fit-check",
+        "index": 1,
+        "layout": 2,
+        "arm": "parent",
+        "source_snapshot": "2643be88f8faa5198dbaa774ad291eaa91e96f512cc7ddf145b5b1b295ad3688",
+        "initial_state_sha256": "60df04ac724253e374d3eb3d16f052ccfc8cadc173c48462289c787c24f15c32",
+        "first_camera_sha256": [
+          "cec1dd5859d665a7d17d4b1b1df44ac4a1739a9365bd20750540512309ba4bfc",
+          "eef20488894a00e6fd9fe9c8b66761dd2075d1a50e213b5b41f2e939e8adf6a7"
+        ],
+        "original_z": 0.0101,
+        "success": false,
+        "reason": "timeout",
+        "peak_lift_mm": 4.848979675704132,
+        "hold_s": 0.0,
+        "recovery_ticks": 240,
+        "teacher_actions": 0,
+        "decoder": null,
+        "trace_sha256": "87a63bb73bf22cdbaf1904c0761f76d034b4b0193f20b56f689f360999231921"
+      },
+      "taught": {
+        "cohort": "fit-check",
+        "index": 1,
+        "layout": 2,
+        "arm": "taught",
+        "source_snapshot": "2643be88f8faa5198dbaa774ad291eaa91e96f512cc7ddf145b5b1b295ad3688",
+        "initial_state_sha256": "60df04ac724253e374d3eb3d16f052ccfc8cadc173c48462289c787c24f15c32",
+        "first_camera_sha256": [
+          "cec1dd5859d665a7d17d4b1b1df44ac4a1739a9365bd20750540512309ba4bfc",
+          "eef20488894a00e6fd9fe9c8b66761dd2075d1a50e213b5b41f2e939e8adf6a7"
+        ],
+        "original_z": 0.0101,
+        "success": true,
+        "reason": "lifted_and_held",
+        "peak_lift_mm": 49.787815333955514,
+        "hold_s": 0.40000000000006253,
+        "recovery_ticks": 175,
+        "teacher_actions": 0,
+        "decoder": "local-demonstrations",
+        "trace_sha256": "0673093e1461766167d0cd6c57d54c6e61b5636359fe552e50bcd83315424b23"
+      }
+    },
+    {
+      "parent": {
+        "cohort": "fit-check",
+        "index": 2,
+        "layout": 2,
+        "arm": "parent",
+        "source_snapshot": "58348b250f7194ca6aa8cf8ecc747c5345f025b79027c0489e12eff1d9c1bf4c",
+        "initial_state_sha256": "d22b0430a7262fc03639d22090bed713bd1ee6de77a9c4da6e4c5d27e4010928",
+        "first_camera_sha256": [
+          "7e3d4ee36cf71ad84812634b09566dba26add26cebe69c48b9fedea3e25facd4",
+          "27a88e759a516927ae953157c0e30537640490836abee7a20a0a4461760059c5"
+        ],
+        "original_z": 0.0101,
+        "success": true,
+        "reason": "lifted_and_held",
+        "peak_lift_mm": 53.66146960691334,
+        "hold_s": 0.40000000000006253,
+        "recovery_ticks": 157,
+        "teacher_actions": 0,
+        "decoder": null,
+        "trace_sha256": "185c33c8704d17b7a1c2c80649a79f00a51158b06e5a88ac38eb57ffdfae7da1"
+      },
+      "taught": {
+        "cohort": "fit-check",
+        "index": 2,
+        "layout": 2,
+        "arm": "taught",
+        "source_snapshot": "58348b250f7194ca6aa8cf8ecc747c5345f025b79027c0489e12eff1d9c1bf4c",
+        "initial_state_sha256": "d22b0430a7262fc03639d22090bed713bd1ee6de77a9c4da6e4c5d27e4010928",
+        "first_camera_sha256": [
+          "7e3d4ee36cf71ad84812634b09566dba26add26cebe69c48b9fedea3e25facd4",
+          "27a88e759a516927ae953157c0e30537640490836abee7a20a0a4461760059c5"
+        ],
+        "original_z": 0.0101,
+        "success": true,
+        "reason": "lifted_and_held",
+        "peak_lift_mm": 47.05047663891937,
+        "hold_s": 0.40000000000006253,
+        "recovery_ticks": 178,
+        "teacher_actions": 0,
+        "decoder": "local-demonstrations",
+        "trace_sha256": "e4ad6b4d0c49a3c6115f934e1045704a139506f19219e207ea80f9c2714aeaf7"
+      }
+    },
+    {
+      "parent": {
+        "cohort": "earlier",
+        "index": 0,
+        "layout": 2,
+        "arm": "parent",
+        "source_snapshot": "a0c5b374ae7233eb1bab4fca0fed9f2933c0b6c82beca938f50993b77ae7aa8f",
+        "initial_state_sha256": "beb48adaa16c05304b8a8405f4370f1cb586bc6318fdce7792258c77683c2d8d",
+        "first_camera_sha256": [
+          "040b2095eb90904edb650e7c6e51466481b8df894919bb4041c68e1ca3dea348",
+          "f8c4487eb62ef75fcd418750be573b33445fe11af772a8507bfd1337e25abf9b"
+        ],
+        "original_z": 0.0101,
+        "success": false,
+        "reason": "timeout",
+        "peak_lift_mm": 2.7174208055650384,
+        "hold_s": 0.0,
+        "recovery_ticks": 240,
+        "teacher_actions": 0,
+        "decoder": null,
+        "trace_sha256": "d839b3f2f77558e70809a300d661158ff62da4ccb591aca37ac633584df1d50f"
+      },
+      "taught": {
+        "cohort": "earlier",
+        "index": 0,
+        "layout": 2,
+        "arm": "taught",
+        "source_snapshot": "a0c5b374ae7233eb1bab4fca0fed9f2933c0b6c82beca938f50993b77ae7aa8f",
+        "initial_state_sha256": "beb48adaa16c05304b8a8405f4370f1cb586bc6318fdce7792258c77683c2d8d",
+        "first_camera_sha256": [
+          "040b2095eb90904edb650e7c6e51466481b8df894919bb4041c68e1ca3dea348",
+          "f8c4487eb62ef75fcd418750be573b33445fe11af772a8507bfd1337e25abf9b"
+        ],
+        "original_z": 0.0101,
+        "success": true,
+        "reason": "lifted_and_held",
+        "peak_lift_mm": 51.38097299067479,
+        "hold_s": 0.40000000000006253,
+        "recovery_ticks": 170,
+        "teacher_actions": 0,
+        "decoder": "local-demonstrations",
+        "trace_sha256": "2317def4c8f7c7156579d0595357a4c390319f163004482a5f2d3922417ecaf2"
+      }
+    },
+    {
+      "parent": {
+        "cohort": "transfer",
+        "index": 0,
+        "layout": 20000,
+        "arm": "parent",
+        "source_snapshot": "fd3585b0cd99fa4dd079af4cd403da7674198a0de56eb514dc2b37da34e9dfe3",
+        "initial_state_sha256": "951c2fa43e0d75623eea40a4c9b3b905c7397f7bee067b7659633e324e896f27",
+        "first_camera_sha256": [
+          "f171401871ff49e1cd8b68c85195a6d235ea1c8706e07a7d84f2106698413aba",
+          "e990eeba43c35f86d9e10640d0b76b1c567bd93bdbaf6ea7c6839bbc811c9e58"
+        ],
+        "original_z": 0.0101,
+        "success": true,
+        "reason": "lifted_and_held",
+        "peak_lift_mm": 55.6246981391018,
+        "hold_s": 0.40000000000006253,
+        "recovery_ticks": 128,
+        "teacher_actions": 0,
+        "decoder": null,
+        "trace_sha256": "a796564dd9aadf26914b19c8f6794c2762b475ddf874e160935f3778d39662fd"
+      },
+      "taught": {
+        "cohort": "transfer",
+        "index": 0,
+        "layout": 20000,
+        "arm": "taught",
+        "source_snapshot": "fd3585b0cd99fa4dd079af4cd403da7674198a0de56eb514dc2b37da34e9dfe3",
+        "initial_state_sha256": "951c2fa43e0d75623eea40a4c9b3b905c7397f7bee067b7659633e324e896f27",
+        "first_camera_sha256": [
+          "f171401871ff49e1cd8b68c85195a6d235ea1c8706e07a7d84f2106698413aba",
+          "e990eeba43c35f86d9e10640d0b76b1c567bd93bdbaf6ea7c6839bbc811c9e58"
+        ],
+        "original_z": 0.0101,
+        "success": false,
+        "reason": "timeout",
+        "peak_lift_mm": 0.0,
+        "hold_s": 0.0,
+        "recovery_ticks": 240,
+        "teacher_actions": 0,
+        "decoder": "spatial-motor",
+        "trace_sha256": "df9d2de780a2d7d28000469f7a5e305d091daf31af844718144002c020fe0dbf"
+      }
+    },
+    {
+      "parent": {
+        "cohort": "transfer",
+        "index": 1,
+        "layout": 20001,
+        "arm": "parent",
+        "source_snapshot": "fa7e5eabbf9c0932cf3b1136c08ccf0eb9e7552989530a2f42df8bd5aa90ff17",
+        "initial_state_sha256": "3597829922016419bacd412b3f7ba1ffd77dad644f194302deeccd43ea50ed12",
+        "first_camera_sha256": [
+          "0dae952e779693826c445dd29010df9ccaac3ac4ebe6e0978a5819d2b7743ced",
+          "24f150e37d0c0c95489786914c71580ce9eab30da27691f9d18ef2a5f5a402de"
+        ],
+        "original_z": 0.0101,
+        "success": true,
+        "reason": "lifted_and_held",
+        "peak_lift_mm": 52.80142665217363,
+        "hold_s": 0.40000000000006253,
+        "recovery_ticks": 157,
+        "teacher_actions": 0,
+        "decoder": null,
+        "trace_sha256": "f5188d5c50434a81de552fc3c70c429638be77bb4e38537b5fa7c09bc9657fee"
+      },
+      "taught": {
+        "cohort": "transfer",
+        "index": 1,
+        "layout": 20001,
+        "arm": "taught",
+        "source_snapshot": "fa7e5eabbf9c0932cf3b1136c08ccf0eb9e7552989530a2f42df8bd5aa90ff17",
+        "initial_state_sha256": "3597829922016419bacd412b3f7ba1ffd77dad644f194302deeccd43ea50ed12",
+        "first_camera_sha256": [
+          "0dae952e779693826c445dd29010df9ccaac3ac4ebe6e0978a5819d2b7743ced",
+          "24f150e37d0c0c95489786914c71580ce9eab30da27691f9d18ef2a5f5a402de"
+        ],
+        "original_z": 0.0101,
+        "success": true,
+        "reason": "lifted_and_held",
+        "peak_lift_mm": 52.63475362753205,
+        "hold_s": 0.40000000000006253,
+        "recovery_ticks": 211,
+        "teacher_actions": 0,
+        "decoder": "spatial-motor",
+        "trace_sha256": "378f66428a05d0114df7535f1f67628ed30306068023b8e3b78453a4dc29cda9"
+      }
+    },
+    {
+      "parent": {
+        "cohort": "transfer",
+        "index": 2,
+        "layout": 20002,
+        "arm": "parent",
+        "source_snapshot": "68b5e4f99b1a411ac2042523d21fba78230924039a93e4a23017e91ec4421d9f",
+        "initial_state_sha256": "46160aa5fedc999b31014ddeb63eaf2e656325ffff7b76e646f10aad3b3943c3",
+        "first_camera_sha256": [
+          "cd9f9e712557fed6e2766445b2bdf8171280d91be6f4127c8a041c7885a0c060",
+          "b8dee0897390756111ddbdf5bd56a7df71ed9259b66e8215a271d45a725a004c"
+        ],
+        "original_z": 0.0101,
+        "success": true,
+        "reason": "lifted_and_held",
+        "peak_lift_mm": 53.2056081689493,
+        "hold_s": 0.40000000000006253,
+        "recovery_ticks": 157,
+        "teacher_actions": 0,
+        "decoder": null,
+        "trace_sha256": "f6115b17987ed3cef114dc715f0ee304d7a85a3b0ef2a8e18b5e7e9028e2fae4"
+      },
+      "taught": {
+        "cohort": "transfer",
+        "index": 2,
+        "layout": 20002,
+        "arm": "taught",
+        "source_snapshot": "68b5e4f99b1a411ac2042523d21fba78230924039a93e4a23017e91ec4421d9f",
+        "initial_state_sha256": "46160aa5fedc999b31014ddeb63eaf2e656325ffff7b76e646f10aad3b3943c3",
+        "first_camera_sha256": [
+          "cd9f9e712557fed6e2766445b2bdf8171280d91be6f4127c8a041c7885a0c060",
+          "b8dee0897390756111ddbdf5bd56a7df71ed9259b66e8215a271d45a725a004c"
+        ],
+        "original_z": 0.0101,
+        "success": true,
+        "reason": "lifted_and_held",
+        "peak_lift_mm": 53.20668849790515,
+        "hold_s": 0.40000000000006253,
+        "recovery_ticks": 181,
+        "teacher_actions": 0,
+        "decoder": "spatial-motor",
+        "trace_sha256": "20bf757b4a8d1a66f2b2c302dfdf47032eefe202d5a4f55ff7acf7bbfcbb344d"
+      }
+    },
+    {
+      "parent": {
+        "cohort": "transfer",
+        "index": 3,
+        "layout": 20003,
+        "arm": "parent",
+        "source_snapshot": "c444c88c5455827921e6dc3f7e567b227660c2996db18994f383b6d60243085a",
+        "initial_state_sha256": "64ea6418bd047d98d80e190342ec22de1e4ab133698bf4058fbf9266062d9456",
+        "first_camera_sha256": [
+          "bcbf84dd8910cc3019e529d26cd6e7ec32a7557a36ff3120933a28914089708d",
+          "c62457d1631f09367d2b8fb77a524f88f3f586172a18e1fb46995502ddd3a725"
+        ],
+        "original_z": 0.0101,
+        "success": true,
+        "reason": "lifted_and_held",
+        "peak_lift_mm": 52.980464483590865,
+        "hold_s": 0.40000000000006253,
+        "recovery_ticks": 127,
+        "teacher_actions": 0,
+        "decoder": null,
+        "trace_sha256": "dba66069b96a4803c7285204eeb38605afc5b388c6de6e297ec1ea10d21678ba"
+      },
+      "taught": {
+        "cohort": "transfer",
+        "index": 3,
+        "layout": 20003,
+        "arm": "taught",
+        "source_snapshot": "c444c88c5455827921e6dc3f7e567b227660c2996db18994f383b6d60243085a",
+        "initial_state_sha256": "64ea6418bd047d98d80e190342ec22de1e4ab133698bf4058fbf9266062d9456",
+        "first_camera_sha256": [
+          "bcbf84dd8910cc3019e529d26cd6e7ec32a7557a36ff3120933a28914089708d",
+          "c62457d1631f09367d2b8fb77a524f88f3f586172a18e1fb46995502ddd3a725"
+        ],
+        "original_z": 0.0101,
+        "success": true,
+        "reason": "lifted_and_held",
+        "peak_lift_mm": 52.98046482986728,
+        "hold_s": 0.40000000000006253,
+        "recovery_ticks": 181,
+        "teacher_actions": 0,
+        "decoder": "spatial-motor",
+        "trace_sha256": "7d92308fcfe9c649d3955776509359e41aaabbdab27221db9392a5e471290b45"
+      }
+    },
+    {
+      "parent": {
+        "cohort": "transfer",
+        "index": 4,
+        "layout": 20004,
+        "arm": "parent",
+        "source_snapshot": "bcc20ca5857f95b1411d691799ef3e1a54b9f6d6749fa461ebd68b41442aee6d",
+        "initial_state_sha256": "d72a5fa57c87e6c89751f406bd71cdf217777e0985780f24de1ae6b8008f2379",
+        "first_camera_sha256": [
+          "2075fdb42e23b10a7a8776c089ed3ee4f874f802a8bdcb3e58e7bb07ce7a7976",
+          "fff6d92501a985e303c0e0606ddbc9991536f6a688a0de82007afc110f3f1520"
+        ],
+        "original_z": 0.0101,
+        "success": true,
+        "reason": "lifted_and_held",
+        "peak_lift_mm": 53.142293712095004,
+        "hold_s": 0.40000000000006253,
+        "recovery_ticks": 127,
+        "teacher_actions": 0,
+        "decoder": null,
+        "trace_sha256": "2a0f478c4433f17cd29439adfd4010bf432114a77b2f60c23f06497f21c1e70b"
+      },
+      "taught": {
+        "cohort": "transfer",
+        "index": 4,
+        "layout": 20004,
+        "arm": "taught",
+        "source_snapshot": "bcc20ca5857f95b1411d691799ef3e1a54b9f6d6749fa461ebd68b41442aee6d",
+        "initial_state_sha256": "d72a5fa57c87e6c89751f406bd71cdf217777e0985780f24de1ae6b8008f2379",
+        "first_camera_sha256": [
+          "2075fdb42e23b10a7a8776c089ed3ee4f874f802a8bdcb3e58e7bb07ce7a7976",
+          "fff6d92501a985e303c0e0606ddbc9991536f6a688a0de82007afc110f3f1520"
+        ],
+        "original_z": 0.0101,
+        "success": false,
+        "reason": "timeout",
+        "peak_lift_mm": 0.0,
+        "hold_s": 0.0,
+        "recovery_ticks": 240,
+        "teacher_actions": 0,
+        "decoder": "spatial-motor",
+        "trace_sha256": "e6761999dae10f812317c3a25234cb77ef479ac3c1915e9dd19d19fa969012a6"
+      }
+    },
+    {
+      "parent": {
+        "cohort": "transfer",
+        "index": 5,
+        "layout": 20005,
+        "arm": "parent",
+        "source_snapshot": "3719de8ab3f8b9d5737b5cf2c4871d0f59cb9876bf52117a0ea557836ef1a7d2",
+        "initial_state_sha256": "e09093f4126f3277cba2838aa10898239dbf14cfd3a261bfd38673d9248b1ef2",
+        "first_camera_sha256": [
+          "351c300f5a562bd5084cf16898cb145d4c6a0b8de5b67a17e09908309d367de0",
+          "f804c60b3ea13a2b3f36a1faf8e3a7f8571faaa5d0a0e603fc6eadb9856df338"
+        ],
+        "original_z": 0.0101,
+        "success": true,
+        "reason": "lifted_and_held",
+        "peak_lift_mm": 53.70534560327961,
+        "hold_s": 0.40000000000006253,
+        "recovery_ticks": 158,
+        "teacher_actions": 0,
+        "decoder": null,
+        "trace_sha256": "c3e1f5b7f1937fd888ce38096d8e0be4b1fba94694cb2c5905d78168ffa2f4b3"
+      },
+      "taught": {
+        "cohort": "transfer",
+        "index": 5,
+        "layout": 20005,
+        "arm": "taught",
+        "source_snapshot": "3719de8ab3f8b9d5737b5cf2c4871d0f59cb9876bf52117a0ea557836ef1a7d2",
+        "initial_state_sha256": "e09093f4126f3277cba2838aa10898239dbf14cfd3a261bfd38673d9248b1ef2",
+        "first_camera_sha256": [
+          "351c300f5a562bd5084cf16898cb145d4c6a0b8de5b67a17e09908309d367de0",
+          "f804c60b3ea13a2b3f36a1faf8e3a7f8571faaa5d0a0e603fc6eadb9856df338"
+        ],
+        "original_z": 0.0101,
+        "success": true,
+        "reason": "lifted_and_held",
+        "peak_lift_mm": 53.76881097800847,
+        "hold_s": 0.40000000000006253,
+        "recovery_ticks": 212,
+        "teacher_actions": 0,
+        "decoder": "spatial-motor",
+        "trace_sha256": "b941b1d399c42491d825baa6f2cb8c5e192cc1cb03d0f5347b5e4e63a5dc2b49"
+      }
+    },
+    {
+      "parent": {
+        "cohort": "transfer",
+        "index": 6,
+        "layout": 20006,
+        "arm": "parent",
+        "source_snapshot": "4d1750ec0102028b43c4669c3d2af299e0fc565891f8de81db7d79144dd8a6cf",
+        "initial_state_sha256": "4c2eae9bf3f8a599b2e564ef52e5648efa8049a2ca42098ec23c32d0a749ac04",
+        "first_camera_sha256": [
+          "17d71d1129acd1d1557f94da659bbdc8d60573a09f730361bf027c0d32325d44",
+          "85b99462d2158f4a2b3076d7e7adccc06a05df16b5a0f95f6a737cda0b402f62"
+        ],
+        "original_z": 0.0101,
+        "success": true,
+        "reason": "lifted_and_held",
+        "peak_lift_mm": 54.202542292139,
+        "hold_s": 0.40000000000006253,
+        "recovery_ticks": 155,
+        "teacher_actions": 0,
+        "decoder": null,
+        "trace_sha256": "fedab80284c8ebbdec543c1fa619fd7c0e985f0831f263084e981e2f0ed7e98c"
+      },
+      "taught": {
+        "cohort": "transfer",
+        "index": 6,
+        "layout": 20006,
+        "arm": "taught",
+        "source_snapshot": "4d1750ec0102028b43c4669c3d2af299e0fc565891f8de81db7d79144dd8a6cf",
+        "initial_state_sha256": "4c2eae9bf3f8a599b2e564ef52e5648efa8049a2ca42098ec23c32d0a749ac04",
+        "first_camera_sha256": [
+          "17d71d1129acd1d1557f94da659bbdc8d60573a09f730361bf027c0d32325d44",
+          "85b99462d2158f4a2b3076d7e7adccc06a05df16b5a0f95f6a737cda0b402f62"
+        ],
+        "original_z": 0.0101,
+        "success": true,
+        "reason": "lifted_and_held",
+        "peak_lift_mm": 54.49163021507028,
+        "hold_s": 0.40000000000006253,
+        "recovery_ticks": 179,
+        "teacher_actions": 0,
+        "decoder": "spatial-motor",
+        "trace_sha256": "98daf6ab12c166b5d47692cc045dec314799ec1266ba4ccd7aa3d1b09d0fab49"
+      }
+    },
+    {
+      "parent": {
+        "cohort": "transfer",
+        "index": 7,
+        "layout": 20007,
+        "arm": "parent",
+        "source_snapshot": "4f59e5b05b1a21e23e43f3fd66d1554d9eec9238e428c87fd475ec36b6a59646",
+        "initial_state_sha256": "8f85d1af328cd975cd19877887584db30446acc691505b51dae999fef376e74f",
+        "first_camera_sha256": [
+          "a18998e963f211df4ba14fa2c1b9063b514c60586070787d37dc1ddcf277d7bb",
+          "d2394fa9d7d00003ac2cdcfdadc4606cf875fc204bf0906f22087fe6347d5d4a"
+        ],
+        "original_z": 0.0101,
+        "success": true,
+        "reason": "lifted_and_held",
+        "peak_lift_mm": 52.73649796319095,
+        "hold_s": 0.40000000000006253,
+        "recovery_ticks": 127,
+        "teacher_actions": 0,
+        "decoder": null,
+        "trace_sha256": "7a43f931757f327d1b354f721a0fd1b75a52983a0345d3b3b4918ff9c815ae06"
+      },
+      "taught": {
+        "cohort": "transfer",
+        "index": 7,
+        "layout": 20007,
+        "arm": "taught",
+        "source_snapshot": "4f59e5b05b1a21e23e43f3fd66d1554d9eec9238e428c87fd475ec36b6a59646",
+        "initial_state_sha256": "8f85d1af328cd975cd19877887584db30446acc691505b51dae999fef376e74f",
+        "first_camera_sha256": [
+          "a18998e963f211df4ba14fa2c1b9063b514c60586070787d37dc1ddcf277d7bb",
+          "d2394fa9d7d00003ac2cdcfdadc4606cf875fc204bf0906f22087fe6347d5d4a"
+        ],
+        "original_z": 0.0101,
+        "success": true,
+        "reason": "lifted_and_held",
+        "peak_lift_mm": 52.736498204835726,
+        "hold_s": 0.40000000000006253,
+        "recovery_ticks": 181,
+        "teacher_actions": 0,
+        "decoder": "spatial-motor",
+        "trace_sha256": "363c02a68482099997d41c4c10c16c75c8fc78b0f090893c774bd792336f12c4"
+      }
+    },
+    {
+      "parent": {
+        "cohort": "transfer",
+        "index": 8,
+        "layout": 20008,
+        "arm": "parent",
+        "source_snapshot": "f7b8ab851a730263a6799d66c5f366fc0b109fd7a6faed686835bcfefb61754e",
+        "initial_state_sha256": "5fc67a2e8f6cfabf127e858a6cb15c9eaa6ac02ee48c6221aecc146d582876d5",
+        "first_camera_sha256": [
+          "c6d93fdc980f87e63b2558489d01248ecbea622928a78b7777f1acd276ae3a4e",
+          "718dc5bbf5743a2d3590d745ffda51ea5d3f477b6c2483140caf0cd785c99c7d"
+        ],
+        "original_z": 0.0101,
+        "success": true,
+        "reason": "lifted_and_held",
+        "peak_lift_mm": 53.57374787038285,
+        "hold_s": 0.3999999999999915,
+        "recovery_ticks": 158,
+        "teacher_actions": 0,
+        "decoder": null,
+        "trace_sha256": "36728f737e78e9664f4ff991102c9173684a0e0418b7d76a74526cb3454dac34"
+      },
+      "taught": {
+        "cohort": "transfer",
+        "index": 8,
+        "layout": 20008,
+        "arm": "taught",
+        "source_snapshot": "f7b8ab851a730263a6799d66c5f366fc0b109fd7a6faed686835bcfefb61754e",
+        "initial_state_sha256": "5fc67a2e8f6cfabf127e858a6cb15c9eaa6ac02ee48c6221aecc146d582876d5",
+        "first_camera_sha256": [
+          "c6d93fdc980f87e63b2558489d01248ecbea622928a78b7777f1acd276ae3a4e",
+          "718dc5bbf5743a2d3590d745ffda51ea5d3f477b6c2483140caf0cd785c99c7d"
+        ],
+        "original_z": 0.0101,
+        "success": true,
+        "reason": "lifted_and_held",
+        "peak_lift_mm": 53.573747870383826,
+        "hold_s": 0.40000000000006253,
+        "recovery_ticks": 212,
+        "teacher_actions": 0,
+        "decoder": "spatial-motor",
+        "trace_sha256": "74547f49e0bef13f23aab306932c33f15aae9745e72aa0e587d33bc6e5f1a1ae"
+      }
+    },
+    {
+      "parent": {
+        "cohort": "transfer",
+        "index": 9,
+        "layout": 20009,
+        "arm": "parent",
+        "source_snapshot": "feddd2f1f0dbf15b0848afb23c2b8ccc11331937f89c3e26777e8e30b057bb74",
+        "initial_state_sha256": "df96831e8ba55aefa4e324e2c7d53de036871499345dd9854a553d885c730979",
+        "first_camera_sha256": [
+          "975847463a10f862ee98843f06a9bb69d6fed2f9a15922feb9de42c5e08ade27",
+          "fb07c76f39d29b522bac2e6c7bfc58a5837274b80f2c6f3a6f60dbaafcd9fba3"
+        ],
+        "original_z": 0.0101,
+        "success": true,
+        "reason": "lifted_and_held",
+        "peak_lift_mm": 54.22345634263913,
+        "hold_s": 0.40000000000006253,
+        "recovery_ticks": 158,
+        "teacher_actions": 0,
+        "decoder": null,
+        "trace_sha256": "4f7b32a68a56b0de801bb89e14d2bcf9e466c63888a6b3852eb24257667994c8"
+      },
+      "taught": {
+        "cohort": "transfer",
+        "index": 9,
+        "layout": 20009,
+        "arm": "taught",
+        "source_snapshot": "feddd2f1f0dbf15b0848afb23c2b8ccc11331937f89c3e26777e8e30b057bb74",
+        "initial_state_sha256": "df96831e8ba55aefa4e324e2c7d53de036871499345dd9854a553d885c730979",
+        "first_camera_sha256": [
+          "975847463a10f862ee98843f06a9bb69d6fed2f9a15922feb9de42c5e08ade27",
+          "fb07c76f39d29b522bac2e6c7bfc58a5837274b80f2c6f3a6f60dbaafcd9fba3"
+        ],
+        "original_z": 0.0101,
+        "success": true,
+        "reason": "lifted_and_held",
+        "peak_lift_mm": 53.742805635459135,
+        "hold_s": 0.40000000000006253,
+        "recovery_ticks": 181,
+        "teacher_actions": 0,
+        "decoder": "spatial-motor",
+        "trace_sha256": "792cff9264955e08f12242f185e09d1293008ec8270657066560e1a23ad3612a"
+      }
+    },
+    {
+      "parent": {
+        "cohort": "transfer",
+        "index": 10,
+        "layout": 20010,
+        "arm": "parent",
+        "source_snapshot": "75b74ef7a2e2b45ed6ab90d403d4f77bdaa6b5a9068b8d9ec6b1d6d871397061",
+        "initial_state_sha256": "47e0ccaa915bbfea3652e3f56651f3025bf22cffe0503dc732d12497207a9df2",
+        "first_camera_sha256": [
+          "9d8bb89c35b82ddf2954198d7edd2cbd0825d8ce1e50b3419a9312d78fd015a1",
+          "e61b08cf86e4f3d9c535100fd74cadd626e8955de73b47923d591e8b63476bd5"
+        ],
+        "original_z": 0.0101,
+        "success": true,
+        "reason": "lifted_and_held",
+        "peak_lift_mm": 54.39127657301543,
+        "hold_s": 0.40000000000006253,
+        "recovery_ticks": 127,
+        "teacher_actions": 0,
+        "decoder": null,
+        "trace_sha256": "72b6ab7a9c6352928010f99cb94276cf7dd5563cb6bc671b783162350af23aff"
+      },
+      "taught": {
+        "cohort": "transfer",
+        "index": 10,
+        "layout": 20010,
+        "arm": "taught",
+        "source_snapshot": "75b74ef7a2e2b45ed6ab90d403d4f77bdaa6b5a9068b8d9ec6b1d6d871397061",
+        "initial_state_sha256": "47e0ccaa915bbfea3652e3f56651f3025bf22cffe0503dc732d12497207a9df2",
+        "first_camera_sha256": [
+          "9d8bb89c35b82ddf2954198d7edd2cbd0825d8ce1e50b3419a9312d78fd015a1",
+          "e61b08cf86e4f3d9c535100fd74cadd626e8955de73b47923d591e8b63476bd5"
+        ],
+        "original_z": 0.0101,
+        "success": true,
+        "reason": "lifted_and_held",
+        "peak_lift_mm": 54.698865190860495,
+        "hold_s": 0.40000000000006253,
+        "recovery_ticks": 211,
+        "teacher_actions": 0,
+        "decoder": "spatial-motor",
+        "trace_sha256": "6c1d208cf43dd4797f998791be2c62e357a97d4d37c1c00c5c194f2ea8d8e5bd"
+      }
+    },
+    {
+      "parent": {
+        "cohort": "transfer",
+        "index": 11,
+        "layout": 20011,
+        "arm": "parent",
+        "source_snapshot": "8da20679a039560296ba43bef45e32746bed5fb06dd0a514bcfd8f82e0ad1a31",
+        "initial_state_sha256": "ed0dcbacff4b57c62a18743d8b5d3f08675da0dfdea5a076f5c4db23499b41b7",
+        "first_camera_sha256": [
+          "1d56473bb859c86a58d3b7ee5f9719414b37aeb22da9579bebfb9a6c362ee131",
+          "1ea2d7838584e59f29b0d732b2fb9608aa9e6064093b304f3ee735a44560cdbc"
+        ],
+        "original_z": 0.0101,
+        "success": false,
+        "reason": "reopened_before_hold",
+        "peak_lift_mm": 0.0,
+        "hold_s": 0.0,
+        "recovery_ticks": 30,
+        "teacher_actions": 0,
+        "decoder": null,
+        "trace_sha256": "1c1124eade17c1b35337a736d618d086c3f073d08389f8af63fa914071ca5fa9"
+      },
+      "taught": {
+        "cohort": "transfer",
+        "index": 11,
+        "layout": 20011,
+        "arm": "taught",
+        "source_snapshot": "8da20679a039560296ba43bef45e32746bed5fb06dd0a514bcfd8f82e0ad1a31",
+        "initial_state_sha256": "ed0dcbacff4b57c62a18743d8b5d3f08675da0dfdea5a076f5c4db23499b41b7",
+        "first_camera_sha256": [
+          "1d56473bb859c86a58d3b7ee5f9719414b37aeb22da9579bebfb9a6c362ee131",
+          "1ea2d7838584e59f29b0d732b2fb9608aa9e6064093b304f3ee735a44560cdbc"
+        ],
+        "original_z": 0.0101,
+        "success": true,
+        "reason": "lifted_and_held",
+        "peak_lift_mm": 54.8704363452706,
+        "hold_s": 0.3999999999999915,
+        "recovery_ticks": 182,
+        "teacher_actions": 0,
+        "decoder": "spatial-motor",
+        "trace_sha256": "db156ecbfbc987093a8284486b04c4c481a23cb8101f438acd3385fb17a5ec47"
+      }
+    },
+    {
+      "parent": {
+        "cohort": "transfer",
+        "index": 12,
+        "layout": 20012,
+        "arm": "parent",
+        "source_snapshot": "2485034c9c44d58626c8b331636ee739b325fff327775fa201b6e07f0770a1d2",
+        "initial_state_sha256": "2887e6915f3d8b212f32740c65295ca67623facbfcec3aa2537f891ad54530b2",
+        "first_camera_sha256": [
+          "9f2f37554ff12ed0b4ba1a60c59e0b364104114ad785c6ca2d448f3302089ead",
+          "c0c217a223ab0fd4b04ba1d1bf3796fb97fba8019cf75b5ad04b7ba36a6b060f"
+        ],
+        "original_z": 0.0101,
+        "success": true,
+        "reason": "lifted_and_held",
+        "peak_lift_mm": 52.93540722260428,
+        "hold_s": 0.3999999999999915,
+        "recovery_ticks": 155,
+        "teacher_actions": 0,
+        "decoder": null,
+        "trace_sha256": "aafc0ba403adc507ed81fbb7973b2cf7eac1d1533d19218a56b7021b08c6605c"
+      },
+      "taught": {
+        "cohort": "transfer",
+        "index": 12,
+        "layout": 20012,
+        "arm": "taught",
+        "source_snapshot": "2485034c9c44d58626c8b331636ee739b325fff327775fa201b6e07f0770a1d2",
+        "initial_state_sha256": "2887e6915f3d8b212f32740c65295ca67623facbfcec3aa2537f891ad54530b2",
+        "first_camera_sha256": [
+          "9f2f37554ff12ed0b4ba1a60c59e0b364104114ad785c6ca2d448f3302089ead",
+          "c0c217a223ab0fd4b04ba1d1bf3796fb97fba8019cf75b5ad04b7ba36a6b060f"
+        ],
+        "original_z": 0.0101,
+        "success": true,
+        "reason": "lifted_and_held",
+        "peak_lift_mm": 52.93541771087093,
+        "hold_s": 0.40000000000006253,
+        "recovery_ticks": 209,
+        "teacher_actions": 0,
+        "decoder": "spatial-motor",
+        "trace_sha256": "085b01b0607048fc975e87b16ac41e593d8045081720e70fb3f3943436c5e568"
+      }
+    },
+    {
+      "parent": {
+        "cohort": "transfer",
+        "index": 13,
+        "layout": 20013,
+        "arm": "parent",
+        "source_snapshot": "0924a77335bf10d8f9b3d1ff34c826905022fed78e5d0f868894d3a22ff2116a",
+        "initial_state_sha256": "ee5c2cd2ed22be7bdefff2216df59b46d2cbf253e1f56f38f64003f1f68efa55",
+        "first_camera_sha256": [
+          "9cb445431f232db179be382b51aa0042a1fa2a900dd77e0e6d1f1bb81fe1233c",
+          "175492687820af22a756667fd73eb681191b523e0203699bd230cb65718296a9"
+        ],
+        "original_z": 0.0101,
+        "success": true,
+        "reason": "lifted_and_held",
+        "peak_lift_mm": 53.91694021023617,
+        "hold_s": 0.40000000000006253,
+        "recovery_ticks": 158,
+        "teacher_actions": 0,
+        "decoder": null,
+        "trace_sha256": "03a2d56cd232fe59cd577d8dc40fac53d0f41d7b59d250a8dc8e8d7e02cf33ed"
+      },
+      "taught": {
+        "cohort": "transfer",
+        "index": 13,
+        "layout": 20013,
+        "arm": "taught",
+        "source_snapshot": "0924a77335bf10d8f9b3d1ff34c826905022fed78e5d0f868894d3a22ff2116a",
+        "initial_state_sha256": "ee5c2cd2ed22be7bdefff2216df59b46d2cbf253e1f56f38f64003f1f68efa55",
+        "first_camera_sha256": [
+          "9cb445431f232db179be382b51aa0042a1fa2a900dd77e0e6d1f1bb81fe1233c",
+          "175492687820af22a756667fd73eb681191b523e0203699bd230cb65718296a9"
+        ],
+        "original_z": 0.0101,
+        "success": true,
+        "reason": "lifted_and_held",
+        "peak_lift_mm": 54.006044001896086,
+        "hold_s": 0.40000000000006253,
+        "recovery_ticks": 182,
+        "teacher_actions": 0,
+        "decoder": "spatial-motor",
+        "trace_sha256": "10ff88baa0943b591e9958eb798ab8ac483f00b6f52c6066770d1d1580f9c98d"
+      }
+    },
+    {
+      "parent": {
+        "cohort": "transfer",
+        "index": 14,
+        "layout": 20014,
+        "arm": "parent",
+        "source_snapshot": "cc484578d1658bead05ad1ee09af39d08af1ad6ce15ef749f7f7ed6f71f14120",
+        "initial_state_sha256": "497bd750355eb9cb164157a03a95414c9472c4f92759272b058d623db79c6447",
+        "first_camera_sha256": [
+          "1e4305995cdafadbbecd4040a6006da263e95cf7175a10fba1fb9148190611c2",
+          "beac5fdc8841c01fbfac3b8e096c5da0b0ad7bdfa8086092da4089a40855368d"
+        ],
+        "original_z": 0.0101,
+        "success": true,
+        "reason": "lifted_and_held",
+        "peak_lift_mm": 53.52282287806247,
+        "hold_s": 0.40000000000006253,
+        "recovery_ticks": 157,
+        "teacher_actions": 0,
+        "decoder": null,
+        "trace_sha256": "786f1fc8c3712f8fc4410f2dd135525fa8e284e7650368dcc5d8bfada66bb0f9"
+      },
+      "taught": {
+        "cohort": "transfer",
+        "index": 14,
+        "layout": 20014,
+        "arm": "taught",
+        "source_snapshot": "cc484578d1658bead05ad1ee09af39d08af1ad6ce15ef749f7f7ed6f71f14120",
+        "initial_state_sha256": "497bd750355eb9cb164157a03a95414c9472c4f92759272b058d623db79c6447",
+        "first_camera_sha256": [
+          "1e4305995cdafadbbecd4040a6006da263e95cf7175a10fba1fb9148190611c2",
+          "beac5fdc8841c01fbfac3b8e096c5da0b0ad7bdfa8086092da4089a40855368d"
+        ],
+        "original_z": 0.0101,
+        "success": true,
+        "reason": "lifted_and_held",
+        "peak_lift_mm": 53.502950884595194,
+        "hold_s": 0.40000000000006253,
+        "recovery_ticks": 211,
+        "teacher_actions": 0,
+        "decoder": "spatial-motor",
+        "trace_sha256": "212d59421691c9b5ced7eaf4f283bcc71ee4299349edc525de4e9ecd4672fe75"
+      }
+    },
+    {
+      "parent": {
+        "cohort": "transfer",
+        "index": 15,
+        "layout": 20015,
+        "arm": "parent",
+        "source_snapshot": "5d6131ed8a6df0209f20c9ae0c48ae18aa669184925f6f22d144f12dc79c9a0e",
+        "initial_state_sha256": "b0794dddf70f57748c5863775926925b029e8f5e141831318f09211d12974572",
+        "first_camera_sha256": [
+          "80e4f6349dd9038a26aac25402e42ece1adbf856b09d48914170f473e5af87af",
+          "8833519acb2d7668df23056ac3c8bbb0f05184f67d25be8370b7be4b872296d2"
+        ],
+        "original_z": 0.0101,
+        "success": true,
+        "reason": "lifted_and_held",
+        "peak_lift_mm": 54.31536430637847,
+        "hold_s": 0.40000000000006253,
+        "recovery_ticks": 158,
+        "teacher_actions": 0,
+        "decoder": null,
+        "trace_sha256": "d5c6692060a83c49dbffb9431bd79389021762bcc4d6aecbb700268f02f92968"
+      },
+      "taught": {
+        "cohort": "transfer",
+        "index": 15,
+        "layout": 20015,
+        "arm": "taught",
+        "source_snapshot": "5d6131ed8a6df0209f20c9ae0c48ae18aa669184925f6f22d144f12dc79c9a0e",
+        "initial_state_sha256": "b0794dddf70f57748c5863775926925b029e8f5e141831318f09211d12974572",
+        "first_camera_sha256": [
+          "80e4f6349dd9038a26aac25402e42ece1adbf856b09d48914170f473e5af87af",
+          "8833519acb2d7668df23056ac3c8bbb0f05184f67d25be8370b7be4b872296d2"
+        ],
+        "original_z": 0.0101,
+        "success": true,
+        "reason": "lifted_and_held",
+        "peak_lift_mm": 54.28796460915297,
+        "hold_s": 0.40000000000006253,
+        "recovery_ticks": 182,
+        "teacher_actions": 0,
+        "decoder": "spatial-motor",
+        "trace_sha256": "5b8bb4f7d8540b0d3296b4c971a3280ceecbb2f3c067d508d706f77060805f5a"
+      }
+    },
+    {
+      "parent": {
+        "cohort": "transfer",
+        "index": 16,
+        "layout": 20016,
+        "arm": "parent",
+        "source_snapshot": "18ead6b391e4ed7d32ca4d155215dc61c8914e43c263bfeffc63bfac1ae0fc09",
+        "initial_state_sha256": "64cf964a003adc015c18d1372fa8cb1c288ee34274d250898fd680dfcab1dcef",
+        "first_camera_sha256": [
+          "525a8a7aa9845beef88f07a143405dc05e5a23f4b54c0417040a047e2b462a61",
+          "605328dc2f96d94ce3c77cb60b19f1852ae97d6577b6a80c72d1f165a685a168"
+        ],
+        "original_z": 0.0101,
+        "success": true,
+        "reason": "lifted_and_held",
+        "peak_lift_mm": 53.483523898621335,
+        "hold_s": 0.40000000000006253,
+        "recovery_ticks": 158,
+        "teacher_actions": 0,
+        "decoder": null,
+        "trace_sha256": "68664ab8b13f4a6b2347d2720c206d64074e505b63f68efb2f779733204ec5ff"
+      },
+      "taught": {
+        "cohort": "transfer",
+        "index": 16,
+        "layout": 20016,
+        "arm": "taught",
+        "source_snapshot": "18ead6b391e4ed7d32ca4d155215dc61c8914e43c263bfeffc63bfac1ae0fc09",
+        "initial_state_sha256": "64cf964a003adc015c18d1372fa8cb1c288ee34274d250898fd680dfcab1dcef",
+        "first_camera_sha256": [
+          "525a8a7aa9845beef88f07a143405dc05e5a23f4b54c0417040a047e2b462a61",
+          "605328dc2f96d94ce3c77cb60b19f1852ae97d6577b6a80c72d1f165a685a168"
+        ],
+        "original_z": 0.0101,
+        "success": true,
+        "reason": "lifted_and_held",
+        "peak_lift_mm": 53.327221234657465,
+        "hold_s": 0.40000000000006253,
+        "recovery_ticks": 181,
+        "teacher_actions": 0,
+        "decoder": "spatial-motor",
+        "trace_sha256": "56a7ca1217a763486ccfc6143bc0d3b24898447a6bc4be4562ce6d697aed59ff"
+      }
+    },
+    {
+      "parent": {
+        "cohort": "transfer",
+        "index": 17,
+        "layout": 20017,
+        "arm": "parent",
+        "source_snapshot": "e24204bf6027a1247a9b9c491e4432664976dcd41afa30c9c7d62bbe83be4d2d",
+        "initial_state_sha256": "7bcbfecc9441a564a60711af6864552a9825e4710c77d733eeed5a0c3f5521ed",
+        "first_camera_sha256": [
+          "913f44866533a67dd188b7615caefbcc1b4ded28f9ce56d2d7770f4b4236376f",
+          "74b578b9aeb89eb6fbc4e969c01e9ff0576de090b7c1f758ad378730f0bad870"
+        ],
+        "original_z": 0.0101,
+        "success": true,
+        "reason": "lifted_and_held",
+        "peak_lift_mm": 54.287718961247776,
+        "hold_s": 0.40000000000006253,
+        "recovery_ticks": 158,
+        "teacher_actions": 0,
+        "decoder": null,
+        "trace_sha256": "e6fd38e0a6f1a69cc94f153822352b16a7614501b479488b0c0452cdb97ade5f"
+      },
+      "taught": {
+        "cohort": "transfer",
+        "index": 17,
+        "layout": 20017,
+        "arm": "taught",
+        "source_snapshot": "e24204bf6027a1247a9b9c491e4432664976dcd41afa30c9c7d62bbe83be4d2d",
+        "initial_state_sha256": "7bcbfecc9441a564a60711af6864552a9825e4710c77d733eeed5a0c3f5521ed",
+        "first_camera_sha256": [
+          "913f44866533a67dd188b7615caefbcc1b4ded28f9ce56d2d7770f4b4236376f",
+          "74b578b9aeb89eb6fbc4e969c01e9ff0576de090b7c1f758ad378730f0bad870"
+        ],
+        "original_z": 0.0101,
+        "success": true,
+        "reason": "lifted_and_held",
+        "peak_lift_mm": 54.28743878322466,
+        "hold_s": 0.40000000000006253,
+        "recovery_ticks": 182,
+        "teacher_actions": 0,
+        "decoder": "spatial-motor",
+        "trace_sha256": "97d3cff04066ce5d1bef09c8839e0d0074a30162f0b761d7c2f8d55864e66a4e"
+      }
+    },
+    {
+      "parent": {
+        "cohort": "transfer",
+        "index": 18,
+        "layout": 20018,
+        "arm": "parent",
+        "source_snapshot": "e3b7c6c1a8a77edebe17662ff577b7cf4653ac394afef55456ff0fcb4b25c2c8",
+        "initial_state_sha256": "0db794d61f80d8a2eb2cdba9642a796110d5f178f527867ea7d3e5e7f96c9e17",
+        "first_camera_sha256": [
+          "e8f14347c372361a85995a29f96495be37e287199b205d8f82656909f74a478d",
+          "aeb333ff60e65d50500586a7fb9da07ccef385152d35e830190383013ffe5e3f"
+        ],
+        "original_z": 0.0101,
+        "success": true,
+        "reason": "lifted_and_held",
+        "peak_lift_mm": 53.45140925327782,
+        "hold_s": 0.40000000000006253,
+        "recovery_ticks": 127,
+        "teacher_actions": 0,
+        "decoder": null,
+        "trace_sha256": "06fa6ec1a45a13eed3fb70be17e5a05dd6807137a25d317b0d6fbed7324e1563"
+      },
+      "taught": {
+        "cohort": "transfer",
+        "index": 18,
+        "layout": 20018,
+        "arm": "taught",
+        "source_snapshot": "e3b7c6c1a8a77edebe17662ff577b7cf4653ac394afef55456ff0fcb4b25c2c8",
+        "initial_state_sha256": "0db794d61f80d8a2eb2cdba9642a796110d5f178f527867ea7d3e5e7f96c9e17",
+        "first_camera_sha256": [
+          "e8f14347c372361a85995a29f96495be37e287199b205d8f82656909f74a478d",
+          "aeb333ff60e65d50500586a7fb9da07ccef385152d35e830190383013ffe5e3f"
+        ],
+        "original_z": 0.0101,
+        "success": true,
+        "reason": "lifted_and_held",
+        "peak_lift_mm": 53.648381088954686,
+        "hold_s": 0.40000000000006253,
+        "recovery_ticks": 181,
+        "teacher_actions": 0,
+        "decoder": "spatial-motor",
+        "trace_sha256": "3ff87609becf67ee83da88d6e8d201a4f4278184302b991c3064d0168ef8779e"
+      }
+    },
+    {
+      "parent": {
+        "cohort": "transfer",
+        "index": 19,
+        "layout": 20019,
+        "arm": "parent",
+        "source_snapshot": "d2e07c68f42a09c18bfd704cef317ec237b97e711e9b49f8874fc3ea4839c918",
+        "initial_state_sha256": "8a7f552ec9d106f7ac222ee7085d7f9cabd5d4daefb528eb512f2b5c18e20341",
+        "first_camera_sha256": [
+          "d5330134d7f2041e95125b8b3ae22c84d048b83cc63228dc42d411b2b94fd3f8",
+          "ab09d5a7b32d92e4d7d87e3c0567278a9e974fcfc8e1c5fae1aff433b1220762"
+        ],
+        "original_z": 0.0101,
+        "success": true,
+        "reason": "lifted_and_held",
+        "peak_lift_mm": 54.45905654881096,
+        "hold_s": 0.4000000000000101,
+        "recovery_ticks": 158,
+        "teacher_actions": 0,
+        "decoder": null,
+        "trace_sha256": "ccaecd0f102a2dbdfb33798c713d9cde58a6dc46282b98ad5ffd335e3d18885b"
+      },
+      "taught": {
+        "cohort": "transfer",
+        "index": 19,
+        "layout": 20019,
+        "arm": "taught",
+        "source_snapshot": "d2e07c68f42a09c18bfd704cef317ec237b97e711e9b49f8874fc3ea4839c918",
+        "initial_state_sha256": "8a7f552ec9d106f7ac222ee7085d7f9cabd5d4daefb528eb512f2b5c18e20341",
+        "first_camera_sha256": [
+          "d5330134d7f2041e95125b8b3ae22c84d048b83cc63228dc42d411b2b94fd3f8",
+          "ab09d5a7b32d92e4d7d87e3c0567278a9e974fcfc8e1c5fae1aff433b1220762"
+        ],
+        "original_z": 0.0101,
+        "success": true,
+        "reason": "lifted_and_held",
+        "peak_lift_mm": 54.455890869377136,
+        "hold_s": 0.40000000000006253,
+        "recovery_ticks": 182,
+        "teacher_actions": 0,
+        "decoder": "spatial-motor",
+        "trace_sha256": "5b76b7f56b516b13e9ea9cf88a84064f03ea17918dcf51398b44f50a27c12991"
+      }
+    },
+    {
+      "parent": {
+        "cohort": "transfer",
+        "index": 20,
+        "layout": 20020,
+        "arm": "parent",
+        "source_snapshot": "7c69894a4627a1e69a5fa94584aada9925d4750244a7d406819221fd5378775e",
+        "initial_state_sha256": "7e7f32fe34f4eaedba7c6b4b174e6cbfbf93311300ba23458764aa0a443fb626",
+        "first_camera_sha256": [
+          "262eaaac17701900890ae090285e6e8c8f9cd21df07a53ae254f65f4fdcd987d",
+          "439347acf70804791889d0f942954888d536a70299a39d4786ca8f291d3a81e2"
+        ],
+        "original_z": 0.0101,
+        "success": true,
+        "reason": "lifted_and_held",
+        "peak_lift_mm": 53.394084636848746,
+        "hold_s": 0.40000000000006253,
+        "recovery_ticks": 157,
+        "teacher_actions": 0,
+        "decoder": null,
+        "trace_sha256": "c0e6386d40a2b3404fba305af944ea4cafe55f296f9c727a9674e21e84817e0a"
+      },
+      "taught": {
+        "cohort": "transfer",
+        "index": 20,
+        "layout": 20020,
+        "arm": "taught",
+        "source_snapshot": "7c69894a4627a1e69a5fa94584aada9925d4750244a7d406819221fd5378775e",
+        "initial_state_sha256": "7e7f32fe34f4eaedba7c6b4b174e6cbfbf93311300ba23458764aa0a443fb626",
+        "first_camera_sha256": [
+          "262eaaac17701900890ae090285e6e8c8f9cd21df07a53ae254f65f4fdcd987d",
+          "439347acf70804791889d0f942954888d536a70299a39d4786ca8f291d3a81e2"
+        ],
+        "original_z": 0.0101,
+        "success": true,
+        "reason": "lifted_and_held",
+        "peak_lift_mm": 53.39408511579217,
+        "hold_s": 0.40000000000006253,
+        "recovery_ticks": 211,
+        "teacher_actions": 0,
+        "decoder": "spatial-motor",
+        "trace_sha256": "a88f4289ec20271865912711ed25982f696e802d0a3674b32d784e43ddaae3fa"
+      }
+    },
+    {
+      "parent": {
+        "cohort": "transfer",
+        "index": 21,
+        "layout": 20021,
+        "arm": "parent",
+        "source_snapshot": "c571381c4905704c8f79cdc8e9d5cb7d93d7326cb182bdd66c62bf40ad8a57c5",
+        "initial_state_sha256": "a22fd71b51e09a43af7b411a1343bea9c5a149d09481b4e7264fe91efd0b04ba",
+        "first_camera_sha256": [
+          "24f73bac3ebfd14a1a4f3060a9d2bfb29869c6e50d5af8652e0154476ea455dd",
+          "d0ff257ddf51cca5754a088f9863c5a48fee1e76188996ff3b19f345be19af40"
+        ],
+        "original_z": 0.0101,
+        "success": true,
+        "reason": "lifted_and_held",
+        "peak_lift_mm": 54.22536198383493,
+        "hold_s": 0.40000000000006253,
+        "recovery_ticks": 158,
+        "teacher_actions": 0,
+        "decoder": null,
+        "trace_sha256": "9e12378bb38c6667312d5d1277b6c23438775e5c4a5633610f24cbd5c71e9cd8"
+      },
+      "taught": {
+        "cohort": "transfer",
+        "index": 21,
+        "layout": 20021,
+        "arm": "taught",
+        "source_snapshot": "c571381c4905704c8f79cdc8e9d5cb7d93d7326cb182bdd66c62bf40ad8a57c5",
+        "initial_state_sha256": "a22fd71b51e09a43af7b411a1343bea9c5a149d09481b4e7264fe91efd0b04ba",
+        "first_camera_sha256": [
+          "24f73bac3ebfd14a1a4f3060a9d2bfb29869c6e50d5af8652e0154476ea455dd",
+          "d0ff257ddf51cca5754a088f9863c5a48fee1e76188996ff3b19f345be19af40"
+        ],
+        "original_z": 0.0101,
+        "success": false,
+        "reason": "timeout",
+        "peak_lift_mm": 0.0,
+        "hold_s": 0.0,
+        "recovery_ticks": 240,
+        "teacher_actions": 0,
+        "decoder": "spatial-motor",
+        "trace_sha256": "0e52a262961cae0c56148b2aaf4a8a81f2c2c3a2bd1c9d998f1a352f8c6bec0b"
+      }
+    },
+    {
+      "parent": {
+        "cohort": "transfer",
+        "index": 22,
+        "layout": 20022,
+        "arm": "parent",
+        "source_snapshot": "be700c89386b3fd85bbaeccdbe1d19a45fdd6a57ba1a46b28b59892a3b2d2813",
+        "initial_state_sha256": "4e3d106caad0bef3bb7e19a5d8aef4999a271b0b7d94024f42e90e5b7e8a250c",
+        "first_camera_sha256": [
+          "d18436b387964399e122908e0735a765724e59b4bf6037c2430acc167161a582",
+          "9676a6fc53fa255ab80244ae9de0a9af70743d08d6cc8deaa62d603cc1f2b747"
+        ],
+        "original_z": 0.0101,
+        "success": true,
+        "reason": "lifted_and_held",
+        "peak_lift_mm": 53.39866291101257,
+        "hold_s": 0.40000000000006253,
+        "recovery_ticks": 127,
+        "teacher_actions": 0,
+        "decoder": null,
+        "trace_sha256": "92043b0dc99ea476ee75ed7e665191d37a97ad69bc7f9bde48c0267bdd7d76d4"
+      },
+      "taught": {
+        "cohort": "transfer",
+        "index": 22,
+        "layout": 20022,
+        "arm": "taught",
+        "source_snapshot": "be700c89386b3fd85bbaeccdbe1d19a45fdd6a57ba1a46b28b59892a3b2d2813",
+        "initial_state_sha256": "4e3d106caad0bef3bb7e19a5d8aef4999a271b0b7d94024f42e90e5b7e8a250c",
+        "first_camera_sha256": [
+          "d18436b387964399e122908e0735a765724e59b4bf6037c2430acc167161a582",
+          "9676a6fc53fa255ab80244ae9de0a9af70743d08d6cc8deaa62d603cc1f2b747"
+        ],
+        "original_z": 0.0101,
+        "success": true,
+        "reason": "lifted_and_held",
+        "peak_lift_mm": 53.67688839396996,
+        "hold_s": 0.40000000000006253,
+        "recovery_ticks": 211,
+        "teacher_actions": 0,
+        "decoder": "spatial-motor",
+        "trace_sha256": "2c2ab406cf7b2831c0341893883fb7785c3236b1fc06bbd3d1709090b73d37a7"
+      }
+    },
+    {
+      "parent": {
+        "cohort": "transfer",
+        "index": 23,
+        "layout": 20023,
+        "arm": "parent",
+        "source_snapshot": "cf171e8bc303af5d1f7b3da794740d1fedbb459012bfd19cf40e980e1fa042d1",
+        "initial_state_sha256": "9b2790c650ce8aca08494ccdc80d72a581d62e912620b08e5a4d77f31aebad75",
+        "first_camera_sha256": [
+          "9db3925b04359a0f1fa990aeaadedfd8ec5660acc50d169184b0ccd03c54b617",
+          "65138df4964c8b46feab8c003e2ef6d6d4fdb6d9fd0dd4ff6496f3068e9d2038"
+        ],
+        "original_z": 0.0101,
+        "success": false,
+        "reason": "reopened_before_hold",
+        "peak_lift_mm": 0.0,
+        "hold_s": 0.0,
+        "recovery_ticks": 32,
+        "teacher_actions": 0,
+        "decoder": null,
+        "trace_sha256": "63151503c47ec57d548a5764ca2226cb6a6c32167857ca703db28ccd6106a522"
+      },
+      "taught": {
+        "cohort": "transfer",
+        "index": 23,
+        "layout": 20023,
+        "arm": "taught",
+        "source_snapshot": "cf171e8bc303af5d1f7b3da794740d1fedbb459012bfd19cf40e980e1fa042d1",
+        "initial_state_sha256": "9b2790c650ce8aca08494ccdc80d72a581d62e912620b08e5a4d77f31aebad75",
+        "first_camera_sha256": [
+          "9db3925b04359a0f1fa990aeaadedfd8ec5660acc50d169184b0ccd03c54b617",
+          "65138df4964c8b46feab8c003e2ef6d6d4fdb6d9fd0dd4ff6496f3068e9d2038"
+        ],
+        "original_z": 0.0101,
+        "success": true,
+        "reason": "lifted_and_held",
+        "peak_lift_mm": 53.41026015832673,
+        "hold_s": 0.40000000000006253,
+        "recovery_ticks": 181,
+        "teacher_actions": 0,
+        "decoder": "spatial-motor",
+        "trace_sha256": "d736f30c35e203494a13216666041deedaf12d848c4cad7749597725904e741b"
+      }
+    },
+    {
+      "parent": {
+        "cohort": "transfer",
+        "index": 24,
+        "layout": 20024,
+        "arm": "parent",
+        "source_snapshot": "e824c27160d9f7a8a71b676ad6382aab790d29afee8805cfc60afeb1d807d08e",
+        "initial_state_sha256": "86b893caeee81a366b87dfa01774d60fc08eedccd90754090b0960f40ea97b34",
+        "first_camera_sha256": [
+          "ec43a31ae56560575e6d3d93380d253389c30dc1bebaae10dced70ec62b8bfe0",
+          "d075dc80b9c27a9e08654b22e0a043a40a2a81e71d6ddc477641fbabcd1c25bc"
+        ],
+        "original_z": 0.0101,
+        "success": true,
+        "reason": "lifted_and_held",
+        "peak_lift_mm": 53.5882884552471,
+        "hold_s": 0.40000000000006253,
+        "recovery_ticks": 158,
+        "teacher_actions": 0,
+        "decoder": null,
+        "trace_sha256": "7aefc18a638afe871285877dce49d27209782288f609dc6b90d4bac04747ccb6"
+      },
+      "taught": {
+        "cohort": "transfer",
+        "index": 24,
+        "layout": 20024,
+        "arm": "taught",
+        "source_snapshot": "e824c27160d9f7a8a71b676ad6382aab790d29afee8805cfc60afeb1d807d08e",
+        "initial_state_sha256": "86b893caeee81a366b87dfa01774d60fc08eedccd90754090b0960f40ea97b34",
+        "first_camera_sha256": [
+          "ec43a31ae56560575e6d3d93380d253389c30dc1bebaae10dced70ec62b8bfe0",
+          "d075dc80b9c27a9e08654b22e0a043a40a2a81e71d6ddc477641fbabcd1c25bc"
+        ],
+        "original_z": 0.0101,
+        "success": true,
+        "reason": "lifted_and_held",
+        "peak_lift_mm": 53.506527586293956,
+        "hold_s": 0.40000000000006253,
+        "recovery_ticks": 182,
+        "teacher_actions": 0,
+        "decoder": "spatial-motor",
+        "trace_sha256": "8f00dec9f7c00f74991a1ae0723c43fac10f37410293376fb97759ca6395ea52"
+      }
+    },
+    {
+      "parent": {
+        "cohort": "transfer",
+        "index": 25,
+        "layout": 20025,
+        "arm": "parent",
+        "source_snapshot": "b917c904e8a30c2aa523f20d9ea3059b3766411c29d7ba1a5e9fbdb9204e400d",
+        "initial_state_sha256": "1c2cb45ef58bf3a75ea16ea224d1dbe1c7a7d131dee5424c630869aacbbd2d71",
+        "first_camera_sha256": [
+          "baadd4d323b623acb009033054a6fed124cf79a9d04dd5e791f5e6b189456063",
+          "6a9366e226b63719a2226f55a1f515599c441db8640ce4ec60650a814f696b8f"
+        ],
+        "original_z": 0.0101,
+        "success": true,
+        "reason": "lifted_and_held",
+        "peak_lift_mm": 53.392956506036526,
+        "hold_s": 0.40000000000006253,
+        "recovery_ticks": 127,
+        "teacher_actions": 0,
+        "decoder": null,
+        "trace_sha256": "2e66133fa8ff501e4f1a961dd8eba848e86afacca1c1d7171bcf4ed6a3d4d900"
+      },
+      "taught": {
+        "cohort": "transfer",
+        "index": 25,
+        "layout": 20025,
+        "arm": "taught",
+        "source_snapshot": "b917c904e8a30c2aa523f20d9ea3059b3766411c29d7ba1a5e9fbdb9204e400d",
+        "initial_state_sha256": "1c2cb45ef58bf3a75ea16ea224d1dbe1c7a7d131dee5424c630869aacbbd2d71",
+        "first_camera_sha256": [
+          "baadd4d323b623acb009033054a6fed124cf79a9d04dd5e791f5e6b189456063",
+          "6a9366e226b63719a2226f55a1f515599c441db8640ce4ec60650a814f696b8f"
+        ],
+        "original_z": 0.0101,
+        "success": false,
+        "reason": "timeout",
+        "peak_lift_mm": 3.316516008470258,
+        "hold_s": 0.0,
+        "recovery_ticks": 240,
+        "teacher_actions": 0,
+        "decoder": "spatial-motor",
+        "trace_sha256": "2be61387afde9b63671156f65b18671203b2ef66fec206ff8b0eeb3c1dd30935"
+      }
+    },
+    {
+      "parent": {
+        "cohort": "transfer",
+        "index": 26,
+        "layout": 20026,
+        "arm": "parent",
+        "source_snapshot": "36b800f526733ffac4d12e4ad0855b411470f31a732b72d091397285c8178c48",
+        "initial_state_sha256": "84a1dfa8fd1b7d1a446c237a031328fb20c7bcc99c755fb45e99d67127e3b8c8",
+        "first_camera_sha256": [
+          "2cc99c3d0709c3a8edc7dbc7b9c25e57524388729f9ce95f067ca5bb5abc6bc0",
+          "6abab79f2614c4a27e61430118b8e6d6e7c36ea7fdb1188d115e3fd73473bb2c"
+        ],
+        "original_z": 0.0101,
+        "success": true,
+        "reason": "lifted_and_held",
+        "peak_lift_mm": 53.73850366640073,
+        "hold_s": 0.40000000000006253,
+        "recovery_ticks": 158,
+        "teacher_actions": 0,
+        "decoder": null,
+        "trace_sha256": "5bb5759da7a1eff896910e34a62cc3c443fe0cb805c881bc95ccf5cd1a121578"
+      },
+      "taught": {
+        "cohort": "transfer",
+        "index": 26,
+        "layout": 20026,
+        "arm": "taught",
+        "source_snapshot": "36b800f526733ffac4d12e4ad0855b411470f31a732b72d091397285c8178c48",
+        "initial_state_sha256": "84a1dfa8fd1b7d1a446c237a031328fb20c7bcc99c755fb45e99d67127e3b8c8",
+        "first_camera_sha256": [
+          "2cc99c3d0709c3a8edc7dbc7b9c25e57524388729f9ce95f067ca5bb5abc6bc0",
+          "6abab79f2614c4a27e61430118b8e6d6e7c36ea7fdb1188d115e3fd73473bb2c"
+        ],
+        "original_z": 0.0101,
+        "success": true,
+        "reason": "lifted_and_held",
+        "peak_lift_mm": 53.73850241852436,
+        "hold_s": 0.40000000000006253,
+        "recovery_ticks": 212,
+        "teacher_actions": 0,
+        "decoder": "spatial-motor",
+        "trace_sha256": "7ad9af2c22c8d06ac8fe6f6886f19bcb398c02c332fe2637576000961ab3354d"
+      }
+    },
+    {
+      "parent": {
+        "cohort": "transfer",
+        "index": 27,
+        "layout": 20027,
+        "arm": "parent",
+        "source_snapshot": "e6e84d8b3cfebf1ecc58069745780fe898ce7c67ca1382c16e2c0fbeced0757e",
+        "initial_state_sha256": "b375796475d0c71ad506acb6efe49bc595b2d5eab3d03ec98a47f3181a19654f",
+        "first_camera_sha256": [
+          "41699027d715515147abac062a9de163c803dedc977a0d8abf2f0d51d01b3509",
+          "2e54b75a9095d64619a86b9a6eb31af5f8a1a5c86d30dda71634f9a31886654e"
+        ],
+        "original_z": 0.0101,
+        "success": true,
+        "reason": "lifted_and_held",
+        "peak_lift_mm": 53.10873292751582,
+        "hold_s": 0.40000000000006253,
+        "recovery_ticks": 157,
+        "teacher_actions": 0,
+        "decoder": null,
+        "trace_sha256": "f87c0452ea89d16f1c57c401bca640359afd0ed6e901e01048aa85a455a7dbbb"
+      },
+      "taught": {
+        "cohort": "transfer",
+        "index": 27,
+        "layout": 20027,
+        "arm": "taught",
+        "source_snapshot": "e6e84d8b3cfebf1ecc58069745780fe898ce7c67ca1382c16e2c0fbeced0757e",
+        "initial_state_sha256": "b375796475d0c71ad506acb6efe49bc595b2d5eab3d03ec98a47f3181a19654f",
+        "first_camera_sha256": [
+          "41699027d715515147abac062a9de163c803dedc977a0d8abf2f0d51d01b3509",
+          "2e54b75a9095d64619a86b9a6eb31af5f8a1a5c86d30dda71634f9a31886654e"
+        ],
+        "original_z": 0.0101,
+        "success": true,
+        "reason": "lifted_and_held",
+        "peak_lift_mm": 53.161578284280104,
+        "hold_s": 0.40000000000006253,
+        "recovery_ticks": 181,
+        "teacher_actions": 0,
+        "decoder": "spatial-motor",
+        "trace_sha256": "2de0aba35271ba119c468019f1580af1d3c6bc3cbd0dc8ed343cf78d3f5aea97"
+      }
+    },
+    {
+      "parent": {
+        "cohort": "transfer",
+        "index": 28,
+        "layout": 20028,
+        "arm": "parent",
+        "source_snapshot": "fddf8563136242684c284443dd07e031e77e07f1833a4a3d048115410ec06555",
+        "initial_state_sha256": "3e2ecca0ecb8d2ad6d73d478964f7f08f65d1f24dbe98a2daeccc8a5fc9ff4f3",
+        "first_camera_sha256": [
+          "2eb26fa216cdf570ee888b0c0804ad0646807c02aca5bf9cbb00e10302455831",
+          "c9e8ab0ece7d5da6c3627f4fb64e52d0506f626863482cddcb175560e9b73fbf"
+        ],
+        "original_z": 0.0101,
+        "success": true,
+        "reason": "lifted_and_held",
+        "peak_lift_mm": 53.71009631859873,
+        "hold_s": 0.40000000000006253,
+        "recovery_ticks": 158,
+        "teacher_actions": 0,
+        "decoder": null,
+        "trace_sha256": "d4be2d0c3dbdae9deff42b9fa3f9135b20ca5c222abafa910e54617c9c63540a"
+      },
+      "taught": {
+        "cohort": "transfer",
+        "index": 28,
+        "layout": 20028,
+        "arm": "taught",
+        "source_snapshot": "fddf8563136242684c284443dd07e031e77e07f1833a4a3d048115410ec06555",
+        "initial_state_sha256": "3e2ecca0ecb8d2ad6d73d478964f7f08f65d1f24dbe98a2daeccc8a5fc9ff4f3",
+        "first_camera_sha256": [
+          "2eb26fa216cdf570ee888b0c0804ad0646807c02aca5bf9cbb00e10302455831",
+          "c9e8ab0ece7d5da6c3627f4fb64e52d0506f626863482cddcb175560e9b73fbf"
+        ],
+        "original_z": 0.0101,
+        "success": true,
+        "reason": "lifted_and_held",
+        "peak_lift_mm": 53.497630240157356,
+        "hold_s": 0.40000000000006253,
+        "recovery_ticks": 182,
+        "teacher_actions": 0,
+        "decoder": "spatial-motor",
+        "trace_sha256": "344170ea7132f54bafb851c6bd41481d05a1745e4ce02f2f8ee024a87e924e1e"
+      }
+    },
+    {
+      "parent": {
+        "cohort": "transfer",
+        "index": 29,
+        "layout": 20029,
+        "arm": "parent",
+        "source_snapshot": "dcf477b9e4232268bb41be19cb0ae3f422c6b9ca99386fcdd8d86f25b0f89760",
+        "initial_state_sha256": "edc731221c00d4fc1ae5f27bc895d2766036aa29a9c8e5822b1ae2676c23ab4d",
+        "first_camera_sha256": [
+          "86cfed6a3144238e63ba20119f87c4e1cdfe2cddf11159304b7385021bf83dc3",
+          "28fb2e85790f7e70190cb62dbe7739a2f757732e64307c2a2a7f7e33ee9b5fc0"
+        ],
+        "original_z": 0.0101,
+        "success": true,
+        "reason": "lifted_and_held",
+        "peak_lift_mm": 52.65382798700095,
+        "hold_s": 0.40000000000006253,
+        "recovery_ticks": 127,
+        "teacher_actions": 0,
+        "decoder": null,
+        "trace_sha256": "3709f54dde4cdafd70ff502f405cae78cb0d28e31f4af57387e2833fc5c6413c"
+      },
+      "taught": {
+        "cohort": "transfer",
+        "index": 29,
+        "layout": 20029,
+        "arm": "taught",
+        "source_snapshot": "dcf477b9e4232268bb41be19cb0ae3f422c6b9ca99386fcdd8d86f25b0f89760",
+        "initial_state_sha256": "edc731221c00d4fc1ae5f27bc895d2766036aa29a9c8e5822b1ae2676c23ab4d",
+        "first_camera_sha256": [
+          "86cfed6a3144238e63ba20119f87c4e1cdfe2cddf11159304b7385021bf83dc3",
+          "28fb2e85790f7e70190cb62dbe7739a2f757732e64307c2a2a7f7e33ee9b5fc0"
+        ],
+        "original_z": 0.0101,
+        "success": true,
+        "reason": "lifted_and_held",
+        "peak_lift_mm": 51.50220237114773,
+        "hold_s": 0.40000000000006253,
+        "recovery_ticks": 213,
+        "teacher_actions": 0,
+        "decoder": "spatial-motor",
+        "trace_sha256": "c6c0ee396badc3b03ae63ef2eea871db5533218bbd557a9c34751962a254d0d2"
+      }
+    },
+    {
+      "parent": {
+        "cohort": "transfer",
+        "index": 30,
+        "layout": 20030,
+        "arm": "parent",
+        "source_snapshot": "5b98b965392d186b36722d77bac00721afd41e1f387b680a45e4fad2deb78216",
+        "initial_state_sha256": "391cf3a7d3072a91d28ce009edeaddbb1f650b78dce9a025abf12441706c7b58",
+        "first_camera_sha256": [
+          "bc7b554400ce2c945b32509b56bd619e5a7b40cf0f37ea1b1b8ec01c3c269154",
+          "69cdd94b86703a3b3f01c796f819c5d06b9fdc87167d82879f7d451cd90c6876"
+        ],
+        "original_z": 0.0101,
+        "success": true,
+        "reason": "lifted_and_held",
+        "peak_lift_mm": 53.882353051300264,
+        "hold_s": 0.40000000000006253,
+        "recovery_ticks": 157,
+        "teacher_actions": 0,
+        "decoder": null,
+        "trace_sha256": "c0246fc36b535fc31e8c5b7d73570662471231b9049e7e92369ec76f9eb632ed"
+      },
+      "taught": {
+        "cohort": "transfer",
+        "index": 30,
+        "layout": 20030,
+        "arm": "taught",
+        "source_snapshot": "5b98b965392d186b36722d77bac00721afd41e1f387b680a45e4fad2deb78216",
+        "initial_state_sha256": "391cf3a7d3072a91d28ce009edeaddbb1f650b78dce9a025abf12441706c7b58",
+        "first_camera_sha256": [
+          "bc7b554400ce2c945b32509b56bd619e5a7b40cf0f37ea1b1b8ec01c3c269154",
+          "69cdd94b86703a3b3f01c796f819c5d06b9fdc87167d82879f7d451cd90c6876"
+        ],
+        "original_z": 0.0101,
+        "success": true,
+        "reason": "lifted_and_held",
+        "peak_lift_mm": 53.883572745220235,
+        "hold_s": 0.40000000000006253,
+        "recovery_ticks": 181,
+        "teacher_actions": 0,
+        "decoder": "spatial-motor",
+        "trace_sha256": "5c2e89e2fd67cacc1a73f43e2818cc603e26c9d0f303ad44ef1e88eb321ef897"
+      }
+    },
+    {
+      "parent": {
+        "cohort": "transfer",
+        "index": 31,
+        "layout": 20031,
+        "arm": "parent",
+        "source_snapshot": "e09a6666d822fefaf78a58a2c94dc997840edd1a5d4fac3d4b711c8e50503cd9",
+        "initial_state_sha256": "961196efe2867671bdb6b17033f0e59d72a637596d69e493c62a66352234b3aa",
+        "first_camera_sha256": [
+          "c2f8c99e94dc628d7385af601be2107a493f4471ec102466579f479b7b75ffc5",
+          "7987b2549eb7f6c4bb8bc06aaa7fae458367b36fb074aab6bf529dd3bc59ae7d"
+        ],
+        "original_z": 0.0101,
+        "success": true,
+        "reason": "lifted_and_held",
+        "peak_lift_mm": 54.452323489139765,
+        "hold_s": 0.40000000000006253,
+        "recovery_ticks": 127,
+        "teacher_actions": 0,
+        "decoder": null,
+        "trace_sha256": "867994916a97d9f578729082eca49afa7f9785279cabf41a7d4d7c8926793f68"
+      },
+      "taught": {
+        "cohort": "transfer",
+        "index": 31,
+        "layout": 20031,
+        "arm": "taught",
+        "source_snapshot": "e09a6666d822fefaf78a58a2c94dc997840edd1a5d4fac3d4b711c8e50503cd9",
+        "initial_state_sha256": "961196efe2867671bdb6b17033f0e59d72a637596d69e493c62a66352234b3aa",
+        "first_camera_sha256": [
+          "c2f8c99e94dc628d7385af601be2107a493f4471ec102466579f479b7b75ffc5",
+          "7987b2549eb7f6c4bb8bc06aaa7fae458367b36fb074aab6bf529dd3bc59ae7d"
+        ],
+        "original_z": 0.0101,
+        "success": true,
+        "reason": "lifted_and_held",
+        "peak_lift_mm": 54.45232338848391,
+        "hold_s": 0.40000000000006253,
+        "recovery_ticks": 181,
+        "teacher_actions": 0,
+        "decoder": "spatial-motor",
+        "trace_sha256": "a4450ed759add10fb1d5ce3a55a4bf62e64fb00fc937af14bb6cbaafc9723048"
+      }
+    }
+  ]
+}

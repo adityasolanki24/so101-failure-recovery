@@ -1,0 +1,29 @@
+{
+  "access": "Private raw rollout archives. Public per-trial verdicts and model heads accompany this file.",
+  "archives": [
+    {
+      "run": "continual-grounding-1",
+      "uri": "gs://alloy-hack-so101-data/runs/so101-teach-20261205/continual-posthack/continual-grounding-1-8eb4ac70d56b.zip",
+      "generation": "1796474193848274",
+      "bytes": 13233025,
+      "sha256": "8eb4ac70d56b909c5a6f6e7633ffafe68e6be584a8dc7c5af2ec2850aeb01dd7",
+      "md5_base64": "VzfF3tdDNPX1CNbnvO1ZHw=="
+    },
+    {
+      "run": "grounded-calibration-2",
+      "uri": "gs://alloy-hack-so101-data/runs/so101-teach-20261205/continual-posthack/grounded-calibration-2-635035b81a3f.zip",
+      "generation": "1796474502090374",
+      "bytes": 5731099,
+      "sha256": "635035b81a3f5472168bb5fb87a1794a19e6395134c7b7cc92d221c2c950fbd1",
+      "md5_base64": "zyA38VAd8YmKmV8T0TB10Q=="
+    },
+    {
+      "run": "recovery-transfer-1",
+      "uri": "gs://alloy-hack-so101-data/runs/so101-teach-20261205/continual-posthack/recovery-transfer-1-591a1fd3ba0d.zip",
+      "generation": "1796474182178248",
+      "bytes": 1639091,
+      "sha256": "591a1fd3ba0d86ea3112b886143dc5dc7cfa8729603fb35f20094bba012f4bd8",
+      "md5_base64": "+oVVWk6hKSy5t4Z7XErJHw=="
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "red-parent": {
+    "motor_sha256": "8c60cf7fd8ecb158061337ff20581de56eb44031fab3a43726d3315fe818c227",
+    "votes": {
+      "red": [
+        96,
+        0,
+        0
+      ]
+    },
+    "lessons": []
+  },
+  "after-green": {
+    "motor_sha256": "8c60cf7fd8ecb158061337ff20581de56eb44031fab3a43726d3315fe818c227",
+    "votes": {
+      "red": [
+        96,
+        0,
+        0
+      ],
+      "green": [
+        0,
+        7,
+        0
+      ]
+    },
+    "lessons": [
+      "d0de68543845ffab39aea270bf0d67338b3ebc8ff34685e6d74897e90605b5d6",
+      "074538226c130b5e5fa9a971b5148f787381b9f30f68cc736c34d6744a2dccb5",
+      "d2ed23b9b336dd40950caee55f844ade39ee692eda8a5fde6b11461ce5b92ab0",
+      "dc597cf531fffb9b19202ff6f2e4e5aa3007bf12429b4f26d710815e21b154a9",
+      "e8df7ef32cd0f25d0344c59aa02842479dae6aa1e71d875bae9cc1cb63603540",
+      "a324dc622402ce433f439545d9c933f2b40f915fe6fc6d7ddfdf68765632809f",
+      "838466dda811a1809305470f67470b39836438442d5c57669a9b49d5d0db11c3"
+    ]
+  },
+  "after-blue": {
+    "motor_sha256": "8c60cf7fd8ecb158061337ff20581de56eb44031fab3a43726d3315fe818c227",
+    "votes": {
+      "red": [
+        96,
+        0,
+        0
+      ],
+      "green": [
+        0,
+        7,
+        0
+      ],
+      "blue": [
+        0,
+        0,
+        5
+      ]
+    },
+    "lessons": [
+      "d0de68543845ffab39aea270bf0d67338b3ebc8ff34685e6d74897e90605b5d6",
+      "074538226c130b5e5fa9a971b5148f787381b9f30f68cc736c34d6744a2dccb5",
+      "d2ed23b9b336dd40950caee55f844ade39ee692eda8a5fde6b11461ce5b92ab0",
+      "dc597cf531fffb9b19202ff6f2e4e5aa3007bf12429b4f26d710815e21b154a9",
+      "e8df7ef32cd0f25d0344c59aa02842479dae6aa1e71d875bae9cc1cb63603540",
+      "a324dc622402ce433f439545d9c933f2b40f915fe6fc6d7ddfdf68765632809f",
+      "838466dda811a1809305470f67470b39836438442d5c57669a9b49d5d0db11c3",
+      "14ceb543c41bf71b611c7289345214eae55fc28235e259750946428a2c84731d",
+      "720dbfcb152b09362a28e293dc0541bcb27c1ab78d23d07cf261842015e0983f",
+      "eea0afa86e75a17ba8e22131f197484331b2ac51dcbfc62221dcb9b62571ae52",
+      "66d262e9a3c0d6a9920b2bbf0da9ad27b2e084fc46c7a9b2f3c85f1166e1accc",
+      "f4b1999467af1895e54151372da5da0b26a2394d9f553137d0e5de2809efd49e"
+    ]
+  },
+  "calibrated": {
+    "motor_sha256": "8c60cf7fd8ecb158061337ff20581de56eb44031fab3a43726d3315fe818c227",
+    "votes": {
+      "red": [
+        96,
+        0,
+        0
+      ],
+      "green": [
+        0,
+        7,
+        0
+      ],
+      "blue": [
+        0,
+        0,
+        5
+      ]
+    },
+    "lessons": [
+      "d0de68543845ffab39aea270bf0d67338b3ebc8ff34685e6d74897e90605b5d6",
+      "074538226c130b5e5fa9a971b5148f787381b9f30f68cc736c34d6744a2dccb5",
+      "d2ed23b9b336dd40950caee55f844ade39ee692eda8a5fde6b11461ce5b92ab0",
+      "dc597cf531fffb9b19202ff6f2e4e5aa3007bf12429b4f26d710815e21b154a9",
+      "e8df7ef32cd0f25d0344c59aa02842479dae6aa1e71d875bae9cc1cb63603540",
+      "a324dc622402ce433f439545d9c933f2b40f915fe6fc6d7ddfdf68765632809f",
+      "838466dda811a1809305470f67470b39836438442d5c57669a9b49d5d0db11c3",
+      "14ceb543c41bf71b611c7289345214eae55fc28235e259750946428a2c84731d",
+      "720dbfcb152b09362a28e293dc0541bcb27c1ab78d23d07cf261842015e0983f",
+      "eea0afa86e75a17ba8e22131f197484331b2ac51dcbfc62221dcb9b62571ae52",
+      "66d262e9a3c0d6a9920b2bbf0da9ad27b2e084fc46c7a9b2f3c85f1166e1accc",
+      "f4b1999467af1895e54151372da5da0b26a2394d9f553137d0e5de2809efd49e"
+    ],
+    "rgb_head_sha256": "8c9e8e3166ed5b8e3459ed7b7f398f60d31f4b6a3b5673da5656dad5dd73c769",
+    "calibration_lessons": [
+      "398c27a569c8d28b94f4e5a402a178d896ce1614cbe2c853f71f23a94e840820",
+      "a9fabd78b67f5c0aaad42b468a68dc8c8588aaf3d6551796741f7008b162a0fd",
+      "fe2f00e09cdba34bbe3542bc5222f3b71b9f5f90c6edee0a4e9ad1b304ef9490",
+      "898fe21b88798a7710b9b084c69dc538712ec185d6eaefec18d5ab1a3ab869e2",
+      "fe630d2cffdaadc132fcf5bb84c4fd3175d6b19eb4b058e718c24b8ac43c9567",
+      "aa4b172614233130e55f32f407aebaf73141625d16895438dc91610d54ee0496",
+      "f89f118030684783c25ce2bd652dfaf83e477280ca642914ac0f461c597d446c",
+      "3dd7b92996cb848f4d0e307075887111c01626e53796aa94a485d46cf2de7d2b",
+      "5f00f1f44de3c9ba668bd5931f3a25d1ef6780c2c6fae41c2cc7bea3ebdbd215",
+      "b43e9fbfaca30f637b76b5da40b2bbacc5c75c2d28ab9ebdb4dc7fb98cc844c0",
+      "428b4c7ce564392bceef0e700196b9bf12a3dfc59a642d21084d13515fdbab09",
+      "d3ac6c0fd9f77ae2d4ee633393ca0e04d042e4f8927e894e308a256088363410",
+      "90010e0f625b5de0ad3f0037667734a071f19ed350c622f2257cb880a5cec6bc",
+      "e01f1a1e9cce5951c3abcf1dd30aa9ff5417db9f1b9bf9b8f8c0e73c715c2523",
+      "4560af5078a2cd83a039e0c6a75531801aff48817d23b5301f6d46d4a3832822",
+      "5feb8d8d8f45d6f17c9e8c93af5446ba93e6675008eb6ea52f5ff53928828285",
+      "851464e637cbf28a42794f1a9e0d6aa6fc55ade1ab61298fcd83c8f79c9aa2c6",
+      "cb22bf65f7ec7806cd49efec744d35c84b59e787f8060eac0bc7df78e75aa51a",
+      "b759edbb12eb866c53dc8a9dae3a2639c9e2025b7f3a8a2967a20fdfef3eb831",
+      "392865623c12488eaf9229290ca7b3b4c4d110edd14dbd14f41e7a35e8c11917"
+    ]
+  }
+}
