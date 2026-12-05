@@ -96,7 +96,7 @@ def _frame(obs, key):
 
 
 class _RemotePolicy:
-    def __init__(self, endpoint, deployment, expected_artifact, unit_profile):
+    def __init__(self, endpoint, deployment, expected_artifact, unit_profile, action_timeout_s=5.0):
         from lerobot.inference import FeatureSpec, RemoteInferenceConfig
         from lerobot.remote_inference import RemoteClient
 
@@ -104,7 +104,7 @@ class _RemotePolicy:
         profile_info = unit_profile_metadata(unit_profile)
         config = RemoteInferenceConfig(endpoint=endpoint, deployment=deployment, mode="chunk",
                                       semantics=SEMANTICS, chunk_merge="append",
-                                      expected_artifact=expected_artifact)
+                                      expected_artifact=expected_artifact, action_timeout_s=action_timeout_s)
         self.client = RemoteClient.connect(config)
         try:
             joint_spec = dict(shape=(6,), dtype="float32", names=JOINTS, semantics=SEMANTICS)
@@ -155,7 +155,8 @@ class LearnedPolicyClient:
     name = "groot_lerobot_remote"
     needs_images = True
 
-    def __init__(self, endpoint=None, deployment=None, *, expected_artifact=None, unit_profile=None):
+    def __init__(self, endpoint=None, deployment=None, *, expected_artifact=None, unit_profile=None,
+                 action_timeout_s=5.0):
         deployment = deployment or os.getenv("VOLO_VLA_DEPLOYMENT", "groot")
         unit_profile = unit_profile or os.getenv("VOLO_VLA_UNIT_PROFILE")
         if unit_profile is None:
@@ -166,6 +167,8 @@ class LearnedPolicyClient:
         opts = dict(endpoint=endpoint or os.getenv("VOLO_VLA_ENDPOINT", "tcp/100.114.92.99:7447"),
                     deployment=deployment, unit_profile=unit_profile,
                     expected_artifact=expected_artifact or os.getenv("VOLO_VLA_EXPECTED_ARTIFACT"))
+        if action_timeout_s != 5.0:
+            opts["action_timeout_s"] = action_timeout_s
         self._process = self._policy = None
         command = os.getenv("VOLO_VLA_CLIENT_COMMAND")
         if command:

@@ -1,0 +1,97 @@
+"""Serve a pinned SmolVLA checkpoint and emit its validated VoLo contract after discovery."""
+
+import argparse
+import json
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+import draccus
+import yaml
+from lerobot.configs import PreTrainedConfig
+from lerobot.inference import RemoteInferenceConfig
+from lerobot.remote_inference import RemoteClient
+from lerobot.remote_inference.configs import ServerConfig
+from lerobot.remote_inference.deployment import _inference_identity, artifact_identity
+from smolvla_contract import contract
+
+
+def serve(checkpoint, template, output, device, port):
+    checkpoint = checkpoint.resolve()
+    output.mkdir(exist_ok=False, parents=True)
+    settings = yaml.safe_load(template.read_text())
+    settings["deployment"] = "smolvla"
+    settings["model"].update(repo_or_path=str(checkpoint), device=device)
+    endpoint = f"tcp/127.0.0.1:{port}"
+    settings["zenoh"]["listen_endpoints"] = [endpoint]
+    settings["execution"].update(warmup_calls=1, action_deadline_s=30.0, idle_timeout_s=30.0)
+    cfg = draccus.decode(ServerConfig, settings)
+    policy = PreTrainedConfig.from_pretrained(checkpoint)
+    policy.device = device
+    pin = artifact_identity({"checkpoint": checkpoint}, _inference_identity(cfg, policy))
+    model_contract = contract(checkpoint)
+    path = output / "server.yaml"
+    path.write_text(yaml.safe_dump(settings))
+    log = output / "server.log"
+    with log.open("w") as stream:
+        worker = subprocess.Popen(
+            [
+                str(Path(sys.executable).with_name("lerobot-policy-server")),
+                "--config_path=" + str(path.resolve()),
+            ],
+            stdin=subprocess.DEVNULL,
+            stdout=stream,
+            stderr=subprocess.STDOUT,
+            start_new_session=True,
+        )
+    (output / "server.pid").write_text(str(worker.pid) + "\n")
+    try:
+        end = time.monotonic() + 180
+        while time.monotonic() < end:
+            if worker.poll() is not None:
+                raise RuntimeError(log.read_text(errors="replace")[-2400:])
+            if "Policy server ready" in log.read_text(errors="replace"):
+                break
+            time.sleep(1)
+        else:
+            raise TimeoutError("SmolVLA worker did not warm")
+        client = RemoteClient.connect(
+            RemoteInferenceConfig(
+                endpoint=endpoint,
+                deployment="smolvla",
+                expected_artifact=pin,
+                semantics=settings["semantics"],
+                action_timeout_s=30,
+            )
+        )
+        try:
+            if client.artifact_identity != pin or client.capabilities.execution_steps != 50:
+                raise RuntimeError("Warm service does not match the pinned 50-action checkpoint")
+            receipt = {
+                "artifact_identity": pin,
+                "instance": client.instance_id,
+                "execution_device": device,
+                "model_contract": model_contract,
+            }
+        finally:
+            client.close()
+        (output / "contract.json").write_text(json.dumps(receipt, indent=2) + "\n")
+        return receipt
+    except BaseException:
+        worker.terminate()
+        raise
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    for key in ("checkpoint", "server_template", "output"):
+        parser.add_argument(key, type=Path)
+    parser.add_argument("--device", choices=["cuda", "cpu"], default="cpu")
+    parser.add_argument("--port", type=int, default=17448)
+    args = parser.parse_args()
+    print(
+        json.dumps(
+            serve(args.checkpoint, args.server_template, args.output, args.device, args.port), indent=2
+        )
+    )
