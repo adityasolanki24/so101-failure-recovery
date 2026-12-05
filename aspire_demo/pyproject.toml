@@ -12,6 +12,21 @@ dependencies = [
 
 [project.optional-dependencies]
 test = ["pytest==8.4.2"]
+dataset = [
+    "lerobot==0.4.4",
+    "torch==2.10.0",
+    "torchvision==0.25.0",
+    "torchcodec==0.10.0",
+]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", extra = "dataset", marker = "sys_platform == 'linux' and platform_machine == 'x86_64'" }]
+torchvision = [{ index = "pytorch-cpu", extra = "dataset", marker = "sys_platform == 'linux' and platform_machine == 'x86_64'" }]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

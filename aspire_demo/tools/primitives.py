@@ -262,10 +262,10 @@ class RobotTools:
         q, info = self.solve_ik(xyz, yaw_deg)
         start = w.data.ctrl[w.aids[:5]].copy()
         n = max(100, int(np.max(np.abs(q - start)) / 0.0025))
-        for t in np.linspace(0, 1, n):
+        for t in np.linspace(0, 1, int(np.ceil(n / w.control_steps))):
             u = 3 * t * t - 2 * t * t * t
             w.data.ctrl[w.aids[:5]] = start + (q - start) * u
-            w.advance(1)
+            w.advance(w.control_steps)
         w.advance(100)
         reached = w.world_to_base(w.ee())
         error = float(np.linalg.norm(reached - np.asarray(xyz)))
@@ -289,8 +289,8 @@ class RobotTools:
         w = self.world
         start = float(w.data.ctrl[w.aids[5]])
         target = w.limits[5, 0] + float(opening) * np.ptp(w.limits[5])
-        for t in np.linspace(0, 1, 200):
+        for t in np.linspace(0, 1, 200 // w.control_steps):
             w.data.ctrl[w.aids[5]] = start + (target - start) * t
-            w.advance(1)
+            w.advance(w.control_steps)
         w.advance(80)
         return w.robot_state()

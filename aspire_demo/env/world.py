@@ -21,6 +21,7 @@ JOINTS = [
 ]
 STATE = mj.mjtState.mjSTATE_INTEGRATION
 REVISION = "e68145d8bd793c27fa2c13e31369a616895c5acb"
+CONTROL_FPS = 20
 
 
 def write_json(path, value):
@@ -68,11 +69,15 @@ class World:
         self.max_steps = 30000
         self.events = []
         self.frame_callback = None
+        self.transition_recorder = None
         self.live = None
         self.deadline = float("inf")
 
     def _init_data(self):
         self.data = mj.MjData(self.model)
+        self.control_steps = round(1 / (CONTROL_FPS * self.model.opt.timestep))
+        if not np.isclose(self.control_steps * self.model.opt.timestep, 1 / CONTROL_FPS):
+            raise ValueError("Physics timestep must divide the control period exactly")
         self.qadr = np.array([self.model.joint(n).qposadr[0] for n in JOINTS])
         self.dadr = np.array([self.model.joint(n).dofadr[0] for n in JOINTS])
         self.aids = np.array([self.model.actuator(n).id for n in JOINTS])
@@ -138,8 +143,12 @@ class World:
                 raise RuntimeError("simulation_step_budget_exceeded")
             if time.monotonic() > self.deadline:
                 raise TimeoutError("execution_wall_time_exceeded")
+            if self.transition_recorder is not None:
+                self.transition_recorder.before_step(self)
             mj.mj_step(self.model, self.data)
             self.steps += 1
+            if self.transition_recorder is not None:
+                self.transition_recorder.after_step(self)
             for c in self.data.contact:
                 if c.dist < -0.001:
                     ids = (int(c.geom1), int(c.geom2))
