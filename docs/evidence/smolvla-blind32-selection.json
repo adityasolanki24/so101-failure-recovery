@@ -1,0 +1,133 @@
+{
+  "schema": "so101.alternative_selection.v1",
+  "artifacts": {
+    "base": "sha256:953a8fb7f144bd574fd74a178720cc6d7ed8707b5e02836e179ecd7a96af2828",
+    "tuned": "sha256:89ecaad9f557095c77a04f783140cec979c7b05a185e0e0a85a83c8ed7e81f14"
+  },
+  "contract": {
+    "gate_sha256": "fe1291e85b6143763e60bce6fe792bcf16299ad5ee8d186b81b61a15fc2e45fa",
+    "physics_dt_s": 0.005,
+    "control_hz": 30,
+    "horizon_s": 8.0,
+    "seeding": "seeded simulator geometry; policy session reset for each first attempt",
+    "camera": {
+      "overhead": "overhead",
+      "wrist": "wrist_cam",
+      "rgb_hw": [
+        480,
+        640
+      ]
+    },
+    "action_order": [
+      "shoulder_pan",
+      "shoulder_lift",
+      "elbow_flex",
+      "wrist_flex",
+      "wrist_roll",
+      "gripper"
+    ],
+    "action_units": "absolute radians",
+    "unit_profile": "hqfang-molmoact2-so101-legacy-v1",
+    "joint_names": [
+      "shoulder_pan.pos",
+      "shoulder_lift.pos",
+      "elbow_flex.pos",
+      "wrist_flex.pos",
+      "wrist_roll.pos",
+      "gripper.pos"
+    ],
+    "model_signs": [
+      1,
+      -1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "model_offsets": [
+      0,
+      90,
+      90,
+      0,
+      0,
+      0
+    ],
+    "gripper_ctrlrange_rad": [
+      -0.17453,
+      1.74533
+    ],
+    "unit_profile_sha256": "333db79e605f72b7a5003a36970d5e8422c08315abae6ef5d51253fc96b9bee8",
+    "teacher": "disabled",
+    "chunk_execution": "apply all 50 returned actions before re-observing",
+    "physics_sample_order": [
+      "t_s",
+      "red_center_z_m",
+      "fixed_jaw_positive_force",
+      "moving_jaw_positive_force",
+      "commanded_gripper_aperture"
+    ],
+    "mujoco": "4.1.0",
+    "sim_revision": "51000db6100f6f4e3770ebc567a2f4ab3d760a97",
+    "volo_revision": "a082e528c188a92119a5b1fefcc9a21170232844",
+    "scorer_sha256": "149b7537a237a03b7815474e96a2b6708deb2b337a9e69079fcbcf67b36eb111",
+    "native_horizon": 50,
+    "model_contract": {
+      "family": "smolvla",
+      "base_checkpoint": "lerobot/smolvla_base",
+      "base_revision": "5e8d12a6e2975b0e5e5fce7c8caf47c371d257b6",
+      "horizon": 50,
+      "action_hz": 30,
+      "model_camera_map": {
+        "overhead": "observation.images.camera_0",
+        "wrist": "observation.images.camera_1"
+      },
+      "pretrained_camera_slots": {
+        "overhead": "camera1",
+        "wrist": "camera2"
+      },
+      "model_joints": [
+        "shoulder_pan.pos",
+        "shoulder_lift.pos",
+        "elbow_flex.pos",
+        "wrist_flex.pos",
+        "wrist_roll.pos",
+        "gripper.pos"
+      ],
+      "unit_profile": "hqfang-molmoact2-so101-legacy-v1",
+      "unit_profile_sha256": "333db79e605f72b7a5003a36970d5e8422c08315abae6ef5d51253fc96b9bee8",
+      "normalization_sha256": "caa3a3a16de407df546248b91a4cf20ad53812f9aa1584817a98b049421a0b15",
+      "action_representation": "absolute calibrated degrees and gripper percent; native MEAN_STD"
+    }
+  },
+  "split_sha256": "aa31326df95b4f275910e99378197531166e5f87ca38b6f5938d8eab46afe61a",
+  "layout_generator_sha256": "1b31f91383cb55091cfcc43fa88c9bebc3abf7978c66ec262552ebb6c764d245",
+  "gate_sha256": "fe1291e85b6143763e60bce6fe792bcf16299ad5ee8d186b81b61a15fc2e45fa",
+  "blind_execution_device": "cuda",
+  "analysis": "Paired successes, gains and losses across all 32 fixed layouts; per-arm exact binomial 95% intervals.",
+  "selection_protocol_sha256": "0962638c26afb1dc09b77ac74c26e841f5f0194ac2c249de95f5d537ecffc05f",
+  "development_scores": [
+    {
+      "optimizer_updates": 500,
+      "artifact_identity": "sha256:89ecaad9f557095c77a04f783140cec979c7b05a185e0e0a85a83c8ed7e81f14",
+      "run_sha256": "7a1ba5c488478459e785a7408033e8a6d244167dc7448ae77e35dda5f7dbe916",
+      "successes": 0,
+      "trials": 7
+    },
+    {
+      "optimizer_updates": 1500,
+      "artifact_identity": "sha256:f4258e246b206687958a05e43b67c632c442ef9e7a9162bd1d0de29dacf9b790",
+      "run_sha256": "90b3f2adf0d66d761e6fbe105ce8d3b464f98d60ebc09e39d605f4b1d0383a6f",
+      "successes": 0,
+      "trials": 7
+    },
+    {
+      "optimizer_updates": 3000,
+      "artifact_identity": "sha256:133c20527166b45d1b111396d74f1f49936523cf4efafc0cbd0d4f032f38093c",
+      "run_sha256": "98c7cf1f0c5f70ed2a12fa9b0318504e815562858b99b07ca2d417f10d8d771b",
+      "successes": 0,
+      "trials": 7
+    }
+  ],
+  "selected_optimizer_updates": 500,
+  "base_development_run_sha256": "4766b742466018dd0f03952b2bac91548b35d0f1c1ed565288470e20cd00884c"
+}
