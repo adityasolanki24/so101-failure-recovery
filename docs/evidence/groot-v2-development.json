@@ -1,0 +1,314 @@
+{
+  "schema": "so101.groot_v2_development.v1",
+  "training_updates": 1800,
+  "training_receipt": "groot-v2-training.json",
+  "artifact_identity": "sha256:20c3c84322268f21a80d37b48c6ae6e1c831ae31562508da2c0d589cdc7a0cb7",
+  "scope": "Seven development layouts with no teacher. The two protocols are separate experiments. Candidate held-out layouts were not queried.",
+  "gate_sha256": "fe1291e85b6143763e60bce6fe792bcf16299ad5ee8d186b81b61a15fc2e45fa",
+  "primary_full": {
+    "run_sha256": "174c046e1b8b4021d300b97fb085ef08cd99707ce291634308ed3e53ba862a5f",
+    "unit_profile_sha256": "333db79e605f72b7a5003a36970d5e8422c08315abae6ef5d51253fc96b9bee8",
+    "execution": "apply returned chunk (1..40) before re-observing",
+    "total": 7,
+    "success": 0,
+    "teacher_actions": 0,
+    "layouts": [
+      {
+        "id": 0,
+        "reason": "reopened_before_hold",
+        "peak_rise_mm": 5.15,
+        "max_xy_mm": 28.45,
+        "final_delta_xyz_mm": [
+          -26.16,
+          10.99,
+          -0.21
+        ],
+        "fixed_contact_s": 0.115,
+        "moving_contact_s": 0.09,
+        "both_jaws_s": 0.005,
+        "hold_over_30mm_s": 0.0,
+        "success": false,
+        "ticks": 178,
+        "queries": 5,
+        "mcap_sha256": "2f98f4fe959c09e40c8bae9eb5505b050bc74e07838b5676ce0b6c48558b1770"
+      },
+      {
+        "id": 1,
+        "reason": "timeout",
+        "peak_rise_mm": 3.82,
+        "max_xy_mm": 32.72,
+        "final_delta_xyz_mm": [
+          -1.42,
+          -22.52,
+          -0.21
+        ],
+        "fixed_contact_s": 0.365,
+        "moving_contact_s": 0.18,
+        "both_jaws_s": 0.125,
+        "hold_over_30mm_s": 0.0,
+        "success": false,
+        "ticks": 240,
+        "queries": 6,
+        "mcap_sha256": "a9f8e8ec92bd54e9741ca3231823891d7328ee5c4695bcc739076d56e2eb15d7"
+      },
+      {
+        "id": 2,
+        "reason": "timeout",
+        "peak_rise_mm": 0.0,
+        "max_xy_mm": 0.0,
+        "final_delta_xyz_mm": [
+          0.0,
+          0.0,
+          -0.21
+        ],
+        "fixed_contact_s": 0.0,
+        "moving_contact_s": 0.0,
+        "both_jaws_s": 0.0,
+        "hold_over_30mm_s": 0.0,
+        "success": false,
+        "ticks": 240,
+        "queries": 6,
+        "mcap_sha256": "833613b2648bc982847f0516812c6450d8c0272e08fed5fcfc69e18401498cdd"
+      },
+      {
+        "id": 3,
+        "reason": "reopened_before_hold",
+        "peak_rise_mm": 0.0,
+        "max_xy_mm": 7.75,
+        "final_delta_xyz_mm": [
+          1.24,
+          -4.42,
+          -0.21
+        ],
+        "fixed_contact_s": 0.695,
+        "moving_contact_s": 0.225,
+        "both_jaws_s": 0.05,
+        "hold_over_30mm_s": 0.0,
+        "success": false,
+        "ticks": 169,
+        "queries": 5,
+        "mcap_sha256": "f8e3435287e6faf67a4dd838053df14b21686ba92835aa8848db668b8da1fbef"
+      },
+      {
+        "id": 4,
+        "reason": "reopened_before_hold",
+        "peak_rise_mm": 5.77,
+        "max_xy_mm": 26.36,
+        "final_delta_xyz_mm": [
+          -2.52,
+          22.86,
+          -0.21
+        ],
+        "fixed_contact_s": 0.04,
+        "moving_contact_s": 0.0,
+        "both_jaws_s": 0.0,
+        "hold_over_30mm_s": 0.0,
+        "success": false,
+        "ticks": 201,
+        "queries": 6,
+        "mcap_sha256": "c03b6d0918c4e9f2cfd8dd4f43f4429139216febdc53f73d768fa41e22e9a88d"
+      },
+      {
+        "id": 5,
+        "reason": "timeout",
+        "peak_rise_mm": 0.0,
+        "max_xy_mm": 0.0,
+        "final_delta_xyz_mm": [
+          0.0,
+          0.0,
+          -0.21
+        ],
+        "fixed_contact_s": 0.0,
+        "moving_contact_s": 0.0,
+        "both_jaws_s": 0.0,
+        "hold_over_30mm_s": 0.0,
+        "success": false,
+        "ticks": 240,
+        "queries": 6,
+        "mcap_sha256": "1846c98e0cba3ab975234163752292c577a456f817f10b2b238f4157b1b3560b"
+      },
+      {
+        "id": 6,
+        "reason": "reopened_before_hold",
+        "peak_rise_mm": 5.49,
+        "max_xy_mm": 17.0,
+        "final_delta_xyz_mm": [
+          -7.58,
+          -15.21,
+          2.86
+        ],
+        "fixed_contact_s": 1.56,
+        "moving_contact_s": 1.03,
+        "both_jaws_s": 0.685,
+        "hold_over_30mm_s": 0.0,
+        "success": false,
+        "ticks": 207,
+        "queries": 6,
+        "mcap_sha256": "91923990a088278e8c6cdbea9a90736792d429ae67b0d7d38fee86992648ad74"
+      }
+    ],
+    "matched_full_original": {
+      "before": 0,
+      "after": 0,
+      "layouts": 7,
+      "source": "groot-base-native-pick.json"
+    }
+  },
+  "secondary_prefix8": {
+    "run_sha256": "6cf9acf6130fd0caa96eebe23923f7dd113addfedf19bb1f2018ef66933a6a4a",
+    "unit_profile_sha256": "333db79e605f72b7a5003a36970d5e8422c08315abae6ef5d51253fc96b9bee8",
+    "execution": "apply first 8 returned actions before re-observing",
+    "total": 7,
+    "success": 0,
+    "teacher_actions": 0,
+    "layouts": [
+      {
+        "id": 0,
+        "reason": "timeout",
+        "peak_rise_mm": 0.0,
+        "max_xy_mm": 0.0,
+        "final_delta_xyz_mm": [
+          0.0,
+          0.0,
+          -0.21
+        ],
+        "fixed_contact_s": 0.0,
+        "moving_contact_s": 0.0,
+        "both_jaws_s": 0.0,
+        "hold_over_30mm_s": 0.0,
+        "success": false,
+        "ticks": 240,
+        "queries": 30,
+        "mcap_sha256": "7b62fb67bb41f3ca386dfdcba31ec98419c5a61822e7e00be72a431ffd2c491c"
+      },
+      {
+        "id": 1,
+        "reason": "timeout",
+        "peak_rise_mm": 0.0,
+        "max_xy_mm": 0.0,
+        "final_delta_xyz_mm": [
+          -0.0,
+          0.0,
+          -0.21
+        ],
+        "fixed_contact_s": 0.0,
+        "moving_contact_s": 0.0,
+        "both_jaws_s": 0.0,
+        "hold_over_30mm_s": 0.0,
+        "success": false,
+        "ticks": 240,
+        "queries": 30,
+        "mcap_sha256": "3e1e2224f0dedb1b3a0ca49cdf745c0f40b54f328f7134960f376492f8413bf2"
+      },
+      {
+        "id": 2,
+        "reason": "timeout",
+        "peak_rise_mm": 0.0,
+        "max_xy_mm": 0.0,
+        "final_delta_xyz_mm": [
+          0.0,
+          -0.0,
+          -0.21
+        ],
+        "fixed_contact_s": 0.0,
+        "moving_contact_s": 0.0,
+        "both_jaws_s": 0.0,
+        "hold_over_30mm_s": 0.0,
+        "success": false,
+        "ticks": 240,
+        "queries": 30,
+        "mcap_sha256": "e2fa3ef209100d7b99a18873cb8cdee31721e0ef40ef706015821c89aaadd344"
+      },
+      {
+        "id": 3,
+        "reason": "timeout",
+        "peak_rise_mm": 0.0,
+        "max_xy_mm": 0.0,
+        "final_delta_xyz_mm": [
+          -0.0,
+          0.0,
+          -0.21
+        ],
+        "fixed_contact_s": 0.0,
+        "moving_contact_s": 0.0,
+        "both_jaws_s": 0.0,
+        "hold_over_30mm_s": 0.0,
+        "success": false,
+        "ticks": 240,
+        "queries": 30,
+        "mcap_sha256": "cc82009cd8a4b94b605d61314683679f3eacfebc4b5121875c248339895a8492"
+      },
+      {
+        "id": 4,
+        "reason": "timeout",
+        "peak_rise_mm": 5.35,
+        "max_xy_mm": 11.59,
+        "final_delta_xyz_mm": [
+          -1.39,
+          3.69,
+          -0.21
+        ],
+        "fixed_contact_s": 0.1,
+        "moving_contact_s": 0.0,
+        "both_jaws_s": 0.0,
+        "hold_over_30mm_s": 0.0,
+        "success": false,
+        "ticks": 240,
+        "queries": 30,
+        "mcap_sha256": "eb23929b2896b73f4da546a4b24be1d7d132b28c04c295592239504736edc9a2"
+      },
+      {
+        "id": 5,
+        "reason": "timeout",
+        "peak_rise_mm": 0.0,
+        "max_xy_mm": 0.0,
+        "final_delta_xyz_mm": [
+          0.0,
+          0.0,
+          -0.21
+        ],
+        "fixed_contact_s": 0.0,
+        "moving_contact_s": 0.0,
+        "both_jaws_s": 0.0,
+        "hold_over_30mm_s": 0.0,
+        "success": false,
+        "ticks": 240,
+        "queries": 30,
+        "mcap_sha256": "e8dee0bc494d7e03b1907947543c7589968cdb8ce97c2338686bf863306bdd1f"
+      },
+      {
+        "id": 6,
+        "reason": "reopened_before_hold",
+        "peak_rise_mm": 4.21,
+        "max_xy_mm": 17.57,
+        "final_delta_xyz_mm": [
+          -0.26,
+          17.03,
+          -0.21
+        ],
+        "fixed_contact_s": 0.125,
+        "moving_contact_s": 0.0,
+        "both_jaws_s": 0.0,
+        "hold_over_30mm_s": 0.0,
+        "success": false,
+        "ticks": 121,
+        "queries": 16,
+        "mcap_sha256": "e3f2a28ed481db526034fa5d4a4c8c9c0affd2c997a50d67da537dfc6ba31744"
+      }
+    ],
+    "original_control": "No corresponding short-prefix original checkpoint was run."
+  },
+  "primary_replay": {
+    "layout": 4,
+    "selection": "Highest measured peak rise among the seven primary v2 attempts",
+    "video": "groot-v2-development.mp4",
+    "sha256": "bc544dbd65269dde4c8f2379ab066b717492b749714fecc17e11322562ed75a6",
+    "outcomes": [
+      "reopened_before_hold",
+      "lifted_and_held",
+      "reopened_before_hold"
+    ],
+    "fps": 30,
+    "frames": 231
+  }
+}

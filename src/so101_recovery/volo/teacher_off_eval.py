@@ -148,11 +148,16 @@ class PickTrial:
         finally:
             sim.env.close()
 
+    def prepare(self, sim, score):
+        return {}
+
     def rollout(self, sim, ws, log):
         packer = codec.Packer()
         initial_xyz = sim.object_pos(GATE["target"]).tolist()
         initial_state_sha = hashlib.sha256(sim.integration_state().astype("<f8").tobytes()).hexdigest()
         score = PickScore(initial_xyz[2])
+        provenance = self.prepare(sim, score)
+        start_tick = sim.ticks
         chunks = clipped = 0
         while sim.ticks < round(HZ * GATE["horizon_s"]) and score.reason is None:
             obs_tick = sim.ticks
@@ -194,8 +199,8 @@ class PickTrial:
             "final_red_xyz_m": sim.object_pos(GATE["target"]).tolist(),
             "success": score.reason == "lifted_and_held", "reason": score.reason or "timeout",
             "max_lift_m": score.max_lift_m, "longest_hold_s": score.longest_hold_s,
-            "duration_s": float(sim.env.data.time), "control_ticks": sim.ticks, "teacher_actions": 0,
-            "model_queries": chunks, "clipped_ticks": clipped}
+            "duration_s": float(sim.env.data.time), "control_ticks": sim.ticks - start_tick, "teacher_actions": 0,
+            "model_queries": chunks, "clipped_ticks": clipped, **provenance}
         if self.execute_steps < CHUNK:
             outcome["execute_steps"] = self.execute_steps
         log.message("/so101/pick_outcome", float(sim.env.data.time), sim.ticks, outcome)
@@ -218,15 +223,19 @@ def contract(execute_steps=CHUNK):
     return result
 
 
-def run(directory, layout_ids, source, *, execute_steps=CHUNK):
-    if len(set(layout_ids)) != len(layout_ids):
-        raise ValueError("Each layout must be evaluated exactly once per run")
-    meta = source.metadata
+def validate_admission(meta):
     if (meta.get("action_hz") != HZ or meta.get("horizon") != CHUNK or not meta.get("artifact_identity")
             or any(meta.get(k) != v for k, v in unit_profile_metadata().items())
             or meta.get("semantics") != "so101-degrees-gripper-percent-v1"
             or meta.get("model_cameras") != ["observation.images.camera_0", "observation.images.camera_1"]):
         raise ValueError("Model admission does not match the frozen gate's rate, action semantics and camera inputs")
+
+
+def run(directory, layout_ids, source, *, execute_steps=CHUNK):
+    if len(set(layout_ids)) != len(layout_ids):
+        raise ValueError("Each layout must be evaluated exactly once per run")
+    meta = source.metadata
+    validate_admission(meta)
     directory.mkdir(parents=True, exist_ok=True)
     settings = {"schema": "so101.teacher_off_run.v1", "gate": GATE, "contract": contract(execute_steps), "policy": meta}
     manifest = directory / "run.json"
@@ -266,18 +275,23 @@ def read_result(directory, id_, run_sha):
     return row
 
 
-def audit_recording(path, report):
+def audit_recording(path, report, *, prefix_score=None):
     """Recompute the score and trace each applied action back to its model query."""
-    score = PickScore(report["initial_red_xyz_m"][2])
+    recovery = report.get("recovery_snapshot", {})
+    if bool(recovery) != (prefix_score is not None):
+        raise ValueError("Recovery audit requires the score recreated from its original verified prefix")
+    score = prefix_score if recovery else PickScore(report["initial_red_xyz_m"][2])
     query_at = None
     actions = []
     execute_steps = report.get("execute_steps", CHUNK)
     if type(execute_steps) is not int or not 1 <= execute_steps <= CHUNK:
         raise ValueError("Invalid execution horizon in recording")
-    ticks = queries = 0
+    ticks = recovery.get("offset_tick", 0)
+    queries = 0
     views = {"overhead": [], "wrist": []}
     query_times = []
-    last_time = 0.
+    start_time = last_time = recovery.get("offset_s", 0.)
+    origin_ns = None
     recorded = None
     for topic, stamp, row in read_mcap(path):
         if topic.startswith("/camera/"):
@@ -289,8 +303,10 @@ def audit_recording(path, report):
             if query_at != ticks or row["instruction"] != GATE["instruction"]:
                 raise ValueError("Model query was not paired with its control tick and instruction")
             actions = row["actions_rad"]
+            if origin_ns is None:
+                origin_ns = stamp - round(start_time*1e9)
             if (not 1 <= len(actions) <= CHUNK or (execute_steps < CHUNK and len(actions) != CHUNK)
-                    or (query_times and stamp != query_times[0] + round(last_time*1e9))):
+                    or stamp != origin_ns + round(last_time*1e9)):
                 raise ValueError("Invalid recorded model chunk or query time")
             query_times.append(stamp)
             queries += 1
@@ -308,7 +324,7 @@ def audit_recording(path, report):
                 score.observe(*sample)
                 last_time = sample[0]
             scheduled_end = round((ticks + 1) / (HZ * .005)) * .005
-            if (last_time != row["end_s"] or stamp != query_times[0] + round(last_time*1e9)
+            if (last_time != row["end_s"] or stamp != origin_ns + round(last_time*1e9)
                     or last_time > scheduled_end + 1e-9 or (not score.reason and abs(last_time - scheduled_end) > 1e-9)):
                 raise ValueError("Control end time differs from final physics sample")
             ticks += 1
@@ -318,7 +334,8 @@ def audit_recording(path, report):
             recorded = row
     if (not recorded or any(report.get(k) != v for k, v in recorded.items())
             or any(stamps != query_times for stamps in views.values())
-            or not ticks or ticks != report["control_ticks"] or queries != report["model_queries"]
+            or report["control_ticks"] <= 0 or ticks - recovery.get("offset_tick", 0) != report["control_ticks"]
+            or queries != report["model_queries"]
             or (not score.reason and ticks != round(HZ * GATE["horizon_s"]))
             or report["success"] != (score.reason == "lifted_and_held")
             or report["reason"] != (score.reason or "timeout") or score.max_lift_m != report["max_lift_m"]
