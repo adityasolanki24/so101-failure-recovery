@@ -1,6 +1,7 @@
 """Read-only live view of a local experiment event stream."""
 
 import argparse
+import hashlib
 import json
 import re
 from datetime import UTC, datetime
@@ -47,6 +48,57 @@ def motor_sample(path, modified):
         }
 
 
+def landmark_checkpoints(event):
+    if event["stage"] != "train" or event["state"] != "complete":
+        return
+    data = event["data"]
+    name = event["message"].split()
+    if len(name) == 4 and name[0] == "Fitted" and name[1] in (
+        "before", "ordinary", "after", "equal-fresh", "world"
+    ) and data.get("checkpoint_sha256"):
+        yield name[1], data["checkpoint_sha256"], [f"weights/{name[1]}.json"]
+    tasks = {1: "pick", 2: "place", 3: "push"}
+    task = tasks.get(event["round"])
+    if task and event["message"].startswith("Sequential update"):
+        for arm in ("misses", "uniform"):
+            digest = data.get("weights", {}).get(arm)
+            if digest:
+                yield arm, digest, [
+                    f"{folder}/{arm}-{task}.json" for folder in ("sequential", "sequential-repeat")
+                ]
+
+
+@lru_cache(maxsize=64)
+def landmark_parameters(path, modified):
+    raw = path.read_bytes()
+    model = json.loads(raw)
+    tasks = {}
+    for task, phases in model["tasks"].items():
+        tasks[task] = [
+            {
+                "frame": [0, 0, 0] if model["world"] else move["frame"],
+                "offset": move["absolute"] if model["world"] else move["offset"],
+                "gripper": move["gripper"],
+                "seconds": move["seconds"],
+            }
+            for move in phases["post"]
+        ]
+    return hashlib.sha256(raw).hexdigest(), tasks
+
+
+def landmark_waypoints(folder, event):
+    values = {}
+    for arm, expected, paths in landmark_checkpoints(event):
+        for name in paths:
+            path = folder / name
+            if path.is_file():
+                digest, tasks = landmark_parameters(path, path.stat().st_mtime_ns)
+                if digest == expected:
+                    values[arm] = tasks
+                    break
+    return values
+
+
 def events(folder, *, with_controls=False):
     path = folder / "events.jsonl"
     if not path.exists():
@@ -55,6 +107,9 @@ def events(folder, *, with_controls=False):
     records = [json.loads(line) for line in lines if line.endswith(b"\n")]
     if with_controls:
         for record in records:
+            fitted = landmark_waypoints(folder, record)
+            if fitted:
+                record["data"]["fitted_waypoints"] = fitted
             cam = record["data"].get("camera", "")
             if isinstance(cam, str) and re.fullmatch(r"frames/[a-zA-Z0-9_-]+\.jpg", cam):
                 controls = folder / (Path(cam).stem + ".npz")

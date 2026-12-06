@@ -445,6 +445,7 @@
             <div id="metric" class="metric"></div>
             <progress hidden id="bar"></progress>
             <dl id="detail"></dl>
+            <div id="fitted"></div>
             <table class="measurements" id="weights" hidden>
               <caption>
                 Latest measured update in each branch
@@ -712,7 +713,7 @@
         const dl = el("detail");
         dl.replaceChildren();
         for (const [k, v] of Object.entries(data)) {
-          if (["done", "total", "unit", "camera", "motor_sample"].includes(k))
+          if (["done", "total", "unit", "camera", "motor_sample", "fitted_waypoints"].includes(k))
             continue;
           dl.append(
             elem("dt", k.replaceAll("_", " ")),
@@ -724,6 +725,30 @@
             elem("dt", "Reported"),
             elem("dd", new Date(event.time).toLocaleTimeString()),
           );
+        }
+        const fitted = el("fitted");
+        fitted.replaceChildren();
+        const labels = { misses: "Native misses", uniform: "Fresh homes" };
+        for (const [arm, tasks] of Object.entries(data.fitted_waypoints || {})) {
+          for (const [task, moves] of Object.entries(tasks)) {
+            const group = document.createElement("details");
+            group.open = fitted.childElementCount === 0;
+            group.append(elem("summary", (labels[arm] || arm) + " · " + task + " waypoints"));
+            const table = document.createElement("table");
+            table.className = "measurements";
+            table.createCaption().textContent = "Fitted movement after locating the block";
+            const head = table.createTHead().insertRow();
+            for (const label of ["Phase", "Target weight (x,y,z)", "Offset (mm)", "Jaw (rad)", "Time (s)"])
+              head.append(elem("th", label));
+            const tbody = table.createTBody();
+            moves.forEach((m, i) => {
+              const row = tbody.insertRow();
+              for (const value of [i + 1, m.frame.join(", "), m.offset.map(v => Math.round(v * 1000)).join(", "), m.gripper.toFixed(2), m.seconds.toFixed(2)])
+                row.insertCell().textContent = String(value);
+            });
+            group.append(table);
+            fitted.append(group);
+          }
         }
         const img = el("camera");
         const updates = new Map();

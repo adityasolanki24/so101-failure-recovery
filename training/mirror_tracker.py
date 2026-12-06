@@ -1,13 +1,15 @@
 """Mirror an experiment through an SSH-forwarded worker for the local side panel."""
 
 import argparse
+import hashlib
 import json
 import time
 from pathlib import Path
+from urllib.error import HTTPError
 from urllib.parse import urlsplit
 from urllib.request import urlopen
 
-from run_tracker import events
+from run_tracker import events, landmark_checkpoints
 
 
 def mirror(worker, folder):
@@ -44,8 +46,30 @@ def mirror(worker, folder):
             pending.write_bytes(fetch(leaf))
             pending.replace(target)
 
+    def weights(event):
+        for _, expected, candidates in landmark_checkpoints(event):
+            for name in candidates:
+                target = folder / name
+                if target.is_file():
+                    if hashlib.sha256(target.read_bytes()).hexdigest() == expected:
+                        break
+                    continue
+                try:
+                    raw = fetch(name)
+                except HTTPError as exc:
+                    if exc.code == 404:
+                        continue
+                    raise
+                if hashlib.sha256(raw).hexdigest() == expected:
+                    target.parent.mkdir(exist_ok=True)
+                    pending = target.with_suffix(".part")
+                    pending.write_bytes(raw)
+                    pending.replace(target)
+                    break
+
     # Backfill observations already seen by a restarted live viewer.
     for e in existing:
+        weights(e)
         if e["data"].get("camera"):
             controls(e["data"]["camera"])
     if existing and existing[-1]["data"].get("run_finished"):
@@ -61,6 +85,7 @@ def mirror(worker, folder):
                 data = event["data"]
                 if event["time"] in seen:
                     continue
+                weights(event)
                 if data.get("camera"):
                     image(data["camera"])
                     controls(data["camera"])
