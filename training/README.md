@@ -4,6 +4,7 @@ For the native decoder experiments, start with the [model derivation](../docs/na
 
 | Native decoder experiment | Training entry point | Evaluation plan |
 | --- | --- | --- |
+| Post-push visual placement and failure-selected teaching | [Controller](placement_feedback/controller.py) · [Teacher and distillation](placement_feedback/train.py) | [Paired protocol](placement_feedback/protocol.json) · [Outcomes](../docs/placement-feedback.md) |
 | GR00T motor retraining, longer tasks and the Sawyer transfer | [Native fit](transfer_native_fit.py) · [All 50 Meta-World tasks](transfer_full_metaworld.py) | [Protocol](transfer_benchmark_protocol.json) · [Results and reproduction](../docs/transfer-benchmark.md) |
 | GR00T with a learned Cartesian recovery head | [Waypoint fitting](landmark_policy.py) · [Sequential updates](landmark_sequential.py) | [Methods and results](../docs/landmark-learning.md) · [Live deployment](landmark_deploy.py) |
 | Continual pick, place and push | [Three-task worker](continual_rounds.py) · [Native student update](continual_student.py) | [Live tracker and protocol](../docs/continual-run-tracker.md) · [Saved-state recovery test](continual_recoveries.py) |

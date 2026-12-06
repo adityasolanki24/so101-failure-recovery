@@ -432,7 +432,7 @@
             />
             <output id="position" for="cursor"></output>
           </div>
-          <p class="loop">↳ Next round begins with the accepted policy</p>
+          <p class="loop" id="loop">↳ Next round begins with the accepted policy</p>
         </section>
         <section>
           <div class="split">
@@ -481,12 +481,12 @@
           />
           <div id="teacher-images" hidden>
             <figure>
-              <img id="overhead-view" alt="Overhead view sent to Astra" />
-              <figcaption>Overhead · teacher input</figcaption>
+              <img id="overhead-view" alt="Overhead view at the teaching handoff" />
+              <figcaption>Overhead camera at handoff</figcaption>
             </figure>
             <figure>
-              <img id="wrist-view" alt="Wrist view sent to Astra" />
-              <figcaption>Wrist · teacher input</figcaption>
+              <img id="wrist-view" alt="Wrist view at the teaching handoff" />
+              <figcaption>Wrist camera at handoff</figcaption>
             </figure>
           </div>
           <div class="caption">
@@ -524,7 +524,9 @@
       let frames = null;
       const recording = new URLSearchParams(location.search).get("study");
       const landmarkRecording = recording === "landmark";
-      const evidenceFolder = recording === "transfer"
+      const evidenceFolder = recording === "placement"
+        ? "evidence/placement-feedback"
+        : recording === "transfer"
         ? "evidence/native-transfer"
         : landmarkRecording
         ? "evidence/continual-landmark"
@@ -532,6 +534,16 @@
       const isLandmark = () =>
         landmarkRecording || packet?.run === "continual-landmark-v1";
       const isTransfer = () => recording === "transfer" || packet?.run === "native-transfer-v1";
+      const isPlacement = () => recording === "placement" || packet?.run === "placement-feedback-v1";
+      const placementSteps = {
+        setup: "Load native GR00T V3",
+        rollout: "Push into the placement start state",
+        teacher: "Collect ASPIRE demonstrations",
+        train: "Fit the sensor and placement waypoints",
+        evaluate: "Run the held-out placements",
+        verify: "Replay all three stages",
+        decision: "Compare corrections with fresh teaching",
+      };
       function frameUrl(path) {
         if (!archived) return "/" + path;
         const data = frames?.jpeg[frames.names[path]];
@@ -552,7 +564,7 @@
       let playback = null,
         roundEvents = [];
       const roundName = (r) =>
-        (isTransfer() ? {1: "Native motor training", 3: "Sawyer correction lessons", 4: "SO-101 trials", 5: "Public benchmark"} : {
+        (isPlacement() ? {0: "Shared push trajectories", 1: "Fit the placement parents", 2: "Matched teaching", 4: "Held-out placements", 5: "Replayed chains and decision"} : isTransfer() ? {1: "Native motor training", 3: "Sawyer correction lessons", 4: "SO-101 trials", 5: "Public benchmark"} : {
           0: "Setup",
           1: "Pick",
           2: "Place",
@@ -627,8 +639,12 @@
         el("position").textContent =
           Number(el("cursor").value) + 1 + "/" + view.length;
         el("play").textContent = playback === null ? "Replay round" : "Pause";
-        const states = Object.fromEntries(history.map((e) => [e.stage, e]));
-        if (round >= 4)
+        const placement = isPlacement();
+        const stages = placement ? placementSteps : steps;
+        const order = placement ? Object.keys(placementSteps) : keys;
+        const observed = placement && head ? all.slice(0, all.indexOf(head) + 1) : history;
+        const states = Object.fromEntries(observed.map((e) => [e.stage, e]));
+        if (round >= 4 && !isPlacement())
           for (const key of ["rollout", "teacher", "verify", "train"])
             states[key] = {
               state: "skipped",
@@ -643,10 +659,17 @@
         const stage = chosen?.stage || selected || head?.stage,
           event = chosen || states[stage];
         el("flow").replaceChildren();
-        for (const key of keys) {
-          const rec = states[key],
-            state = rec?.state || "pending";
-          if (key !== keys[0]) {
+        for (const key of order) {
+          const rec = states[key];
+          const complete = placement && rec && (
+            states.decision?.data.run_finished ||
+            (key === "setup" && states.rollout) ||
+            (key === "rollout" && rec.message.endsWith("for test") && rec.data.done === rec.data.total) ||
+            (key === "evaluate" && ["a", "b"].every(bank => observed.some(e =>
+              e.stage === "evaluate" && e.message.endsWith("bank " + bank) && e.data.done === e.data.total)))
+          );
+          const state = complete ? "complete" : rec?.state || "pending";
+          if (key !== order[0]) {
             const arrow = elem(
               "div",
               undefined,
@@ -659,7 +682,7 @@
             );
             arrow.append(elem("span", "↓"));
             if (state === "running" && head === rec)
-              arrow.append(elem("small", isTransfer() && key === "verify" ? "Recorded trajectories" : arrows[key], "unit"));
+              arrow.append(elem("small", (isTransfer() || placement) && key === "verify" ? "Recorded trajectories" : arrows[key], "unit"));
             el("flow").append(arrow);
           }
           const b = elem("button", undefined, "node");
@@ -667,7 +690,7 @@
           b.setAttribute("aria-pressed", String(key === stage));
           b.append(
             elem("span", glyph[state], "dot"),
-            elem("strong", steps[key]),
+            elem("strong", stages[key]),
             elem("small", state),
           );
           b.onclick = () => {
@@ -683,7 +706,9 @@
           (packet?.run || "Experiment") +
           (round !== undefined
             ? " · " +
-              (round === 0
+              (isPlacement()
+                ? roundName(round)
+                : round === 0
                 ? "Setup"
                 : isTransfer()
                   ? roundName(round)
@@ -698,7 +723,10 @@
           archived || latest?.data?.run_finished
             ? "Latest event"
             : "Follow live";
-        el("stage").textContent = steps[stage] || "Waiting for worker";
+        el("loop").textContent = placement
+          ? "Pair the same test layouts across both teaching methods."
+          : "↳ Next round begins with the accepted policy";
+        el("stage").textContent = stages[stage] || "Waiting for worker";
         el("message").textContent =
           event?.message ||
           (stage ? "Waiting for this stage" : "No events yet");
@@ -733,7 +761,7 @@
         }
         const fitted = el("fitted");
         fitted.replaceChildren();
-        const labels = { misses: "Native misses", uniform: "Fresh homes" };
+        const labels = { misses: "Native misses", uniform: "Fresh homes", corrections: "Taught from misses", fresh: "Taught from fresh starts" };
         for (const [arm, tasks] of Object.entries(data.fitted_waypoints || {})) {
           for (const [task, moves] of Object.entries(tasks)) {
             const group = document.createElement("details");
@@ -800,7 +828,7 @@
           }
         const request =
           stage === "teacher"
-            ? history.find((e) => e.stage === "teacher" && e.data?.overhead)
+            ? (data.overhead ? event : observed.findLast((e) => e.stage === "teacher" && e.data?.overhead))
             : null;
         el("teacher-images").hidden = !request;
         if (request) {
@@ -905,7 +933,7 @@
                   (e) =>
                     e.stage === step &&
                     (e.data.done > 0 ||
-                      ((isLandmark() || isTransfer()) && e.state === "complete")),
+                      ((isLandmark() || isTransfer() || isPlacement()) && e.state === "complete")),
                 );
                 if (index >= 0) seek(index);
                 if (

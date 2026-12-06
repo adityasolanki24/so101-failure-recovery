@@ -27,7 +27,7 @@
 <div class="wrap">
   <header>
     <a class="brand" href="./"><span class="mark" aria-hidden="true"></span>RecoverArm</a>
-    <nav aria-label="Study navigation"><a href="#metaworld">Meta-World</a><a href="#variants">Unseen tasks</a><a href="#so101">SO-101</a><a href="#corrections">Learning from misses</a></nav>
+    <nav aria-label="Study navigation"><a href="#placement-feedback">Placement feedback</a><a href="#metaworld">Meta-World</a><a href="#variants">Unseen tasks</a><a href="#so101">SO-101</a><a href="#corrections">Learning from misses</a></nav>
   </header>
   <main>
     <div class="intro">
@@ -37,6 +37,16 @@
     </div>
     <p id="status" role="status">Loading recorded outcomes…</p>
     <p><a href="run-tracker.html?study=transfer&amp;round=1&amp;step=train">Replay the native weight update</a></p>
+    <section class="section" id="placement-feedback">
+      <h2>Can a robot learn better placement from its misses?</h2>
+      <p>In the earlier three-stage test, all nine collateral-motion failures happened on GR00T’s third placement command. This follow-up tests immediate handoff, a lift before moving sideways, and a fresh camera observation every six commands. Each of two independent training runs compared corrections from eight student misses with eight fresh demonstrations.</p>
+      <p id="placement-handoff"></p>
+      <p id="placement-effect" role="status">Loading paired outcomes…</p>
+      <div class="table-wrap"><table><caption>Successes per 32 unseen attempts in each training run</caption><thead><tr><th>Placement controller</th><th>Push and place · bank A</th><th>Push and place · bank B</th><th>Full chain · bank A</th><th>Full chain · bank B</th></tr></thead><tbody id="placements"></tbody></table></div>
+      <p>Push and place checks that both blocks still satisfy their goals at the end of placement. The full chain scores all three instructions in order and checks that the first block is held and the second remains in the bowl at the end of pickup. A and B use distinct training demonstrations and held-out layouts.</p>
+      <figure><video controls playsinline preload="metadata" width="1080" aria-label="Three placement policies on the first test layout in each training run" src="evidence/placement-feedback/comparison.mp4"></video><figcaption>First scheduled layout and target order from each training run. All panels replay the recorded motor commands at the same simulation time.</figcaption></figure>
+      <p><a href="https://github.com/adityasolanki24/so101-failure-recovery/blob/main/docs/placement-feedback.md">Study and decision rule</a> · <a href="run-tracker.html?study=placement&amp;round=2&amp;step=train">Training tracker</a> · <a href="evidence/placement-feedback/scorecard.json">Individual outcomes</a> · <a href="https://github.com/adityasolanki24/so101-failure-recovery/releases/tag/placement-feedback-v1">Raw evidence</a></p>
+    </section>
     <section class="section" id="metaworld">
       <h2>All 50 Meta-World tasks</h2>
       <p>Each task has ten unseen starting layouts. The waypoint student learned from up to 12 successful demonstrations per task. SmolVLA is the released Meta-World checkpoint. The published scripted experts have access to simulator state. The absolute-waypoint control uses the student's demonstrations and removes movement relative to the object.</p>
@@ -126,6 +136,22 @@
     byId('status').hidden=true;
   }
   load().catch(()=>{byId('status').textContent='The recorded scorecard could not be loaded. Reload to try again.'});
+  async function loadPlacement() {
+    const response=await fetch('evidence/placement-feedback/scorecard.json');
+    if(!response.ok)throw Error('Missing placement scorecard');
+    const data=await response.json();
+    const names={legacy:'Original head after 40 native commands','legacy-immediate':'Original head, immediate handoff','base-six':'Four-demo parent after six native commands',base:'Four-demo parent, immediate handoff',corrections:'Add eight corrections, visual feedback',fresh:'Add eight fresh demos, visual feedback','base-once':'Four-demo parent, single observation','corrections-once':'Same correction fit, single observation','fresh-once':'Same fresh fit, single observation'};
+    for(const [arm,label] of Object.entries(names)){
+      const a=data.counts.a[arm], b=data.counts.b[arm];
+      row(byId('placements'),[label,a.primary,b.primary,a.chain,b.chain]);
+    }
+    const pair=data.paired['corrections vs fresh'].primary;
+    const span=pair.interval.map(x=>(100*x).toFixed(1));
+    const chains=arm=>data.counts.a[arm].chain+data.counts.b[arm].chain;
+    byId('placement-handoff').textContent='The same four-demonstration controller finished the entire push–place–pick sequence '+chains('base')+'/64 times when it took over immediately and '+chains('base-six')+'/64 times when it waited six native commands. GR00T’s weights were frozen in every arm of this experiment.';
+    byId('placement-effect').textContent='On the same 64 starts, teaching from misses gained '+pair.wins+' placements and lost '+pair.losses+' compared with fresh demonstrations. The difference was '+(100*pair.difference).toFixed(1)+' percentage points (95% paired interval '+span[0]+' to '+span[1]+'). '+(data.passed?'This met the prespecified threshold for a repeatable advantage.':'That interval includes zero. These trials leave open whether selecting misses is better than collecting fresh demonstrations.');
+  }
+  loadPlacement().catch(()=>{byId('placement-effect').textContent='Placement outcomes could not be loaded. Reload to try again.'});
 </script>
 </body>
 </html>
