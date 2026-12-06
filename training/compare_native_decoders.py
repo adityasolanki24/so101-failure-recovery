@@ -155,18 +155,30 @@ def uniform_receipt(study, control):
         raise ValueError("Wrong initial outcomes for uniformly sampled homes")
     for lesson in lessons:
         source = rows[lesson["layout"]]
+        if lesson["student_success"] != source["success"]:
+            raise ValueError("Wrong original verdict for a sampled home")
+        if "file" not in lesson:
+            if not lesson.get("rejected"):
+                raise ValueError("Unaccounted uniform teaching attempt")
+            continue
         query = source["queries"][1]
         if (
-            lesson["student_success"] != source["success"]
-            or lesson["query_state_sha256"] != query["state_sha256"]
+            lesson["query_state_sha256"] != query["state_sha256"]
             or lesson["query_cameras_sha256"] != query["camera_sha256"]
-            or lesson["stride4_lift_m"] < 0.03
-            or lesson["stride4_hold_s"] < 0.4 - 1e-9
+            or lesson["lift_m"] < 0.03
+            or lesson["hold_s"] < 0.4 - 1e-9
         ):
             raise ValueError("Uniform lesson failed its starting-state or physical audit")
+        if lesson.get("stride4_verified") and (
+            lesson["stride4_lift_m"] < 0.03 or lesson["stride4_hold_s"] < 0.4 - 1e-9
+        ):
+            raise ValueError("Uniform lesson failed its four-tick replay")
     home = json.loads((control / "lessons" / "second.json").read_bytes())
     homes = sum(r["layout"] in selected and r["stride4_verified"] for r in home["lessons"])
-    fixes = sum(bool(r["stride4_verified"]) for r in lessons)
+    fixes = sum(bool(r.get("stride4_verified")) for r in lessons)
+    failed_homes = sum(r["layout"] in misses and r["stride4_verified"] for r in home["lessons"])
+    targeted = json.loads((study / "takeovers" / "verified.json").read_bytes())
+    failed_fixes = sum(bool(r.get("stride4_verified")) for r in targeted["lessons"])
     windows, tokens = 2 * homes + fixes, 48 * homes + 40 * fixes
     if (windows, tokens, fixes) != (
         fits["added_windows"],
@@ -180,6 +192,8 @@ def uniform_receipt(study, control):
         "verified_takeovers": fixes,
         "added_windows": windows,
         "added_tokens": tokens,
+        "failure_only_windows": 2 * failed_homes + failed_fixes,
+        "failure_only_tokens": 48 * failed_homes + 40 * failed_fixes,
     }
 
 
@@ -212,7 +226,7 @@ def check(study, physical=None, random=None, transfer=None):
         dirs = sorted((study / split).iterdir())
         if scaled and physical is not None:
             dirs.append(physical / split / "physical")
-        if first == "few_test" and random is not None:
+        if first in ("few_test", "mass_test") and random is not None:
             dirs.append(random / split / "random")
         for path in dirs:
             if not path.is_dir():
@@ -282,7 +296,7 @@ def check(study, physical=None, random=None, transfer=None):
     if (study / "acquisition").is_dir():
         stage = "round2" if scaled else "round1"
         result["acquisition"] = acquisition(study, stage, meta, set(both[stage]))
-    if first == "few_test" and random is not None:
+    if first in ("few_test", "mass_test") and random is not None:
         result["uniform_control"] = uniform_receipt(study, random)
     if transfer:
         result["transfer"] = revisit_scores(study, transfer, meta)
@@ -323,10 +337,25 @@ if __name__ == "__main__":
     args.add_argument("studies", nargs="+", type=Path)
     args.add_argument("--physical", type=Path)
     args.add_argument("--random", type=Path)
+    args.add_argument("--mass-random", type=Path)
     args.add_argument("--transfers", nargs="+", default=[], type=Path)
     args = args.parse_args()
     transfers = {json.loads((p / "source.json").read_bytes())["study"]: p for p in args.transfers}
     result = {
-        path.name: check(path, args.physical, args.random, transfers.get(path.name)) for path in args.studies
+        path.name: check(
+            path,
+            args.physical,
+            args.mass_random if (path / "mass_test").is_dir() else args.random,
+            transfers.get(path.name),
+        )
+        for path in args.studies
     }
+    for source, confirmation in (("mlp-study", "mlp-confirm"), ("mass-study", "mass-confirm")):
+        if source in result and confirmation in result:
+            first = result[source]["metadata"]
+            for arm, contract in result[confirmation]["metadata"].items():
+                if first.get(arm) != contract:
+                    raise ValueError(
+                        f"Frozen confirmation changed the {arm} checkpoint or deployment contract"
+                    )
     args.output.write_text(json.dumps(result, indent=2) + "\n")

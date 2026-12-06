@@ -31,7 +31,8 @@ def run(checkpoint, study, curriculum, features, out, prepare_only=False):
     ids = sorted(r["layout"] for r in doc["trials"])
     failed = {r["layout"] for r in doc["trials"] if not r["success"]}
     selected = set(np.random.default_rng(90831).choice(ids, len(failed), replace=False).tolist())
-    if len(ids) != 112 or len(selected) != 65:
+    native = (study / "routing.pt").is_file()
+    if len(ids) != 112 or len(selected) != len(failed) or (not native and len(selected) != 65):
         raise ValueError("Unexpected original acquisition cohort")
     fixes = out / "takeovers"
     if not (fixes / "verified.json").exists():
@@ -43,15 +44,24 @@ def run(checkpoint, study, curriculum, features, out, prepare_only=False):
         return
     runtime = load_parent(checkpoint)
     package = torch.load(first, weights_only=True)
-    visual = PatchCondition(checkpoint, package["patch_model"], True)
     file = out / "random.pt"
     if not file.with_suffix(".json").exists():
-        rows = encode(
-            runtime,
-            itertools.chain(home_rows(lessons, "second", selected), label_rows(fixes, "verified", 4, False)),
-            visual,
+        examples = itertools.chain(
+            home_rows(lessons, "second", selected), label_rows(fixes, "verified", 4, False)
         )
-        fit(checkpoint, old + rows, held, package, file, "uniform new scenes", set())
+        if native:
+            from native_residual_study import record
+
+            route = torch.load(study / "routing.pt", weights_only=True)
+            if not route["residual_channels"].get("mass_normalization"):
+                raise ValueError("Expected the mass-normalized stock model")
+            rows = record(runtime, examples, route)
+            init = {"deployment": route, "robot": package["robot"]}
+        else:
+            visual = PatchCondition(checkpoint, package["patch_model"], True)
+            rows = encode(runtime, examples, visual)
+            init = package
+        fit(checkpoint, old + rows, held, init, file, "uniform new scenes", set())
         receipt = file.with_suffix(".json")
         result = json.loads(receipt.read_bytes())
         result.update(
@@ -62,7 +72,8 @@ def run(checkpoint, study, curriculum, features, out, prepare_only=False):
             added_tokens=sum(len(r[2]) for r in rows),
         )
         receipt.write_text(json.dumps(result, indent=2))
-    for split in ("few_test", "few_repeat"):
+    splits = ("mass_test", "mass_repeat") if native else ("few_test", "few_repeat")
+    for split in splits:
         if not (out / split / "random" / "actions.npz").exists():
             evaluate(checkpoint, out / split, split, 32, [file], lessons, runtime=runtime)
 

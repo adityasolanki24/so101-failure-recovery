@@ -1,0 +1,6 @@
+{
+  "source": "Mass-normalized stock GR00T. Freeze its eight-demonstration first checkpoint before acquisition.",
+  "sampling": "Uniformly sample as many of its 112 attempted acquisition homes as it actually missed, without replacement, with fixed PCG64 seed 90831. Accept teacher trajectories using the same exact second-query snapshots and physical gate.",
+  "training": "Use the same initial eight homes, vision weights, native motor layer fitting method, 24 validation layouts, and number of new homes. Audit actual admitted motor windows and action knots. Record overlap with misses.",
+  "test": "Evaluate only on the original 32 mass_test and 32 mass_repeat home starts. Pair the uniformly taught native checkpoint with the failure-only native checkpoint, the initial checkpoint and old-data replay."
+}

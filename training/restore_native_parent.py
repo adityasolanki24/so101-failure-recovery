@@ -40,9 +40,25 @@ def restore(base, release, destination):
                 raise ValueError("Invalid V3 release asset")
             with ZipFile(release / name) as archive:
                 if name == "v3-runtime.zip":
+                    required = {
+                        "config.json",
+                        "policy_preprocessor.json",
+                        "policy_postprocessor.json",
+                        "vlm_processor/tokenizer.json",
+                        "vlm_processor/processor_config.json",
+                        "NOTICE.txt",
+                        "NVIDIA-Open-Model-License.pdf",
+                    }
+                    if not required <= set(archive.namelist()):
+                        raise ValueError("Missing saved LeRobot configuration or processors")
                     for entry in archive.namelist():
                         rel = Path(entry)
-                        if rel.is_absolute() or ".." in rel.parts or rel.name == "model.safetensors":
+                        if (
+                            rel.is_absolute()
+                            or rel.drive
+                            or ".." in rel.parts
+                            or rel.name == "model.safetensors"
+                        ):
                             raise ValueError("Unexpected runtime archive member")
                         archive.extract(entry, stage)
                     continue
