@@ -87,6 +87,58 @@ def solve(rows, alpha):
     return w.float(), (ym - xm @ w).float(), len(dx)
 
 
+def fit_banks(banks, arm, out):
+    scores = {}
+    for alpha in (0.0001, 0.001, 0.01, 0.1, 1.0):
+        w, b, _ = solve(banks[0], alpha)
+        loss = torch.cat(
+            [r["base"] + r["x"].float() @ w + b - r["target"] for r in banks[1]]
+        )
+        scores[alpha] = float(loss.square().mean())
+    alpha = min(scores, key=scores.get)
+    rows = list(itertools.chain.from_iterable(banks))
+    w, b, count = solve(rows, alpha)
+    robots = {r["robot"] for r in rows}
+    if len(robots) != 1:
+        raise ValueError("More than one embodiment")
+    path = out / (arm + ".pt")
+    torch.save(
+        {
+            "parent": PARENT_SHA,
+            "robot": robots.pop(),
+            "inference_steps": 1,
+            "weight": w,
+            "bias": b,
+        },
+        path,
+    )
+    receipt = {
+        "parent": PARENT_SHA,
+        "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+        "learned_parameters": w.numel() + b.numel(),
+        "change_l2": float(torch.cat([w.flatten(), b]).norm()),
+        "alpha": alpha,
+        "validation_mse": scores,
+        "parent_validation_mse": float(
+            torch.cat([r["base"] - r["target"] for r in banks[1]]).square().mean()
+        ),
+        "fitted_episodes": len({r["label"] for r in rows}),
+        "fitted_windows": len(rows),
+        "fitted_action_targets": sum(len(r["x"]) for r in rows),
+        "contrast_targets": count,
+    }
+    path.with_suffix(".json").write_text(json.dumps(receipt, indent=2))
+    publish(
+        out,
+        "train",
+        "complete",
+        "Updated GR00T motor output weights: " + arm,
+        round_id=1,
+        **receipt,
+    )
+    print(arm, receipt, flush=True)
+
+
 def run(prior, checkpoint, out):
     out.mkdir(exist_ok=True, parents=True)
     torch.set_num_threads(3)
@@ -122,55 +174,7 @@ def run(prior, checkpoint, out):
                 windows=len(rows),
                 episodes=len({r["label"] for r in rows}),
             )
-        scores = {}
-        for alpha in (0.0001, 0.001, 0.01, 0.1, 1.0):
-            w, b, _ = solve(banks[0], alpha)
-            loss = torch.cat(
-                [r["base"] + r["x"].float() @ w + b - r["target"] for r in banks[1]]
-            )
-            scores[alpha] = float(loss.square().mean())
-        alpha = min(scores, key=scores.get)
-        rows = list(itertools.chain.from_iterable(banks))
-        w, b, count = solve(rows, alpha)
-        robots = {r["robot"] for r in rows}
-        if len(robots) != 1:
-            raise ValueError("More than one embodiment")
-        path = out / (arm + ".pt")
-        torch.save(
-            {
-                "parent": PARENT_SHA,
-                "robot": robots.pop(),
-                "inference_steps": 1,
-                "weight": w,
-                "bias": b,
-            },
-            path,
-        )
-        receipt = {
-            "parent": PARENT_SHA,
-            "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
-            "learned_parameters": w.numel() + b.numel(),
-            "change_l2": float(torch.cat([w.flatten(), b]).norm()),
-            "alpha": alpha,
-            "validation_mse": scores,
-            "parent_validation_mse": float(
-                torch.cat([r["base"] - r["target"] for r in banks[1]]).square().mean()
-            ),
-            "fitted_episodes": len({r["label"] for r in rows}),
-            "fitted_windows": len(rows),
-            "fitted_action_targets": sum(len(r["x"]) for r in rows),
-            "contrast_targets": count,
-        }
-        path.with_suffix(".json").write_text(json.dumps(receipt, indent=2))
-        publish(
-            out,
-            "train",
-            "complete",
-            "Updated GR00T motor output weights: " + arm,
-            round_id=1,
-            **receipt,
-        )
-        print(arm, receipt, flush=True)
+        fit_banks(banks, arm, out)
 
 
 if __name__ == "__main__":

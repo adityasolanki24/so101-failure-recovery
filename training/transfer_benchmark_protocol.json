@@ -13,6 +13,13 @@
     "evaluation": "Independent demonstration bank, fresh randomized physical starts. Use official physics success, original published expert per task and pinned lerobot/smolvla_metaworld. Every arm gets the same first camera exposure. Count an unavailable task model as zero autonomous successes on its ten starts and disclose it. Do not discard difficult tasks. Full task coverage under this few-shot protocol is distinct from a published leaderboard score."
   },
   "prior": "continual-landmark-v1",
+  "native_takeover_control": {
+    "layouts": 4,
+    "split": "/native-takeover-confirmation",
+    "prefix": 40,
+    "arms": ["parent","misses","suffix","hybrid"],
+    "method": "Exploratory after observing the first native failures. Fit the same last layer, same 32 verified episodes and color contrast, using only windows beginning at or after the teacher took control. On four additional seed-derived layouts with six skill/color pairs, physically replay identical 40-command four-step V3 prefixes for every branch. Give every native candidate the identical first post-prefix two-camera observation and use the same one-step flow. The native parent, full-trajectory fit, teacher-only fit and frozen recovery head act without teacher assistance."
+  },
   "unseen_wall_variants": {
     "targets": "Every official name ending in -wall-v3 whose counterpart without -wall exists. Map each target to that counterpart by name only. Deploy the exact frozen source sensor and waypoints on the target without target examples or selection.",
     "test_seeds": [114000,114009],

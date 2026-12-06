@@ -13,9 +13,13 @@ def pack(root, protocol, archive):
     run = root / "run"
     sections = {
         name: json.loads((run / (name + "-audit.json")).read_bytes())
-        for name in ("meta", "so", "mt50", "router", "variants")
+        for name in ("meta", "so", "mt50", "router", "variants", "takeover")
     }
-    if not (run / "metaworld.mp4").exists() or len(sections["mt50"]["counts"]) != 50:
+    videos = ("metaworld.mp4", "so101-chains.mp4")
+    if (
+        not all((run / video).is_file() for video in videos)
+        or len(sections["mt50"]["counts"]) != 50
+    ):
         raise ValueError("The evidence is incomplete")
     receipts = {
         n: json.loads((root / (n + "-sources.json")).read_bytes())
@@ -28,6 +32,7 @@ def pack(root, protocol, archive):
         "so": sections["so"],
         "router": sections["router"],
         "variants": sections["variants"],
+        "takeover": sections["takeover"],
         "published_models": receipts,
     }
     (run / "scorecard.json").write_text(

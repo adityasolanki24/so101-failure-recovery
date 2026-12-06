@@ -263,6 +263,12 @@ def run(args):
                 unit="layouts",
             )
             print(arm, i, len(rows), sum(r["success"] for r in rows), flush=True)
+    if args.takeover_control:
+        if public:
+            raise ValueError("The handoff experiment requires the V3 parent")
+        from transfer_native_takeovers import evaluate
+
+        evaluate(args.prior, args.out, args.protocol, native, original=initial)
 
 
 if __name__ == "__main__":
@@ -273,4 +279,5 @@ if __name__ == "__main__":
         "arms", nargs="+", choices=("public", "parent", "hybrid", "misses", "uniform")
     )
     p.add_argument("--three-stage", action="store_true")
+    p.add_argument("--takeover-control", action="store_true")
     run(p.parse_args())
