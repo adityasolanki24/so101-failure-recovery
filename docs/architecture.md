@@ -1,5 +1,7 @@
 # SO-101 failure recovery and VLA training
 
+The latest pick, place and push system adds a learned Cartesian recovery head after 40 native GR00T commands. Its diagram shows where the teacher supplies supervision and which inputs the deployed student sees. [Three-skill system diagram](landmark-learning.md#what-changed) · [Animated data flow and fitted weights](https://adityasolanki24.github.io/so101-failure-recovery/run-tracker.html?study=landmark&round=3&step=train)
+
 The learning experiment tests one instruction, “pick up the red block.” VoLo calls GR00T, which produces the arm commands. ASPIRE can demonstrate a full pick or start at the state where the student missed. A separate cloud training job uses those demonstrations to update GR00T's weights. At evaluation, only the student controls the arm. [Paired experiment and evidence](learned-pick.md)
 
 The teacher-off evaluation produced **0/7 original and 2/7 fine-tuned V3 picks** on the seven development starts. After moving the block 3–6 mm around the two successful starts, the original scored **0/16** and V3 scored **6/16** on the identical nearby positions. Both checkpoints scored **0/32** on the broader blind set. [Shifted pick video](evidence/groot-local-tolerance-first-pick.mp4) · [16 Alloy trial receipts](evidence/groot-local-tolerance-v3-alloy.json)

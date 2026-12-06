@@ -62,9 +62,8 @@ def plot(report, destination):
         ax.grid(axis="x", color="#dddddd", linewidth=0.7)
         ax.spines[["top", "right", "left"]].set_visible(False)
         ax.tick_params(axis="y", length=0)
-    axes[0].legend(
-        loc="upper center", bbox_to_anchor=(1.07, -0.20), ncol=2, frameon=False
-    )
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="outside lower center", ncols=2, frameon=False)
     fig.suptitle(
         "Learning pick, place and push from verified demonstrations", fontsize=15
     )
