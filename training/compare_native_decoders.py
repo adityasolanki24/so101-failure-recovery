@@ -217,6 +217,7 @@ def check(study, physical=None, random=None, transfer=None):
         ("residual_test", "residual_repeat", 91000, 32),
         ("mass_test", "mass_repeat", 93000, 32),
         ("mass_confirm", "mass_confirm_repeat", 95000, 32),
+        ("joint_test", "joint_repeat", 97000, 32),
     )
     ((first, repeat, offset, size),) = [row for row in families if (study / row[0]).is_dir()]
     splits = ((first, offset, size), (repeat, offset + 1000, size))
@@ -317,6 +318,8 @@ def describe(arms):
         comparisons.append(("matched-control", "round2"))
     if "random" in arms:
         comparisons.extend([("round1", "random"), ("random", "round2"), ("replay", "random")])
+    if "motor-only" in arms:
+        comparisons.append(("motor-only", "round2"))
     comparisons = [(a, b) for a, b in comparisons if a in arms and b in arms]
     return {
         "counts": {

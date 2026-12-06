@@ -1,0 +1,6 @@
+{
+  "source": "Use the same native mass-normalized round-one policy, its 54 actual acquisition misses, original vision supervision and 24 reserved camera labels. No additional acquisition layouts.",
+  "method": "Backpropagate centroid and spatial-moment error through the native mass-normalized attention keys and values. Fit a linear value correction in a low-dimensional subspace of contextual tokens, and fold the result into the same stock attention tensors. Refit the native motor layers on the original and correction windows. The replay control uses equally many old image and motor windows. Retain the original motor-only correction as a frozen comparator.",
+  "decision": "Require validation mean error at most 2.16 pixels, an improvement of at least half a pixel relative to the prior 2.66-pixel calibration, before spending simulation time on this follow-up. Report the camera result for both arms regardless.",
+  "test": "Two fresh 32-layout cohorts joint_test (97000) and joint_repeat (98000). Freeze all fitted weights before looking at either cohort. Primary comparison pairs the jointly corrected checkpoint against its equal-budget old-data replay. Compare the same checkpoint against the original motor-only update and the initial learner."
+}

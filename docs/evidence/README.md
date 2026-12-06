@@ -15,6 +15,8 @@ Each row links an experimental question to its recorded outcomes. The videos sho
 | What changes when a head reads early and contextual image features? | [First cohort, replication and equal-budget control](vlm-readout-study.json) · [Replayed pick before and after learning](gr00t-patch-learning.mp4) · [Contextual-only replay](native-readout-learning.mp4) |
 | Where are the checkpoints, training examples and individual trials? | [Study and commands](../native-pair-experiment.md) · [Public release](https://github.com/adityasolanki24/so101-failure-recovery/releases/tag/native-pairs-v1) · [Archive checksums](native-pairs-archives.json) |
 
+The native model with mass-normalized attention returned to its own previously missed pick on layout 74064. The training-validation record measures where the block appears at the input to the motor layers. The V3 release reconstructs the exact native parent used for all of these comparisons. [Native miss and retry](native-mass-revisit.mp4) · [All 24 motor-input measurements](native-mass-localization.json) · [Public parent weights and processors](https://github.com/adityasolanki24/so101-failure-recovery/releases/tag/native-v3-parent)
+
 ## Continual learning and recovery
 
 | Experiment | Teacher-off result | Evidence |

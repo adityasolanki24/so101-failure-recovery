@@ -90,6 +90,8 @@ For camera token $i$, write the paired-channel differences as $s_i[\\phi_i,1]$, 
 
 With the same 60 training homes and 24 validation homes, this fit reduced mean block-center error to **2.66 pixels**, with a median of 1.98. At the actual input to the stock motor decoder, after the native attention, normalization and mixed-precision projections, the measured mean error was **2.72 pixels**. These measurements used images after the clearing step. The red-block experiment separately fits the native motor layers from eight demonstrations, collects its actual misses and freezes all arms for two teacher-off tests and an independent confirmation. [All 24 measured motor-input locations](evidence/native-mass-localization.json) · [Mass-normalized native attention](../training/native_mass_attention.py) · [Training protocol](../training/native_mass_protocol.json) · [Independent confirmation](../training/native_mass_confirmation.json)
 
+In a closed-loop test learned from 54 of its own misses, the mass-normalized native checkpoint recovered 43/54 when it went back to the same homes. The first checkpoint picked 0/54 and equal-budget old-data replay picked 4/54. On 16 older retention homes the three checkpoints picked 8, 9 and 8 respectively (before, corrected and replay). The first gained home, layout 74064, went from 0.7 mm to 52.1 mm of lift. [Recorded native miss and retry](evidence/native-mass-revisit.mp4)
+
 ## Physical results
 
 The one-step final-layer experiment produced three new simulated picks and lost two after retraining. The first 32-layout test went from 0/32 to 3/32. The disjoint repeat went from 2/32 to 0/32 with the same frozen weights. Across 64 layouts that is 2/64 before teaching and 3/64 after teaching, a paired difference of 1.56 percentage points (two-sided exact McNemar $p=1.0$). Frozen V3 and a frozen V3 using the same modified action clock each scored 0/64. The teacher successfully demonstrated all 24 second-query corrections on the learner's own failed acquisition trajectories. The aggregate change is inconclusive. [Paired outcomes and checkpoints](evidence/native-decoder-study.json) · [Replay of the first newly successful layout](evidence/native-decoder-pick.mp4)
@@ -127,6 +129,17 @@ With eight starting motor demonstrations, the visually conditioned learner misse
 A fresh-label control drew 65 of the same 112 acquisition homes uniformly with seed 90831. The sample included 37 original misses and 28 original successes. Both curricula added 195 motor-training windows and 5,720 supervised action knots. All 65 uniform takeovers passed the four-tick physical gate. Uniform labeling yielded 27/32 and 28/32, also **55/64** overall. Relative to uniform labeling, failure selection gained eight layouts and lost eight (net zero, paired 95% interval −12.5 to +12.5 points). New verified training data improved yield substantially over old-data replay in this experiment. Selecting only failures gave the same measured yield as uniformly selecting fresh homes. [Uniform-control protocol](../training/native_uniform_control.json) · [Paired audit](evidence/native-decoder-study.json)
 
 ## Reproducing the comparison
+
+The public parent release reconstructs the 12,576,215,312-byte V3 weights from the pinned public SO-101 model. Its numbered updates and saved runtime total 4.14 GB. The restore script verifies each asset, rebuilds the original safetensors file and checks its complete SHA-256 before installing the checkpoint. Rebuilding the two-layer corrected model from this reconstructed parent reproduced both native query tensors and all 160 applied six-joint commands on layout 72005. Use Python 3.12 and the project’s LeRobot environment. The first command downloads the two upstream models. [V3 differences and processors](https://github.com/adityasolanki24/so101-failure-recovery/releases/tag/native-v3-parent) · [Pinned SO-101 source](https://huggingface.co/hqfang/groot-so100_101/tree/f5e17af8948a647e4c23186a27927bf73d6d784e) · [Verified reconstruction](https://github.com/adityasolanki24/so101-failure-recovery/releases/download/native-v3-parent/native-parent-export-verification.json)
+
+~~~sh
+python training/prepare_groot_base.py models
+gh release download native-v3-parent --repo adityasolanki24/so101-failure-recovery --dir v3-release
+python training/restore_native_parent.py models/groot-so101-2cam v3-release models/v3
+export V3="$PWD/models/v3"
+~~~
+
+Built on NVIDIA Cosmos. The model release includes the NVIDIA attribution notice and the upstream agreement. [Model notice](../training/NOTICE.txt) · [NVIDIA Open Model License](../training/NVIDIA-Open-Model-License.pdf)
 
 The first release contains the four 16-layout pilot comparisons, all 56 home-start demonstrations, both selected native weight deltas, acquisition snapshots, teacher corrections and test commands. Computing the paired counts uses Python and NumPy. Running the policies also requires the matching V3 base weights, its native LeRobot processor, CUDA and the pinned simulator. Use the commands below from the repository root after unpacking the archives. [Download the native clock experiment](https://github.com/adityasolanki24/so101-failure-recovery/releases/tag/native-clock-v1) · [Archive hashes](evidence/native-clock-archives.json) · [Environment and simulator](reproduction.md)
 

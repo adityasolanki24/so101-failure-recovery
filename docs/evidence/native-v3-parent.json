@@ -1,0 +1,94 @@
+{
+  "base_model": "hqfang/groot-so100_101",
+  "base_revision": "f5e17af8948a647e4c23186a27927bf73d6d784e",
+  "base_sha256": "9ef04e1949fa2a2283a10d1dfaf2981c6c981bb634ccc96f61bdbfa7b446c3b4",
+  "v3_sha256": "9de2b282469d38d934a2ae8a9652a95fd8bf95dc2a7c9f3c22d414035cb81422",
+  "block_bytes": 8388608,
+  "assets": [
+    {
+      "name": "v3-update-01.zip",
+      "bytes": 268806631,
+      "sha256": "a9e5b9d0ea0046e85f30499f392cdb63106dcc477311759d7189499ef3cf0360"
+    },
+    {
+      "name": "v3-update-02.zip",
+      "bytes": 272966765,
+      "sha256": "274d29cc838766cc8df328177aa3850ca1b1157db0ba666d3fc0d4f57586471d"
+    },
+    {
+      "name": "v3-update-03.zip",
+      "bytes": 269845891,
+      "sha256": "e29035798e6b6b1e5fff97e2037665d64236a93e29af44c03730f3ab5f373f18"
+    },
+    {
+      "name": "v3-update-04.zip",
+      "bytes": 269428489,
+      "sha256": "9a3dbaf8f80d1d1da8c62c45805ce3100f44605bdb93c6d65b6e931d58afba62"
+    },
+    {
+      "name": "v3-update-05.zip",
+      "bytes": 269230800,
+      "sha256": "82c442846cd212c83861aec9c1f0acfe9d3f02392e8c154660bbb7bcbd0f9641"
+    },
+    {
+      "name": "v3-update-06.zip",
+      "bytes": 268888415,
+      "sha256": "21fd43608f777759f6c8de48996a38976c1659a5ac68a6a4a23589eb619329e7"
+    },
+    {
+      "name": "v3-update-07.zip",
+      "bytes": 269240697,
+      "sha256": "96b148c16f5e3184992088dc5cbc03403bd75531c9cab83bc286a323a8ae2b59"
+    },
+    {
+      "name": "v3-update-08.zip",
+      "bytes": 268755425,
+      "sha256": "d3cdffa241c94a3f6f0501df09303ce1558d37e04636532e4c39cae000f1b553"
+    },
+    {
+      "name": "v3-update-09.zip",
+      "bytes": 268484435,
+      "sha256": "de6189037c865b4d3b4b0bd527a02c003d1e5ff4f803f0d33ea0bcd0de292bab"
+    },
+    {
+      "name": "v3-update-10.zip",
+      "bytes": 274032883,
+      "sha256": "8a093c5b9892a9c5b7e1a172de21be1a342d111a865aaf6fcacbffe567ae3a81"
+    },
+    {
+      "name": "v3-update-11.zip",
+      "bytes": 273580839,
+      "sha256": "c70362a5f2eb1df6c29d455cb4923bc142e01f53b0b42ecb6b969d4f31cd8ff1"
+    },
+    {
+      "name": "v3-update-12.zip",
+      "bytes": 274343027,
+      "sha256": "e0fbe3c6444645cc4f8c31812d84cc958cac5094290a183b4bf18bd404995b10"
+    },
+    {
+      "name": "v3-update-13.zip",
+      "bytes": 273660569,
+      "sha256": "a58980539fe9dafe12249bb19904d68bf73b99c2215209c21f507be7204a19ac"
+    },
+    {
+      "name": "v3-update-14.zip",
+      "bytes": 269861154,
+      "sha256": "7ee35f8ed245722d276c95b2480af583aa521081a3c7f2609e2c537cb030099c"
+    },
+    {
+      "name": "v3-update-15.zip",
+      "bytes": 268644682,
+      "sha256": "ffd8cdf02948c62eceb64484d95f0985c9db43c006246ee6a0c6642f8f4f97e2"
+    },
+    {
+      "name": "v3-update-16.zip",
+      "bytes": 75324583,
+      "sha256": "40f3fbe38b2fa90040a3cd5f321cd848c9ea712e811e2cfa43d1011e4e45256c"
+    },
+    {
+      "name": "v3-runtime.zip",
+      "bytes": 2223686,
+      "sha256": "f10dd652d4cef8269be624b5830c3b12ae2cb030521305348e5361fa2a233551"
+    }
+  ]
+}

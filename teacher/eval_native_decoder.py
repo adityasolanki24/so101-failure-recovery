@@ -310,6 +310,8 @@ if __name__ == "__main__":
             "mass_repeat",
             "mass_confirm",
             "mass_confirm_repeat",
+            "joint_test",
+            "joint_repeat",
         ),
         required=True,
     )

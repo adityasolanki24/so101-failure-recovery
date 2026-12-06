@@ -44,6 +44,8 @@ OFFSETS = {
     "mass_repeat": 94000,
     "mass_confirm": 95000,
     "mass_confirm_repeat": 96000,
+    "joint_test": 97000,
+    "joint_repeat": 98000,
 }
 
 
