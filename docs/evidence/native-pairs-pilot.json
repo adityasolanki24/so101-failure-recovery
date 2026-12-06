@@ -1,0 +1,268 @@
+{
+  "schema": "recoverarm.native_pairs_pilot_results.v1",
+  "cohorts": {
+    "development": {
+      "layouts": 7,
+      "successes": {
+        "parent": 3,
+        "ordinary": 2,
+        "paired": 0,
+        "ordinary-r2": 2,
+        "paired-r2": 1
+      },
+      "paired_comparisons": {
+        "ordinary_vs_parent": {
+          "gained": 0,
+          "lost": 1,
+          "difference_pp": -14.285714285714286,
+          "exact_p": 1.0
+        },
+        "paired_vs_parent": {
+          "gained": 0,
+          "lost": 3,
+          "difference_pp": -42.857142857142854,
+          "exact_p": 0.25
+        },
+        "paired_vs_ordinary": {
+          "gained": 0,
+          "lost": 2,
+          "difference_pp": -28.571428571428573,
+          "exact_p": 0.5
+        },
+        "ordinary-r2_vs_ordinary": {
+          "gained": 1,
+          "lost": 1,
+          "difference_pp": 0.0,
+          "exact_p": 1.0
+        },
+        "paired-r2_vs_paired": {
+          "gained": 1,
+          "lost": 0,
+          "difference_pp": 14.285714285714286,
+          "exact_p": 1.0
+        },
+        "paired-r2_vs_ordinary-r2": {
+          "gained": 0,
+          "lost": 1,
+          "difference_pp": -14.285714285714286,
+          "exact_p": 1.0
+        },
+        "paired-r2_vs_parent": {
+          "gained": 0,
+          "lost": 2,
+          "difference_pp": -28.571428571428573,
+          "exact_p": 0.5
+        }
+      }
+    },
+    "retention": {
+      "layouts": 16,
+      "successes": {
+        "parent": 5,
+        "ordinary": 1,
+        "paired": 5,
+        "ordinary-r2": 7,
+        "paired-r2": 1
+      },
+      "paired_comparisons": {
+        "ordinary_vs_parent": {
+          "gained": 1,
+          "lost": 5,
+          "difference_pp": -25.0,
+          "exact_p": 0.21875
+        },
+        "paired_vs_parent": {
+          "gained": 2,
+          "lost": 2,
+          "difference_pp": 0.0,
+          "exact_p": 1.0
+        },
+        "paired_vs_ordinary": {
+          "gained": 5,
+          "lost": 1,
+          "difference_pp": 25.0,
+          "exact_p": 0.21875
+        },
+        "ordinary-r2_vs_ordinary": {
+          "gained": 6,
+          "lost": 0,
+          "difference_pp": 37.5,
+          "exact_p": 0.03125
+        },
+        "paired-r2_vs_paired": {
+          "gained": 1,
+          "lost": 5,
+          "difference_pp": -25.0,
+          "exact_p": 0.21875
+        },
+        "paired-r2_vs_ordinary-r2": {
+          "gained": 0,
+          "lost": 6,
+          "difference_pp": -37.5,
+          "exact_p": 0.03125
+        },
+        "paired-r2_vs_parent": {
+          "gained": 0,
+          "lost": 4,
+          "difference_pp": -25.0,
+          "exact_p": 0.125
+        }
+      }
+    },
+    "fresh": {
+      "layouts": 32,
+      "successes": {
+        "parent": 0,
+        "ordinary": 0,
+        "paired": 0,
+        "ordinary-r2": 0,
+        "paired-r2": 0
+      },
+      "paired_comparisons": {
+        "ordinary_vs_parent": {
+          "gained": 0,
+          "lost": 0,
+          "difference_pp": 0.0,
+          "exact_p": 1.0
+        },
+        "paired_vs_parent": {
+          "gained": 0,
+          "lost": 0,
+          "difference_pp": 0.0,
+          "exact_p": 1.0
+        },
+        "paired_vs_ordinary": {
+          "gained": 0,
+          "lost": 0,
+          "difference_pp": 0.0,
+          "exact_p": 1.0
+        },
+        "ordinary-r2_vs_ordinary": {
+          "gained": 0,
+          "lost": 0,
+          "difference_pp": 0.0,
+          "exact_p": 1.0
+        },
+        "paired-r2_vs_paired": {
+          "gained": 0,
+          "lost": 0,
+          "difference_pp": 0.0,
+          "exact_p": 1.0
+        },
+        "paired-r2_vs_ordinary-r2": {
+          "gained": 0,
+          "lost": 0,
+          "difference_pp": 0.0,
+          "exact_p": 1.0
+        },
+        "paired-r2_vs_parent": {
+          "gained": 0,
+          "lost": 0,
+          "difference_pp": 0.0,
+          "exact_p": 1.0
+        }
+      }
+    }
+  },
+  "traces": {
+    "parent": "89a465492303ae6ad73ee134e104c61da5a17e4661f7540cd31239a5520ff83d",
+    "ordinary": "ab765b78d269bd2d8bd858f254269b57d803988597274704d4f3879952cc1392",
+    "paired": "28471c034817f0fa94d130c9e2daa6db0606bf04edf3036303f9d97ce168dbd5",
+    "ordinary-r2": "14c8d99275ba6b854bb0cba093afef9f6100bb35e4935e276cce51cfaee8b3e1",
+    "paired-r2": "7fea02ece07ca7726ae16f56a1c0912625edf90b30e2e4fd56ffc0942d304df3"
+  },
+  "training": {
+    "ordinary": {
+      "seed": 4100,
+      "steps": 320,
+      "trainable": 458752,
+      "pair_weight": 0.0,
+      "train_pairs": [
+        2,
+        8,
+        9,
+        13,
+        15,
+        23,
+        24,
+        26
+      ],
+      "heldout_pairs": [
+        27,
+        30
+      ],
+      "probe_before": 0.023912751814350486,
+      "probe_after": 0.013327425229363143,
+      "adapter_sha256": "e2381454c04e7be2f316398ccc25a6358ffb4db949a4ed12a5c2a8f03616d346"
+    },
+    "paired": {
+      "seed": 4100,
+      "steps": 320,
+      "trainable": 458752,
+      "pair_weight": 1.0,
+      "train_pairs": [
+        2,
+        8,
+        9,
+        13,
+        15,
+        23,
+        24,
+        26
+      ],
+      "heldout_pairs": [
+        27,
+        30
+      ],
+      "probe_before": 0.023912751814350486,
+      "probe_after": 0.011888841167092323,
+      "adapter_sha256": "ccc461f61753d63305136abad753aa779f054c4a6244ace0ebf770f7f7b04fe4"
+    },
+    "ordinary-r2": {
+      "seed": 4100,
+      "steps": 160,
+      "trainable": 458752,
+      "pair_weight": 0.0,
+      "train_pairs": [
+        2,
+        8,
+        9,
+        13,
+        15,
+        23,
+        24,
+        26
+      ],
+      "heldout_pairs": [
+        27,
+        30
+      ],
+      "probe_before": 0.013327425229363143,
+      "probe_after": 0.012391483527608216,
+      "adapter_sha256": "a33a2a69988a89762693dfcfe451d663273f997fc3b223f5c304c926a1a276bd"
+    },
+    "paired-r2": {
+      "seed": 4100,
+      "steps": 160,
+      "trainable": 458752,
+      "pair_weight": 1.0,
+      "train_pairs": [
+        2,
+        8,
+        9,
+        13,
+        15,
+        23,
+        24,
+        26
+      ],
+      "heldout_pairs": [
+        27,
+        30
+      ],
+      "probe_before": 0.011888841167092323,
+      "probe_after": 0.012441491591744125,
+      "adapter_sha256": "1c50a09b893e8c6290300cf6e6abb921e7796451600ffc2f0bd1e8f4eaf5510c"
+    }
+  }
+}

@@ -2,6 +2,8 @@
 
 | Experiment | Frozen training or evaluation plan | Results |
 | --- | --- | --- |
+| Retrain native GR00T on matched target shifts and learner-state corrections | [Two-round protocol](native_pairs_pilot.json) · [Trainer](train_native_pairs.py) | [Physical results and retention](../docs/evidence/native-pairs-pilot.json) |
+| Retrain a structured visual head using verified misses | [Contextual readout](vlm_spatial_readout.py) · [Patch refiner and replay control](vlm_patch_refinement.py) | [Study and training commands](../docs/native-pair-experiment.md) · [Paired results](../docs/evidence/vlm-readout-study.json) |
 | Teach green and blue, then improve perception from misses | [Word grounding](grounded_pick_protocol.json) · [Detector fitting](grounded_pick_calibration_protocol.json) · [Independent replication](grounded_pick_replication_protocol.json) | [Study, released weights and commands](../docs/continual-learning.md) |
 | Continue native GR00T V5 on three verified regrasp episodes | [V6 update](groot_onpolicy_experiment.json) · [Short-horizon control](groot_v6_reobserve_protocol.json) | [Training receipt](../docs/evidence/groot-v6-training.json) · [Nine teacher-off trials](../docs/evidence/groot-v6-regrasp-evaluation.json) |
 | Match V3 training with state-relative arm commands | [Fixed data, optimizer and evaluation cohorts](groot_relative_v3_protocol.json) | [Training and decoder probe](../docs/evidence/groot-relative-v3-training.json) · [42 matched trials](../docs/evidence/groot-relative-v3-evaluation.json) |

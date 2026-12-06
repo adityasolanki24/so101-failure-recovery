@@ -6,6 +6,7 @@ Run commands from the repository root unless a step changes directories.
 
 | Goal | Guide | Requirements |
 | --- | --- | --- |
+| Recompute the matched native and visual-head results | [Audit the archived trials](native-pair-experiment.md#reproduction) · [Release downloads](https://github.com/adityasolanki24/so101-failure-recovery/releases/tag/native-pairs-v1) | Python and NumPy for the score audit. Running new trials also requires the simulator, frozen V3 and CUDA. |
 | Run the standalone recovery demo | [Standalone demo](#standalone-aspire-inspired-recovery-demo) | Demo dependencies and local MuJoCo. Live generation also uses a model key. |
 | Reproduce the first scripted miss | [Simulator setup](#reproduce-the-first-miss) | Python 3.12 and read access to the pinned simulator submodule |
 | Replay the learned student and teacher | [Model-authored recovery](#reproduce-a-model-authored-recovery) | Simulator and the team recording archive |

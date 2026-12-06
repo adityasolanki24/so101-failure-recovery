@@ -4,6 +4,14 @@ Each row links an experimental question to its recorded outcomes. The videos sho
 
 [Project page](https://adityasolanki24.github.io/so101-failure-recovery/) · [Full report](https://adityasolanki24.github.io/so101-failure-recovery/report.html) · [Run and reproduce](../reproduction.md)
 
+## Retraining the GR00T action head
+
+| Question | Records |
+| --- | --- |
+| Do target-shift training and corrections improve native first-attempt picks? | [Five checkpoints on matched layouts](native-pairs-pilot.json) · [Derivation](../native-vla-math.md) |
+| What changes when a head reads early and contextual image features? | [First cohort, replication and equal-budget control](vlm-readout-study.json) · [Replayed pick before and after learning](gr00t-patch-learning.mp4) · [Contextual-only replay](native-readout-learning.mp4) |
+| Where are the checkpoints, training examples and individual trials? | [Study and commands](../native-pair-experiment.md) · [Public release](https://github.com/adityasolanki24/so101-failure-recovery/releases/tag/native-pairs-v1) · [Archive checksums](native-pairs-archives.json) |
+
 ## Continual learning and recovery
 
 | Experiment | Teacher-off result | Evidence |

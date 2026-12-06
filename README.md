@@ -6,6 +6,12 @@ Can a robot learn from the pick it just missed? On a simulated SO-101 arm, GR00T
 
 ## Latest teacher-off results
 
+A new head used GR00T’s early image patches and contextual tokens to locate a red block. After training on verified misses, the simulated arm picked **125/128** fresh layouts on its first attempt, up from **100/128** with the initial head. The first cohort went from 53/64 to 64/64 and the frozen repeat from 47/64 to 61/64. All trials used the same learned motor decoder and a fixed red-block instruction. [Study and training commands](docs/native-pair-experiment.md) · [Paired results](docs/evidence/vlm-readout-study.json) · [Before/after replay](https://adityasolanki24.github.io/so101-failure-recovery/evidence/gr00t-patch-learning.mp4)
+
+**Learning from its own mistakes.** We taught a copy of the initial fine-detail policy from 11 of its own failed picks. On another 128 untouched layouts, success rose from **103/128 to 117/128** (20 newly successful layouts and six lost). Equal-budget updates scored 108/128 with old-data replay and 113/128 with 11 random new scenes. The improvement over the initial policy repeated across both cohorts. The advantage over random new scenes remains uncertain. [Self-correction experiment and controls](docs/native-pair-experiment.md#teaching-the-fine-detail-policy-from-its-own-misses) · [Weights, training views and raw trials](https://github.com/adityasolanki24/so101-failure-recovery/releases/tag/native-pairs-v1)
+
+### Earlier three-color learning and recovery
+
 On **32 fresh simulated layouts**, training a color detector from 20 failed picks increased the number of layouts where the arm could pick all three requested colors from **14/32 to 28/32**. The same robot went from **75/96 to 92/96** individual picks. An earlier round taught green and then blue while retaining red. These experiments used a task-specific visual student with a fixed motor decoder. [Study, checkpoints and reproduction](docs/continual-learning.md) · [Paired trial results](docs/evidence/grounded-calibration-fresh32.json) · [Replay](https://adityasolanki24.github.io/so101-failure-recovery/evidence/continual-grounding-three-targets.mp4)
 
 The two frozen checkpoints repeated the comparison on a further **64 new layouts**. All-three successes went from **24/64 to 55/64**, and individual picks from **142/192 to 183/192**. [Independent replication](docs/evidence/grounded-replication-64.json) · [Raw rollout downloads](https://github.com/adityasolanki24/so101-failure-recovery/releases/tag/continual-picks-v1)
@@ -13,6 +19,8 @@ The two frozen checkpoints repeated the comparison on a further **64 new layouts
 On the original wide GR00T test, a visual fallback recovered **30/32** native V3 misses from their actual end states with eight additional seconds per attempt. A three-lesson recovery adapter scored **28/32** on the same misses. [Continuous replay audit](docs/evidence/groot-two-stage-replay.json) · [Recovery comparison](docs/evidence/recovery-transfer.json)
 
 ## Native VLA results
+
+We derived a target-shift loss for the native GR00T flow head and trained matched adapters with and without it. Both reduced held-out action error. Frozen V3 and all four trained checkpoints scored **0/32** on fresh first attempts. On the 16 retention offsets V3 scored 5/16, ordinary round two scored 7/16, and paired round two scored 1/16. [Action-head derivation](docs/native-vla-math.md) · [Training, results and reproduction](docs/native-pair-experiment.md#native-flow-head-experiment) · [Paired audit](docs/evidence/native-pairs-pilot.json)
 
 A state-relative GR00T checkpoint trained for the same 2,400 updates as absolute-action V3. It picked on a different development layout, lifting 41.8 mm, but the overall count fell from 2/7 to 1/7. Both models scored 0/3 on the original held-out layouts and 0/32 on the wider set. [42 matched layouts](docs/evidence/groot-relative-v3-evaluation.json) · [Native pick replay](https://adityasolanki24.github.io/so101-failure-recovery/evidence/groot-relative-v3-pick.mp4)
 
@@ -36,7 +44,7 @@ On its own blind cohort, SmolVLA recorded **1/32** finalized picks after fine-tu
 | Watch the experiment or present it | [Project page](https://adityasolanki24.github.io/so101-failure-recovery/) · [Interactive pipeline](https://adityasolanki24.github.io/so101-failure-recovery/presentation/pipeline.html) · [Presenter notes and slide downloads](docs/presentation/present.md) |
 | Check a number against its trials | [Evidence index](docs/evidence/README.md) · [Detailed GR00T analysis](docs/learned-pick.md) |
 | Understand the system | [Architecture](docs/architecture.md) · [How complete picks and corrections enter training](docs/vla-training-design.md) |
-| Understand how the VLA learns | [Action-head mathematics, measured joint response and the next continual-learning experiment](docs/native-vla-math.md) |
+| Understand how the VLA learns | [Derivation of the native action head](docs/native-vla-math.md) · [Matched retraining, frozen visual features and first-attempt picks](docs/native-pair-experiment.md) |
 | Run a demo or replay a recording | [Standalone ASPIRE-inspired demo](aspire_demo/README.md) · [Reproduction and setup](docs/reproduction.md) |
 | Work on the runtime or a physical arm | [VoLo runtime](src/so101_recovery/volo/) · [Proxy and hardware guide](docs/volo-howto.md) · [Physical VLA interface](docs/hardware-vla.md) |
 | Collect lessons, train, or serve a policy | [Teacher](teacher/README.md) · [Training](training/README.md) · [Cloud inference](cloud/README.md) · [Antioch simulation](docs/antioch-howto.md) |

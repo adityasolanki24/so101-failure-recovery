@@ -22,7 +22,7 @@
     <p class="subtitle">Failure-triggered distillation from a coding-agent teacher into robot policies</p>
     <p class="publication-authors"><a href="https://github.com/adityasolanki24">Aditya Solanki</a> · <a href="https://github.com/AryanRai">Aryan Rai</a> · <a href="https://github.com/LeoZFG">Leo</a> · <a href="https://github.com/Aniela13">Aniela Ubillus</a></p>
     <nav aria-label="Report resources" class="report-links">
-      <a href="#results">Experimental results</a> · <a href="presentation/Teach-the-Miss.pdf">Slides (PDF)</a> · <a href="https://github.com/adityasolanki24/so101-failure-recovery/tree/main/docs/evidence">Trial records</a>
+      <a href="#spatial-head">Latest GR00T head experiment</a> · <a href="#results">Earlier results</a> · <a href="presentation/Teach-the-Miss.pdf">Slides (PDF)</a> · <a href="https://github.com/adityasolanki24/so101-failure-recovery/tree/main/docs/evidence">Trial records</a>
     </nav>
   </div>
 </header>
@@ -45,6 +45,7 @@
     <div class="tldr content">
       <p style="margin-bottom:.4rem"><b>TL;DR</b></p>
       <ul style="margin-top:0">
+        <li>A structured action head using GR00T’s contextual and fine-detail visual features picked a red block on <b>125/128 fresh layouts</b> with the teacher switched off, up from 100/128 before retraining. The motor decoder stayed fixed. <a href="#spatial-head">Learning from verified misses and matched controls</a>.</li>
         <li>Fast vision-language-action (VLA) policies fail often. Frontier models can fix those failures but are far too slow to run in the control loop. We ask the teacher for <b>complete picks and corrections from recorded failures</b>, verify every lesson with physics, and distil the verified lessons back into the student.</li>
         <li>On a simulated SO-101 arm, a coding-agent teacher (GPT-6.2 Astra writing NVIDIA ASPIRE programs) passed the pick gate on <b>7/7</b> of the student’s development failures and <b>96/96</b> fresh scenes. Fine-tuning GR00T took development picks from <b>0/7 to 2/7</b>. On nearby starts, the same original and tuned checkpoints scored <b>0/16 and 6/16</b> when the cube moved 3 or 6 mm around two successful scenes. Original and V3 each scored 0/32 across the wider blind layouts.</li>
         <li>In a separate data-quality experiment, a minimal visual student fitted to it scores <b>32/32</b> on the same blind layouts, and <b>0/32</b> when the image–action pairing is shuffled. The open problem is getting large VLAs to absorb what the data already contains.</li>
@@ -124,6 +125,22 @@
 θ' ← finetune(θ, D)                         <span class="c"># cloud A100, LeRobot episodes</span>
 <span class="k">promote</span> θ' <span class="k">iff</span> teacher-off success(θ') > success(θ) on frozen layouts</div>
       <p>Two kinds of lesson enter <i>D</i>. <b>Complete picks from reset</b> teach the approach, closure and lift. <b>Corrections from the student’s own near-miss states</b> teach recovery from off-centre or slipping grasps. We also record 40 post-success ticks of the held block, so the action chunker sees what “holding” looks like.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="spatial-head">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Can a GR00T visual head learn from verified misses?</h2>
+    <div class="content">
+      <p>A contextual network read frozen GR00T tokens at home and after a learned camera-clearing motion. On 160 acquisition layouts it picked 18 blocks. The teacher supplied a corrected image coordinate for each of the 142 misses. We verified that each correction produced a pick from the same post-clearing state. The visual heads replayed the original 32 scenes alongside those new lessons. The motor decoder stayed fixed throughout.</p>
+      <p>With a fine-detail head reading GR00T’s early patch embeddings, full first-attempt picks rose from <b>53/64 to 64/64</b> on the first cohort and <b>47/64 to 61/64</b> on the repeat. Across 128 layouts this was 28 newly successful picks and three lost successes, a net gain of 19.5 percentage points (paired 95% bootstrap interval +12.5 to +25.8). The updated contextual head alone picked on 30/128 of these same layouts.</p>
+      <p>On a third 64-layout cohort, additional training on the original data scored 60/64 and an equal-budget update with the verified scenes scored 62/64. Both used 4,000 updates and identical foreground/background patch counts. The paired difference between them was two picks (exact p = 0.625).</p>
+      <h3 id="own-misses">Teaching the picking policy from its own mistakes</h3>
+      <p>The initial fine-detail policy missed 11 picks in the first 64 scenes. We used those scenes as acquisition data for a separate experiment. A teacher verified all 11 corrections from the exact original post-clearing states. We froze the initial contextual head and compared three refiner updates at 1,040 steps each. On another 128 fresh layouts, the unchanged policy scored <b>103/128</b>, additional old-data replay scored <b>108/128</b>, 11 randomly selected new lessons scored <b>113/128</b>, and the 11 own-miss lessons scored <b>117/128</b>. The own-miss update retained 97 picks, gained 20 and lost six. Its change from the initial model was +10.9 percentage points (exact paired p = 0.0094). Its four-pick advantage over random new scenes remains uncertain (p = 0.388).</p>
+      <p>The fine-detail head estimates foreground area and within-patch position in full-resolution overhead RGB. Its labels come from a red-color rule on training images. Evaluation uses the frozen networks and measured joints. The four policies in the architectural comparison share the exact same query observations. Each trajectory is scored independently from home. Each 64-layout cohort samples every cell in the 4 × 8 workspace grid twice.</p>
+      <p>Every trial uses the same instruction and simulated station. The second cohort was fixed after the first pilot trials. The replay control used a further cohort fixed after the first 64 results. The experiment measures a structured head that replaces native action generation. Generalization across language, cameras, hardware and independent backbone training runs remains open.</p>
+      <p><a href="evidence/gr00t-patch-learning.mp4">Replay the first newly successful layout</a> · <a href="evidence/vlm-readout-study.json">Paired scores, changes per layout and uncertainty</a> · <a href="https://github.com/adityasolanki24/so101-failure-recovery/blob/main/docs/native-pair-experiment.md">Derivation, experiments and reproduction</a> · <a href="https://github.com/adityasolanki24/so101-failure-recovery/releases/tag/native-pairs-v1">Download weights and raw trial records</a></p>
     </div>
   </div>
 </section>
@@ -293,7 +310,8 @@
     </div>
     <h3 class="title is-4" id="action-head">How the native action head uses the cameras</h3>
     <div class="content">
-      <p>At the same camera-clear arm pose on seven development layouts, a 10° difference in the teacher’s final shoulder-pan command corresponded to a fitted 5.1° difference in V3’s command. The corresponding shoulder-lift and elbow responses were both 9.6° per 10°. Each estimate uses the mean of three draws per scene. V4 tracked pan more closely and still missed all 32 wide layouts. The proposed next experiment teaches matched target shifts and tests whether that changes first-attempt picks while preserving earlier skills. <a href="https://github.com/adityasolanki24/so101-failure-recovery/blob/main/docs/native-vla-math.md">Mathematical derivation and continual-learning experiment</a> · <a href="./evidence/groot-v3-expert-frame-errors.json">V3 measurements</a> · <a href="./evidence/groot-v4-expert-frame-errors.json">V4 measurements</a>.</p>
+      <p>At the same camera-clear arm pose on seven development layouts, a 10° difference in the teacher’s final shoulder-pan command corresponded to a fitted 5.1° difference in V3’s command. The corresponding shoulder-lift and elbow responses were both 9.6° per 10°. Each estimate uses the mean of three draws per scene. V4 tracked pan more closely and still missed all 32 wide layouts. We then trained native action-head adapters on matched target shifts and collected corrections from the frozen parent’s failures. <a href="https://github.com/adityasolanki24/so101-failure-recovery/blob/main/docs/native-vla-math.md">Action-head derivation</a> · <a href="./evidence/groot-v3-expert-frame-errors.json">V3 measurements</a> · <a href="./evidence/groot-v4-expert-frame-errors.json">V4 measurements</a>.</p>
+      <p>Both native methods improved the held-out action-field error. The frozen V3 parent and all four trained checkpoints picked <b>0/32</b> on fresh starts. On the 16 retention offsets, V3 picked 5, ordinary round two picked 7 and paired round two picked 1. All 275 trials matched their corresponding initial physics, camera hashes and action-noise seed. <a href="evidence/native-pairs-pilot.json">Five checkpoints and both training rounds</a>.</p>
     </div>
     <h2 class="title is-3">Limitations and threats to validity</h2>
     <div class="content has-text-justified">

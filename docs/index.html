@@ -24,18 +24,40 @@
           <p class="overline">Alloy × OpenAI Physical AI Hackathon</p>
           <h1 id="project-title"><span>Teach the</span> <em>Miss</em></h1>
           <p class="dek">Can a robot learn from the pick it just missed?</p>
-          <p class="summary">A simulated SO-101 learned which block to pick, then learned to see it more reliably from its own misses. In an independent test, it picked all three requested colors on 55 of 64 fresh layouts, up from 24 with the teacher off.</p>
+          <p class="summary">After learning from 142 verified misses, a new visual head for GR00T picked the red block on <strong>125 of 128 fresh layouts</strong>, up from 100. The simulated arm started from home each time with the teacher off and the same learned motor decoder.</p>
           <div class="actions"><a class="button" href="#results">See the results <span aria-hidden="true">↓</span></a><a class="text-link" href="presentation/Teach-the-Miss.pdf">Pitch deck (PDF)</a></div>
         </div>
         <figure class="replay">
           <div class="monitor">
             <div class="monitor-head"><span><i aria-hidden="true"></i> Recorded rollout</span><span>MuJoCo / SO-101</span></div>
-            <video width="1056" height="460" playsinline muted controls preload="metadata" poster="static/images/continual-grounding-replay.jpg" aria-label="Three simultaneous replays of the arm picking the requested red, green and blue blocks from the same layout" src="evidence/continual-grounding-three-targets.mp4"></video>
+            <video width="960" height="418" playsinline muted controls preload="metadata" poster="static/images/gr00t-patch-replay.jpg" aria-label="Matched replays of the red-block pick before and after training the visual head on verified misses" src="evidence/gr00t-patch-learning.mp4"></video>
           </div>
-          <figcaption><strong>One layout, three instructions.</strong> Each replay starts from the same scene. This was the first blind layout where the visual student picked every requested color after learning the words. <a href="evidence/continual-grounding-fresh32.json">See all 32 layouts&nbsp;↗</a></figcaption>
+          <figcaption><strong>Same layout, same motor decoder.</strong> On the first newly successful layout, peak lift went from 5.6 to 54.8 mm. The replay uses the two recorded target predictions and reproduces the original verdicts. <a href="evidence/vlm-readout-study.json">Paired outcomes&nbsp;↗</a></figcaption>
         </figure>
       </section>
-      <section class="section data-section" id="results" aria-labelledby="results-heading">
+      <section class="section data-section" id="results" aria-labelledby="spatial-heading">
+        <div class="section-intro">
+          <p class="overline">GR00T visual features / Teacher off</p>
+          <h2 id="spatial-heading">Learning where to close the gripper</h2>
+          <p>The contextual head supplied a rough target. A second learned head estimated where the block fell inside each image patch. The initial heads saw 32 labeled scenes. We retrained them with 142 additional scenes where the first contextual model missed and a corrected pick passed.</p>
+          <p class="definition">One red-block instruction, one camera setup, eight seconds per pick. A success required 30 mm of lift and 0.4 seconds of contact from both jaws.</p>
+        </div>
+        <div class="results">
+          <table>
+            <caption>First-attempt red-block picks · 128 fresh layouts</caption>
+            <thead><tr><th scope="col">Visual head</th><th scope="col">First 64</th><th scope="col">Next 64</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Updated contextual head alone</th><td>14/64</td><td>16/64</td></tr>
+              <tr><th scope="row">Both heads before retraining</th><td>53/64</td><td>47/64</td></tr>
+              <tr class="highlight"><th scope="row">Both heads after retraining</th><td>64/64</td><td>61/64</td></tr>
+            </tbody>
+          </table>
+          <p class="table-links">Across both cohorts, retraining gained 28 layouts and lost three. On a third cohort, the same training budget produced 60/64 picks with old examples and 62/64 with verified lessons.</p>
+          <p class="table-links">When the fine-detail policy learned from 11 of its own misses, picks rose from 103/128 to 117/128 on another 128 layouts. Randomly selected new lessons reached 113/128. <a href="report.html#own-misses">Direct self-correction test</a></p>
+          <p class="table-links"><a href="report.html#spatial-head">Method and control experiment</a> · <a href="evidence/vlm-readout-study.json">Paired results</a> · <a href="https://github.com/adityasolanki24/so101-failure-recovery/releases/tag/native-pairs-v1">Weights and raw trials</a></p>
+        </div>
+      </section>
+      <section class="section data-section" id="color-results" aria-labelledby="results-heading">
         <div class="section-intro">
           <p class="overline">Continual learning / Teacher off</p>
           <h2 id="results-heading">Learning to see the requested block</h2>
@@ -52,7 +74,7 @@
               <tr class="highlight"><th scope="row">All three on the same layout</th><td>24/64</td><td>55/64</td></tr>
             </tbody>
           </table>
-          <p class="table-links">In the initial test, the same update raised all-three successes from 14/32 to 28/32. <a href="evidence/grounded-calibration-fresh32.json">Initial 32-layout results</a></p>
+          <p class="table-links">In the initial test, the same update raised all-three successes from 14/32 to 28/32. <a href="evidence/grounded-calibration-fresh32.json">Initial 32-layout results</a> · <a href="evidence/continual-grounding-three-targets.mp4">Three-color replay</a></p>
           <p class="table-links"><a href="report.html#continual-learning">Method and paired analysis</a> · <a href="evidence/grounded-replication-64.json">All 64 replication layouts</a></p>
         </div>
       </section>
@@ -75,6 +97,7 @@
             </tbody>
           </table>
           <p class="table-links"><a href="evidence/groot-local-tolerance-paired-pick.mp4">Watch the original alongside V3</a> · <a href="presentation/teacher-off-pick-map.png">Map of all 16 shifts</a> · <a href="presentation/groot-shifted-lift-trace.png">Measured lift and contact</a></p>
+          <p class="table-links">In a new matched test, native V3 and four action-head updates each scored 0/32 on fresh layouts. <a href="evidence/native-pairs-pilot.json">Target-shift training and retention results</a></p>
           <p class="table-links">Given eight more seconds from the native V3 misses, the visual fallback recovered 30/32. <a href="evidence/groot-two-stage-replay.json">Continuous replay from reset</a></p>
           <p class="table-links">A state-relative GR00T variant picked on a different development layout and scored 1/7 overall. It missed all 32 wider layouts. <a href="evidence/groot-relative-v3-pick.mp4">Watch its 41.8 mm pick</a> · <a href="evidence/groot-relative-v3-evaluation.json">42 matched layouts</a></p>
         </div>

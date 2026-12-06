@@ -1,0 +1,39 @@
+{
+  "archives": [
+    {
+      "name": "native-lessons.zip",
+      "contents": "Matched target-shift windows, learner takeovers, teacher verdicts and verified corrections",
+      "bytes": 36867256,
+      "sha256": "893a844e629e533157d26fb59ed9cdfcd7f9a1d4324e0e3ca0c17cfdf5eeae7f",
+      "public_url": "https://github.com/adityasolanki24/so101-failure-recovery/releases/download/native-pairs-v1/native-lessons.zip"
+    },
+    {
+      "name": "readout-training-views.zip",
+      "contents": "Two overhead and wrist RGB observations and labels for the 32 original layouts, 160 acquisition layouts and 32 validation layouts",
+      "bytes": 93762471,
+      "sha256": "c5dcf4f6332b0a24249a97d23f60d5398f0f0874e363c2370d3b13d3ec79fb32",
+      "public_url": "https://github.com/adityasolanki24/so101-failure-recovery/releases/download/native-pairs-v1/readout-training-views.zip"
+    },
+    {
+      "name": "native-matched-adapters.zip",
+      "contents": "Four native attention adapters and training receipts, plus five complete matched 55-layout physics evaluations",
+      "bytes": 6880006,
+      "sha256": "094516dc3d8b7ec137f497e17907f70ce09af108ac50e29e3442bcd4e3f3321a",
+      "public_url": "https://github.com/adityasolanki24/so101-failure-recovery/releases/download/native-pairs-v1/native-matched-adapters.zip"
+    },
+    {
+      "name": "spatial-readouts-and-trials.zip",
+      "contents": "Contextual and fine-detail checkpoints, fixed motor decoder, 160 acquisition attempts, two visual-head studies and matched training-budget control",
+      "bytes": 4596539,
+      "sha256": "c25fa89fecd4ebd95de9b161902ce8a637a21e10b4f9cd1a381a16d42bbe0e11",
+      "public_url": "https://github.com/adityasolanki24/so101-failure-recovery/releases/download/native-pairs-v1/spatial-readouts-and-trials.zip"
+    },
+    {
+      "name": "self-corrections-and-trials.zip",
+      "contents": "Verified own-miss and random-control teaching observations, four refiner checkpoints, 128 new four-arm trial records and training receipt",
+      "bytes": 10024600,
+      "sha256": "19fcb658326d2b1db7930457598a3f7a52dbaca3f8d8cb97c8d83bef74a84908",
+      "public_url": "https://github.com/adityasolanki24/so101-failure-recovery/releases/download/native-pairs-v1/self-corrections-and-trials.zip"
+    }
+  ]
+}
