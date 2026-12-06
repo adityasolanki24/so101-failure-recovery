@@ -3,7 +3,7 @@
   "parent_release": "native-transfer-v1",
   "control_hz": 30,
   "stage_ticks": 300,
-  "prefix_ticks": 6,
+  "prefix_ticks": 0,
   "camera_ticks": 6,
   "banks": [
     "a",
@@ -28,12 +28,15 @@
     "fresh",
     "base-once",
     "corrections-once",
-    "fresh-once"
+    "fresh-once",
+    "base-six",
+    "legacy-immediate"
   ],
   "primary": "On independent fresh layouts for each training bank and both color orders, score successful preceding push, verified placement and both retained goals at tick 600. Compare corrections vs matched fresh under six-tick visual feedback, including every scheduled case. Also record placement alone and the teacher-off three-stage outcome at tick 900.",
-  "intervention": "The two-color corrections come from the new base student's own failed placements. Rewind to the same earliest decision state, six real V3 commands after the placement instruction, before irreversible errors. Use the original stage origins for verification. Controls get successful teacher traces at the same handoff from independently sampled post-push starts without screening on student outcome. Match counts by target color within bank. Each bank trains from independent base and additional demonstrations. Use the same teacher, fitter, clocks and actuator in both arms.",
+  "intervention": "The two-color corrections come from the new base student's own failed placements. Rewind to the same earliest decision state, when the placement instruction arrives after the shared 300-command push, before irreversible errors. Use the original stage origins for verification. Controls get successful teacher traces at the same handoff from independently sampled post-push starts without screening on student outcome. Match counts by target color within bank. Each bank trains from independent base and additional demonstrations. Use the same teacher, fitter, clocks and actuator in both arms.",
   "feedback": "Lift first using kinematics, then learn teacher poses relative to the observed target. Re-observe overhead RGB every six control ticks through placement. During the open-gripper approach refresh the estimated target xy only when visible and within 25 mm of the last estimate. Freeze the table reference after closure. All once controls run the identical fitted parameters with a single target observation after clearance. Legacy is the previous confirmed hybrid, including its 40 native placement commands. Push and final pickup remain the frozen original hybrid.",
   "decision": "Require an improvement over fresh teaching in both independent banks and a positive lower 95% paired bootstrap bound on the pooled difference, resampling whole layouts within bank. Otherwise report no repeatable advantage and stop this line for this setup. Bootstrap intervals condition on the two fits. No tuning on either test set.",
   "seed_definition": "Use the prior geometry generator with split study/bank/cohort and index 0 through layouts[cohort]-1. For each layout execute push opposite color, place named color, then pick the original pushed color.",
-  "teacher": "Prior Astra revised placement program with one added kinematic vertical clearance before moving sideways. No live teacher at evaluation."
+  "teacher": "Prior Astra revised placement program with one added kinematic vertical clearance before moving sideways. No live teacher at evaluation.",
+  "amendment": "Before any held-out scoring or successful fit, initial training receipts showed collateral motion already beyond the 25 mm gate in the first six native commands. Preserve the initial protocol and teaching receipts. Use immediate handoff for all new fits. Compare the same frozen base at zero and six native placement commands and the same frozen original head at zero and forty native commands. Keep the original test layouts, outcome definition and decision rule."
 }
