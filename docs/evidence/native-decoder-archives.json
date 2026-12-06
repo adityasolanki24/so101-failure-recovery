@@ -47,6 +47,11 @@
       "sha256": "f892a23cc6dca2d1f78df8a2b183430693cda2e9378187b7c046385d941b24d9"
     },
     {
+      "name": "native-mlp-transfer.zip",
+      "bytes": 833975,
+      "sha256": "c06feadbb83f73f63516ec71aaf4c41e1c1ec55c7e8b38bde52b313ba2b948fd"
+    },
+    {
       "name": "native-optics-study.zip",
       "bytes": 48538992,
       "sha256": "dd6f2b0a5826ec665617575dc80c1915a45d8b96c51dfd5cae38b5c62a9e68cd"
@@ -60,6 +65,11 @@
       "name": "native-position-values.zip",
       "bytes": 9268436,
       "sha256": "963447212074163d41defdb2c31ce14bf1c969be197bab9e3bd9820a2e58a167"
+    },
+    {
+      "name": "native-random-study.zip",
+      "bytes": 305653645,
+      "sha256": "ee3c74f7627d45ecfff935a49759cdd3428fc73aefb8c5e77576f49e51a025ef"
     },
     {
       "name": "native-scale-study.zip",

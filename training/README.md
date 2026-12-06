@@ -9,6 +9,8 @@ For the native decoder experiments, start with the [model derivation](../docs/na
 | Camera attention and replanning | [Native attention updates](native_attention_decoder.py) · [Grounded native weights](native_grounded_decoder.py) · [Receding horizon](native_feedback_decoder.py) | [Exact-state takeovers](../teacher/native_decoder_takeovers.py) |
 | More misses and physical selection | [Larger acquisition cohort](scale_native_corrections.py) · [Simulated selection and joint substitutions](native_physical_fit.py) | Two 64-layout cohorts and 16 retention layouts |
 | Early camera connection and native motor decoder | [Visual conditioning](native_visual_conditioning.py) · [Workcell fitting](native_workcell_decoder.py) | [Eight-miss curriculum](native_few_shot_protocol.json) |
+| Position in the stock visual and action layers | [Protected channels](native_residual_study.py) · [Mass-normalized attention](native_mass_attention.py) | [Native-weight study](native_residual_protocol.json) · [Mass-normalized study](native_mass_protocol.json) · [Independent confirmation](native_mass_confirmation.json) |
+| Revisiting misses and matching fresh labels | [Revisit and retention](revisit_native_misses.py) · [Uniform new-data training](native_random_lessons.py) | [Uniform-control protocol](native_uniform_control.json) |
 
 ## Earlier experiments
 

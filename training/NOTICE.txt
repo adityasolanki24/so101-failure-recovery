@@ -1,0 +1,5 @@
+Licensed by NVIDIA Corporation under the NVIDIA Open Model License
+
+Built on NVIDIA Cosmos
+
+The project fine-tunes hqfang/groot-so100_101, derived from NVIDIA GR00T N1.7-3B. The accompanying NVIDIA Open Model License Agreement applies to the underlying model. The RecoverArm experiments modify the weights for simulated SO-101 pick-and-hold tasks.

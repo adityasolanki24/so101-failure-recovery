@@ -201,6 +201,8 @@ def check(study, physical=None, random=None, transfer=None):
         ("position_test", "position_repeat", 87000, 32),
         ("grid_test", "grid_repeat", 89000, 32),
         ("residual_test", "residual_repeat", 91000, 32),
+        ("mass_test", "mass_repeat", 93000, 32),
+        ("mass_confirm", "mass_confirm_repeat", 95000, 32),
     )
     ((first, repeat, offset, size),) = [row for row in families if (study / row[0]).is_dir()]
     splits = ((first, offset, size), (repeat, offset + 1000, size))

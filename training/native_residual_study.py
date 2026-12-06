@@ -82,7 +82,14 @@ def record(runtime, rows, route):
     for r in bank:
         t = r[2].float()
         target = torch.eye(40)[: len(t)]
-        error = float((t[:, :40] - target).abs().max())
+        slots = t[:, :40]
+        if route["residual_channels"].get("mass_normalization"):
+            # Final LayerNorm scales all slots by the same positive image mass.
+            scale = slots.sum(1, keepdim=True)
+            if torch.any(scale < 0.05):
+                raise ValueError("Native slot amplitude vanished")
+            slots = slots / scale
+        error = float((slots - target).abs().max())
         if error > 0.06:
             raise ValueError(f"Native action-slot coordinates changed by {error}")
         # The native final LayerNorm and mixed-precision kernels can change the
@@ -156,7 +163,12 @@ def run(checkpoint, data, curriculum, out):
         if not path.with_suffix(".json").exists():
             fit(checkpoint, old + extra, held, init, path, label, failed if label == "round2" else set())
     paths = [first, out / "round2.pt", out / "replay.pt"]
-    for split in ("residual_test", "residual_repeat"):
+    splits = (
+        ("mass_test", "mass_repeat")
+        if route["residual_channels"].get("mass_normalization")
+        else ("residual_test", "residual_repeat")
+    )
+    for split in splits:
         if not all((out / split / p.stem / "actions.npz").exists() for p in paths):
             evaluate(checkpoint, out / split, split, 32, paths, lessons, controls=True, runtime=runtime)
 

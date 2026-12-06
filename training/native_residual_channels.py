@@ -90,13 +90,13 @@ def program(get, names, spec, save=False):
                     ("attn1.to_out.0.weight", "attn1.to_out.0.bias", "ff.net.2.weight", "ff.net.2.bias")
                 ):
                     set_(n, tail, 0)
-            # These anchors appear only in the last transformer block, immediately
-            # before the final LayerNorm. They stabilize the scale of the retained features.
+            # The constant-scale variant inserts anchors immediately before the final
+            # LayerNorm. Mass normalization carries its two anchors from visual attention.
             anchor = 8192.0
             set_(
                 HEAD + "model.transformer_blocks.31.ff.net.2.bias",
                 slice(-2, None),
-                torch.tensor([anchor, -anchor]),
+                torch.zeros(2) if spec.get("mass_normalization") else torch.tensor([anchor, -anchor]),
             )
             scale = anchor * math.sqrt(2 / 1536)
             for suffix in ("weight", "bias"):

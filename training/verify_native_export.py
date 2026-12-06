@@ -12,12 +12,28 @@ from native_decoder_lessons import OFFSETS, scene
 from native_pair_model import load_verified
 
 
-def verify(model, arm):
+def verify(model, arm, before=None):
     contract = json.loads((model / "decoder_training.json").read_bytes())
     doc = json.loads((arm / "trials.json").read_bytes())
     if contract["delta_sha256"] != doc["checkpoint"]:
         raise ValueError("Different trained snapshot")
-    truth = next((r for r in doc["trials"] if r["success"]), doc["trials"][0])
+    candidates = doc["trials"]
+    if before is not None:
+        initial = json.loads((before / "trials.json").read_bytes())
+        if initial["split"] != doc["split"]:
+            raise ValueError("The original learner used a different cohort")
+        failed = {r["layout"]: r for r in initial["trials"] if not r["success"]}
+        candidates = [
+            r
+            for r in candidates
+            if r["success"]
+            and r["layout"] in failed
+            and r["initial_state_sha256"] == failed[r["layout"]]["initial_state_sha256"]
+            and r["initial_cameras_sha256"] == failed[r["layout"]]["initial_cameras_sha256"]
+        ]
+        if not candidates:
+            raise ValueError("No matched gained pick to verify")
+    truth = next((r for r in candidates if r["success"]), candidates[0])
     split = doc["split"]
     geom = scene(split, truth["layout"] - OFFSETS[split])
     policy, pre, post = load_verified(model, contract["weights_sha256"])
@@ -72,6 +88,7 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for key in ("checkpoint", "arm", "receipt"):
         p.add_argument(key, type=Path)
+    p.add_argument("--before", type=Path, help="Verify the first layout newly picked relative to this arm")
     args = p.parse_args()
-    result = verify(args.checkpoint, args.arm)
+    result = verify(args.checkpoint, args.arm, args.before)
     args.receipt.write_text(json.dumps(result, indent=2) + "\n")

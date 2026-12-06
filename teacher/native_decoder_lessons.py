@@ -40,6 +40,10 @@ OFFSETS = {
     "grid_repeat": 90000,
     "residual_test": 91000,
     "residual_repeat": 92000,
+    "mass_test": 93000,
+    "mass_repeat": 94000,
+    "mass_confirm": 95000,
+    "mass_confirm_repeat": 96000,
 }
 
 

@@ -306,6 +306,10 @@ if __name__ == "__main__":
             "grid_repeat",
             "residual_test",
             "residual_repeat",
+            "mass_test",
+            "mass_repeat",
+            "mass_confirm",
+            "mass_confirm_repeat",
         ),
         required=True,
     )

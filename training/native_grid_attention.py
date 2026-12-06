@@ -79,7 +79,7 @@ class GridValues:
         if not hasattr(self, "verified"):
             key = self.package["native_visual_heads"]["keys"][0].to(self.context)
             p = (self.context.float() @ key.float()).softmax(1)
-            expected = p @ self.grid
+            expected = (p @ self.grid).float()
             torch.testing.assert_close(
                 self.summary[:, -40:], expected[:, None].expand(-1, 40, -1), atol=0.025, rtol=0.025
             )

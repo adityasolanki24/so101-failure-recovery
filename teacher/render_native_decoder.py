@@ -30,7 +30,11 @@ def render(split, out, before_arm="round1", after_arm="round2"):
             raise ValueError("Unmatched pair")
     layout = before["layout"]
     cohort = arms[0]["split"]
-    spec = scene(cohort, layout - OFFSETS[cohort])
+    if cohort == "acquisition":
+        homes = json.loads((split.parent / "homes" / "second.json").read_bytes())["lessons"]
+        (spec,) = [row["geometry"] for row in homes if row["geometry"]["id"] == layout]
+    else:
+        spec = scene(cohort, layout - OFFSETS[cohort])
     LAYOUTS[layout] = spec
     panels = []
     for label, trial in zip(labels, (before, after), strict=True):

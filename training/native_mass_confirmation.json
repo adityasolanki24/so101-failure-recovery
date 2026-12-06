@@ -1,0 +1,6 @@
+{
+  "freeze": "Use the exact round-one, round-two and equal-budget replay weight files from native_mass_protocol.json. No further fitting or validation selection.",
+  "cohorts": "Two additional 32-layout cohorts, mass_confirm at 95000 and mass_confirm_repeat at 96000, with the same deterministic layout generator and frozen clearance rules. Execute all native motor channels from home with no teacher.",
+  "primary": "Round-two corrected checkpoint versus replay on the combined 64 paired layouts. Report discordant counts, a two-sided exact McNemar test and a bootstrap interval stratified by cohort.",
+  "secondary": "Compare the two frozen checkpoints with the original learner, frozen V3 and its matched camera, noise and action-clock control. Report both cohort results separately."
+}

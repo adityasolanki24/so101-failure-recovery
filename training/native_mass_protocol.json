@@ -1,0 +1,6 @@
+{
+  "model": "One original visual attention head carries nine coordinate numerators, their confidence mass and two opposite multiples of that mass. The stock action transformer's existing final LayerNorm normalizes the visual coordinates. All weight updates fold into the unmodified LeRobot model class.",
+  "vision": "Camera labels from 32 former V3 failures and 28 training homes. Select visual amplitude, key temperature and coordinate calibration with the same fixed 24 validation homes before evaluating the learner. No acquisition or test geometry enters inference.",
+  "motor": "Start from eight verified V3 motor demonstrations and the calibrated visual weights. Attempt 112 acquisition homes. After failure, verify a teacher takeover at the learner's actual second-query state and train with the correction and home demonstration. Equal old-data replay matches motor window counts and lengths.",
+  "evaluation": "Freeze the three checkpoints before the 32-layout mass_test (93000) and 32-layout mass_repeat (94000). Include original V3 and matched inference controls. Revisit the original failures and measure retention on the original 16 homes. Report success at the 30 mm, 0.4-second physical gate."
+}
