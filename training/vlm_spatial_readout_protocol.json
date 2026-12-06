@@ -1,0 +1,14 @@
+{
+  "schema": "recoverarm.frozen_vlm_spatial_readout.v1",
+  "backbone": "Frozen absolute V3 GR00T N1.7, using 88 contextual overhead tokens for each of two observations",
+  "robot_inputs": "RGB overhead and wrist, joint position, fixed pick-up-the-red-block instruction",
+  "motor": "Fixed cubic ridge joint-trajectory decoder and clearing motion from 96 verified picks; observations at home and after the 30-command clearing motion",
+  "initial_training": "First 32 layouts in the separate readout training seed domain, using visible target coordinates when at least 200 red pixels are present in one overhead image",
+  "validation": "32 separate labelled layouts for selection by target pixel error; same validation for both snapshots",
+  "acquisition": "Next 160 training-domain scenes. Collect a coordinate lesson only on a failed autonomous first attempt when the image label passes visibility and the corrected motor trajectory passes the original physical gate from the identical post-clearing state.",
+  "update": "Initialize from selected initial readout, freeze its 160-dimensional feature projection, replay initial labels and fit the verified new labels",
+  "test": "64 new home starts in recoverarm-feature-readout-v1/test/. Freeze both readouts before evaluating either. Compare matched success, lost/gained layouts and exact two-sided McNemar p. No teacher labels enter test inference.",
+  "scope": "Fixed red instruction, station and camera poses; this replaces the native flow action head.",
+  "replication": "Repeat both frozen checkpoints on the next 64 test-domain indices, 64 through 127. This addition was specified before either checkpoint ran on any test layout.",
+  "seed": 4100
+}

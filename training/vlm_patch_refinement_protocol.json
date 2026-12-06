@@ -1,0 +1,14 @@
+{
+  "scope": "Prospective architecture comparison for one fixed red-block instruction",
+  "hypothesis": "Earlier GR00T vision patch embeddings preserve target edges lost by the 88 contextual image tokens. Use a learned foreground area and within-patch centroid to refine the high-level readout.",
+  "data": "Use the same 32 initial training layouts and only the acquisition layouts for which the earlier student missed and the corrected coordinate passed the physical gate. Obtain dense RGB-rule labels on these training images only. Use a separate 32-layout validation bank for checkpoint selection.",
+  "test": "64 new home starts at feature-readout test indices 128 through 191. Use identical observations from home and after clearing for every arm. Record the four verdicts before computing group totals.",
+  "arms": [
+    "updated coarse",
+    "initial coarse plus initial refiner",
+    "updated coarse plus initial refiner",
+    "updated coarse plus updated refiner"
+  ],
+  "controls": "Frozen V3 backbone and frozen 96-episode motor decoder for every arm. No pixel labels, teacher coordinate or scene state given to the inference head.",
+  "seed": 4100
+}

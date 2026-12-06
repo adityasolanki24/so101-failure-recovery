@@ -1,0 +1,59 @@
+{
+  "schema": "recoverarm.native_pairs_pilot.v1",
+  "scope": "Two-round one-seed pilot before confirmatory testing",
+  "parent_weights": "9de2b282469d38d934a2ae8a9652a95fd8bf95dc2a7c9f3c22d414035cb81422",
+  "gate_sha256": "fe1291e85b6143763e60bce6fe792bcf16299ad5ee8d186b81b61a15fc2e45fa",
+  "seed": 4100,
+  "rank": 8,
+  "projections": "image-only attention key and value projections",
+  "optimizer": "AdamW",
+  "learning_rate": 0.0002,
+  "weight_decay": 0.01,
+  "grad_norm_cap": 1,
+  "steps_round_one": 320,
+  "pair_weight": {
+    "ordinary": 0,
+    "paired": 1
+  },
+  "round_one": {
+    "teacher_candidate_pairs": 32,
+    "valid_pairs": 10,
+    "heldout_pair_ids": [
+      27,
+      30
+    ],
+    "pair_tick": 33,
+    "offsets_zero_based": [
+      20,
+      39
+    ],
+    "joint_indices": [
+      0,
+      1,
+      2
+    ],
+    "flow_batch": "Three replay windows, one broad or shifted-trajectory window, both matched camera-clear windows"
+  },
+  "round_two": {
+    "acquisition_policy": "frozen V3",
+    "acquisition_domain": "recoverarm-native-pairs-v1/acquire/",
+    "candidate_layouts": 24,
+    "takeover_tick": 40,
+    "eligibility": "Failed parent trial with an open gripper and no prior significant lift at takeover, followed by a verified teacher correction",
+    "steps": 160,
+    "flow_batch": "Two V3 replay windows, one broad episode, one verified parent correction and both matched camera-clear windows",
+    "optimizer_state": "Fresh AdamW for each round, initialize each arm from its own first-round adapters"
+  },
+  "evaluation": {
+    "instruction": "pick up the red block",
+    "execution_steps": 40,
+    "horizon_s": 8,
+    "clock_hz": 30,
+    "primary_pilot_layouts": 32,
+    "test_seed_domain": "recoverarm-native-pairs-v1/fresh/",
+    "retention": "16 historical 3/6 mm offsets from development anchors 0 and 1",
+    "development_layouts": 7,
+    "noise": "Independent generator per rollout seeded at 900370 + layout id, shared across snapshots",
+    "promote": "At least +10 percentage points over frozen V3 on fresh picks before opening confirmatory cohorts; report paired-over-ordinary separately. Retention and repeated training seeds required for a gain claim."
+  }
+}
