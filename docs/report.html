@@ -22,7 +22,7 @@
     <p class="subtitle">Failure-triggered distillation from a coding-agent teacher into robot policies</p>
     <p class="publication-authors"><a href="https://github.com/adityasolanki24">Aditya Solanki</a> · <a href="https://github.com/AryanRai">Aryan Rai</a> · <a href="https://github.com/LeoZFG">Leo</a> · <a href="https://github.com/Aniela13">Aniela Ubillus</a></p>
     <nav aria-label="Report resources" class="report-links">
-      <a href="#native-decoder">Native GR00T</a> · <a href="#spatial-head">Structured visual head</a> · <a href="#results">Earlier results</a> · <a href="presentation/Teach-the-Miss.pdf">Original hackathon slides (PDF)</a> · <a href="https://github.com/adityasolanki24/so101-failure-recovery/tree/main/docs/evidence">Trial records</a>
+      <a href="run-tracker.html">Pick, place and push tracker</a> · <a href="#native-decoder">Native GR00T</a> · <a href="#spatial-head">Structured visual head</a> · <a href="#results">Earlier results</a> · <a href="presentation/Teach-the-Miss.pdf">Original hackathon slides (PDF)</a> · <a href="https://github.com/adityasolanki24/so101-failure-recovery/tree/main/docs/evidence">Trial records</a>
     </nav>
   </div>
 </header>
@@ -136,6 +136,8 @@
   <div class="container is-max-desktop">
     <h2 class="title is-3">Learning from misses in GR00T’s native action decoder</h2>
     <div class="content">
+<h3>Three-task pilot with Astra and ASPIRE</h3>
+<p>We ran sequential pick, place and push lessons from the existing native V3 checkpoint. Astra wrote one program per task and recovered 4/6 attempted takeovers. Each branch trained on 15 verified demonstrations across the three rounds, with replay of earlier lessons. The correction candidates completed 0/36 validation trials with the teacher off, tying the ordinary-demonstration candidates and the parent checkpoints. Each round retained the previous weights. <a href="run-tracker.html?round=3&amp;step=train&amp;play">Replay the run</a> · <a href="evidence/continual-three-task/result.json">Read the scorecard</a>.</p>
 <h3>Learning with location preserved in the native layers</h3><p>We initialized spatial channels in GR00T’s existing vision and action layers, trained the visual key and calibrated positions with 60 labeled training homes, then fitted the two native motor layers on eight demonstrations. The first checkpoint missed 54 of 112 fresh acquisition homes. A fixed grasp script used the team’s teacher tools to recover all 54 from the learner’s recorded states. The corrected checkpoint picked 43/54 of those same homes from reset. Old-data replay picked 4/54. On 16 older homes the first, corrected and replay checkpoints picked 8, 9 and 8.</p>
 <table class="table"><caption>Teacher-off picks out of 32 matched home starts per cohort</caption><thead><tr><th scope="col">Cohort</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">Old replay</th><th scope="col">Uniform fresh</th></tr></thead><tbody><tr><th scope="row">First cohort</th><td>13</td><td>19</td><td>9</td><td>22</td></tr>
 <tr><th scope="row">Second cohort</th><td>12</td><td>25</td><td>11</td><td>23</td></tr>

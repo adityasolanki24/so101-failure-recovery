@@ -8,6 +8,7 @@ Each row links an experimental question to its recorded outcomes. The videos sho
 
 | Question | Records |
 | --- | --- |
+| Did verified lessons transfer across pick, place and push? | [Recorded training flowchart](../run-tracker.html) · [Three-task scorecard](continual-three-task/result.json) · [Method and findings](../continual-run-tracker.md) |
 | What did GR00T pick from home after learning from its own misses? | [All native decoder trials](native-decoder-study.json) · [Revisiting an actual miss](native-mass-revisit.mp4) · [First gained unseen layout](native-mass-pick.mp4) · [Training mathematics](../native-decoder-learning.md) |
 | Which native weights and actions produced the picks? | [Study archives and hashes](native-decoder-archives.json) · [Mass-normalized checkpoint replay](native-mass-export-verification.json) · [Final-layer export](native-export-verification.json) · [Two-layer export](native-mlp-export-verification.json) |
 | What happened after the visually conditioned decoder learned from 65 misses? | [All paired cohorts](native-decoder-study.json) · [Same layout before and after corrections](native-few-pick.mp4) |

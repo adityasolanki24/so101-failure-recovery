@@ -4,6 +4,7 @@ For the native decoder experiments, start with the [model derivation](../docs/na
 
 | Native decoder experiment | Training entry point | Evaluation plan |
 | --- | --- | --- |
+| Continual pick, place and push | [Three-task worker](continual_rounds.py) · [Native student update](continual_student.py) | [Live tracker and protocol](../docs/continual-run-tracker.md) · [Saved-state recovery test](continual_recoveries.py) |
 | Final projection and original four-step flow | [One-step ridge update](native_decoder_fit.py) · [Four-step fit](native_multistep_decoder.py) | [One-step protocol](native_decoder_protocol.json) · [Four-step protocol](native_four_step_protocol.json) |
 | Both native motor layers | [Native decoder training](native_decoder_mlp.py) | [Discovery](native_mlp_protocol.json) · [Independent frozen confirmation](native_mlp_confirmation.json) |
 | Camera attention and replanning | [Native attention updates](native_attention_decoder.py) · [Grounded native weights](native_grounded_decoder.py) · [Receding horizon](native_feedback_decoder.py) | [Exact-state takeovers](../teacher/native_decoder_takeovers.py) |

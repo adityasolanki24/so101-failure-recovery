@@ -1,5 +1,7 @@
 # Recovery agent
 
+For the three-task pilot, the [Astra author](continual_author.py) receives the actual images at takeover and writes the ASPIRE program. The [task scorer](continual_tasks.py) verifies pick, place and push, and the [independent audit](audit_continual_rounds.py) checks the stored controls. [Recorded flowchart and scorecard](../docs/continual-run-tracker.md)
+
 For the teacher-off experiments, start with the [continual-learning study](../docs/continual-learning.md). It links the word learner, RGB detector, native V6 follow-up and continuous replay of the original GR00T misses. The [public trace scorer](../examples/audit_released_picks.py) verifies the visual-student results with NumPy.
 
 Leo and Aniela own the coding agent. VoLo calls its MCP server over standard input/output. The current adapter expects `pick(object)`, `place(object, target)`, `release()` and `home()`. A skill call returns after its motion ends. VoLo continues reading robot telemetry while the call runs. [Adapter](../src/so101_recovery/volo/backend.py) · [Runner](../src/so101_recovery/volo/runner.py)

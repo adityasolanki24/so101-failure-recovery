@@ -1,0 +1,896 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Continual learning · Run tracker</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font:
+          16px/1.5 Inter,
+          "Segoe UI",
+          sans-serif;
+        color: #f0f5f3;
+        background: #111716;
+        --muted: #a9b6ad;
+        --green: #a7efba;
+        --line: #34453e;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      main {
+        max-width: 1190px;
+        margin: auto;
+        padding: 32px clamp(16px, 4vw, 58px);
+      }
+      header,
+      .split,
+      .caption {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+      }
+      header {
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 20px;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font:
+          500 clamp(24px, 4vw, 41px) / 1.15 Georgia,
+          serif;
+      }
+      h2 {
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 17px;
+      }
+      h3,
+      .k {
+        font:
+          12px/1.4 ui-monospace,
+          monospace;
+        text-transform: uppercase;
+        letter-spacing: 0.07em;
+        color: var(--muted);
+      }
+      .status {
+        font:
+          13px ui-monospace,
+          monospace;
+        color: var(--green);
+      }
+      .sub,
+      small,
+      time {
+        color: var(--muted);
+      }
+      .sub {
+        font-size: 14px;
+        margin-top: 7px;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(285px, 0.83fr) minmax(300px, 1.17fr);
+        gap: clamp(22px, 5vw, 68px);
+        margin: 26px 0;
+      }
+      .node {
+        display: flex;
+        width: 100%;
+        align-items: center;
+        gap: 12px;
+        padding: 9px 13px;
+        min-height: 47px;
+        background: #18211e;
+        color: #eef4ef;
+        border: 1px solid var(--line);
+        border-radius: 7px;
+        text-align: left;
+        cursor: pointer;
+        font: inherit;
+      }
+      .node strong {
+        font-size: 14px;
+      }
+      .node small {
+        margin-left: auto;
+        font-size: 12px;
+      }
+      .node[data-state="running"] {
+        border-color: var(--green);
+      }
+      .node[aria-pressed="true"] {
+        background: #23352d;
+      }
+      .node[data-state="failed"],
+      .node[data-state="blocked"] {
+        border-color: #f4b582;
+      }
+      .dot {
+        color: var(--green);
+        width: 17px;
+        text-align: center;
+      }
+      .edge {
+        height: 18px;
+        display: flex;
+        align-items: center;
+        margin-left: 21px;
+        font: 16px/1 monospace;
+        color: #74857b;
+      }
+      .edge.moving {
+        color: var(--green);
+      }
+      .edge.moving span {
+        animation: flow 1s linear infinite;
+      }
+      @keyframes flow {
+        0% {
+          transform: translateY(-3px);
+          opacity: 0.45;
+        }
+        100% {
+          transform: translateY(3px);
+          opacity: 1;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .edge.moving span {
+          animation: none;
+        }
+      }
+      .loop {
+        margin: 9px 0 0 18px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .panel {
+        padding: 20px;
+        background: #19221f;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+      }
+      #message {
+        font-size: 20px;
+        line-height: 1.32;
+        margin: 8px 0 13px;
+      }
+      .metric {
+        font:
+          500 19px ui-monospace,
+          monospace;
+        color: var(--green);
+      }
+      progress {
+        width: 100%;
+        accent-color: var(--green);
+      }
+      #detail {
+        margin: 12px 0 0;
+        display: grid;
+        grid-template-columns: minmax(70px, 0.42fr) minmax(0, 1fr);
+        gap: 5px 12px;
+        font-size: 13px;
+      }
+      dt {
+        color: var(--muted);
+      }
+      dd {
+        margin: 0;
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+      }
+      .feed {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        max-height: 285px;
+        overflow: auto;
+      }
+      .feed li {
+        display: grid;
+        grid-template-columns: 72px 1fr;
+        gap: 10px;
+        border-top: 1px solid var(--line);
+        padding: 7px 0;
+        font-size: 13px;
+      }
+      .feed time {
+        font:
+          12px/1.7 ui-monospace,
+          monospace;
+      }
+      .feed strong {
+        font-weight: 600;
+      }
+      .action,
+      select {
+        color: var(--green);
+        background: #17211c;
+        border: 1px solid var(--line);
+        padding: 5px 9px;
+        border-radius: 5px;
+      }
+      label {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      #camera {
+        width: 100%;
+        max-height: 210px;
+        object-fit: contain;
+        background: #101613;
+        border-radius: 4px;
+        margin: 10px 0;
+      }
+      .caption {
+        margin: 20px 0 7px;
+      }
+      .caption h2 {
+        margin: 0;
+      }
+      button:focus-visible,
+      select:focus-visible {
+        outline: 2px solid var(--green);
+      }
+      @media (min-width: 540px) and (max-width: 735px) {
+        main {
+          padding: 18px 14px;
+        }
+        .layout {
+          grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+          gap: 14px;
+        }
+        .node {
+          gap: 6px;
+          padding: 7px;
+        }
+        .node small {
+          font-size: 11px;
+        }
+        .panel {
+          padding: 12px;
+        }
+      }
+      @media (max-width: 539px) {
+        .layout {
+          grid-template-columns: 1fr;
+        }
+        .panel {
+          padding: 15px;
+        }
+        header {
+          align-items: start;
+        }
+        .split {
+          align-items: start;
+        }
+        main {
+          padding-top: 18px;
+        }
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .feed button {
+        display: block;
+        text-align: left;
+        line-height: 1.4;
+        background: transparent;
+        color: inherit;
+        border: none;
+        font: inherit;
+        padding: 0;
+        cursor: pointer;
+      }
+      .feed button:hover {
+        text-decoration: underline;
+      }
+      #flow {
+        position: relative;
+        padding-left: 16px;
+      }
+      #flow:before {
+        content: "";
+        position: absolute;
+        left: 1px;
+        top: 76px;
+        bottom: 23px;
+        width: 11px;
+        border: 1px dashed #557462;
+        border-right: 0;
+        border-radius: 6px 0 0 6px;
+      }
+      #flow:after {
+        content: "›";
+        position: absolute;
+        left: 7px;
+        top: 64px;
+        color: #74947d;
+      }
+      html[data-quiet="true"] .moving span {
+        animation: none;
+      }
+      .loop {
+        font-size: 12px;
+      }
+      .edge .unit {
+        padding-left: 10px;
+        text-transform: none;
+        letter-spacing: 0;
+        font:
+          11px ui-monospace,
+          monospace;
+        color: var(--muted);
+      }
+      #teacher-images {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-top: 12px;
+      }
+      #teacher-images figure {
+        margin: 0;
+      }
+      #teacher-images img {
+        width: 100%;
+        border-radius: 4px;
+        background: #101613;
+      }
+      #teacher-images figcaption {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .replay {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 14px 0 2px;
+      }
+      .replay input {
+        flex: 1;
+        min-width: 30px;
+        accent-color: var(--green);
+      }
+      .replay output {
+        font:
+          12px ui-monospace,
+          monospace;
+        color: var(--muted);
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        html[data-replaying="true"] .edge.moving span {
+          animation: flow 1s linear infinite;
+        }
+      }
+      .measurements {
+        margin-top: 15px;
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+        font-variant-numeric: tabular-nums;
+      }
+      .measurements caption {
+        text-align: left;
+        margin: 0 0 4px;
+        color: var(--green);
+      }
+      .measurements th,
+      .measurements td {
+        text-align: right;
+        padding: 2px 4px;
+        border-top: 1px solid var(--line);
+      }
+      .measurements th:first-child,
+      .measurements td:first-child {
+        text-align: left;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <h1>Continual learning</h1>
+          <p class="sub" id="run">Connecting to the experiment…</p>
+        </div>
+        <span class="status" id="connection" role="status">Connecting</span>
+      </header>
+      <div class="layout">
+        <section>
+          <div class="split">
+            <h2>System flow</h2>
+            <label
+              >Round
+              <select id="round">
+                <option value="live">Latest</option>
+              </select></label
+            >
+          </div>
+          <div id="flow"></div>
+          <div class="replay" id="transport" hidden>
+            <button class="action" id="play">Replay round</button>
+            <input
+              id="cursor"
+              type="range"
+              min="0"
+              value="0"
+              aria-label="Recorded event in this round"
+            />
+            <output id="position" for="cursor"></output>
+          </div>
+          <p class="loop">↳ Next round begins with the accepted policy</p>
+        </section>
+        <section>
+          <div class="split">
+            <h2>Data in motion</h2>
+            <button id="follow" class="action" hidden>Follow live</button>
+          </div>
+          <div class="panel">
+            <h3 id="stage">Waiting for worker</h3>
+            <p id="message" aria-live="polite">No events yet</p>
+            <div id="metric" class="metric"></div>
+            <progress hidden id="bar"></progress>
+            <dl id="detail"></dl>
+            <table class="measurements" id="weights" hidden>
+              <caption>
+                Latest measured update in each branch
+              </caption>
+              <thead>
+                <tr>
+                  <th>Branch</th>
+                  <th>Step</th>
+                  <th>Flow loss</th>
+                  <th>Weight Δ (L2)</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+            <table class="measurements" id="commands" hidden>
+              <caption>
+                Applied joint targets · radians
+              </caption>
+              <thead>
+                <tr>
+                  <th>Joint</th>
+                  <th>First tick</th>
+                  <th>Last tick</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <img
+            id="camera"
+            alt="Overhead camera frame for the selected event"
+            hidden
+          />
+          <div id="teacher-images" hidden>
+            <figure>
+              <img id="overhead-view" alt="Overhead view sent to Astra" />
+              <figcaption>Overhead · teacher input</figcaption>
+            </figure>
+            <figure>
+              <img id="wrist-view" alt="Wrist view sent to Astra" />
+              <figcaption>Wrist · teacher input</figcaption>
+            </figure>
+          </div>
+          <div class="caption">
+            <h2>Event stream</h2>
+            <small id="count"></small>
+          </div>
+          <ol class="feed" id="log"></ol>
+        </section>
+      </div>
+    </main>
+    <script>
+      const steps = {
+        setup: "Configure experiment",
+        rollout: "Run student policy",
+        teacher: "Generate teacher demonstrations",
+        verify: "Verify and collect examples",
+        train: "Update student weights",
+        evaluate: "Evaluate with teacher off",
+        decision: "Accept or retain checkpoint",
+      };
+      const glyph = {
+        running: "▶",
+        complete: "✓",
+        pending: "○",
+        failed: "×",
+        blocked: "!",
+        skipped: "–",
+      };
+      const el = (id) => document.getElementById(id),
+        keys = Object.keys(steps);
+      const archived =
+        location.protocol.startsWith("http") &&
+        (!["localhost", "127.0.0.1", "[::1]"].includes(location.hostname) ||
+          new URLSearchParams(location.search).has("recording"));
+      let frames = null;
+      function frameUrl(path) {
+        if (!archived) return "/" + path;
+        const data = frames?.jpeg[frames.names[path]];
+        return data ? "data:image/jpeg;base64," + data : "";
+      }
+      const arrows = {
+        rollout: "RGB · joints · instruction",
+        teacher: "failed state + two camera views",
+        verify: "ASPIRE program",
+        train: "verified actions + observations",
+        evaluate: "checkpoint weights",
+        decision: "per-task scores",
+      };
+      let selected = null,
+        chosen = null,
+        packet = null,
+        signature = "";
+      let playback = null,
+        roundEvents = [];
+      const roundName = (r) =>
+        ({
+          0: "Setup",
+          1: "Pick",
+          2: "Place",
+          3: "Push",
+          4: "Confirmation",
+          5: "Recoveries",
+        })[r] || String(r);
+      function pause() {
+        if (playback !== null) clearInterval(playback);
+        playback = null;
+        document.documentElement.dataset.replaying = "false";
+      }
+      function seek(i) {
+        const event = roundEvents[i];
+        if (!event) return;
+        chosen = event;
+        selected = event.stage;
+        el("round").value = String(event.round);
+        draw();
+      }
+      el("cursor").oninput = () => {
+        pause();
+        seek(Number(el("cursor").value));
+      };
+      el("play").onclick = () => {
+        if (playback !== null) {
+          pause();
+          draw();
+          return;
+        }
+        let i = chosen
+          ? roundEvents.findIndex((e) => e.time === chosen.time)
+          : 0;
+        if (i < 0 || i === roundEvents.length - 1) i = 0;
+        playback = setInterval(() => {
+          if (++i === roundEvents.length) {
+            pause();
+            draw();
+          } else seek(i);
+        }, 800);
+        document.documentElement.dataset.replaying = "true";
+        seek(i);
+      };
+      function elem(tag, text, cls) {
+        const n = document.createElement(tag);
+        if (text !== undefined) n.textContent = text;
+        if (cls) n.className = cls;
+        return n;
+      }
+      function draw() {
+        const all = packet?.events || [],
+          latest = all.at(-1),
+          rounds = [...new Set(all.map((e) => e.round))];
+        const menu = el("round"),
+          value = menu.value;
+        menu.replaceChildren(
+          new Option("Latest", "live"),
+          ...rounds.map((r) => new Option(roundName(r), String(r))),
+        );
+        menu.value =
+          rounds.includes(Number(value)) && value !== "live" ? value : "live";
+        const round =
+            menu.value === "live" ? latest?.round : Number(menu.value),
+          view = all.filter((e) => e.round === round),
+          index = chosen ? view.findIndex((e) => e.time === chosen.time) : -1,
+          history = index < 0 ? view : view.slice(0, index + 1),
+          head = history.at(-1);
+        roundEvents = view;
+        el("transport").hidden = view.length < 2;
+        el("cursor").max = Math.max(view.length - 1, 0);
+        el("cursor").value = index < 0 ? Math.max(view.length - 1, 0) : index;
+        el("position").textContent =
+          Number(el("cursor").value) + 1 + "/" + view.length;
+        el("play").textContent = playback === null ? "Replay round" : "Pause";
+        const states = Object.fromEntries(history.map((e) => [e.stage, e]));
+        if (round >= 4)
+          for (const key of ["rollout", "teacher", "verify", "train"])
+            states[key] = {
+              state: "skipped",
+              stage: key,
+              message: "This evaluation uses frozen checkpoints",
+              data: {},
+            };
+        if (!states.setup)
+          states.setup = all
+            .filter((e) => e.stage === "setup" && e.round === 0)
+            .at(-1);
+        const stage = chosen?.stage || selected || head?.stage,
+          event = chosen || states[stage];
+        el("flow").replaceChildren();
+        for (const key of keys) {
+          const rec = states[key],
+            state = rec?.state || "pending";
+          if (key !== keys[0]) {
+            const arrow = elem(
+              "div",
+              undefined,
+              "edge" +
+                (state === "running" &&
+                head === rec &&
+                ((!archived && !chosen && head === latest) || playback !== null)
+                  ? " moving"
+                  : ""),
+            );
+            arrow.append(elem("span", "↓"));
+            if (state === "running" && head === rec)
+              arrow.append(elem("small", arrows[key], "unit"));
+            el("flow").append(arrow);
+          }
+          const b = elem("button", undefined, "node");
+          b.dataset.state = state;
+          b.setAttribute("aria-pressed", String(key === stage));
+          b.append(
+            elem("span", glyph[state], "dot"),
+            elem("strong", steps[key]),
+            elem("small", state),
+          );
+          b.onclick = () => {
+            pause();
+            menu.value = String(round);
+            chosen = null;
+            selected = key;
+            draw();
+          };
+          el("flow").append(b);
+        }
+        el("run").textContent =
+          (packet?.run || "Experiment") +
+          (round !== undefined
+            ? " · " +
+              (round === 0
+                ? "Setup"
+                : round === 4
+                  ? "Untouched confirmation"
+                  : round === 5
+                    ? "Taught-state recovery audit"
+                    : "Round " + round + " · " + roundName(round))
+            : "");
+        el("follow").hidden = !selected && !chosen && menu.value === "live";
+        el("follow").textContent =
+          archived || latest?.data?.run_finished
+            ? "Latest event"
+            : "Follow live";
+        el("stage").textContent = steps[stage] || "Waiting for worker";
+        el("message").textContent =
+          event?.message ||
+          (stage ? "Waiting for this stage" : "No events yet");
+        const data = event?.data || {},
+          has =
+            Number.isFinite(data.done) &&
+            Number.isFinite(data.total) &&
+            data.total > 0;
+        el("metric").textContent = has
+          ? data.done + " / " + data.total + " " + (data.unit || "")
+          : "";
+        el("bar").hidden = !has;
+        if (has) {
+          el("bar").max = data.total;
+          el("bar").value = data.done;
+        }
+        const dl = el("detail");
+        dl.replaceChildren();
+        for (const [k, v] of Object.entries(data)) {
+          if (["done", "total", "unit", "camera", "motor_sample"].includes(k))
+            continue;
+          dl.append(
+            elem("dt", k.replaceAll("_", " ")),
+            elem("dd", typeof v === "object" ? JSON.stringify(v) : String(v)),
+          );
+        }
+        if (event?.time) {
+          dl.append(
+            elem("dt", "Reported"),
+            elem("dd", new Date(event.time).toLocaleTimeString()),
+          );
+        }
+        const img = el("camera");
+        const updates = new Map();
+        if (stage === "train")
+          for (const e of history)
+            if (
+              e.stage === "train" &&
+              Number.isFinite(e.data.adapter_weight_change_l2)
+            )
+              updates.set(e.data.branch, e.data);
+        el("weights").hidden = !updates.size;
+        const weights = el("weights").tBodies[0];
+        weights.replaceChildren();
+        for (const [branch, update] of updates) {
+          const tr = elem("tr");
+          tr.append(
+            elem("td", branch),
+            elem("td", String(update.done)),
+            elem("td", update.flow_loss.toFixed(4)),
+            elem("td", update.adapter_weight_change_l2.toFixed(4)),
+          );
+          weights.append(tr);
+        }
+        const sample = data.motor_sample;
+        el("commands").hidden = !sample;
+        const rows = el("commands").tBodies[0];
+        rows.replaceChildren();
+        if (sample)
+          for (const [i, joint] of [
+            "Shoulder pan",
+            "Shoulder lift",
+            "Elbow",
+            "Wrist flex",
+            "Wrist roll",
+            "Gripper",
+          ].entries()) {
+            const tr = elem("tr");
+            tr.append(
+              elem("td", joint),
+              elem("td", sample.first[i].toFixed(3)),
+              elem("td", sample.last[i].toFixed(3)),
+            );
+            rows.append(tr);
+          }
+        const request =
+          stage === "teacher"
+            ? history.find((e) => e.stage === "teacher" && e.data?.overhead)
+            : null;
+        el("teacher-images").hidden = !request;
+        if (request) {
+          for (const key of ["overhead", "wrist"]) {
+            const url = frameUrl("frames/" + request.data[key]);
+            const frame = el(key + "-view");
+            if (frame.getAttribute("src") !== url) frame.src = url;
+          }
+        }
+        img.hidden = true;
+        if (data.camera && /^frames\/[a-zA-Z0-9._-]+\.jpg$/.test(data.camera)) {
+          const url = frameUrl(data.camera);
+          if (img.getAttribute("src") !== url) img.src = url;
+          img.hidden = false;
+        }
+        const log = el("log");
+        log.replaceChildren();
+        for (const e of view.slice().reverse()) {
+          const li = elem("li");
+          const desc = elem("button");
+          desc.onclick = () => {
+            chosen = e;
+            pause();
+            menu.value = String(e.round);
+            selected = e.stage;
+            draw();
+          };
+          desc.append(
+            elem("strong", steps[e.stage] + " · "),
+            document.createTextNode(
+              e.message +
+                (e.data?.done !== undefined
+                  ? " (" + e.data.done + "/" + e.data.total + ")"
+                  : ""),
+            ),
+          );
+          li.append(elem("time", new Date(e.time).toLocaleTimeString()), desc);
+          log.append(li);
+        }
+        el("count").textContent = view.length + " events";
+      }
+      el("round").onchange = () => {
+        pause();
+        selected = null;
+        chosen = null;
+        draw();
+      };
+      el("follow").onclick = () => {
+        pause();
+        selected = null;
+        chosen = null;
+        el("round").value = "live";
+        draw();
+      };
+      async function poll() {
+        try {
+          if (archived && !frames) {
+            const images = await fetch(
+              "evidence/continual-three-task/frames.json",
+            );
+            if (!images.ok) throw Error();
+            frames = await images.json();
+          }
+          const res = await fetch(
+            archived ? "evidence/continual-three-task/events.json" : "/events",
+            { cache: "no-store", signal: AbortSignal.timeout(7000) },
+          );
+          if (!res.ok) throw Error();
+          const next = await res.json(),
+            last = next.events.at(-1);
+          document.documentElement.dataset.quiet = String(
+            archived || !last || Date.now() - Date.parse(last.time) > 120000,
+          );
+          el("connection").textContent = archived
+            ? "Recorded run"
+            : last?.data?.run_finished
+              ? "Run ended"
+              : ["failed", "blocked"].includes(last?.state)
+                ? "Worker " + last.state
+                : last && Date.now() - Date.parse(last.time) > 120000
+                  ? "Connected · awaiting update"
+                  : "● Connected";
+          const sig = JSON.stringify([
+            next.run,
+            next.events.length,
+            last?.time,
+          ]);
+          if (sig !== signature) {
+            const firstLoad = !packet;
+            packet = next;
+            signature = sig;
+            draw();
+            if (firstLoad) {
+              const query = new URLSearchParams(location.search);
+              const requested = query.get("round") || (archived ? "1" : null);
+              if (
+                requested &&
+                [...el("round").options].some((o) => o.value === requested)
+              ) {
+                el("round").value = requested;
+                draw();
+                const step = query.get("step") || (archived ? "train" : null);
+                const index = roundEvents.findIndex(
+                  (e) => e.stage === step && e.data.done > 0,
+                );
+                if (index >= 0) seek(index);
+                if (
+                  archived &&
+                  index >= 0 &&
+                  query.has("play") &&
+                  !matchMedia("(prefers-reduced-motion: reduce)").matches
+                )
+                  el("play").click();
+              }
+            }
+          }
+        } catch {
+          document.documentElement.dataset.quiet = "true";
+          el("connection").textContent = archived
+            ? "Recording unavailable"
+            : "Disconnected · retrying";
+        } finally {
+          if (!archived) setTimeout(poll, 1500);
+        }
+      }
+      draw();
+      poll();
+    </script>
+  </body>
+</html>

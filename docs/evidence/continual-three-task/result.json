@@ -1,0 +1,553 @@
+{
+  "rounds": [
+    {
+      "round": 1,
+      "task": "pick",
+      "decision": "retain",
+      "lessons_per_arm": 4,
+      "parent": [
+        0,
+        0,
+        0
+      ],
+      "corrections": [
+        0,
+        0,
+        0
+      ],
+      "ordinary": [
+        0,
+        0,
+        0
+      ],
+      "checkpoint_sha256": {
+        "corrections": "14efef9c3a2ffd4eec74e8d5728363dfa1695f1b6cdf077bea914e9bfd50d8a0",
+        "ordinary": "08ce909df5a1c68036fcd477ba6ac62d3eba11d767f3b783de72a09c36312cf6"
+      },
+      "teacher": {
+        "model": "gpt-6.2-astra",
+        "images": {
+          "r1-takeover-0.overhead.jpg": "f9750cd7dac188aec1597b66831a02429167572d152cd2cc5944cd11c71d9627",
+          "r1-takeover-0.wrist.jpg": "9acc488ea1aa06e2ec1fc5a803c9af16cc75e964b9adec9ac823c3e4873f1f55"
+        },
+        "decision": "The program raises the jaws vertically from a low takeover pose before moving sideways to clear the camera. It uses the trial\u2019s named target for either color, closes 5 mm below the measured cube top, then commands a 60 mm vertical lift and a 1.5-second closed hold. Motion totals at most 8.7 seconds, including the occlusion retry. Grasp success has not been verified in simulation.",
+        "program_text_sha256": "860f943570dd02b7091af0240f61fb47366b92b19826bbbfbda2d53461ebd4ae",
+        "program_file_sha256": "f38505ea456064b2293903b262edcb40ebb1e82192a051a4d9189b64efce328e"
+      }
+    },
+    {
+      "round": 2,
+      "task": "place",
+      "decision": "retain",
+      "lessons_per_arm": 5,
+      "parent": [
+        0,
+        0,
+        0
+      ],
+      "corrections": [
+        0,
+        0,
+        0
+      ],
+      "ordinary": [
+        0,
+        0,
+        0
+      ],
+      "checkpoint_sha256": {
+        "corrections": "cdf8aa6676597f8130d61d37cccd474c4a67dfd63a7e333f0e6180a4b75161ef",
+        "ordinary": "be80128d39d43b8175eb976306a668ec217fbedae8c648372a7589d3787241d7"
+      },
+      "teacher": {
+        "model": "gpt-6.2-astra",
+        "images": {
+          "r2-takeover-0.overhead.jpg": "86e9fbe7c848f78eb74d87d99c6f2df8d3b38d4b11e614918acf66b2aead4a77",
+          "r2-takeover-0.wrist.jpg": "e91b3a2413cf675f7a9ebb9ed61145b5ed01ea8570a0ef5e27b96c545196eee9"
+        },
+        "decision": "The program uses the trial\u2019s bound target and calibrated bowl center, so the same motions apply to red and blue cubes. It closes 5 mm below the measured cube top, lifts vertically, and holds the jaws closed at height for 0.6 seconds before moving toward the bowl. It opens over the center and pauses for 0.8 seconds before retracting. Commanded motion totals 8.8 seconds, or 9.2 seconds with the localization retry. The program has not been run in the simulator, so placement success is unverified.",
+        "program_text_sha256": "c565a89a095416867cc8c63c7dd5d9e2d52582e8574c80f1b51ab9712cbda6cd",
+        "program_file_sha256": "e5201a1a90bd0bdd9e4fcafeb570e26ce21e307f6272d8b4e7e1c6a008b678c0"
+      }
+    },
+    {
+      "round": 3,
+      "task": "push",
+      "decision": "retain",
+      "lessons_per_arm": 6,
+      "parent": [
+        0,
+        0,
+        0
+      ],
+      "corrections": [
+        0,
+        0,
+        0
+      ],
+      "ordinary": [
+        0,
+        0,
+        0
+      ],
+      "checkpoint_sha256": {
+        "corrections": "b9272404687ef2768dbff7116017a63c5d08d3a88af3bf80e4362dd859a4f16e",
+        "ordinary": "9d8c02e1a4ebe8fbabfad4f90ddad0fb2a49d01b87120c44b88c4d31d29353b3"
+      },
+      "teacher": {
+        "model": "gpt-6.2-astra",
+        "images": {
+          "r3-takeover-0.overhead.jpg": "c882a8127eedc17b977385bb1d55364549733c0b5574192accfd2447b33537a9",
+          "r3-takeover-0.wrist.jpg": "7b360179141161eae228ab68c02788d7221289b628ac86f7dc078802ad00cedb"
+        },
+        "decision": "The program uses the trial\u2019s named target for either color. It closes the jaws above the cube\u2019s positive-y side, descends beside it, and pushes at mid-height with x held fixed. The nominal endpoint is 24 mm past the original center, giving the cube\u2019s 10 mm half-width room to carry its center beyond the 30 mm goal. The jaws pause at contact height for 0.6 s. Commanded motion totals at most 6.9 s including the localization retry. Actual displacement and clearance from neighboring cubes are unverified.",
+        "program_text_sha256": "8907bb06c781a88aeda70802de2013f7f7f6262c60a23da0074a06d78bb6b512",
+        "program_file_sha256": "2bf906d0b33fda045e50cb36938884bb1905167d8ab9654db9af1b2b30c771ca"
+      }
+    }
+  ],
+  "confirmation": {
+    "initial": {
+      "pick": 0,
+      "place": 0,
+      "push": 0
+    },
+    "accepted": {
+      "pick": 0,
+      "place": 0,
+      "push": 0
+    }
+  },
+  "trials_per_task": 4,
+  "validation_diagnostics": [
+    {
+      "round": 1,
+      "task": "pick",
+      "model": "parent",
+      "reason_counts": {
+        "timeout": 4
+      },
+      "max_target_lift_mm": 3.88,
+      "max_target_push_mm": 1.73,
+      "red_blue_first_chunk_rms_radians_by_layout": [
+        0.016952553177709915,
+        0.011404255041031075
+      ]
+    },
+    {
+      "round": 1,
+      "task": "pick",
+      "model": "corrections",
+      "reason_counts": {
+        "timeout": 4
+      },
+      "max_target_lift_mm": 5.74,
+      "max_target_push_mm": 2.52,
+      "red_blue_first_chunk_rms_radians_by_layout": [
+        0.018275231561599343,
+        0.012210491905403652
+      ]
+    },
+    {
+      "round": 1,
+      "task": "pick",
+      "model": "ordinary",
+      "reason_counts": {
+        "timeout": 4
+      },
+      "max_target_lift_mm": 0.0,
+      "max_target_push_mm": 0.0,
+      "red_blue_first_chunk_rms_radians_by_layout": [
+        0.01671856117103744,
+        0.012332866601880791
+      ]
+    },
+    {
+      "round": 2,
+      "task": "place",
+      "model": "parent",
+      "reason_counts": {
+        "timeout": 4
+      },
+      "max_target_lift_mm": 4.04,
+      "max_target_push_mm": 19.01,
+      "red_blue_first_chunk_rms_radians_by_layout": [
+        0.024657804047550205,
+        0.016116246694076873
+      ]
+    },
+    {
+      "round": 2,
+      "task": "place",
+      "model": "corrections",
+      "reason_counts": {
+        "moved another block": 1,
+        "timeout": 3
+      },
+      "max_target_lift_mm": 3.02,
+      "max_target_push_mm": 7.25,
+      "red_blue_first_chunk_rms_radians_by_layout": [
+        0.024666636279961532,
+        0.015881455388158373
+      ]
+    },
+    {
+      "round": 2,
+      "task": "place",
+      "model": "ordinary",
+      "reason_counts": {
+        "moved another block": 1,
+        "timeout": 3
+      },
+      "max_target_lift_mm": 7.91,
+      "max_target_push_mm": 47.33,
+      "red_blue_first_chunk_rms_radians_by_layout": [
+        0.02448737174521572,
+        0.01586650439190552
+      ]
+    },
+    {
+      "round": 3,
+      "task": "push",
+      "model": "parent",
+      "reason_counts": {
+        "timeout": 4
+      },
+      "max_target_lift_mm": 48.96,
+      "max_target_push_mm": 10.87,
+      "red_blue_first_chunk_rms_radians_by_layout": [
+        0.010747205174829109,
+        0.012725012643524849
+      ]
+    },
+    {
+      "round": 3,
+      "task": "push",
+      "model": "corrections",
+      "reason_counts": {
+        "timeout": 4
+      },
+      "max_target_lift_mm": 5.56,
+      "max_target_push_mm": 5.72,
+      "red_blue_first_chunk_rms_radians_by_layout": [
+        0.010693851186743212,
+        0.012512008602315414
+      ]
+    },
+    {
+      "round": 3,
+      "task": "push",
+      "model": "ordinary",
+      "reason_counts": {
+        "timeout": 4
+      },
+      "max_target_lift_mm": 4.17,
+      "max_target_push_mm": 4.53,
+      "red_blue_first_chunk_rms_radians_by_layout": [
+        0.01071359658348326,
+        0.012514509533955486
+      ]
+    }
+  ],
+  "trained_state_recovery": [
+    {
+      "round": 1,
+      "arm": "parent",
+      "source": "r1-takeover-1.npz",
+      "task": "pick",
+      "color": "blue",
+      "layout": 3963165885,
+      "initial_state": "f5ce1055d5c02929f0ddbea852a546bbae3be213c671c961dfd7729e0054eb85",
+      "initial_images": [
+        "7dfb02f76d952d25a666406f141c21e0cf9ff33e9b71919aac51d9393614a5f7",
+        "94d17a59b6020c89803fe5bf17af910b128f777db379055516613b1730bba0c5"
+      ],
+      "camera": "frames/audit-r1-parent-1.jpg",
+      "teacher_actions": 0,
+      "transport": "VoLo WebSocket passthrough",
+      "ticks": 340,
+      "success": false,
+      "reason": "timeout",
+      "peak_lift_mm": 0.0,
+      "push_mm": 0.0,
+      "other_displacement_mm": 2.62,
+      "hold_s": 0.0
+    },
+    {
+      "round": 1,
+      "arm": "corrections",
+      "source": "r1-takeover-1.npz",
+      "task": "pick",
+      "color": "blue",
+      "layout": 3963165885,
+      "initial_state": "f5ce1055d5c02929f0ddbea852a546bbae3be213c671c961dfd7729e0054eb85",
+      "initial_images": [
+        "7dfb02f76d952d25a666406f141c21e0cf9ff33e9b71919aac51d9393614a5f7",
+        "94d17a59b6020c89803fe5bf17af910b128f777db379055516613b1730bba0c5"
+      ],
+      "camera": "frames/audit-r1-corrections-1.jpg",
+      "teacher_actions": 0,
+      "transport": "VoLo WebSocket passthrough",
+      "ticks": 340,
+      "success": false,
+      "reason": "timeout",
+      "peak_lift_mm": 0.0,
+      "push_mm": 0.0,
+      "other_displacement_mm": 0.21,
+      "hold_s": 0.0
+    },
+    {
+      "round": 1,
+      "arm": "ordinary",
+      "source": "r1-takeover-1.npz",
+      "task": "pick",
+      "color": "blue",
+      "layout": 3963165885,
+      "initial_state": "f5ce1055d5c02929f0ddbea852a546bbae3be213c671c961dfd7729e0054eb85",
+      "initial_images": [
+        "7dfb02f76d952d25a666406f141c21e0cf9ff33e9b71919aac51d9393614a5f7",
+        "94d17a59b6020c89803fe5bf17af910b128f777db379055516613b1730bba0c5"
+      ],
+      "camera": "frames/audit-r1-ordinary-1.jpg",
+      "teacher_actions": 0,
+      "transport": "VoLo WebSocket passthrough",
+      "ticks": 340,
+      "success": false,
+      "reason": "timeout",
+      "peak_lift_mm": 0.0,
+      "push_mm": 0.0,
+      "other_displacement_mm": 10.95,
+      "hold_s": 0.0
+    },
+    {
+      "round": 2,
+      "arm": "parent",
+      "source": "r2-takeover-0.npz",
+      "task": "place",
+      "color": "red",
+      "layout": 2510052465,
+      "initial_state": "ef1914b83bdd16f7192294e04701bc60d56cecc9aeb49c28911dddbdbb9a013f",
+      "initial_images": [
+        "2e31697e3352ec620bc07810dde7d4f4fc125fbc502590471dd22fc05f4f2ab9",
+        "a2c1aee0b175a3498f3cfc6fb527f192bbfbf56fe48776fc6d7560719b325c35"
+      ],
+      "camera": "frames/audit-r2-parent-0.jpg",
+      "teacher_actions": 0,
+      "transport": "VoLo WebSocket passthrough",
+      "ticks": 340,
+      "success": false,
+      "reason": "timeout",
+      "peak_lift_mm": 4.0,
+      "push_mm": 2.39,
+      "other_displacement_mm": 0.21,
+      "hold_s": 0.0
+    },
+    {
+      "round": 2,
+      "arm": "corrections",
+      "source": "r2-takeover-0.npz",
+      "task": "place",
+      "color": "red",
+      "layout": 2510052465,
+      "initial_state": "ef1914b83bdd16f7192294e04701bc60d56cecc9aeb49c28911dddbdbb9a013f",
+      "initial_images": [
+        "2e31697e3352ec620bc07810dde7d4f4fc125fbc502590471dd22fc05f4f2ab9",
+        "a2c1aee0b175a3498f3cfc6fb527f192bbfbf56fe48776fc6d7560719b325c35"
+      ],
+      "camera": "frames/audit-r2-corrections-0.jpg",
+      "teacher_actions": 0,
+      "transport": "VoLo WebSocket passthrough",
+      "ticks": 340,
+      "success": false,
+      "reason": "timeout",
+      "peak_lift_mm": 0.0,
+      "push_mm": 1.3,
+      "other_displacement_mm": 0.21,
+      "hold_s": 0.0
+    },
+    {
+      "round": 2,
+      "arm": "ordinary",
+      "source": "r2-takeover-0.npz",
+      "task": "place",
+      "color": "red",
+      "layout": 2510052465,
+      "initial_state": "ef1914b83bdd16f7192294e04701bc60d56cecc9aeb49c28911dddbdbb9a013f",
+      "initial_images": [
+        "2e31697e3352ec620bc07810dde7d4f4fc125fbc502590471dd22fc05f4f2ab9",
+        "a2c1aee0b175a3498f3cfc6fb527f192bbfbf56fe48776fc6d7560719b325c35"
+      ],
+      "camera": "frames/audit-r2-ordinary-0.jpg",
+      "teacher_actions": 0,
+      "transport": "VoLo WebSocket passthrough",
+      "ticks": 340,
+      "success": false,
+      "reason": "timeout",
+      "peak_lift_mm": 0.05,
+      "push_mm": 2.74,
+      "other_displacement_mm": 0.21,
+      "hold_s": 0.0
+    },
+    {
+      "round": 3,
+      "arm": "parent",
+      "source": "r3-takeover-0.npz",
+      "task": "push",
+      "color": "red",
+      "layout": 3515643536,
+      "initial_state": "df5b683863131d52edf65c0e6c59b837f6cefc9343133b08566b7979cbfe6201",
+      "initial_images": [
+        "7e80ffa5d724b4735781a4e078b70e91cb65f5841907882af2e4f4efc10a8e97",
+        "6ec33f44c78e5deea8d8fd8128913ab3c362b4e94f08f2fb8bf4d066b2187bf6"
+      ],
+      "camera": "frames/audit-r3-parent-0.jpg",
+      "teacher_actions": 0,
+      "transport": "VoLo WebSocket passthrough",
+      "ticks": 340,
+      "success": false,
+      "reason": "timeout",
+      "peak_lift_mm": 0.0,
+      "push_mm": 0.0,
+      "other_displacement_mm": 0.21,
+      "hold_s": 0.0
+    },
+    {
+      "round": 3,
+      "arm": "parent",
+      "source": "r3-takeover-1.npz",
+      "task": "push",
+      "color": "blue",
+      "layout": 3515643536,
+      "initial_state": "725c3a14e73cf97896ce5e14fd94a157ace20fb9239ddda6f7fcab3f8703990a",
+      "initial_images": [
+        "89393e588f19bdfdb8fe132230d3897d094804d87a0584a5a26ee20701879b7e",
+        "bca8dafc8cc67d65611c61338e23566dbd5e2a05e66ba01f9444d2f7538fcc49"
+      ],
+      "camera": "frames/audit-r3-parent-1.jpg",
+      "teacher_actions": 0,
+      "transport": "VoLo WebSocket passthrough",
+      "ticks": 340,
+      "success": false,
+      "reason": "timeout",
+      "peak_lift_mm": 0.0,
+      "push_mm": 0.0,
+      "other_displacement_mm": 0.21,
+      "hold_s": 0.0
+    },
+    {
+      "round": 3,
+      "arm": "corrections",
+      "source": "r3-takeover-0.npz",
+      "task": "push",
+      "color": "red",
+      "layout": 3515643536,
+      "initial_state": "df5b683863131d52edf65c0e6c59b837f6cefc9343133b08566b7979cbfe6201",
+      "initial_images": [
+        "7e80ffa5d724b4735781a4e078b70e91cb65f5841907882af2e4f4efc10a8e97",
+        "6ec33f44c78e5deea8d8fd8128913ab3c362b4e94f08f2fb8bf4d066b2187bf6"
+      ],
+      "camera": "frames/audit-r3-corrections-0.jpg",
+      "teacher_actions": 0,
+      "transport": "VoLo WebSocket passthrough",
+      "ticks": 340,
+      "success": false,
+      "reason": "timeout",
+      "peak_lift_mm": 0.0,
+      "push_mm": 0.0,
+      "other_displacement_mm": 0.21,
+      "hold_s": 0.0
+    },
+    {
+      "round": 3,
+      "arm": "corrections",
+      "source": "r3-takeover-1.npz",
+      "task": "push",
+      "color": "blue",
+      "layout": 3515643536,
+      "initial_state": "725c3a14e73cf97896ce5e14fd94a157ace20fb9239ddda6f7fcab3f8703990a",
+      "initial_images": [
+        "89393e588f19bdfdb8fe132230d3897d094804d87a0584a5a26ee20701879b7e",
+        "bca8dafc8cc67d65611c61338e23566dbd5e2a05e66ba01f9444d2f7538fcc49"
+      ],
+      "camera": "frames/audit-r3-corrections-1.jpg",
+      "teacher_actions": 0,
+      "transport": "VoLo WebSocket passthrough",
+      "ticks": 340,
+      "success": false,
+      "reason": "timeout",
+      "peak_lift_mm": 0.0,
+      "push_mm": 0.0,
+      "other_displacement_mm": 0.21,
+      "hold_s": 0.0
+    },
+    {
+      "round": 3,
+      "arm": "ordinary",
+      "source": "r3-takeover-0.npz",
+      "task": "push",
+      "color": "red",
+      "layout": 3515643536,
+      "initial_state": "df5b683863131d52edf65c0e6c59b837f6cefc9343133b08566b7979cbfe6201",
+      "initial_images": [
+        "7e80ffa5d724b4735781a4e078b70e91cb65f5841907882af2e4f4efc10a8e97",
+        "6ec33f44c78e5deea8d8fd8128913ab3c362b4e94f08f2fb8bf4d066b2187bf6"
+      ],
+      "camera": "frames/audit-r3-ordinary-0.jpg",
+      "teacher_actions": 0,
+      "transport": "VoLo WebSocket passthrough",
+      "ticks": 340,
+      "success": false,
+      "reason": "timeout",
+      "peak_lift_mm": 0.0,
+      "push_mm": 0.0,
+      "other_displacement_mm": 0.21,
+      "hold_s": 0.0
+    },
+    {
+      "round": 3,
+      "arm": "ordinary",
+      "source": "r3-takeover-1.npz",
+      "task": "push",
+      "color": "blue",
+      "layout": 3515643536,
+      "initial_state": "725c3a14e73cf97896ce5e14fd94a157ace20fb9239ddda6f7fcab3f8703990a",
+      "initial_images": [
+        "89393e588f19bdfdb8fe132230d3897d094804d87a0584a5a26ee20701879b7e",
+        "bca8dafc8cc67d65611c61338e23566dbd5e2a05e66ba01f9444d2f7538fcc49"
+      ],
+      "camera": "frames/audit-r3-ordinary-1.jpg",
+      "teacher_actions": 0,
+      "transport": "VoLo WebSocket passthrough",
+      "ticks": 340,
+      "success": false,
+      "reason": "timeout",
+      "peak_lift_mm": 0.0,
+      "push_mm": 0.0,
+      "other_displacement_mm": 0.21,
+      "hold_s": 0.0
+    }
+  ],
+  "independent_audit": {
+    "teacher_off_trials_replayed": 144,
+    "home_trials": 132,
+    "recovery_trials": 12,
+    "home_successes_across_all_models": 0,
+    "independent_score_and_physics_match": true,
+    "matched_starting_images": true
+  },
+  "alloy": {
+    "file_id": "a00e4913d2a31e6e",
+    "key": "uploads/sdk-uploads/so101/reviews/continual-three-task-r1/continual-run.mcap",
+    "sha256": "ac2d9cc9aad91d99fa7c77ef23483fa9d2925fd72dd158c53351027efcb9bb7f",
+    "counts": {
+      "/so101/continual/events": 343,
+      "/camera/overhead": 193,
+      "/camera/wrist": 5
+    },
+    "url": "https://aus.usealloy.ai/storage/data?modal=inspect&files=sdk-uploads%252Fso101%252Freviews%252Fcontinual-three-task-r1%252Fcontinual-run.mcap&size=431988"
+  },
+  "archive": {
+    "bytes": 15736856,
+    "sha256": "32eaa0abba394514c1a097ad7c16115677f0b9c19bc7758bb26b3b831c031c68"
+  }
+}
