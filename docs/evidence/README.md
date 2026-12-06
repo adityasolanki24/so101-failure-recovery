@@ -8,6 +8,7 @@ Each row links an experimental question to its recorded outcomes. The videos sho
 
 | Question | Records |
 | --- | --- |
+| What did native retraining, longer SO-101 sequences and the comparison to SmolVLA produce? | [Paired scorecard](native-transfer/scorecard.json) · [All 50 tasks](../transfer-benchmark.html) · [Six matched replays](native-transfer/metaworld.mp4) |
 | Can a new recovery head learn three skills from native V3 failures? | [Paired scorecard](continual-landmark/result.json) · [Video of matched trials](continual-landmark/examples.mp4) · [Mathematics and study](../landmark-learning.md) |
 | Did verified lessons transfer across pick, place and push? | [Recorded training flowchart](../run-tracker.html) · [Three-task scorecard](continual-three-task/result.json) · [Method and findings](../continual-run-tracker.md) |
 | What did GR00T pick from home after learning from its own misses? | [All native decoder trials](native-decoder-study.json) · [Revisiting an actual miss](native-mass-revisit.mp4) · [First gained unseen layout](native-mass-pick.mp4) · [Training mathematics](../native-decoder-learning.md) |

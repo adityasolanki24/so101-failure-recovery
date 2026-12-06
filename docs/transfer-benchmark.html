@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Manipulation benchmarks · RecoverArm</title>
+  <link rel="stylesheet" href="static/css/project.css">
+  <style>
+    main {padding-bottom:4rem}
+    .intro {padding:clamp(2.2rem,5vw,5rem) 0 2.3rem}
+    h1 {font-size:clamp(2.7rem,6vw,5.1rem);max-width:18ch}
+    h2 {font-size:clamp(1.75rem,3vw,2.6rem);letter-spacing:-.045em}
+    .intro p, section>p {max-width:78ch;margin:.85rem 0;color:var(--muted)}
+    .summary-totals {display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem;margin:2rem 0}
+    .summary-totals div {padding:.9rem 0;border-top:2px solid var(--ink)}
+    .summary-totals dt {font-weight:600}.summary-totals dd {font-size:clamp(1.45rem,3.2vw,2.6rem);letter-spacing:-.055em}
+    .table-wrap {max-width:100%;overflow:auto;margin:1.25rem 0}
+    input,select {border:1px solid var(--rule);font:inherit;background:#fff;padding:.4rem .65rem;color:var(--ink);max-width:100%}
+    .filters {display:flex;align-items:end;flex-wrap:wrap;gap:1.4rem;margin:1.5rem 0 .3rem}
+    .filters label {display:grid;gap:.25rem;font-weight:600}
+    .filters output {color:var(--muted)}
+    video {max-width:100%;height:auto}
+    @media(max-width:640px){.summary-totals{grid-template-columns:repeat(2,1fr)}.wrap{max-width:100%;min-width:0}td,th{font-size:.9rem}.filters{gap:.65rem}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="./"><span class="mark" aria-hidden="true"></span>RecoverArm</a>
+    <nav aria-label="Study navigation"><a href="#metaworld">Meta-World</a><a href="#variants">Unseen tasks</a><a href="#so101">SO-101</a><a href="#corrections">Learning from misses</a></nav>
+  </header>
+  <main>
+    <div class="intro">
+      <h1>Manipulation benchmarks</h1>
+      <p>How well does a learned recovery controller travel to a different arm? Can retraining GR00T’s own motor weights improve manipulation? These experiments score completed tasks in simulation.</p>
+      <p><a href="https://github.com/adityasolanki24/so101-failure-recovery/blob/main/docs/transfer-benchmark.md">Methods and interpretation</a> · <a href="evidence/native-transfer/scorecard.json">Paired scorecard</a> · <a href="https://github.com/adityasolanki24/so101-failure-recovery/releases/tag/native-transfer-v1">Weights and action traces</a></p>
+    </div>
+    <p id="status" role="status">Loading recorded outcomes…</p>
+    <p><a href="run-tracker.html?study=transfer&amp;round=1&amp;step=train">Replay the native weight update</a></p>
+    <section class="section" id="metaworld">
+      <h2>All 50 Meta-World tasks</h2>
+      <p>Each task has ten unseen starting layouts. The waypoint student learned from up to 12 successful demonstrations per task. SmolVLA is the released Meta-World checkpoint. The published scripted experts have access to simulator state. The absolute-waypoint control uses the student's demonstrations and removes movement relative to the object.</p>
+      <dl class="summary-totals" id="totals"></dl>
+      <div class="filters">
+        <label>Find a task<input type="search" id="task" placeholder="e.g. drawer"></label>
+        <label>Order<select id="order"><option value="name">Task name</option><option value="gain">Largest gain over SmolVLA</option><option value="loss">Largest loss against SmolVLA</option></select></label>
+        <output id="rows"></output>
+      </div>
+      <p id="routed"></p>
+      <p id="paired"></p>
+      <div class="table-wrap"><table><caption>Successes per ten matched starts</caption><thead><tr><th>Task</th><th>Waypoint student</th><th>SmolVLA</th><th>Scripted expert</th><th>Absolute waypoints</th><th>Selected policy</th></tr></thead><tbody id="full"></tbody></table></div>
+      <p><a href="evidence/native-transfer/all-tasks.png">Download the full task figure</a></p>
+    </section>
+    <section class="section" id="variants">
+      <h2>Can the student handle a new obstacle?</h2>
+      <p>We took every wall variant with a wall-free counterpart and deployed the original wall-free student without teaching it the new task. Each row uses ten additional unseen starts. The target-trained student learned from demonstrations with the wall present.</p>
+      <div class="table-wrap"><table><caption>Successes per ten starts with the obstacle</caption><thead><tr><th>Target task</th><th>Wall-free training only</th><th>Target-trained student</th><th>SmolVLA</th><th>Scripted expert</th></tr></thead><tbody id="wall"></tbody></table></div>
+    </section>
+    <section class="section" id="so101">
+      <h2>GR00T on the SO-101</h2>
+      <p>One arm and two target colors. The native updates change the last motor weights inside GR00T. The hybrid uses the original V3 weights and switches to a separate recovery head. Chained tasks run without a reset. All models receive the next instruction at the same fixed time.</p>
+      <div class="table-wrap"><table><caption>Teacher-off successes / attempts</caption><thead><tr><th>Policy</th><th>Pick</th><th>Place</th><th>Push</th><th>Two stages</th><th>Three stages</th></tr></thead><tbody id="native"></tbody></table></div>
+      <p id="handoff"></p>
+      <figure><video controls playsinline preload="metadata" width="960" aria-label="Recorded two- and three-stage SO-101 trials" src="evidence/native-transfer/so101-chains.mp4"></video><figcaption>First layout and first color order for each chain. The two arms replay the same number of simulation steps. Each policy gets the next instruction after ten simulated seconds.</figcaption></figure>
+    </section>
+    <section class="section" id="corrections">
+      <h2>Does teaching failures help?</h2>
+      <p>On six tasks, the Sawyer student got additional expert recoveries from its own misses. The fresh-demo branch received the same number of successful lessons from new starts. All frozen branches and SmolVLA saw the same initial image on each of 16 new layouts per task.</p>
+      <div class="table-wrap"><table><caption>Successes per 16 matched starts</caption><thead><tr><th>Task</th><th>Before</th><th>From misses</th><th>Fresh demos</th><th>SmolVLA</th><th>Extra lessons per arm</th></tr></thead><tbody id="followup"></tbody></table></div>
+      <figure><video controls playsinline preload="metadata" width="900" src="evidence/native-transfer/metaworld.mp4"></video><figcaption>First confirmation seed for each of the six tasks. Both policies replay their recorded commands. Each pair shows the same simulation steps and holds the last frame for a policy that has already finished.</figcaption></figure>
+    </section>
+  </main>
+</div>
+<script>
+  const byId = id => document.getElementById(id);
+  const display = key => key.replace(/-v3$/, '').replaceAll('-', ' ');
+  const labels = {'rgb-landmark':'Waypoint student',smolvla:'SmolVLA',expert:'Scripted expert',absolute:'Absolute waypoints'};
+  const arms = ['rgb-landmark','smolvla','expert','absolute'];
+  function row(table,cells) {
+    const tr=document.createElement('tr');
+    cells.forEach((value,i)=>{const cell=document.createElement(i?'td':'th');if(!i)cell.scope='row';cell.textContent=value;tr.append(cell)});
+    table.append(tr);
+  }
+  async function load() {
+    const res=await fetch('evidence/native-transfer/scorecard.json');
+    if(!res.ok)throw Error('Missing results');
+    const data=await res.json();
+    const counts=data.full.counts;
+    const chosen=Object.values(data.router.calibration).filter(r=>r.selected==='rgb-landmark').length;
+    const total=Object.values(data.router.counts).reduce((s,x)=>s+x,0);
+    const controlTotal=Object.values(data.router.control_counts).reduce((s,x)=>s+x,0);
+    const combo=data.router.comparisons.smolvla;
+    const interval=combo.cluster_bootstrap_95.map(x=>(100*x).toFixed(1));
+    byId('routed').textContent='Using five separate calibration layouts per task, the selector chose the waypoint student on '+chosen+' tasks and SmolVLA on the other '+(50-chosen)+'. That combination completed '+total+'/500 test episodes. The gain over SmolVLA was '+(100*combo.difference).toFixed(1)+' percentage points (95% task-bootstrap interval '+interval[0]+' to '+interval[1]+'). The same selection rule with absolute waypoints and SmolVLA completed '+controlTotal+'/500.';
+    const pair=data.full.comparisons['rgb-landmark vs smolvla'];
+    const [wins,ties,losses]=pair.tasks_won_tied_lost;
+    const ci=pair.cluster_bootstrap_95.map(x=>(100*x).toFixed(1));
+    byId('paired').textContent='Across tasks, the waypoint student beat SmolVLA on '+wins+', tied on '+ties+' and lost on '+losses+'. The mean success-rate difference was '+(100*pair.difference).toFixed(1)+' percentage points (95% task-bootstrap interval '+ci[0]+' to '+ci[1]+').';
+    for(const arm of arms){
+      const box=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd');
+      dt.textContent=labels[arm];dd.textContent=Object.values(counts).reduce((n,c)=>n+c[arm],0)+' / 500';
+      box.append(dt,dd);byId('totals').append(box);
+    }
+    function filter(){
+      const body=byId('full');body.replaceChildren();
+      const term=byId('task').value.trim().toLowerCase().replaceAll('-',' ');
+      const kind=byId('order').value;
+      const diff=t=>counts[t]['rgb-landmark']-counts[t].smolvla;
+      const tasks=Object.keys(counts).filter(t=>display(t).includes(term)).sort((a,b)=>
+        (kind==='gain'?diff(b)-diff(a):kind==='loss'?diff(a)-diff(b):0)||a.localeCompare(b));
+      for(const t of tasks)row(body,[display(t),...arms.map(a=>counts[t][a]),data.router.counts[t]]);
+      byId('rows').textContent=tasks.length+' of 50 tasks';
+    }
+    byId('task').oninput=filter;byId('order').onchange=filter;filter();
+    for(const [t,r] of Object.entries(data.variants.counts))
+      row(byId('wall'),[display(t),...['source-only','target-trained','smolvla','expert'].map(a=>r[a])]);
+    const names={public:'Public SO-101 GR00T',parent:'Project V3, matched native solver',misses:'Native weights, takeover lessons',uniform:'Native weights, fresh lessons',hybrid:'V3 + recovery head'};
+    const h=data.takeover.counts;
+    byId('handoff').textContent='On 24 additional cases, all four policies inherited the same first 40 V3 commands. The native parent completed '+h.parent+', the full-trajectory native fit '+h.misses+', the teacher-actions-only native fit '+h.suffix+', and the separate recovery head '+h.hybrid+'.';
+    for(const [arm,title] of Object.entries(names)){
+      const r=data.so.primary.counts[arm];
+      row(byId('native'),[title,...['pick','place','push','two'].map(k=>r[k].join('/')),data.so.long.counts[arm].three.join('/')]);
+    }
+    for(const [t,r] of Object.entries(data.meta.confirmation.counts))
+      row(byId('followup'),[display(t),r.before,r.takeovers,r.fresh,r.smolvla,data.meta.lessons[t].takeovers.length]);
+    byId('status').hidden=true;
+  }
+  load().catch(()=>{byId('status').textContent='The recorded scorecard could not be loaded. Reload to try again.'});
+</script>
+</body>
+</html>

@@ -522,13 +522,16 @@
         (!["localhost", "127.0.0.1", "[::1]"].includes(location.hostname) ||
           new URLSearchParams(location.search).has("recording"));
       let frames = null;
-      const landmarkRecording =
-        new URLSearchParams(location.search).get("study") === "landmark";
-      const evidenceFolder = landmarkRecording
+      const recording = new URLSearchParams(location.search).get("study");
+      const landmarkRecording = recording === "landmark";
+      const evidenceFolder = recording === "transfer"
+        ? "evidence/native-transfer"
+        : landmarkRecording
         ? "evidence/continual-landmark"
         : "evidence/continual-three-task";
       const isLandmark = () =>
         landmarkRecording || packet?.run === "continual-landmark-v1";
+      const isTransfer = () => recording === "transfer" || packet?.run === "native-transfer-v1";
       function frameUrl(path) {
         if (!archived) return "/" + path;
         const data = frames?.jpeg[frames.names[path]];
@@ -549,7 +552,7 @@
       let playback = null,
         roundEvents = [];
       const roundName = (r) =>
-        ({
+        (isTransfer() ? {1: "Native motor training", 3: "Sawyer correction lessons", 4: "SO-101 trials", 5: "Public benchmark"} : {
           0: "Setup",
           1: "Pick",
           2: "Place",
@@ -656,7 +659,7 @@
             );
             arrow.append(elem("span", "↓"));
             if (state === "running" && head === rec)
-              arrow.append(elem("small", arrows[key], "unit"));
+              arrow.append(elem("small", isTransfer() && key === "verify" ? "Recorded trajectories" : arrows[key], "unit"));
             el("flow").append(arrow);
           }
           const b = elem("button", undefined, "node");
@@ -682,7 +685,9 @@
             ? " · " +
               (round === 0
                 ? "Setup"
-                : round === 4
+                : isTransfer()
+                  ? roundName(round)
+                  : round === 4
                   ? "Untouched confirmation"
                   : round === 5
                     ? roundName(round)
@@ -900,7 +905,7 @@
                   (e) =>
                     e.stage === step &&
                     (e.data.done > 0 ||
-                      (isLandmark() && e.state === "complete")),
+                      ((isLandmark() || isTransfer()) && e.state === "complete")),
                 );
                 if (index >= 0) seek(index);
                 if (

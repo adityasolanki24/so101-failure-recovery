@@ -4,6 +4,7 @@ RecoverArm studies whether a simulated SO-101 arm can pick a block on its own af
 
 | Research question | Report and implementation |
 | --- | --- |
+| Does the recovery head work on longer tasks or on a different arm? | [Public-policy benchmark](transfer-benchmark.html) · [Method and reproduction](transfer-benchmark.md) |
 | Can a hybrid policy learn pick, place and push sequentially from native GR00T failures? | [Architecture, results and paired controls](landmark-learning.md) · [Experiment tracker](run-tracker.html?study=landmark&round=3&step=train) |
 | How does GR00T turn camera images and an instruction into joint commands? | [VLA training objective and gradients](native-vla-math.md) · [Native action decoder and attention derivations](native-decoder-learning.md) |
 | Does native GR00T pick its own previously missed homes after teaching? Does the gain transfer? | [Native teaching experiments](native-decoder-learning.md#native-gr00t-returning-to-its-own-misses) · [Per-layout comparisons](evidence/native-decoder-study.json) · [Training entry points](../training/README.md) |

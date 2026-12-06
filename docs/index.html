@@ -15,7 +15,7 @@
     <header>
       <a class="brand" href="./"><span class="mark" aria-hidden="true"></span>RecoverArm</a>
       <nav aria-label="Project navigation">
-        <a href="#results">Results</a><a href="#native-learning">Native GR00T</a><a href="report.html">Full report</a><a href="https://github.com/adityasolanki24/so101-failure-recovery">GitHub <span aria-hidden="true">↗</span></a>
+        <a href="transfer-benchmark.html">Benchmarks</a><a href="#native-learning">Native GR00T</a><a href="report.html">Full report</a><a href="https://github.com/adityasolanki24/so101-failure-recovery">GitHub <span aria-hidden="true">↗</span></a>
       </nav>
     </header>
     <main id="main">
@@ -34,6 +34,15 @@
           </div>
           <figcaption><strong>From 0.7 to 52.1 mm of lift.</strong> On layout 74064, replaying the native model’s six joint commands reproduced the original miss and the corrected 0.4-second hold. This home was in the teaching set. <a href="evidence/native-mass-pick.mp4">Watch a gain on an unseen home&nbsp;↗</a></figcaption>
         </figure>
+      </section>
+      <section class="section data-section" id="transfer" aria-labelledby="transfer-heading">
+        <div class="section-intro">
+          <h2 id="transfer-heading">Recovery on longer tasks and a different arm</h2>
+          <p>On the SO-101, the hybrid completed 33/36 single tasks, 6/12 two-stage tasks and 2/12 three-stage tasks. During the three-stage test it pushed the first block on every trial. Placement was the bottleneck.</p>
+          <p>On all 50 Meta-World tasks, choosing between a trained Sawyer waypoint policy and frozen SmolVLA by task completed <strong>322/500</strong> unseen starts. SmolVLA alone completed 277/500, and the privileged scripted experts completed 493/500.</p>
+          <p><a href="transfer-benchmark.html">Explore the matched benchmarks and replays</a></p>
+        </div>
+        <figure class="replay"><video width="960" height="390" playsinline muted controls preload="metadata" aria-label="Matched continuous two- and three-stage SO-101 trials" src="evidence/native-transfer/so101-chains.mp4"></video><figcaption>First layout and color order in both long-horizon cohorts. The left panel shows retrained native motor weights. The right panel shows V3 with the learned recovery head.</figcaption></figure>
       </section>
       <section class="section data-section" id="three-skills" aria-labelledby="three-skills-heading">
         <div class="section-intro">
