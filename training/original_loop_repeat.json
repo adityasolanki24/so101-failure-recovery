@@ -1,0 +1,9 @@
+{
+  "study": "live-original-20261206",
+  "initial_policy": "Use the published team's calibrated V3 checkpoint for the live VoLo development layout 2 rollout. Also test the pinned public SO-101 base on the held-out home starts.",
+  "teacher": "A fresh GPT-6.2 Astra invocation receives the observed terminal images, failure and the pinned ASPIRE grasp skill. Execute with ASPIRE and review in hosted Alloy. Allow four attempts from the same state with failed attempts retained.",
+  "update": "First verified recovery with measured hold continuation. Use the team's original V5 recipe from V3, 1600 steps, batch size 4, seed 4100, learning rate 0.00005, native projector and diffusion transformer. No spatial initialization or checkpoint selection on test outcomes.",
+  "recovery": "From the actual newly taught terminal state, compare three teacher-off attempts each for V3 and the updated model. Score within eight additional seconds. Repetitions at one state are one training case.",
+  "home": "Evaluate public base, V3, and the final updated checkpoint once each on the same 32 new home starts. Use the first physically feasible seed per stratified cell from SHA256('live-original-20261206/heldout/{i}/{attempt}')[:4] big endian and layout IDs 110000..110031. Full native 40-command chunks at 30 Hz through VoLo. Serving noise is unseeded.",
+  "primary": "Difference in teacher-off held-out picks, updated model versus V3. Report discordant pairs and two-sided exact McNemar p. Also report trained-state recovery and the public base. This is one training run in a single simulated workcell."
+}

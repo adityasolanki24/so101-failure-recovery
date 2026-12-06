@@ -39,7 +39,7 @@
         <div class="section-intro">
           <p class="overline">Native GR00T / Learning from its own misses</p>
           <h2 id="decoder-heading">Can the robot learn the pick it missed?</h2>
-          <p>After eight initial motor demonstrations, GR00T picked 58/112 acquisition homes. A teacher recovered 54 misses from the learner’s actual states. The next native motor fit used those lessons and the original demonstrations.</p>
+          <p>After eight initial motor demonstrations, GR00T picked 58/112 acquisition homes. A fixed grasp script recovered 54 misses from the learner’s actual states. The next native motor fit used those lessons and the original demonstrations.</p>
           <p class="definition">From the same original missed homes, the corrected learner picked 43/54 and old-data replay picked 4/54. On 16 older homes the learner went from 8 to 9 picks.</p>
           <p class="table-links"><a href="report.html#native-decoder">Method and controls</a> · <a href="evidence/native-decoder-study.json">Paired outcomes</a> · <a href="evidence/native-mass-export-verification.json">Checkpoint replay</a></p>
         </div>
@@ -138,6 +138,7 @@
       <section class="section" id="teacher" aria-labelledby="teacher-heading">
         <p class="overline">The recovery experiment</p>
         <h2 id="teacher-heading">A second try from the same miss</h2>
+        <p>In a fresh run, VoLo routed the V3 student’s pick. After the miss, Astra wrote a recovery program and ASPIRE executed it. The teacher lifted the block <strong>53.1 mm</strong>. After 1,600 training updates, the student picked <strong>0/32</strong> new home layouts. Its V3 parent picked 0/32. <a href="evidence/original-loop-live-recovery.mp4">Watch the recovery</a> · <a href="https://github.com/adityasolanki24/so101-failure-recovery/blob/main/docs/learning-from-live-interventions.md#fresh-run-of-the-original-pipeline">Full repeat and controls</a>.</p>
         <div class="steps">
           <article><h3>Restore the failure</h3><p>On layout 2, GR00T reopened its gripper before lifting the red block. We saved the arm state and both camera views so each recovery could start at that instant.</p><a href="presentation/pipeline.html">Explore the pipeline</a></article>
           <article><h3>Revise the grasp</h3><p>The first model-written ASPIRE program slipped at 12 mm. After reviewing the trace, the teacher revised the program and held the block at 47 mm.</p><a href="evidence/live-aspire-recovery.mp4">Watch both programs</a></article>

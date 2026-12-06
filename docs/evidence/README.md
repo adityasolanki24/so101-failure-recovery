@@ -33,6 +33,7 @@ The frozen color checkpoints replicated on a fresh 64-layout cohort. All-three s
 
 | Starting condition | Outcome | Evidence |
 | --- | --- | --- |
+| Fresh Astra recovery and original GR00T retraining | Astra lifted the block 53.1 mm. Public baseline, V3 and updated home picks were 0, 0 and 0 out of 32. | [Paired trials](original-loop-live-repeat.json) · [Recorded recovery](original-loop-live-recovery.mp4) |
 | From home on seven familiar layouts | Original 0/7, V3 2/7. Both scored 0/3 on the original held-out layouts. | [Matched results](groot-v3-evaluation.json) · [Original, teacher and V3 replay](groot-v3-pick.mp4) |
 | Three fresh draws at each of the two successful starts | Original 0/6, V3 2/6 | [Twelve trials](groot-repeatability.json) |
 | Cube shifted 3 or 6 mm around those two starts | Original 0/16, V3 6/16 | [Paired results](groot-local-tolerance.json) · [Map](../presentation/teacher-off-pick-map.png) · [Paired replay](groot-local-tolerance-paired-pick.mp4) |

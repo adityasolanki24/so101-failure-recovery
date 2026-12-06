@@ -1,0 +1,1216 @@
+{
+  "protocol": "training/original_loop_repeat.json",
+  "source_student": {
+    "policy": "sha256:539008dd5a7d2a9fe2a2277c62557e58d3288af1aaa6847b789777213b6fb2b2",
+    "source_mcap_sha256": "aac52b801b655e6ea80d0b3ecde3f8bd67843383be8d682a0072ee2c6b800020",
+    "reason": "reopened_before_hold",
+    "policy_duration_s": 5.904999999999896,
+    "policy_control_ticks": 178,
+    "max_lift_m": 0.006678060925050995,
+    "longest_hold_s": 0.0,
+    "terminal_fixed_moving_contacts": [
+      false,
+      false
+    ],
+    "terminal_tool_xyz_m": [
+      0.27067361151010305,
+      0.12153754693316456,
+      0.05050873022822078
+    ],
+    "terminal_joints_rad": [
+      -0.48501248333593716,
+      0.6839351414221164,
+      -0.7970533435663353,
+      1.670402375118311,
+      -0.08142166314209387,
+      0.3820877815807227
+    ],
+    "terminal_integration_state_sha256": "1d11063d0ebc3fe1b934507cc14bc62a10d02d4ab837edf8a663193443d9acb0"
+  },
+  "teacher_attempts": [
+    {
+      "model": "gpt-6.2-astra",
+      "verdict": {
+        "success": true,
+        "reason": "lifted_and_held",
+        "lift_m": 0.05309042293910307,
+        "hold_s": 0.40000000000006253
+      },
+      "alloy": "https://aus.usealloy.ai/storage/data?modal=inspect&files=sdk-uploads%252Fso101%252Freviews%252Flive-original-20261206%252Fattempt-1%252Freview.mcap&size=39696279",
+      "program_sha256": "f84dcef610bae0b625041a2275bd1cbde0e8b7577453bc6b015cf809c91894ae"
+    }
+  ],
+  "continuous_replay": {
+    "attempt": "attempt-1",
+    "author": "gpt-6.2-astra",
+    "student": "reopened_before_hold",
+    "teacher_commands": 160,
+    "physics_samples": 1068,
+    "success": true,
+    "reason": "lifted_and_held",
+    "lift_m": 0.05309042293910307,
+    "hold_s": 0.40000000000006253
+  },
+  "training": {
+    "steps": 1600,
+    "batch_size": 4,
+    "seed": 4100,
+    "wall_s": 743.9,
+    "original_weights_sha256": "9ef04e1949fa2a2283a10d1dfaf2981c6c981bb634ccc96f61bdbfa7b446c3b4",
+    "parent_weights_sha256": "9de2b282469d38d934a2ae8a9652a95fd8bf95dc2a7c9f3c22d414035cb81422",
+    "candidate_weights_sha256": "30169fd2db105232414db8dbade052ffc1b80bcbf1c98ce001c979c83507f44c",
+    "source_manifest_sha256": "7d68940cb9c0fb66f10827c44692deadb1f7af5d449fa0373653f1173913e782",
+    "learning_rate": 5e-05,
+    "tune_projector": true,
+    "tune_diffusion_model": true,
+    "route": "LeRobot GR00T supervised fine-tuning",
+    "train_layout_filter": null,
+    "training_episode_indices": [
+      0
+    ],
+    "training_episode_frames": 199
+  },
+  "sampled_parameters": {
+    "_groot_model.action_head.state_encoder.layer1.W": {
+      "values": 4325376,
+      "changed": 4325376,
+      "mean_abs_change": 6.637392743868986e-06,
+      "max_abs_change": 0.002861437387764454
+    },
+    "_groot_model.action_head.action_encoder.W1.W": {
+      "values": 6488064,
+      "changed": 6488063,
+      "mean_abs_change": 1.0973180906148627e-05,
+      "max_abs_change": 0.0028622522950172424
+    },
+    "_groot_model.action_head.action_decoder.layer1.W": {
+      "values": 33554432,
+      "changed": 33554424,
+      "mean_abs_change": 1.671122299740091e-05,
+      "max_abs_change": 0.003648102283477783
+    },
+    "_groot_model.action_head.model.proj_out_1.weight": {
+      "values": 4718592,
+      "changed": 4718587,
+      "mean_abs_change": 0.0004994854680262506,
+      "max_abs_change": 0.005252224858850241
+    },
+    "_groot_model.backbone.model.model.language_model.layers.0.input_layernorm.weight": {
+      "values": 2048,
+      "changed": 0,
+      "mean_abs_change": 0.0,
+      "max_abs_change": 0.0
+    },
+    "_groot_model.backbone.model.model.visual.blocks.0.attn.proj.weight": {
+      "values": 1048576,
+      "changed": 0,
+      "mean_abs_change": 0.0,
+      "max_abs_change": 0.0
+    }
+  },
+  "checkpoint_artifacts": {
+    "base": "sha256:04a1e21e24989cd7a80ba978dc6203462c37c0b8074dd815ec5d8a3e8f7bd3e2",
+    "v3": "sha256:539008dd5a7d2a9fe2a2277c62557e58d3288af1aaa6847b789777213b6fb2b2",
+    "updated": "sha256:84a0110ea9be1d541c05ebde46a22d68eb649afbbcaec9291a931e49accfa9ae"
+  },
+  "unseen_homes": {
+    "layouts": 32,
+    "picked": {
+      "base": 0,
+      "v3": 0,
+      "updated": 0
+    },
+    "updated_vs_v3": {
+      "gained": 0,
+      "lost": 0,
+      "net_percentage_points": 0.0,
+      "two_sided_exact_mcnemar_p": 1.0
+    },
+    "trials": [
+      {
+        "layout": 110000,
+        "seed": 52063538,
+        "initial_state_sha256": "020b1b17bf90c69ca1e57a6c5bbf1a94a00c69e53bb0966f81b1632bfe97de20",
+        "initial_camera_sha256": {
+          "/camera/overhead": "220d5c4dc548f1bd17592a9d9d40c22ec17f3e4de83b7cea89412024a385db83",
+          "/camera/wrist": "0abcc2e2b91f28bf841cccdea89566ce6dae3481364ecb9830d5a028a9dfb737"
+        },
+        "arms": {
+          "base": {
+            "reason": "timeout",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "c11b15cf8c2ffc5bdbcc9adcef1a0b2576490bd5a8204bba753da259bf180ec0"
+          },
+          "v3": {
+            "reason": "timeout",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "2fd0633fa4ada7cce6d5e2ad9ca757c816e6f5ba60e25b95242ef1d4a67b7e94"
+          },
+          "updated": {
+            "reason": "timeout",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "cd78c542478601b882159dd5bd0c0f95ef28446127aea2fe8fae715424423b98"
+          }
+        }
+      },
+      {
+        "layout": 110001,
+        "seed": 319522973,
+        "initial_state_sha256": "9dd4f0ad8a432340b4ecad398091780e097c38ac662f9014d58e0a565dc624b1",
+        "initial_camera_sha256": {
+          "/camera/overhead": "7df69b3e6e3c6a80f729f0b5b40f418b482572ed4e145adf8de61ccbb7b9f399",
+          "/camera/wrist": "0c085e1a8ffa8b86deff6534ea4e0982cb0d8097e67a30b2197c12f06814d12f"
+        },
+        "arms": {
+          "base": {
+            "reason": "timeout",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "d8d861520fcdc986ae19358373533d1f846333875dbbd0eec2cf25ce8dbcff80"
+          },
+          "v3": {
+            "reason": "reopened_before_hold",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "177561cbbd8b7c0e681bf57b908ad027a8e9b7da2f10a8c4caeb4c9dfecf1bfa"
+          },
+          "updated": {
+            "reason": "reopened_before_hold",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "3c9961f00fec368b3c8fdd86f02d9e829eccef40843f65aa7c90565daf0e1c2a"
+          }
+        }
+      },
+      {
+        "layout": 110002,
+        "seed": 2626991202,
+        "initial_state_sha256": "d90873756a7b9cd1cb8c56b1662f1cf77f3549415317f96c0168acbf1841c493",
+        "initial_camera_sha256": {
+          "/camera/overhead": "cbd8960821bea837c598b0de485ac5c6b4c1b8b49442891a69fdf1526952ba3a",
+          "/camera/wrist": "42c3fc5e39901beaa7d746fcf6c538d9e82de48114ee514138ebe2c2d5b88182"
+        },
+        "arms": {
+          "base": {
+            "reason": "timeout",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "e3e2120d0fb85cda0cebcb813cda0b2b0c46fb14157211cdc08c2ff779b62d27"
+          },
+          "v3": {
+            "reason": "timeout",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "3de7cd2d74852788783b7870fa0c7a02bf04af7e8e647370b843aa528e53c94f"
+          },
+          "updated": {
+            "reason": "reopened_before_hold",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "85e9443aafe214e7592981fc5d63005113c27ab68dda31a20f0d4c32321bd19f"
+          }
+        }
+      },
+      {
+        "layout": 110003,
+        "seed": 1723556236,
+        "initial_state_sha256": "7c87746ba50c082bdea718c1c946be0e0d6e1a84be2afba9675eb07b60365df9",
+        "initial_camera_sha256": {
+          "/camera/overhead": "ae9385353df7f4ddae5d04b7bdd5c85d4afa1c57084e94d8be6f3c205ebd111d",
+          "/camera/wrist": "3474b30778edff46e99c69e705e74da8e8f27b66522c39906901bab263bf8b87"
+        },
+        "arms": {
+          "base": {
+            "reason": "timeout",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "fc046283546092df52d60a6d074231997cf8520c76605ef8e98ef9e6edbecc7a"
+          },
+          "v3": {
+            "reason": "timeout",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "2d63c2c1b98bf771c58dc3af26028cdfe7986fe79b62d7ba5d58724e1e9d235c"
+          },
+          "updated": {
+            "reason": "timeout",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "4dfd28078eef7b7bcb3b8bfef4596bd92d01a11e85dbc7d6cf8a1d01477546d8"
+          }
+        }
+      },
+      {
+        "layout": 110004,
+        "seed": 1891243781,
+        "initial_state_sha256": "f2476849eea571c1efd614fdd0c6b5131a1923273938fdcb21577b0ddbe0de1b",
+        "initial_camera_sha256": {
+          "/camera/overhead": "b59e060d7fd8ed55fe3713d85bbd2f9fe6fad359216eb892f22342f59b5c0b59",
+          "/camera/wrist": "54d75ef4732f6790e57af5eab176c19a6adc4a5185ad223da18970568f2718cb"
+        },
+        "arms": {
+          "base": {
+            "reason": "timeout",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "c3844ea8ff95d36766d8146a3669e24902e443cc2c0fd261d60875e810516550"
+          },
+          "v3": {
+            "reason": "timeout",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "8913979df318d47b652042af7e06cc0f7b5e4c09fce370c4efdbdb06c3740562"
+          },
+          "updated": {
+            "reason": "timeout",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "b187af93c5ef150609550771bbd97bd1e8f203c404ab9ec5d705549d49265425"
+          }
+        }
+      },
+      {
+        "layout": 110005,
+        "seed": 115434816,
+        "initial_state_sha256": "5ba849ef4a76b36cf64a7bcc32d51d6af2c6a5d194ee7016a444011ee2863979",
+        "initial_camera_sha256": {
+          "/camera/overhead": "1f7008d45d193815088182666222b5eaa1f58ef100340c68577fef87edf9318e",
+          "/camera/wrist": "e60e89677cd991ab435c63c3adb02f4ed9bdf73440158c6c45aadad1ac3a060e"
+        },
+        "arms": {
+          "base": {
+            "reason": "reopened_before_hold",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "38c7b1db16979eacd5c84623b62081b90d3001a75c9017c105f8aedad515e3d3"
+          },
+          "v3": {
+            "reason": "reopened_before_hold",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "e1b4bd195400d21875d4222634a10403169261d22f514d9f66ccc9fb9d5c29fa"
+          },
+          "updated": {
+            "reason": "reopened_before_hold",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "ab1cc2299121b613297f084ab66f8c7305533b61d88c0960e9d363cb991a2c52"
+          }
+        }
+      },
+      {
+        "layout": 110006,
+        "seed": 2618096435,
+        "initial_state_sha256": "0ebd328353930468d05ca0c0b8b241b355ab48a5b287c96978cace829a6b806d",
+        "initial_camera_sha256": {
+          "/camera/overhead": "5bda16486b3d5758c35309e70620649b162ba2d114cbf5436612a2c3477bea00",
+          "/camera/wrist": "251a9119a278b1b0c01c36f8b6ffc7396f603926e3d775414f1ee5e683855091"
+        },
+        "arms": {
+          "base": {
+            "reason": "timeout",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "0bdb8b145a4331151c1ef1e46569283c32d9dcdfb7512b4a6ad29f2bee7345fa"
+          },
+          "v3": {
+            "reason": "timeout",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "f9380988334424df7fb53f83eff6da6764e0c8c29094c32ff5b550e436490154"
+          },
+          "updated": {
+            "reason": "timeout",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "07756a543fa8e06b814c82671d3dea0cc6ce7e79f0dae61b99989da6e33381f5"
+          }
+        }
+      },
+      {
+        "layout": 110007,
+        "seed": 3619525295,
+        "initial_state_sha256": "5d7bd854bb18ade04838126d0da84019d8a511f8b934da4675a434f4566a8bb3",
+        "initial_camera_sha256": {
+          "/camera/overhead": "8e3e68735e95e9fdfd16161f1aebd058c67093219440641e568a2336aae40f6d",
+          "/camera/wrist": "ca57f06579509f49c0b2103e1e96188cd82dd3e0117bb631fb7a683b49e13792"
+        },
+        "arms": {
+          "base": {
+            "reason": "timeout",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "8cb151c2cf527130db9eba550b49625ffcfa94716ebf04603163f74449994b2f"
+          },
+          "v3": {
+            "reason": "timeout",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "b4e7ba928e093653acbd26b54c4933628ed9276c53e36389b5e4ffa52c80bd19"
+          },
+          "updated": {
+            "reason": "timeout",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "f5c2fb124087538a06792906b8c005905ff0e8e17bb0c1f05811ef575f9ece53"
+          }
+        }
+      },
+      {
+        "layout": 110008,
+        "seed": 1783887903,
+        "initial_state_sha256": "310650fc736d9f2c67e16129f0804df1df0720e5d1ed7df0971b701c981963e3",
+        "initial_camera_sha256": {
+          "/camera/overhead": "a4522929e0998500a591df783a59cbc4ff15eed5f44e2568f262778fc3b151d9",
+          "/camera/wrist": "8fb4ae8512477c1e448c09c1b81747569b75825925880ff2d74462a8d9e38170"
+        },
+        "arms": {
+          "base": {
+            "reason": "timeout",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "a1d9b03e525eab436304cdefeccf96dfdb8f9e543500a613e1dc95bc2aef6216"
+          },
+          "v3": {
+            "reason": "timeout",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "7c8bb4ae2d88d847f2fe42d6ad2a142a0fc820043d2126481d0c8cf3df588653"
+          },
+          "updated": {
+            "reason": "reopened_before_hold",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "f981086d73e95f2bdad09796898c114bd10ca122e53c4cfb65adabcbdc6de8d5"
+          }
+        }
+      },
+      {
+        "layout": 110009,
+        "seed": 2911738910,
+        "initial_state_sha256": "d7863d8a26982150f98073384df55495f021c35e86fd83525339f51d6b36e7b4",
+        "initial_camera_sha256": {
+          "/camera/overhead": "96347d61590a3f64c195ba27e732808d2afe8bb6293852e9d40385dc858e8bbf",
+          "/camera/wrist": "a90b540fc68295692c7246902bd707149b6907a2feea1511b7a91bf19d50073e"
+        },
+        "arms": {
+          "base": {
+            "reason": "timeout",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "1dcc7584780eb8a382607466c2babcb8aa6a79268b18b8f46b7dbeef0c53f661"
+          },
+          "v3": {
+            "reason": "timeout",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "cfcf3c8f1ecab668108b2a83beb2ac1a04783bf2719e9f329e9c4f7b4d262947"
+          },
+          "updated": {
+            "reason": "timeout",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "9114197c4c426fb05bc9a070caa6c5bab8c9a5a6cf5bd1beeafa6b669bb6558e"
+          }
+        }
+      },
+      {
+        "layout": 110010,
+        "seed": 3502521639,
+        "initial_state_sha256": "c096c03bce05fabf7addcec9023ac1d4dc867a99b54cb41e7de868db38cb673f",
+        "initial_camera_sha256": {
+          "/camera/overhead": "984921a95a6527ed8eed3412a9f335052ea7f2262bff5c87464eb72a764aadc3",
+          "/camera/wrist": "7213b8cb7427f309865bd78d5423fb2c0aaad1bd2e2d6f41994c43fe05f63ee7"
+        },
+        "arms": {
+          "base": {
+            "reason": "reopened_before_hold",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "bfbcc7208e96155dd7820f0b12acb0a4c851b48b56f1c50d7b120d7d4cd0d87d"
+          },
+          "v3": {
+            "reason": "timeout",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "fb478abd319ce6e41ff0ddb6c9c83f44f6f81c9dfac36076b552c73f4255fc5c"
+          },
+          "updated": {
+            "reason": "timeout",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "1529df252dbf9ab4519345272d45f497d7cc0ee0b1328345a55c8aebcb453daf"
+          }
+        }
+      },
+      {
+        "layout": 110011,
+        "seed": 4163986528,
+        "initial_state_sha256": "762814d3555256d384b54b0f1f32c6b54e2d3e44cb8c5a96174e6ac5cd2b1844",
+        "initial_camera_sha256": {
+          "/camera/overhead": "158c0b0b32231ed2a2c3c3bf887c556ef7a82fc7880cb9e22ebccdf60899d3c5",
+          "/camera/wrist": "5bcf53b94c6f8bfd7bedbe4f0fe16a1082fc4e49ace28bd3e46cdf0f6bd0483c"
+        },
+        "arms": {
+          "base": {
+            "reason": "timeout",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "f4b9b7fb8911d026d6fae571a0cb394d04cda0cc53d7727f29932a831fc30082"
+          },
+          "v3": {
+            "reason": "reopened_before_hold",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "8decc003e86bbe9894b87aa75e858a0c84fc1862624636a16e14c691295d0140"
+          },
+          "updated": {
+            "reason": "timeout",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "5bc597c83fcf46bfb5bf25852d0412d5d5ad825f1dffff092eb1399f5f9e428b"
+          }
+        }
+      },
+      {
+        "layout": 110012,
+        "seed": 3384641862,
+        "initial_state_sha256": "20e4afd039ee8556d8994fdca052f1bef7f2febe2f38b2eaf70ea6681f4db8d3",
+        "initial_camera_sha256": {
+          "/camera/overhead": "f737e2578c132add234a11cb4f13c464ceeb17c968ca0c2c03ffb61c2290dd3e",
+          "/camera/wrist": "84cdb8d44a6695c8ffdd05d5a8c35eda76e207d7986048981b2515317220c1e9"
+        },
+        "arms": {
+          "base": {
+            "reason": "timeout",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "6cf784de19d3ba97b1d9212ed14e54912d0bc35077757f7aac8e27b5eb78fd94"
+          },
+          "v3": {
+            "reason": "reopened_before_hold",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "fd462800a22849cd6344b620919df42d539719d1a93ac92601e0cb9d0bc7924f"
+          },
+          "updated": {
+            "reason": "timeout",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "97c8bfeaefcea5b6a65800e85cf26bf3a3ab190e1dd36929427b8b6ba90a08a7"
+          }
+        }
+      },
+      {
+        "layout": 110013,
+        "seed": 1067493212,
+        "initial_state_sha256": "ff8e76d2571529ec4adb10b166cca0cccf2bec4611e3e15f6321a8958daa6375",
+        "initial_camera_sha256": {
+          "/camera/overhead": "e6d21e212938a8c066bb9555b9a9f6450703ead28ec90ca40ce4f1bd9acbd0df",
+          "/camera/wrist": "9e9076a5e55c90b2c4593624c286acf7f8395b13cb7ae460dc609fa24dd00150"
+        },
+        "arms": {
+          "base": {
+            "reason": "timeout",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "773ff0683f3bb93e0a0f811e21dc4ce36f2edc6c28d3d173c59c32ced488db4c"
+          },
+          "v3": {
+            "reason": "timeout",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "63b881f96cf3ca955081b0086a01633731ec8aed1c454e6d295f56790f11e2f4"
+          },
+          "updated": {
+            "reason": "timeout",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "01ff5fd9510adaba82b82028f729facd0142d758421775bb205a1f1742428910"
+          }
+        }
+      },
+      {
+        "layout": 110014,
+        "seed": 504146188,
+        "initial_state_sha256": "bb6cf034ab451994ba5a7d352147ebd8460154bf3df5c7763bd09ce1574be38f",
+        "initial_camera_sha256": {
+          "/camera/overhead": "b4917ff13944fa255dc7745b9927b5bf0e593e906388c05b6b047962153c737b",
+          "/camera/wrist": "65ff6fd8873888d461e56f8c0bd2c6a18e4ef71f636da19603e4fba795c3e68d"
+        },
+        "arms": {
+          "base": {
+            "reason": "timeout",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "ba92b5b2e40024f1540d6cd2215a8f9f5140dcea3e4cad52b15a65a68a592e7f"
+          },
+          "v3": {
+            "reason": "reopened_before_hold",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "5d428570e793b322656a0bf79fb81f55fc180a3eb74efc6d8125db59d5ad0a9b"
+          },
+          "updated": {
+            "reason": "timeout",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "2f68ecce2161cec553d39592fd927d20ae61fd9d084637a52c3e176194b79f85"
+          }
+        }
+      },
+      {
+        "layout": 110015,
+        "seed": 4100904398,
+        "initial_state_sha256": "87c46c651a0fd89b3abd2321d6b7bc4658d683d5c07fffb6828eacf690ec000f",
+        "initial_camera_sha256": {
+          "/camera/overhead": "3485eb569bd18e1d7a1827fc5274c4d2414262ebba332f2a48053f01e72eed0a",
+          "/camera/wrist": "593a53cde88989e4f4f92ec9bfd7a7033b31b87e3d4b8771eee4443c5d260cf2"
+        },
+        "arms": {
+          "base": {
+            "reason": "reopened_before_hold",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "9b44d955ecf233e3b4a557927e1022ae47dde8b49880c0976d8f8017493be33d"
+          },
+          "v3": {
+            "reason": "timeout",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "212f738b3fb61c1189f318b6c233dc5219f2665d25d0bd8788c47beb8d85f19b"
+          },
+          "updated": {
+            "reason": "timeout",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "461fabc9f6abba9f36a8448652e5bb53de67bfe33e483bdeb918423786b12594"
+          }
+        }
+      },
+      {
+        "layout": 110016,
+        "seed": 4156267216,
+        "initial_state_sha256": "a94054a09a084f75486b3dc95117f313427bf43bfbba4ed8e34241c5a47d959b",
+        "initial_camera_sha256": {
+          "/camera/overhead": "85460e14d2ac0991bd7f0add6ac747041e4c2fb306f9e3b85e9f26f4358fd1bc",
+          "/camera/wrist": "182ae25d14cd47d559630b694cae7cea7f8414d6a086cc375be43cb46f6cb931"
+        },
+        "arms": {
+          "base": {
+            "reason": "timeout",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "558dc38f78091f076fa6fc036feb5c8e9a4bccb1316521a76889b8de6d053415"
+          },
+          "v3": {
+            "reason": "timeout",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "5da4a5ee17698d0c2868b4c9de9ec07dd09d7b550e8c7d7a89c228892c63d05f"
+          },
+          "updated": {
+            "reason": "timeout",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "7fb3989aa11c8558c7bfc8a0a13096d30781c7e16f604bac06b0e898eca0131b"
+          }
+        }
+      },
+      {
+        "layout": 110017,
+        "seed": 547256449,
+        "initial_state_sha256": "bcedd7f68a6e7a945115ff911ab97fd278962fbf687bfbf3c64ef6a384c41f06",
+        "initial_camera_sha256": {
+          "/camera/overhead": "1074ca11b81807524e3f30cfe8b830853a83584c81830fa61efe87f1b2914f95",
+          "/camera/wrist": "e0ed1e82a741853e374ecd4940a275422a2849e72e0f72b853cf4e69962032a7"
+        },
+        "arms": {
+          "base": {
+            "reason": "timeout",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "07041d98c7a7d7d959335d105570ce680e7627e9e0e26c2966a40ce5b3155396"
+          },
+          "v3": {
+            "reason": "timeout",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "e5bdaff2e028a4bc3fdb2584649b97bbbf6f70f379aa0e18bf80bce2d9f9d972"
+          },
+          "updated": {
+            "reason": "timeout",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "1a9ed9add3431686306361bafd8503c93f25b9f022511987812c6aa810595600"
+          }
+        }
+      },
+      {
+        "layout": 110018,
+        "seed": 1851008901,
+        "initial_state_sha256": "43218b8e4dbd87047454d85098bda2ec5267df9be0a5c55f47735da385bd5a7d",
+        "initial_camera_sha256": {
+          "/camera/overhead": "b3eac726bd4bbbee58139b1d590355d6e2ddfe7b8c530acf2a41b4615df2132f",
+          "/camera/wrist": "996ed87fa77494a65948060abc7088ff7ca457323b7375c43f4b3b6e4e900175"
+        },
+        "arms": {
+          "base": {
+            "reason": "timeout",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "6246064464288c3661a213c7a88bf2b23eac557c5dad147c5955b28f38907adb"
+          },
+          "v3": {
+            "reason": "timeout",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "058d2141ef9e8726dd2cb97c3700cbb7a448365cb050aa00ddffee629815bbf7"
+          },
+          "updated": {
+            "reason": "timeout",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "ec21a18ed4268ec9ee5e6da7cee212b89a82eaf6d99b2243e2df99a0b300a934"
+          }
+        }
+      },
+      {
+        "layout": 110019,
+        "seed": 3087266304,
+        "initial_state_sha256": "61af4e4e51b4ecb301882e9dbd729755ebc6c304d4a49af6b6571dc947962f3f",
+        "initial_camera_sha256": {
+          "/camera/overhead": "cead755498826b6277669ed44e893ffad95906dbd4874cf626db8c947deb6a78",
+          "/camera/wrist": "37aea1b358e86f85de0480442ad560a4ecec4beaf962e6331e88f6923c74bd90"
+        },
+        "arms": {
+          "base": {
+            "reason": "timeout",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "ff4ed417070b18f39f541f9a1a712323b750c601c6c51a1204bcee36aa9084c2"
+          },
+          "v3": {
+            "reason": "timeout",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "50f1a1d29b26a07674cab358a8c6df5c7884a43345b97ce7821c8364c506f1e7"
+          },
+          "updated": {
+            "reason": "reopened_before_hold",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "967b417e5d146c2fa90f3aa88d6b32925ead40ae6d446d61145890b18cc063e0"
+          }
+        }
+      },
+      {
+        "layout": 110020,
+        "seed": 981772166,
+        "initial_state_sha256": "5980657dba8b6dc81f9ab6d53a048a82a82aa3a20a2ea12b56c568509ec1fb9c",
+        "initial_camera_sha256": {
+          "/camera/overhead": "a0c29e79b82c6f600ea2b3f655bb83b4a7aeb8209b41d072d1c298d4439741c4",
+          "/camera/wrist": "8a0da202b6da2f1107ef11902460605f86d70083ba0a8f3419c92fdd5ce32f06"
+        },
+        "arms": {
+          "base": {
+            "reason": "timeout",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "7f0f251e5583e223dd8b70c9432a75c270c85d8de23adee3e87a90ed8d6c5afa"
+          },
+          "v3": {
+            "reason": "reopened_before_hold",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "094713d555c55820b1540df1587e024964a2e5cf19c816787b9e5bca303e9461"
+          },
+          "updated": {
+            "reason": "timeout",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "51773192b555c2e5e84f502fa4ac25d5a4cc94a748c08c8779ef1ff72a7228f2"
+          }
+        }
+      },
+      {
+        "layout": 110021,
+        "seed": 100380276,
+        "initial_state_sha256": "19ba3ba7c84d0a1e1d234dc9e44b1c095202a65658b950eacdab1bb7305d3919",
+        "initial_camera_sha256": {
+          "/camera/overhead": "d8238c59a132e40832cc70fc9b26aeeaf69bbf5c1e45368002255528500099ab",
+          "/camera/wrist": "cac8bff39d79629d94d0dee27fefa34e9ea89fa4b017fa213f15796aabf8dbd9"
+        },
+        "arms": {
+          "base": {
+            "reason": "timeout",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "cd65ef499843fc94b7f042d0d10651b162b1e7466d173d3a09c9c6a9171e98a5"
+          },
+          "v3": {
+            "reason": "timeout",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "0d256ce9053f9f8f251df1f780fdeef1540da1cc92ee3b5fd98e99a4e02697b7"
+          },
+          "updated": {
+            "reason": "timeout",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "b9e30ae71b36bdec3268a27cbbe0220eb5abdd1ebb03c11b7640a06da7fe27d4"
+          }
+        }
+      },
+      {
+        "layout": 110022,
+        "seed": 744380404,
+        "initial_state_sha256": "8387ecf52507b4ae21c24d06cc3cb5cc2a4cda6ac700af275b50961345465956",
+        "initial_camera_sha256": {
+          "/camera/overhead": "ed62aa60bfa176d045ef6c3578855d84f21603a232e78f6b32a7726c5c24a59c",
+          "/camera/wrist": "4a37506a0788b0660ebe23021d1bf785ea9cc15f8e8cb3aa401ca9ea4faf2dbc"
+        },
+        "arms": {
+          "base": {
+            "reason": "reopened_before_hold",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "d3f0366c9cd8ecd2b2f66ec1ae6ee5fdb22d92da72b5ec4103d069d9e0fb7916"
+          },
+          "v3": {
+            "reason": "timeout",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "d99b6ced8403bc50ff4180068ba53f7f7d89e947d3b4f6628760e1ecb5210777"
+          },
+          "updated": {
+            "reason": "timeout",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "3e7507ece06edd77ee51430e87b024e16fdb1188317e70817a0d8c28e4e17328"
+          }
+        }
+      },
+      {
+        "layout": 110023,
+        "seed": 992667567,
+        "initial_state_sha256": "c44ba3afe99caea10d9587f50f81beebda411ee238e4f290a295c4eda636944b",
+        "initial_camera_sha256": {
+          "/camera/overhead": "c5eac9ccaeade0a76a06e21f644a02dec099ed6839ccd64857224d6d573e1e13",
+          "/camera/wrist": "c437ef42073c0bb9356e0c70209e24dd0d541bcbe3af56421b84b07c65b93d55"
+        },
+        "arms": {
+          "base": {
+            "reason": "timeout",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "b9f27a1aa6793ad6d12857c43064a26a45c7b6844b9b15780fe0a861fea457a2"
+          },
+          "v3": {
+            "reason": "timeout",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "35e47be216ebe8d6146d0b39320171304fc4b25a888e6434ea27bbb771a32e5c"
+          },
+          "updated": {
+            "reason": "timeout",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "45df64c8fcd575f11d99e5810b79fbee810169d0cd706572d7990c5c394188e9"
+          }
+        }
+      },
+      {
+        "layout": 110024,
+        "seed": 3627315679,
+        "initial_state_sha256": "2fba990d423c1983b3f44434a284b237a1914ff742b774a87aca77594d566915",
+        "initial_camera_sha256": {
+          "/camera/overhead": "6d2aecdcd0765bfde6ef747c064e54fe87bb3df4f7febf213af870c88a375203",
+          "/camera/wrist": "2f08bcb9dd5de6c38c284e92cd1f15a3fc7f647027441c80c6c2537839054ff8"
+        },
+        "arms": {
+          "base": {
+            "reason": "timeout",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "0830ea025092f8cc9b80b216cc27d27466e9d5a7e4b3f14fe3658e8f7f9aca3e"
+          },
+          "v3": {
+            "reason": "timeout",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "49d57cd1990bf3f84f0bc827ec4041fd0e6e26c43c43ee0e77593b614b8a7ad3"
+          },
+          "updated": {
+            "reason": "timeout",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "8e15f8d6c133914297f18901d884ea269f134cd9e5bc4625642d3e04ee3cd5b9"
+          }
+        }
+      },
+      {
+        "layout": 110025,
+        "seed": 3199459185,
+        "initial_state_sha256": "e66604dbb550d257dc7ff0448773163cd8a880ffad47b85d6b7bf2dca14bcdc5",
+        "initial_camera_sha256": {
+          "/camera/overhead": "3905e73b560b53f3b1b58f33513d78a5923e656fae53fcd7662b714faaa894c9",
+          "/camera/wrist": "7e70bfd899af742dfcc987d6c20c685d0e0a52b00ecdbec011265f652f77201a"
+        },
+        "arms": {
+          "base": {
+            "reason": "timeout",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "fba0c95255902d348d70716b48e6d6f0a9069ded378b4c9219b5120f098c2690"
+          },
+          "v3": {
+            "reason": "timeout",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "467fd26be252d124a57958bb03d17f2e6266d537aa2f90fa7070ffd0c3f7723a"
+          },
+          "updated": {
+            "reason": "timeout",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "122ad82c5357ba1335f6365cc4ab2d7572ba5a1fa7e9c0774f1f577a09281368"
+          }
+        }
+      },
+      {
+        "layout": 110026,
+        "seed": 2294596473,
+        "initial_state_sha256": "a851c31af13256e11114666672aeae8891a0857846b76e13b22bc6d0c30f8972",
+        "initial_camera_sha256": {
+          "/camera/overhead": "e3f0ea9e94764170208c5c6df5d54c65ffb32720a96525e511552dd3669c8924",
+          "/camera/wrist": "999ee4e65c46a0e9adb944881073764a3e639caa155648a31485db957b0af861"
+        },
+        "arms": {
+          "base": {
+            "reason": "timeout",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "8d0edf74e46925d2204f033ddbc7bbf38eaa5d1ecdb2eb61814f8b3a0adc5d4c"
+          },
+          "v3": {
+            "reason": "reopened_before_hold",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "09f3f3fe3ce91f6273885224cd76ffa7ee2639b4f203fcddc61af17cdbacc8bb"
+          },
+          "updated": {
+            "reason": "timeout",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "f523c641ade7d8575102e0cc73d2047af60e1dc707def291bd748a2a4ff88f8b"
+          }
+        }
+      },
+      {
+        "layout": 110027,
+        "seed": 467819077,
+        "initial_state_sha256": "d2630d948f3ca088fa99ad6fb342f9464b90c45aeba4753f590e0caa198dcaae",
+        "initial_camera_sha256": {
+          "/camera/overhead": "1a1dd789eef248c1ae2dc071315c03773de3ceb797278170e3d4e0a8b5a02543",
+          "/camera/wrist": "77c5b0c8f77627907e80da25a00f5a51bb20204cf3443e53aadee5309e5f976e"
+        },
+        "arms": {
+          "base": {
+            "reason": "timeout",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "104e69103d2271e80bf5c657360fcf575739aaf0a4ffcf6c167f10178f6294ef"
+          },
+          "v3": {
+            "reason": "timeout",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "a8f40e812f96b1ecf4e866c5edf7b81d123e67316bf944ef68caf50025ce6f0c"
+          },
+          "updated": {
+            "reason": "timeout",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "6f3e9a676fb0011c37a2d10068b6d23afdf00d87d01304e2e76248f2eb49b719"
+          }
+        }
+      },
+      {
+        "layout": 110028,
+        "seed": 3164793072,
+        "initial_state_sha256": "c1d8afdbbb8d184e847a1ba9af82552c3e6d40fe3c95fd4f263eaf302026c6eb",
+        "initial_camera_sha256": {
+          "/camera/overhead": "1be0f8dc16da2028090cf1ce98af7f71d242fb34f5db0f483b5af50eafd67eec",
+          "/camera/wrist": "d81cfa3667bca9180d9eb20aedfdfe136062accf6bd016ff63ab7fe3803431c0"
+        },
+        "arms": {
+          "base": {
+            "reason": "timeout",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "056c7c405fc4429ce0fd5591046411726bec8e74cc5f107a345fee13337993ad"
+          },
+          "v3": {
+            "reason": "timeout",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "f735dfb737c7ae7dd9cd4e95f1e49638c8e5bb388b096a12064d649f5130625a"
+          },
+          "updated": {
+            "reason": "timeout",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "3e04642718004b8e78870eb2cf1113962ee9f120fada9842312fdf79d24b71c0"
+          }
+        }
+      },
+      {
+        "layout": 110029,
+        "seed": 1392306638,
+        "initial_state_sha256": "0fd8b68f318ec2cf42d0a9b98c048230272d5b394822359f749dc78617209fb3",
+        "initial_camera_sha256": {
+          "/camera/overhead": "020f6d9f132fbcc2675e9497603a5286c4fdf460efe1766f78a08644659c351b",
+          "/camera/wrist": "45f231492cc8360b4cf63862a37f1f146f1c72eb97d3f1e83b204d63636b15f7"
+        },
+        "arms": {
+          "base": {
+            "reason": "timeout",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "1abde42c95d69792569d2e33d3ac5c166663b74e710777e0107537dea20576bb"
+          },
+          "v3": {
+            "reason": "timeout",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "3a2d0c6ef3a4d2769702925dbb32bf8d1012e673cf93091e2edc9d259c4d4bba"
+          },
+          "updated": {
+            "reason": "reopened_before_hold",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "c1207eae2c3ab9633166864a21dc1a43062b6e8dd9f684fe97be976115afdc2a"
+          }
+        }
+      },
+      {
+        "layout": 110030,
+        "seed": 535151963,
+        "initial_state_sha256": "eab959b6469148a23a53ba888113e7ca338d7ad640d8dde9c1bba4c3bf9c9934",
+        "initial_camera_sha256": {
+          "/camera/overhead": "9762b63d7282f1045a8b9908926300f6754240aaa79d87bfbac5e4f9b70278c6",
+          "/camera/wrist": "73d30c9afb6ec983408e59377a9ec9ca6f7fdbfb7b10f770013d563f873cf978"
+        },
+        "arms": {
+          "base": {
+            "reason": "timeout",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "ff953ae0c81aafc8ad0fa267dccacbf7953dd280f9141db59cf877ee0f6366e3"
+          },
+          "v3": {
+            "reason": "reopened_before_hold",
+            "success": false,
+            "max_lift_m": 0.003492641443037469,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "03b880a8431453e47a63eb040f76a094ee7add37d9271d2dbae65897fe9b6433"
+          },
+          "updated": {
+            "reason": "reopened_before_hold",
+            "success": false,
+            "max_lift_m": 0.0037152089060892273,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "2088db4d718692457c50bd7c832cd716e535be4f52620dd229f0c92d73e92675"
+          }
+        }
+      },
+      {
+        "layout": 110031,
+        "seed": 4229973371,
+        "initial_state_sha256": "0d747d121ae45e0b76bc8040f33b5e411985448f855540afd7afa692bced7e67",
+        "initial_camera_sha256": {
+          "/camera/overhead": "22506dab08f6cb6120a15afd038c6b338495f8d1e5d4d172663ae731ea741cba",
+          "/camera/wrist": "f3703545fbe5938b0312bf875a541d80bd2d6912d75d2c42fce55f24cf1b352e"
+        },
+        "arms": {
+          "base": {
+            "reason": "timeout",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "50a9ae3302d52a3452dcca1d9003d95186c958c023727c011ae7a9fe37952ad2"
+          },
+          "v3": {
+            "reason": "timeout",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "0d7f0a5e1821429a6a813749cae13e144139c06791378ace38c1bc7b9ca40e12"
+          },
+          "updated": {
+            "reason": "timeout",
+            "success": false,
+            "max_lift_m": 0.0,
+            "longest_hold_s": 0.0,
+            "mcap_sha256": "1fba56da2ae6d5916f531115c1a1ea789129304c0db357d13c52e1e5c8c4e1b9"
+          }
+        }
+      }
+    ]
+  },
+  "trained_state_recovery": {
+    "v3": [
+      {
+        "success": false,
+        "reason": "timeout",
+        "lift_m": 0.0,
+        "hold_s": 0.0,
+        "applied_sha256": "01e6fcf491d807157cd9bcb872fe10ad027ace9c4d3d169298592d4816de561a",
+        "first_chunk_arm_mae_deg": 16.148712158203125,
+        "first_chunk_gripper_mae_pp": 1.7188434600830078
+      },
+      {
+        "success": false,
+        "reason": "timeout",
+        "lift_m": 0.0,
+        "hold_s": 0.0,
+        "applied_sha256": "05d7b9725ee607ef1307dfff4936aa4cb270a84d98ab46903996479afca08278",
+        "first_chunk_arm_mae_deg": 15.60776138305664,
+        "first_chunk_gripper_mae_pp": 0.9942625164985657
+      },
+      {
+        "success": false,
+        "reason": "reopened_before_hold",
+        "lift_m": 0.0,
+        "hold_s": 0.0,
+        "applied_sha256": "3691f1da18d4e452a942fc933adb0471380e9b51cf180713fbd579be351e9e84",
+        "first_chunk_arm_mae_deg": 14.092792510986328,
+        "first_chunk_gripper_mae_pp": 2.106344699859619
+      }
+    ],
+    "updated": [
+      {
+        "success": false,
+        "reason": "reopened_before_hold",
+        "lift_m": 0.0051304992218607366,
+        "hold_s": 0.0,
+        "applied_sha256": "d509b6db6e98c521d15a0cad86e9f905d25970f0c3e3f7c32931fa649877dc9f",
+        "first_chunk_arm_mae_deg": 2.6262619495391846,
+        "first_chunk_gripper_mae_pp": 1.8302185535430908
+      },
+      {
+        "success": false,
+        "reason": "reopened_before_hold",
+        "lift_m": 0.0170698735705421,
+        "hold_s": 0.0,
+        "applied_sha256": "d8593ac5f83f1df0f0703a8ebf8c26cdf79011b58fc8d5b52c0cde01e13e7cec",
+        "first_chunk_arm_mae_deg": 2.537264823913574,
+        "first_chunk_gripper_mae_pp": 1.9194666147232056
+      },
+      {
+        "success": false,
+        "reason": "reopened_before_hold",
+        "lift_m": 0.003953859400223959,
+        "hold_s": 0.0,
+        "applied_sha256": "ffa16ecf68ef716eeac0f162d84606e4f3a76b479c7204ef465e1625a0669572",
+        "first_chunk_arm_mae_deg": 3.021538734436035,
+        "first_chunk_gripper_mae_pp": 0.8945112228393555
+      }
+    ]
+  }
+}

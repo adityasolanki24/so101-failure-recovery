@@ -1,18 +1,20 @@
 """Run the V3 layout-2 pick, supervise a miss with ASPIRE, verify it in Alloy, and export the lesson."""
 import argparse
 import json
-from pathlib import Path
+import os
 import subprocess
 import sys
+from pathlib import Path
 
 from aspire_pick import write_json
 from build_review import build
-from live_candidate import V3, run as author
-from live_hold import record
 from hold_grid_boundary import capture
-from so101_recovery.volo.learned_client import LearnedPolicyClient
+from live_candidate import V3
+from live_candidate import run as author
+from live_hold import record
+
 from so101_recovery.volo.pick_gate import digest
-from so101_recovery.volo.teacher_off_eval import read_result, run as student_run
+from so101_recovery.volo.teacher_off_eval import read_result
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -27,11 +29,14 @@ def collect(out, source, skill, model, attempts, dataset_python, alloy_python, p
         raise ValueError("Cannot change an existing collection's source, author, attempt limit or destination")
     write_json(config, settings)
     if not (source / "layout-2/metadata.json").exists():
-        client = LearnedPolicyClient(expected_artifact=V3)
-        try:
-            student_run(source, [2], client)
-        finally:
-            client.close()
+        # The VoLo frontend creates a rendering context on its own thread.
+        # Give the teacher a fresh process-level GLFW context after the handoff.
+        subprocess.run(
+            [sys.executable, "-m", "so101_recovery.volo.teacher_off_eval", "run",
+             "--out", str(source), "--layouts", "2"],
+            env={**os.environ, "VOLO_VLA_EXPECTED_ARTIFACT": V3},
+            check=True,
+        )
     run = json.loads((source / "run.json").read_bytes())
     if run["policy"]["artifact_identity"] != V3 or run["contract"]["teacher"] != "disabled":
         raise ValueError("Expected an independent V3 rollout")
