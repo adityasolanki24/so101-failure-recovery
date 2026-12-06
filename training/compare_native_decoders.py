@@ -60,6 +60,45 @@ def paired(a, b):
     }
 
 
+def acquisition(study, stage, metadata, test_ids):
+    (directory,) = [p for p in (study / "acquisition").iterdir() if (p / "trials.json").exists()]
+    count = len(json.loads((directory / "trials.json").read_bytes())["trials"])
+    doc, rows = load(directory, count)
+    fixes = json.loads((study / "takeovers" / "verified.json").read_bytes())
+    if set(rows) & test_ids or doc["split"] != "acquisition":
+        raise ValueError("Acquisition overlaps the released evaluation")
+    if (
+        doc["checkpoint"] != metadata[stage]["checkpoint"]
+        or fixes["checkpoint"] != doc["checkpoint"]
+        or fixes["gate"] != doc["gate"]
+    ):
+        raise ValueError("The takeovers were scored for a different policy or gate")
+    failed = {i for i, r in rows.items() if not r["success"]}
+    if {r["layout"] for r in fixes["lessons"]} != failed or len(fixes["lessons"]) != len(failed):
+        raise ValueError("The correction manifest does not match the learner's misses")
+    verified = [r for r in fixes["lessons"] if "file" in r]
+    for r in verified:
+        query = rows[r["layout"]]["queries"][1]
+        if (
+            query["state_sha256"] != r["query_state_sha256"]
+            or query["camera_sha256"] != r["query_cameras_sha256"]
+        ):
+            raise ValueError("Teacher did not start at the saved learner state and cameras")
+        if r["lift_m"] < 0.03 or r["hold_s"] < 0.4 - 1e-9:
+            raise ValueError("Correction failed the gate")
+        file = study / "takeovers" / r["file"]
+        if file.exists() and hashlib.sha256(file.read_bytes()).hexdigest() != r["sha256"]:
+            raise ValueError("Corrupted teacher trajectory")
+    return {
+        "stage": stage,
+        "attempts": count,
+        "picked": count - len(failed),
+        "misses": len(failed),
+        "verified_takeovers": len(verified),
+        "verified_four_tick_replays": sum(bool(r.get("stride4_verified")) for r in verified),
+    }
+
+
 def check(study, physical=None):
     expected = None
     both = {}
@@ -76,6 +115,10 @@ def check(study, physical=None):
         splits = (("phase_test", 77000, 32), ("phase_repeat", 78000, 32))
     if (study / "mlp_confirm").is_dir():
         splits = (("mlp_confirm", 83000, 64), ("mlp_confirm_repeat", 84000, 64))
+    if (study / "grid_test").is_dir():
+        splits = (("grid_test", 89000, 32), ("grid_repeat", 90000, 32))
+    if (study / "position_test").is_dir():
+        splits = (("position_test", 87000, 32), ("position_repeat", 88000, 32))
     if (study / "ground_test").is_dir():
         splits = (("ground_test", 85000, 32), ("ground_repeat", 86000, 32))
     if (study / "feedback_test").is_dir():
@@ -152,7 +195,11 @@ def check(study, physical=None):
                     raise ValueError("Unmatched retention starts")
             retention[label] = rows
         summary["retention"] = describe(retention)
-    return {"metadata": meta, "scores": summary}
+    result = {"metadata": meta, "scores": summary}
+    if (study / "acquisition").is_dir():
+        stage = "round2" if scaled else "round1"
+        result["acquisition"] = acquisition(study, stage, meta, set(both[stage]))
+    return result
 
 
 def describe(arms):

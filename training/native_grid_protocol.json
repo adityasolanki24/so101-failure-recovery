@@ -1,0 +1,7 @@
+{
+  "architecture": "GR00T N1.7 with fixed positional values in one of its existing final visual cross-attention heads, and its ten attended coordinates connected to the native decoder's first hidden layer. Both cameras, language, state and all original transformer blocks run. No separate image detector or motor regressor.",
+  "initial_training": "Use 16 physically verified original V3 failures, layouts 62000–62015. Fit a native attention key from training-only camera centroid labels and fit the two native motor layers on teacher joint targets. Reserve the existing 24 disjoint in-training validation layouts to select attention and ridge weights.",
+  "acquisition": "112 training homes outside the initial and validation sets. Admit only own failures and verified teacher takeovers.",
+  "control": "Train the corrected and replay-only arms for equal attention steps and with equal numbers of action windows. Continue both from the same attention key and refit the native decoder in each.",
+  "test": "Two new 32-layout cohorts grid_test and grid_repeat. Compare frozen weights against round one, equal-budget replay and frozen V3. Report all gains and losses."
+}

@@ -81,7 +81,7 @@ def home_rows(folder, group, accepted=None):
 
 
 @torch.inference_mode()
-def encode(runtime, examples, visual=None, optics=False):
+def encode(runtime, examples, visual=None, optics=False, recorder=None):
     policy, pre, _ = runtime
     core = policy._groot_model
     head = core.action_head
@@ -95,6 +95,8 @@ def encode(runtime, examples, visual=None, optics=False):
     try:
         for group in itertools.batched(examples, 1 if optics else 2):
             keys, windows = zip(*group)
+            if recorder is not None:
+                recorder.labels(windows)
             if optics:
                 for row in windows:
                     rgb = row["observation.images.camera_0"].permute(1, 2, 0).mul(255).round().byte().numpy()
@@ -127,6 +129,8 @@ def encode(runtime, examples, visual=None, optics=False):
                     inp.action[i, :n, :6].detach().cpu().float(),
                     int(inp.embodiment_id[i]),
                 )
+                if recorder is not None:
+                    row += recorder.sample(i)
                 result.append(row + (moments[i].clone(),) if visual else row)
             if len(result) % 64 == 0:
                 print("Encoded", len(result), flush=True)

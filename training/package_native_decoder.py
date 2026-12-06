@@ -45,13 +45,19 @@ def update_storage(path, update):
                 raise ValueError(f"Overlapping projection updates at {name}")
             slices[name] = (axis, value.shape[axis])
             names[name] = value
+    position_name = None
+    if "position_delta" in update:
+        from native_attention_weights import POSITION
+
+        position_name = POSITION
+        names[position_name] = update["position_delta"]
     expected = {}
 
     def active(tensor, name):
         if name in slices:
             axis, size = slices[name]
             return tensor.narrow(axis, 0, size)
-        if ".attn1." in name:
+        if ".attn1." in name or name == position_name:
             return tensor
         selected = tensor[update["robot"]]
         return selected if ".layer1." in name else selected[..., :6]
@@ -88,8 +94,8 @@ def export(parent, delta, destination):
     update = torch.load(delta, weights_only=True, map_location="cpu")
     if update["parent"] != PARENT:
         raise ValueError("Decoder delta has a different parent")
-    if "patch_model" in update:
-        raise ValueError("This checkpoint needs the visual conditioning module in eval_native_decoder.py")
+    if "patch_model" in update or update.get("grid_values"):
+        raise ValueError("This checkpoint needs its visual conditioning module in eval_native_decoder.py")
     destination.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=destination.parent) as workspace:
         tmp = Path(workspace) / "checkpoint"

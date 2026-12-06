@@ -7,6 +7,11 @@
       "sha256": "16a434b0dce424eda59af593eaf1e44875af6a7556e7b20070268d9778782751"
     },
     {
+      "name": "native-attention-study.zip",
+      "bytes": 58649168,
+      "sha256": "f10808aa986f30094078fcaeddd7a1e604c71e0f0f258b8eb6191d88742458a1"
+    },
+    {
       "name": "native-export-verification.json",
       "bytes": 440,
       "sha256": "a341e016ae85c2fd59738a249be50d782bf288ce1f250568c7f9fabed906f892"
@@ -22,9 +27,24 @@
       "sha256": "f892a23cc6dca2d1f78df8a2b183430693cda2e9378187b7c046385d941b24d9"
     },
     {
+      "name": "native-optics-study.zip",
+      "bytes": 48538992,
+      "sha256": "dd6f2b0a5826ec665617575dc80c1915a45d8b96c51dfd5cae38b5c62a9e68cd"
+    },
+    {
+      "name": "native-scale-study.zip",
+      "bytes": 188877434,
+      "sha256": "6ee42d75d80972f4e62294ae06e759b904c1507640d120c91a3e178c782b0305"
+    },
+    {
       "name": "native-visual-study.zip",
       "bytes": 49219547,
       "sha256": "96ac1c169992aecd65b6fc7586addcf5d4abaec39211abc75c5d5f7f4bb4772d"
+    },
+    {
+      "name": "native-workcell-study.zip",
+      "bytes": 20369526,
+      "sha256": "afa9229c75f294f5ab2598d0f6874b739d4110749275658295366e657204551f"
     },
     {
       "name": "original-homes.npz",

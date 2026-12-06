@@ -124,7 +124,11 @@ def fit(checkpoint, rows, held, init, path, stage, misses):
                         "input_bias": b.float(),
                         "weight": last - base_w,
                         "bias": -base_b,
-                        "patch_model": init["patch_model"],
+                        **(
+                            init["deployment"]
+                            if "deployment" in init
+                            else {"patch_model": init["patch_model"]}
+                        ),
                         "visual_weight": vis.float(),
                         "workcell_moments": True,
                         "slot_bias": pos.float(),
@@ -146,6 +150,24 @@ def fit(checkpoint, rows, held, init, path, stage, misses):
         )
     )
     print(stage, "validation", best, flush=True)
+
+
+def acquisition_lessons(curriculum, out, already):
+    lessons = out / "lessons"
+    lessons.mkdir(exist_ok=True)
+    manifest = json.loads((curriculum / "curriculum.json").read_bytes())
+    fresh = [r for r in manifest["lessons"] if 74064 <= r["layout"] < 74192 and r["layout"] not in already]
+    if len(fresh) != 112:
+        raise ValueError("Incorrect independent acquisition cohort")
+    for r in fresh:
+        path = lessons / r["file"]
+        if not path.exists():
+            path.symlink_to((curriculum / r["file"]).resolve())
+    (lessons / "second.json").write_text(json.dumps({**manifest, "lessons": fresh}, indent=2))
+    homes = lessons / "original-homes.npz"
+    if not homes.exists():
+        homes.symlink_to((curriculum / "original-homes.npz").resolve())
+    return lessons, len(fresh)
 
 
 def run(checkpoint, source, data, curriculum, out, fit_only=False, initial_misses=None):
@@ -182,28 +204,14 @@ def run(checkpoint, source, data, curriculum, out, fit_only=False, initial_misse
     if fit_only:
         return
     runtime = load_parent(checkpoint)
-    lessons = out / "lessons"
-    lessons.mkdir(exist_ok=True)
-    manifest = json.loads((curriculum / "curriculum.json").read_bytes())
-    already = {r[0] for r in old}
-    fresh = [r for r in manifest["lessons"] if 74064 <= r["layout"] < 74192 and r["layout"] not in already]
-    if len(fresh) != 112:
-        raise ValueError("Incorrect independent acquisition cohort")
-    for r in fresh:
-        path = lessons / r["file"]
-        if not path.exists():
-            path.symlink_to((curriculum / r["file"]).resolve())
-    (lessons / "second.json").write_text(json.dumps({**manifest, "lessons": fresh}, indent=2))
-    homes = lessons / "original-homes.npz"
-    if not homes.exists():
-        homes.symlink_to((curriculum / "original-homes.npz").resolve())
+    lessons, count = acquisition_lessons(curriculum, out, {r[0] for r in old})
     visit = out / "acquisition" / "round1"
     if not (visit / "actions.npz").exists():
         evaluate(
             checkpoint,
             out / "acquisition",
             "acquisition",
-            len(fresh),
+            count,
             [first],
             lessons,
             snapshots=True,

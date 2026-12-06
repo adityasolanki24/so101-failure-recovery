@@ -229,9 +229,9 @@ def run(checkpoint, out, split, count, models, lessons, controls=False, snapshot
             traces = {}
             grounding = nullcontext()
             if package is not None and "native_visual_heads" in package:
-                from native_attention_weights import installed
+                from native_attention_weights import installed_model
 
-                grounding = installed(head, package["native_visual_heads"])
+                grounding = installed_model(policy, package)
             with grounding:
                 for spec in scenes:
                     trial, actions = attempt(
@@ -300,6 +300,10 @@ if __name__ == "__main__":
             "mlp_confirm_repeat",
             "ground_test",
             "ground_repeat",
+            "position_test",
+            "position_repeat",
+            "grid_test",
+            "grid_repeat",
         ),
         required=True,
     )

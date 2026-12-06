@@ -34,6 +34,10 @@ OFFSETS = {
     "mlp_confirm_repeat": 84000,
     "ground_test": 85000,
     "ground_repeat": 86000,
+    "position_test": 87000,
+    "position_repeat": 88000,
+    "grid_test": 89000,
+    "grid_repeat": 90000,
 }
 
 

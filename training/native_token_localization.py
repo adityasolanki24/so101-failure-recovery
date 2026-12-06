@@ -7,7 +7,7 @@ from pathlib import Path
 import torch
 
 
-def run(cache, out):
+def run(cache, out, refine=False):
     out.mkdir(exist_ok=True, parents=True)
     torch.manual_seed(8360)
     bank = torch.load(cache, weights_only=True, mmap=True)
@@ -51,6 +51,21 @@ def run(cache, out):
                 p = red(z[val]).squeeze(-1).softmax(1)
                 grid_est = p[:, :192] @ grid
                 native = (p[..., None] * vals[val]).sum(1)
+                matrix = torch.eye(weights.shape[1], device=x.device)
+                intercept = torch.zeros(weights.shape[1], device=x.device)
+                if refine:
+                    old_p = red(z[ids]).squeeze(-1).softmax(1)
+                    feats = (old_p[..., None] * vals[ids]).sum(1)
+                    ux, uy = (xy[ids] * 2 - 1).unbind(-1)
+                    target_poly = torch.stack(
+                        (ux, uy, ux**2, ux * uy, uy**2, ux**3, ux**2 * uy, ux * uy**2, uy**3), 1
+                    )
+                    f = feats - feats.mean(0)
+                    matrix = torch.linalg.solve(
+                        f.T @ f + 0.001 * len(f) * matrix, f.T @ (target_poly - target_poly.mean(0))
+                    )
+                    intercept = target_poly.mean(0) - feats.mean(0) @ matrix
+                    native = native @ matrix + intercept
                 grid_err = ((grid_est - xy[val]) * units).norm(dim=-1)
                 native_err = (((native[:, :2] + 1) / 2 - xy[val]) * units).norm(dim=-1)
                 trace.append(
@@ -66,8 +81,8 @@ def run(cache, out):
                     torch.save(
                         {
                             "key": red.weight[0].detach().cpu() / scale.cpu(),
-                            "values": (weights / scale[:, None]).T.cpu(),
-                            "value_bias": (bias - (mean / scale) @ weights).cpu(),
+                            "values": ((weights / scale[:, None]) @ matrix).T.cpu(),
+                            "value_bias": ((bias - (mean / scale) @ weights) @ matrix + intercept).cpu(),
                             "validation": trace[-1],
                         },
                         out / "native-moments.pt",
@@ -81,6 +96,8 @@ def run(cache, out):
         p = logits.softmax(1)
         est = (p[..., None] * vals[b, :, :2]).sum(1)
         loss = -(tar[b] * logits.log_softmax(1)).sum(1).mean() + 2 * ((est + 1) / 2 - xy[b]).square().mean()
+        if refine:
+            loss += 64 * (p[:, :192] @ grid - xy[b]).square().mean()
         opt.zero_grad(set_to_none=True)
         loss.backward()
         opt.step()
@@ -101,4 +118,5 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("cache", type=Path)
     p.add_argument("out", type=Path)
+    p.add_argument("--refine", action="store_true")
     run(**vars(p.parse_args()))

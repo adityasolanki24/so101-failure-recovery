@@ -78,6 +78,20 @@ The two-layer native decoder improved on both discovery cohorts. The first went 
 
 The stock four-step solver picked 2/64 before teaching and 1/64 afterwards, with 1/64 under replay. The earlier three-feature visual connection scored 6/64 before teaching, 8/64 afterwards and 7/64 under replay. Each trajectory passed the same action-trace, starting-state, camera-pair and gate audit. [All layouts, snapshot identities and paired comparisons](evidence/native-decoder-study.json)
 
+## Follow-up comparisons
+
+| Frozen policy family | Held-out layouts | Before the correction round | After the correction round | Continued old-data replay |
+| --- | ---: | ---: | ---: | ---: |
+| Native four-step solver, output projection | 64 | 2 | 1 | 1 |
+| Native one-step solver, both decoder layers | 64 | 1 | 6 | 1 |
+| Native cross-attention and decoder, lower learning rates | 64 | 0 | 0 | 2 |
+| Native higher-resolution crop and phase-specific decoder | 64 | 0 | 0 | 0 |
+| Initial three-feature visual connection | 64 | 6 | 8 | 7 |
+| Workcell visual connection, 60 initial training homes | 64 | 61 | 57 | 60 |
+| Native final projection, third round | 128 | 6 | 1 | 2 |
+
+The larger native final-layer study acquired 127 misses in 128 attempts. A teacher produced 126 verified exact-state takeovers. The before and after snapshots each picked 2/16 older retention layouts. Its high-volume correction round reduced held-out pick yield. In the workcell study the first checkpoint picked 102/112 acquisition homes and the teacher recovered all ten misses. On fresh homes the first cohort went from 30/32 to 27/32 and the repeat went from 31/32 to 30/32. Relative to the initial model, one layout gained a pick and five lost one. The visually conditioned model demonstrated high baseline competence on this task. Its correction round reduced measured yield. [Cohorts, acquisition counts and paired tests](evidence/native-decoder-study.json)
+
 ## Reproducing the comparison
 
 The first release contains the four 16-layout pilot comparisons, all 56 home-start demonstrations, both selected native weight deltas, acquisition snapshots, teacher corrections and test commands. Computing the paired counts uses Python and NumPy. Running the policies also requires the matching V3 base weights, its native LeRobot processor, CUDA and the pinned simulator. Use the commands below from the repository root after unpacking the archives. [Download the native clock experiment](https://github.com/adityasolanki24/so101-failure-recovery/releases/tag/native-clock-v1) · [Archive hashes](evidence/native-clock-archives.json) · [Environment and simulator](reproduction.md)

@@ -9,7 +9,7 @@ from pathlib import Path
 import numpy as np
 import torch
 from eval_native_decoder import run as evaluate
-from native_attention_weights import compile_projection, installed
+from native_attention_weights import compile_projection, installed_model
 from native_decoder_fit import label_rows
 from native_decoder_mlp import encode, home_rows, train
 from native_decoder_takeovers import collect
@@ -19,8 +19,8 @@ from native_pair_model import load_parent
 def run(checkpoint, data, curriculum, projection, out):
     out.mkdir(exist_ok=True, parents=True)
     runtime = load_parent(checkpoint)
-    head = runtime[0]._groot_model.action_head
-    recipe = compile_projection(torch.load(projection, weights_only=True))
+    fit = torch.load(projection, weights_only=True)
+    recipe = compile_projection(fit)
     deployment = {
         "latent_noise": True,
         "noise_scale": 1.0,
@@ -28,9 +28,11 @@ def run(checkpoint, data, curriculum, projection, out):
         "crop": "workcell",
         "native_visual_heads": recipe,
     }
+    if "position_delta" in fit:
+        deployment["position_delta"] = fit["position_delta"]
     old_file = out / "original.features"
     if not old_file.exists():
-        with installed(head, recipe):
+        with installed_model(runtime[0], deployment):
             bank = encode(
                 runtime,
                 itertools.chain(home_rows(data, "first"), home_rows(curriculum, "curriculum")),
@@ -64,7 +66,7 @@ def run(checkpoint, data, curriculum, projection, out):
         collect(visit, data, fixes)
     file = out / "new.features"
     if not file.exists():
-        with installed(head, recipe):
+        with installed_model(runtime[0], deployment):
             new = encode(
                 runtime,
                 itertools.chain(home_rows(data, "second", misses), label_rows(fixes, "verified", 4, False)),
@@ -93,7 +95,10 @@ def run(checkpoint, data, curriculum, projection, out):
                 deployment=deployment,
             )
     paths = [first, out / "round2.pt", out / "replay.pt"]
-    for split in ("ground_test", "ground_repeat"):
+    splits = (
+        ("position_test", "position_repeat") if "position_delta" in fit else ("ground_test", "ground_repeat")
+    )
+    for split in splits:
         if not all((out / split / p.stem / "actions.npz").exists() for p in paths):
             evaluate(checkpoint, out / split, split, 32, paths, data, controls=True, runtime=runtime)
 
