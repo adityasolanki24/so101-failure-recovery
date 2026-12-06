@@ -49,6 +49,15 @@ def visible_label(rgb):
     return [*centers[j], float(stats[j, cv2.CC_STAT_AREA])]
 
 
+def motor_commands(start, motor, pixel):
+    x, y = (pixel - motor["center"]) / motor["scale"]
+    basis = np.array([1, x, y, x * x, x * y, y * y, x**3, x * x * y, x * y * y, y**3])
+    predicted = (basis @ motor["coef"]).reshape(-1, 6)
+    t = np.arange(1, 45)[:, None] / 44
+    approach = start + t * t * (3 - 2 * t) * (predicted[0] - start)
+    return np.concatenate((approach, predicted[1:], np.repeat(predicted[-1:], 240, axis=0)))
+
+
 def render_one(args):
     clearing, output, split, i = args
     layout = scene_spec(split, i)

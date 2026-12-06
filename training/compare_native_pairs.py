@@ -7,7 +7,7 @@ import math
 from pathlib import Path
 
 
-def summarize(directory):
+def summarize(directory, adapters=None):
     arms = ("parent", "ordinary", "paired", "ordinary-r2", "paired-r2")
     packages = {a: json.loads((directory / f"{a}-physics.json").read_text()) for a in arms}
     protocol = json.loads(Path(__file__).with_name("native_pairs_pilot.json").read_text())
@@ -16,6 +16,7 @@ def summarize(directory):
             package["parent"] != protocol["parent_weights"]
             or package["gate"] != protocol["gate_sha256"]
             or package["renderer"] != "osmesa-worker"
+            or package["mujoco"] != "4.1.0"
         ):
             raise ValueError("Unexpected parent, scoring gate or renderer")
     if packages["parent"]["identity"] != protocol["parent_weights"] or len(
@@ -31,6 +32,10 @@ def summarize(directory):
         if subset.keys() != keys:
             raise ValueError("Unmatched layout")
         for k, r in subset.items():
+            if r["success"] != (r["reason"] == "lifted_and_held") or (
+                r["success"] and (r["max_lift_m"] < 0.03 or r["longest_hold_s"] < 0.4 - 1e-9)
+            ):
+                raise ValueError("Native trial failed its recorded physical gate")
             if r["teacher_actions"] or any(
                 r[n] != rows["parent"][k][n]
                 for n in ("layout_seed", "noise_seed", "initial_state_sha256", "initial_cameras_sha256")
@@ -66,18 +71,49 @@ def summarize(directory):
                 "exact_p": pval,
             }
         summary[c]["paired_comparisons"] = comparison
-    return {
+    result = {
         "schema": "recoverarm.native_pairs_pilot_results.v1",
         "cohorts": summary,
         "traces": {
             a: hashlib.sha256((directory / f"{a}-physics.json").read_bytes()).hexdigest() for a in arms
         },
     }
+    if adapters:
+        receipts = {}
+        for arm in arms[1:]:
+            folder = adapters / arm
+            receipt = json.loads((folder / "receipt.json").read_bytes())
+            digest = hashlib.sha256((folder / "adapter.pt").read_bytes()).hexdigest()
+            if (
+                digest != receipt["adapter_sha256"]
+                or digest != packages[arm]["identity"]
+                or receipt["parent"] != protocol["parent_weights"]
+            ):
+                raise ValueError(f"Training receipt or evaluation uses different weights for {arm}")
+            receipts[arm] = {
+                key: receipt[key]
+                for key in (
+                    "seed",
+                    "steps",
+                    "trainable",
+                    "pair_weight",
+                    "train_pairs",
+                    "heldout_pairs",
+                    "probe_before",
+                    "probe_after",
+                    "adapter_sha256",
+                )
+            }
+        result["training"] = receipts
+    return result
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument(
+        "--adapters", type=Path, help="Directory with adapter weights and training receipts for each arm"
+    )
     args = parser.parse_args()
-    args.output.write_text(json.dumps(summarize(args.directory), indent=2) + "\n")
+    args.output.write_text(json.dumps(summarize(args.directory, args.adapters), indent=2) + "\n")

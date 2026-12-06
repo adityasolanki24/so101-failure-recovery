@@ -1,0 +1,7 @@
+{
+  "acquisition": "Reuse the first published refinement cohort, indices 128–191, strictly as teaching data for a new study. The original fine-detail head missed 11 of 64 from home. Retest corrected coordinates from matched rendered views and physics on these 11 actual failures.",
+  "primary": "Freeze the original 32-scene contextual head, initial PCA and motor decoder. Compare the initial patch refiner with its update on verified own misses. Use untouched test indices 320–447, two successive 64-layout cohorts. Publish all results irrespective of direction.",
+  "controls": "Continue identical copies from the original refiner using old-data replay or the same number of randomly ordered acquisition layouts with a verified coordinate. Draw the random order independently of the student's verdict. Include overlapping layouts and disclose them. Match the extra foreground/background patch counts, update order, optimizer state, validation selection rule and number of gradient steps. The label in every new training scene is the offline RGB teacher's mask.",
+  "seed": 4102,
+  "selection": "Fixed after observing the original architecture's 64/64 updated result, and before evaluating or fitting these new arms. Fixed red instruction, same learned motor, both cameras hashed and shared, zero teacher actions at test. The earlier 64 layouts never enter this study's test."
+}

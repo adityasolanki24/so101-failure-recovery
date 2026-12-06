@@ -10,7 +10,7 @@ import torch
 from matched_frames import MatchedRenderer
 from native_pair_data import window
 from native_pair_model import load_parent
-from prepare_vlm_readout import observations, scene_spec, visible_label
+from prepare_vlm_readout import motor_commands, observations, scene_spec, visible_label
 from torch import nn
 from torch.utils.data import default_collate
 
@@ -231,14 +231,8 @@ def assess(policy, pre, path, motor_file, output, acquisition=False, test_start=
 
 
 def execute_motor(sim, score, motor, pixel):
-    x, y = (pixel - motor["center"]) / motor["scale"]
-    basis = np.array([1, x, y, x * x, x * y, y * y, x**3, x * x * y, x * y * y, y**3])
-    predicted = (basis @ motor["coef"]).reshape(-1, 6)
     start = sim.env.data.qpos[:6].copy()
-    t = np.arange(1, 45)[:, None] / 44
-    approach = start + t * t * (3 - 2 * t) * (predicted[0] - start)
-    actions = np.concatenate((approach, predicted[1:], np.repeat(predicted[-1:], 240, axis=0)))
-    for a in actions:
+    for a in motor_commands(start, motor, pixel):
         if score.reason or sim.ticks >= 240:
             break
         sim.step(a, score)

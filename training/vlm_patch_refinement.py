@@ -63,7 +63,7 @@ def error(raw, target):
     return presence + 10 * coverage + 5 * location
 
 
-def fit(source, cp, acquisition, out):
+def fit(source, cp, acquisition, out, control=False):
     torch.set_num_threads(3)
     projection = patch_projection(cp)
     acquired = json.loads(acquisition.read_text())["trials"]
@@ -76,6 +76,8 @@ def fit(source, cp, acquisition, out):
     train, ty = patch_samples(initial, projection)
     extra, ey = patch_samples(later, projection)
     val, vy = patch_samples(sorted(source.glob("validation-*.npz")), projection)
+    if control:
+        return fit_replay_control(out, train, ty, extra, ey, val, vy, len(initial), len(later))
     torch.manual_seed(4100)
     center = train.mean(0)
     _, s, axes = torch.pca_lowrank(train - center, q=96, center=False, niter=3)
@@ -88,31 +90,99 @@ def fit(source, cp, acquisition, out):
             x = torch.cat([x, (extra - center) @ axes])
             ty = torch.cat([ty, ey])
             head.load_state_dict(torch.load(out / "initial.pt", weights_only=True)["state"])
-        opt = torch.optim.AdamW(head.parameters(), lr=0.001)
-        best = float("inf")
-        for epoch in range(80):
-            for idx in torch.randperm(len(x)).split(256):
-                loss = error(head(x[idx]), ty[idx])
-                opt.zero_grad(set_to_none=True)
-                loss.backward()
-                opt.step()
-            if epoch % 5 == 4:
-                with torch.no_grad():
-                    score = error(head(v), vy).item()
-                if score < best:
-                    best = score
-                    torch.save(
-                        {
-                            "center": center,
-                            "axes": axes,
-                            "state": head.state_dict(),
-                            "validation_loss": score,
-                            "epoch": epoch + 1,
-                            "layouts": len(initial) + (len(later) if stage == "updated" else 0),
-                        },
-                        out / f"{stage}.pt",
-                    )
-        print(stage, "patch validation loss", best, flush=True)
+        train_head(
+            head,
+            x,
+            ty,
+            v,
+            vy,
+            center,
+            axes,
+            len(initial) + (len(later) if stage == "updated" else 0),
+            out / f"{stage}.pt",
+        )
+
+
+def train_head(head, x, ty, v, vy, center, axes, layouts, path):
+    opt = torch.optim.AdamW(head.parameters(), lr=0.001)
+    best = float("inf")
+    for epoch in range(80):
+        for idx in torch.randperm(len(x)).split(256):
+            loss = error(head(x[idx]), ty[idx])
+            opt.zero_grad(set_to_none=True)
+            loss.backward()
+            opt.step()
+        if epoch % 5 == 4:
+            with torch.no_grad():
+                score = error(head(v), vy).item()
+            if score < best:
+                best = score
+                torch.save(
+                    {
+                        "center": center,
+                        "axes": axes,
+                        "state": head.state_dict(),
+                        "validation_loss": score,
+                        "epoch": epoch + 1,
+                        "layouts": layouts,
+                    },
+                    path,
+                )
+    print(path.name, "patch validation loss", best, flush=True)
+
+
+def fit_replay_control(out, train, ty, extra, ey, val, vy, initial_count, lesson_count):
+    saved = torch.load(out / "initial.pt", weights_only=True)
+    center, axes = saved["center"], saved["axes"]
+    # Draw from the original examples in exactly the new data's patch-class order.
+    # Keep the true corrections' total rows, foreground counts and number of optimizer steps.
+    generator = torch.Generator().manual_seed(4101)
+    indices = torch.empty(len(ey), dtype=torch.long)
+    for value in (0, 1):
+        old = torch.where(ty[:, 0] == value)[0]
+        new = torch.where(ey[:, 0] == value)[0]
+        indices[new] = old[torch.randint(len(old), (len(new),), generator=generator)]
+    for label, additional, targets, layouts in (
+        ("replay-control", train[indices], ty[indices], initial_count),
+        ("verified-control", extra, ey, initial_count + lesson_count),
+    ):
+        head = network(axes.shape[1])
+        head.load_state_dict(saved["state"])
+        torch.manual_seed(4101)
+        x = (torch.cat((train, additional)) - center) @ axes
+        train_head(
+            head,
+            x,
+            torch.cat((ty, targets)),
+            (val - center) @ axes,
+            vy,
+            center,
+            axes,
+            layouts,
+            out / f"{label}.pt",
+        )
+    (out / "control-receipt.json").write_text(
+        json.dumps(
+            {
+                "initial_checkpoint_sha256": hashlib.sha256((out / "initial.pt").read_bytes()).hexdigest(),
+                "seed": 4101,
+                "base_rows": len(train),
+                "additional_rows": len(ey),
+                "additional_foreground_rows": int(ey[:, 0].sum()),
+                "epochs": 80,
+                "batch_size": 256,
+                "steps_per_arm": 80 * ((len(ty) + len(ey) + 255) // 256),
+                "initial_layouts": initial_count,
+                "verified_lessons": lesson_count,
+                "checkpoint_sha256": {
+                    label: hashlib.sha256((out / f"{label}.pt").read_bytes()).hexdigest()
+                    for label in ("replay-control", "verified-control")
+                },
+            },
+            indent=2,
+        )
+        + "\n"
+    )
 
 
 def restore_coarse(path):
@@ -149,7 +219,7 @@ def refine(raw, coarse):
 
 
 @torch.no_grad()
-def evaluate(cp, motor_file, coarse_dir, out):
+def evaluate(cp, motor_file, coarse_dir, out, replication=False, control=False, own_misses=False):
     from matched_frames import MatchedRenderer
     from native_pair_model import load_parent
     from prepare_vlm_readout import observations, scene_spec
@@ -157,15 +227,22 @@ def evaluate(cp, motor_file, coarse_dir, out):
 
     from so101_recovery.volo.pick_gate import GATE, LAYOUTS, PickScene, PickScore
 
-    policy, pre, _ = load_parent(cp)
-    policy._groot_model.action_head.model.cpu()
-    torch.cuda.empty_cache()
+    policy, pre, _ = load_parent(cp, backbone_only=True)
     coarse = [restore_coarse(coarse_dir / n) for n in ("readout.pt", "updated.pt")]
-    refiners = [restore_refiner(out / f"{s}.pt") for s in ("initial", "updated")]
+    labels = ("initial", "replay-control", "verified-control") if control else ("initial", "updated")
+    if own_misses:
+        labels = ("initial", "old-replay", "random-new", "own-misses")
+    refiners = [restore_refiner(out / f"{s}.pt") for s in labels]
     w, b = [a.cuda() for a in patch_projection(cp)]
     trials = []
     with np.load(motor_file) as motor, MatchedRenderer() as renderer:
-        for i in range(128, 192):
+        start = 256 if control else 192 if replication else 128
+        target = out / (
+            "trials-control.json" if control else "trials-replication.json" if replication else "trials.json"
+        )
+        if own_misses:
+            start, target = 320, out / "trials-own-misses.json"
+        for i in range(start, start + (128 if own_misses else 64)):
             spec = scene_spec("test", i)
             LAYOUTS[spec["id"]] = spec
             sim = PickScene(spec["id"], hz=30, width=640, height=480)
@@ -181,12 +258,18 @@ def evaluate(cp, motor_file, coarse_dir, out):
                 rgb = torch.from_numpy(views["front"]).cuda().permute(0, 3, 1, 2).float() / 127.5 - 1
                 patches = F.conv2d(rgb, w, b, stride=16).flatten(2).transpose(1, 2)
                 moments = [net((patches - m) @ axes) for net, m, axes in refiners]
-                points = {
-                    "coarse_updated": positions[1],
-                    "refined_initial": refine(moments[0], positions[0]),
-                    "initial_refiner_updated_coarse": refine(moments[0], positions[1]),
-                    "refined_updated": refine(moments[1], positions[1]),
-                }
+                if control or own_misses:
+                    points = {
+                        label: refine(moment, positions[0 if own_misses else 1])
+                        for label, moment in zip(labels, moments, strict=True)
+                    }
+                else:
+                    points = {
+                        "coarse_updated": positions[1],
+                        "refined_initial": refine(moments[0], positions[0]),
+                        "initial_refiner_updated_coarse": refine(moments[0], positions[1]),
+                        "refined_updated": refine(moments[1], positions[1]),
+                    }
             finally:
                 sim.env.close()
             outcomes = {}
@@ -224,7 +307,7 @@ def evaluate(cp, motor_file, coarse_dir, out):
                     "arms": outcomes,
                 }
             )
-            (out / "trials.json").write_text(json.dumps(trials, indent=2))
+            target.write_text(json.dumps(trials, indent=2))
             if len(trials) % 8 == 0:
                 print(
                     len(trials), {k: sum(r["arms"][k]["success"] for r in trials) for k in points}, flush=True
@@ -233,12 +316,36 @@ def evaluate(cp, motor_file, coarse_dir, out):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("mode", choices=("fit", "evaluate"))
-    for k in ("checkpoint", "source", "acquisition", "motor", "coarse", "output"):
-        p.add_argument(k, type=Path)
+    modes = p.add_subparsers(dest="mode", required=True)
+    for mode, inputs in (("fit", ("source", "acquisition")), ("evaluate", ("motor", "coarse"))):
+        command = modes.add_parser(mode)
+        command.add_argument(
+            "--replay-control",
+            action="store_true",
+            help="Run the matched old-data and verified-lesson comparison",
+        )
+        if mode == "evaluate":
+            command.add_argument("--replication", action="store_true")
+            command.add_argument(
+                "--own-misses",
+                action="store_true",
+                help="Evaluate the initial refiner and three matched continuations on 128 fresh layouts",
+            )
+        for key in ("checkpoint", *inputs, "output"):
+            command.add_argument(key, type=Path)
     a = p.parse_args()
     a.output.mkdir(parents=True, exist_ok=True)
     if a.mode == "fit":
-        fit(a.source, a.checkpoint, a.acquisition, a.output)
+        fit(a.source, a.checkpoint, a.acquisition, a.output, control=a.replay_control)
     else:
-        evaluate(a.checkpoint, a.motor, a.coarse, a.output)
+        if sum((a.replication, a.replay_control, a.own_misses)) > 1:
+            p.error("Choose one evaluation cohort")
+        evaluate(
+            a.checkpoint,
+            a.motor,
+            a.coarse,
+            a.output,
+            a.replication,
+            control=a.replay_control,
+            own_misses=a.own_misses,
+        )

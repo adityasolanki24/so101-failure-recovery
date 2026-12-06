@@ -10,5 +10,7 @@
     "updated coarse plus updated refiner"
   ],
   "controls": "Frozen V3 backbone and frozen 96-episode motor decoder for every arm. No pixel labels, teacher coordinate or scene state given to the inference head.",
-  "seed": 4100
+  "seed": 4100,
+  "replication": "After observing initial architecture-pilot trials, fix a second, disjoint 64-layout cohort at indices 192 through 255. Reuse all four frozen weight combinations and the same gate. No additional training or selection.",
+  "follow_up_control": "After the first 64 architecture trials, fix a third disjoint 64-layout cohort at indices 256 through 319. Start two refiners from the identical initial checkpoint. In the replay arm, replace the 142 lessons with patches sampled with replacement from the original 32 scenes, matching the number and foreground/background class of each additional patch. Hold row order, AdamW initialization, 80 epochs, learning rate, batch size and validation-based checkpoint selection fixed. Use seed 4101 for the control training order. Freeze the same updated contextual readout and motor decoder for all three arms: original refiner, old-data replay and verified lessons. The primary comparison is verified versus replay on paired home-start picks."
 }

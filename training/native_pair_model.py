@@ -14,13 +14,20 @@ from torch.utils.data import default_collate
 PARENT_SHA = "9de2b282469d38d934a2ae8a9652a95fd8bf95dc2a7c9f3c22d414035cb81422"
 
 
-def load_parent(checkpoint):
+def load_parent(checkpoint, *, backbone_only=False):
     with (checkpoint / "model.safetensors").open("rb") as stream:
         if hashlib.file_digest(stream, "sha256").hexdigest() != PARENT_SHA:
             raise ValueError("Expected absolute-action V3")
     cfg = PreTrainedConfig.from_pretrained(checkpoint)
-    cfg.device = "cuda"
-    policy = get_policy_class(cfg.type).from_pretrained(checkpoint, config=cfg).cuda().eval()
+    cfg.device = "cpu" if backbone_only else "cuda"
+    policy = get_policy_class(cfg.type).from_pretrained(checkpoint, config=cfg).eval()
+    if backbone_only:
+        policy._groot_model.backbone.cuda()
+        policy._groot_model.action_head.vlln.cuda()
+        policy._groot_model.action_head.vl_self_attention.cuda()
+        cfg.device = "cuda"
+    else:
+        policy.cuda()
     policy.requires_grad_(False)
     pre, post = make_pre_post_processors(
         cfg,
