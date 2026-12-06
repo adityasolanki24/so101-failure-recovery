@@ -24,32 +24,31 @@
           <p class="overline">Alloy × OpenAI Physical AI Hackathon</p>
           <h1 id="project-title"><span>Teach the</span> <em>Miss</em></h1>
           <p class="dek">Can a robot learn from the pick it just missed?</p>
-          <p class="summary">A GR00T decoder with a learned camera-patch connection went from <strong>27 to 55 picks on 64 fresh layouts</strong> after learning from 65 of its own misses. With GR00T’s original architecture, a separate frozen test went from 5 to 8 picks on 128 layouts. Every evaluation started at home with the teacher off.</p>
+          <p class="summary">After learning from 54 of its own misses, native GR00T picked the block on <strong>44 of 64 fresh layouts</strong>, up from 25. On 64 further layouts, the frozen original and corrected checkpoints picked 28 and 50, respectively. GR00T generated all six joint commands from home with the teacher off.</p>
           <div class="actions"><a class="button" href="#native-learning">See the results <span aria-hidden="true">↓</span></a><a class="text-link" href="presentation/Teach-the-Miss.pdf">Original hackathon deck (PDF)</a></div>
         </div>
         <figure class="replay">
           <div class="monitor">
             <div class="monitor-head"><span><i aria-hidden="true"></i> Recorded rollout</span><span>MuJoCo / SO-101</span></div>
-            <video width="960" height="418" playsinline muted controls preload="metadata" poster="static/images/native-few-replay.jpg" aria-label="Spatially conditioned GR00T decoder attempting the same block before and after learning from its misses" src="evidence/native-few-pick.mp4"></video>
+            <video width="960" height="418" playsinline muted controls preload="metadata" poster="static/images/native-mass-revisit.jpg" aria-label="Native GR00T returning to one of its own missed homes after training" src="evidence/native-mass-revisit.mp4"></video>
           </div>
-          <figcaption><strong>From 3.9 to 50.0 mm of lift.</strong> Layout 79000 was the first layout the visually conditioned decoder gained. Replaying the saved commands reproduced the lift and the 0.4-second hold. <a href="evidence/native-decoder-study.json">Paired outcomes&nbsp;↗</a></figcaption>
+          <figcaption><strong>From 0.7 to 52.1 mm of lift.</strong> On layout 74064, replaying the native model’s six joint commands reproduced the original miss and the corrected 0.4-second hold. This home was in the teaching set. <a href="evidence/native-mass-pick.mp4">Watch a gain on an unseen home&nbsp;↗</a></figcaption>
         </figure>
       </section>
       <section class="section data-section" id="native-learning" aria-labelledby="decoder-heading">
         <div class="section-intro">
           <p class="overline">Native GR00T / Learning from its own misses</p>
-          <h2 id="decoder-heading">Can the action decoder learn the whole pick?</h2>
-          <p>GR00T generated the clearing motion, approach, gripper closure and lift. After its first 24 acquisition attempts missed, a teacher demonstrated successful picks from the learner’s own states.</p>
-          <p class="definition">Training both native decoder layers raised discovery yield from 1/64 to 6/64. In a separate frozen confirmation the model gained seven picks and lost four against old-data replay. The net gain of 2.3 percentage points remained uncertain (paired exact <i>p</i> = 0.55).</p>
-          <p class="table-links"><a href="report.html#native-decoder">Experiment and controls</a> · <a href="evidence/native-decoder-study.json">Paired counts</a></p>
+          <h2 id="decoder-heading">Can the robot learn the pick it missed?</h2>
+          <p>After eight initial motor demonstrations, GR00T picked 58/112 acquisition homes. A teacher recovered 54 misses from the learner’s actual states. The next native motor fit used those lessons and the original demonstrations.</p>
+          <p class="definition">From the same original missed homes, the corrected learner picked 43/54 and old-data replay picked 4/54. On 16 older homes the learner went from 8 to 9 picks.</p>
+          <p class="table-links"><a href="report.html#native-decoder">Method and controls</a> · <a href="evidence/native-decoder-study.json">Paired outcomes</a> · <a href="evidence/native-mass-export-verification.json">Checkpoint replay</a></p>
         </div>
         <div class="results">
-          <table><caption>Native decoder · independent frozen confirmation</caption><thead><tr><th scope="col">Checkpoint</th><th scope="col">First 64</th><th scope="col">Next 64</th></tr></thead><tbody>
-            <tr><th scope="row">Frozen V3</th><td>0/64</td><td>0/64</td></tr>
-            <tr><th scope="row">Before corrections</th><td>4/64</td><td>1/64</td></tr>
-            <tr><th scope="row">Old-data replay</th><td>4/64</td><td>1/64</td></tr>
-            <tr class="highlight"><th scope="row">After corrections</th><td>7/64</td><td>1/64</td></tr>
-          </tbody></table>
+          <table><caption>Teacher-off picks out of 32 matched home starts per cohort</caption><thead><tr><th scope="col">Cohort</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">Old replay</th><th scope="col">Uniform fresh</th></tr></thead><tbody><tr><th scope="row">First cohort</th><td>13</td><td>19</td><td>9</td><td>22</td></tr>
+<tr><th scope="row">Second cohort</th><td>12</td><td>25</td><td>11</td><td>23</td></tr>
+<tr><th scope="row">Confirmation A</th><td>15</td><td>27</td><td>14</td><td>—</td></tr>
+<tr><th scope="row">Confirmation B</th><td>13</td><td>23</td><td>11</td><td>—</td></tr></tbody></table>
+          <p class="table-links">The model reads two cameras and the arm joints through the stock GR00T network. Across the first two cohorts, uniformly chosen fresh lessons scored 45/64 and lessons drawn from misses scored 44/64. On the independent confirmation the corrected policy gained 29 and lost 4 picks against old-data replay (two-sided exact <i>p</i> = 1.09e-05).</p>
         </div>
       </section>
       <section class="section data-section" id="workcell-learning" aria-labelledby="workcell-heading">
@@ -131,7 +130,7 @@
             </tbody>
           </table>
           <p class="table-links"><a href="evidence/groot-local-tolerance-paired-pick.mp4">Watch the original alongside V3</a> · <a href="presentation/teacher-off-pick-map.png">Map of all 16 shifts</a> · <a href="presentation/groot-shifted-lift-trace.png">Measured lift and contact</a></p>
-          <p class="table-links">In a new matched test, native V3 and four action-head updates each scored 0/32 on fresh layouts. <a href="evidence/native-pairs-pilot.json">Target-shift training and retention results</a></p>
+          <p class="table-links">In an earlier matched test, native V3 and four action-head updates each scored 0/32 on fresh layouts. <a href="evidence/native-pairs-pilot.json">Target-shift training and retention results</a></p>
           <p class="table-links">Given eight more seconds from the native V3 misses, the visual fallback recovered 30/32. <a href="evidence/groot-two-stage-replay.json">Continuous replay from reset</a></p>
           <p class="table-links">A state-relative GR00T variant picked on a different development layout and scored 1/7 overall. It missed all 32 wider layouts. <a href="evidence/groot-relative-v3-pick.mp4">Watch its 41.8 mm pick</a> · <a href="evidence/groot-relative-v3-evaluation.json">42 matched layouts</a></p>
         </div>

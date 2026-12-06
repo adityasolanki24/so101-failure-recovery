@@ -1,6 +1,6 @@
 # How GR00T learns a pick
 
-The follow-up derives how a weight change passes through the one-step and four-step action solvers. It then tests those updates on complete teacher-off picks, including a second round learned from the student’s own failures. [Native decoder derivations and outcomes](native-decoder-learning.md)
+The native follow-up derives how motor-weight changes pass through the one-step and four-step action solvers. It also derives how to recover a block coordinate when the camera tokens encode position at different scales. Preserving that coordinate in the stock network brought the measured localization error at the motor layers to 2.72 pixels. We then refitted the motor layers on the learner’s own missed picks and tested the fixed weights from home on new layouts. [Stock-network derivation](native-decoder-learning.md#preserving-position-in-the-stock-network) · [Teacher-off results and controls](native-decoder-learning.md#native-gr00t-returning-to-its-own-misses)
 
 We ran the matched retraining experiment derived below, then tested a second architecture that reads early image patches and contextual tokens from frozen GR00T. The experiment report gives the paired physical outcomes, retention measurements, training controls and checkpoints. [Results and reproduction](native-pair-experiment.md)
 

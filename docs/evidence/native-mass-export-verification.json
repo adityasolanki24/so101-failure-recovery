@@ -1,0 +1,11 @@
+{
+  "weights_sha256": "0e03ff9b8fcea99e2c531b30edb3311d27fcf19100038a4eeaca7e3446e891ea",
+  "delta_sha256": "97d8346d3c940a9e2d1f4085c2e6437c8c8b5f598699ac4428869c3896053e8a",
+  "layout": 93003,
+  "ticks": 158,
+  "reason": "lifted_and_held",
+  "max_lift_m": 0.0508455281750431,
+  "hold_s": 0.3999999999999915,
+  "applied_actions_sha256": "0ae1c2c43593d6f770ea1ce6aedcb2909c773b625ad4235227a3241871797b4c",
+  "matching_native_queries": 2
+}

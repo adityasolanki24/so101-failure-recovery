@@ -17,9 +17,19 @@
       "sha256": "a341e016ae85c2fd59738a249be50d782bf288ce1f250568c7f9fabed906f892"
     },
     {
+      "name": "native-feedback-study.zip",
+      "bytes": 49605978,
+      "sha256": "0692599aceea5d324c7d0a9cd6a6aab9f071eb498ab6537f95d4c78aad7b45ff"
+    },
+    {
       "name": "native-few-study.zip",
       "bytes": 310914298,
       "sha256": "8abcbd94a36ee56d943c8492a788e9bd6a35359857f16f8462f69a33aa496dbb"
+    },
+    {
+      "name": "native-few-transfer.zip",
+      "bytes": 637338,
+      "sha256": "c7f70fca39e245a18f76c6cbb5c3279acb0ccf417ffb76b2d863cee24f7d1f80"
     },
     {
       "name": "native-four-study.zip",
@@ -27,9 +37,44 @@
       "sha256": "bb816ae549665fc9b1b3fb724ba8ae45c520b7b789bfcb62d6c3511a9622fa59"
     },
     {
+      "name": "native-grid-study.zip",
+      "bytes": 282992832,
+      "sha256": "706ca5d8a30b04dab709cc62414f23cba1772a5ef2e488544ee707819863fd18"
+    },
+    {
       "name": "native-grounded-study.zip",
       "bytes": 48458305,
       "sha256": "f0fea31572bbbc1277494935c07ed755997efe4555cd466e71f6e951019805a0"
+    },
+    {
+      "name": "native-joint-study.zip",
+      "bytes": 158576,
+      "sha256": "6b90a2270b38037ca802e13e08729d994606c45dacd259f6fea686978c091507"
+    },
+    {
+      "name": "native-mass-confirm.zip",
+      "bytes": 4016678,
+      "sha256": "e8f5a9d504b5a87f6a6e138433f875cc36ccf2d82ca60629fcb2fe193f26851c"
+    },
+    {
+      "name": "native-mass-export-verification.json",
+      "bytes": 439,
+      "sha256": "1a838b754bad17e1a3cfb8ec33015bfab9a8b831e69dd61471522653bc11dfa2"
+    },
+    {
+      "name": "native-mass-random.zip",
+      "bytes": 289293975,
+      "sha256": "4e99e8c39ab9accec115e2230496851f4e27626312c1281d2c4ab8aa57daf26c"
+    },
+    {
+      "name": "native-mass-study.zip",
+      "bytes": 292609866,
+      "sha256": "284095cfba167d8d1c7a39255dcc6015d6ca54c9f3869c30b784ec53aac00bd5"
+    },
+    {
+      "name": "native-mass-transfer.zip",
+      "bytes": 577613,
+      "sha256": "c132648d66fbca702c1f4b7a7a4937a84f2a51bce066f97745646992323282b2"
     },
     {
       "name": "native-mlp-confirm-a.zip",
@@ -67,6 +112,11 @@
       "sha256": "42a0bcf50c8a2cd3cd194bd63848556c74d494cea2404f32fb80e7f5eace6106"
     },
     {
+      "name": "native-position-study.zip",
+      "bytes": 71988631,
+      "sha256": "5ae191271ed4665ca6e9be00e321b90a1833e871e43da7e051015cb82ca3044c"
+    },
+    {
       "name": "native-position-values.zip",
       "bytes": 9268436,
       "sha256": "963447212074163d41defdb2c31ce14bf1c969be197bab9e3bd9820a2e58a167"
@@ -75,6 +125,16 @@
       "name": "native-random-study.zip",
       "bytes": 305653645,
       "sha256": "ee3c74f7627d45ecfff935a49759cdd3428fc73aefb8c5e77576f49e51a025ef"
+    },
+    {
+      "name": "native-residual-export-verification.json",
+      "bytes": 440,
+      "sha256": "a72d9def6f2c82b5eba5eca11828fd2821cf7f03dc5a413fa4e85db9f9598da4"
+    },
+    {
+      "name": "native-residual-study.zip",
+      "bytes": 356370706,
+      "sha256": "ebe7d5bdce48a4426b7decc8f65e5a62938255ffbffb3d0f374c7caf3ff533bc"
     },
     {
       "name": "native-scale-study.zip",

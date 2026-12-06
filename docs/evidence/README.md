@@ -8,8 +8,8 @@ Each row links an experimental question to its recorded outcomes. The videos sho
 
 | Question | Records |
 | --- | --- |
-| What did GR00T pick from home after learning from its own misses? | [All native decoder trials](native-decoder-study.json) · [Two-layer replay](native-mlp-pick.mp4) · [Final-layer replay](native-decoder-pick.mp4) · [Training mathematics](../native-decoder-learning.md) |
-| Which native weights and actions produced the picks? | [Study archives and hashes](native-decoder-archives.json) · [Final-layer export](native-export-verification.json) · [Two-layer export](native-mlp-export-verification.json) |
+| What did GR00T pick from home after learning from its own misses? | [All native decoder trials](native-decoder-study.json) · [Revisiting an actual miss](native-mass-revisit.mp4) · [First gained unseen layout](native-mass-pick.mp4) · [Training mathematics](../native-decoder-learning.md) |
+| Which native weights and actions produced the picks? | [Study archives and hashes](native-decoder-archives.json) · [Mass-normalized checkpoint replay](native-mass-export-verification.json) · [Final-layer export](native-export-verification.json) · [Two-layer export](native-mlp-export-verification.json) |
 | What happened after the visually conditioned decoder learned from 65 misses? | [All paired cohorts](native-decoder-study.json) · [Same layout before and after corrections](native-few-pick.mp4) |
 | Do target-shift training and corrections improve native first-attempt picks? | [Five checkpoints on matched layouts](native-pairs-pilot.json) · [Derivation](../native-vla-math.md) |
 | What changes when a head reads early and contextual image features? | [First cohort, replication and equal-budget control](vlm-readout-study.json) · [Replayed pick before and after learning](gr00t-patch-learning.mp4) · [Contextual-only replay](native-readout-learning.mp4) |

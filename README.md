@@ -2,11 +2,11 @@
 
 Can a robot learn from the pick it just missed? On a simulated SO-101 arm, GR00T tries to pick up a red block. When it fails, a coding agent writes a recovery program, ASPIRE executes it, and MuJoCo checks the grip. We use verified demonstrations to train the student, then switch the teacher off to measure what it learned.
 
-**[Project page and replay](https://adityasolanki24.github.io/so101-failure-recovery/)** · [Full report](https://adityasolanki24.github.io/so101-failure-recovery/report.html) · [Pitch deck (PDF)](docs/presentation/Teach-the-Miss.pdf) · [Browse the evidence](docs/evidence/README.md)
+**[Project page and replay](https://adityasolanki24.github.io/so101-failure-recovery/)** · [Research guide](docs/README.md) · [Full report](https://adityasolanki24.github.io/so101-failure-recovery/report.html) · [Original hackathon deck (PDF)](docs/presentation/Teach-the-Miss.pdf) · [Evidence index](docs/evidence/README.md)
 
 ## Latest teacher-off results
 
-**Stock GR00T action decoder.** We retrained both native motor layers on 24 of the learner’s own misses. Discovery picks rose from 1/64 to 6/64. In an independent 128-layout confirmation, the frozen corrected checkpoint picked **8/128**, versus **5/128** before correction and **5/128** under old-data replay. The seven gains and four losses leave the improvement uncertain (paired exact *p* = 0.55). A standard LeRobot export reproduced the observed 50.5 mm lift and every applied command. [Training mathematics](docs/native-vla-math.md) · [Decoder derivations and experiments](docs/native-decoder-learning.md) · [Verified native replay](docs/evidence/native-mlp-export-verification.json)
+**Native GR00T learning from its own misses.** Starting from eight motor demonstrations, the stock model missed 54/112 acquisition picks. Retraining on its verified misses recovered **43/54** from the original homes. On two fresh cohorts, picks rose from **25/64 to 44/64**, with 20/64 under old-data replay and 45/64 with uniformly sampled fresh labels. On two more cohorts the frozen original and corrected weights picked **28/64 and 50/64**, respectively, with replay at 25/64. The policy uses two cameras, existing native layers and all six motor channels. [Derivation and tests](docs/native-decoder-learning.md) · [Full VLA training mathematics](docs/native-vla-math.md) · [Checkpoints and raw trials](https://github.com/adityasolanki24/so101-failure-recovery/releases/tag/native-decoder-studies-v2) · [Watch an original miss and retry](https://adityasolanki24.github.io/so101-failure-recovery/evidence/native-mass-revisit.mp4)
 
 **GR00T with a trained visual connection.** Starting with eight motor demonstrations and a previously trained patch classifier, the decoder missed 65/112 acquisition layouts. A teacher recovered all 65 from the learner’s recorded second-query states. On 64 fresh layouts, picks rose from **27/64 to 55/64** after teaching. Replaying equally many old action windows yielded **29/64**. Labeling 65 uniformly sampled fresh homes also yielded **55/64**. The two fresh cohorts went from 14 to 29 and from 13 to 26 picks out of 32. This variant adds camera-patch and action-slot inputs to the native decoder at inference. [Matched outcomes and controls](docs/evidence/native-decoder-study.json) · [Watch the first gained pick](https://adityasolanki24.github.io/so101-failure-recovery/evidence/native-few-pick.mp4)
 
@@ -22,7 +22,7 @@ The two frozen checkpoints repeated the comparison on a further **64 new layouts
 
 On the original wide GR00T test, a visual fallback recovered **30/32** native V3 misses from their actual end states with eight additional seconds per attempt. A three-lesson recovery adapter scored **28/32** on the same misses. [Continuous replay audit](docs/evidence/groot-two-stage-replay.json) · [Recovery comparison](docs/evidence/recovery-transfer.json)
 
-## Native VLA results
+## Earlier native VLA experiments
 
 We derived a target-shift loss for the native GR00T flow head and trained matched adapters with and without it. Both reduced held-out action error. Frozen V3 and all four trained checkpoints scored **0/32** on fresh first attempts. On the 16 retention offsets V3 scored 5/16, ordinary round two scored 7/16, and paired round two scored 1/16. [Action-head derivation](docs/native-vla-math.md) · [Training, results and reproduction](docs/native-pair-experiment.md#native-flow-head-experiment) · [Paired audit](docs/evidence/native-pairs-pilot.json)
 
@@ -46,7 +46,7 @@ On its own blind cohort, SmolVLA recorded **1/32** finalized picks after fine-tu
 | I want to… | Start here |
 | --- | --- |
 | Watch the experiment or present it | [Project page](https://adityasolanki24.github.io/so101-failure-recovery/) · [Interactive pipeline](https://adityasolanki24.github.io/so101-failure-recovery/presentation/pipeline.html) · [Presenter notes and slide downloads](docs/presentation/present.md) |
-| Check a number against its trials | [Evidence index](docs/evidence/README.md) · [Detailed GR00T analysis](docs/learned-pick.md) |
+| Find an experiment or check a number | [Research guide](docs/README.md) · [Evidence index](docs/evidence/README.md) · [Native GR00T study](docs/native-decoder-learning.md) |
 | Understand the system | [Architecture](docs/architecture.md) · [How complete picks and corrections enter training](docs/vla-training-design.md) |
 | Understand how the VLA learns | [Derivation of the native action head](docs/native-vla-math.md) · [Matched retraining, frozen visual features and first-attempt picks](docs/native-pair-experiment.md) |
 | Run a demo or replay a recording | [Standalone ASPIRE-inspired demo](aspire_demo/README.md) · [Reproduction and setup](docs/reproduction.md) |

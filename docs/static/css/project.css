@@ -61,6 +61,9 @@ td { font: 500 clamp(1.15rem, 2.2vw, 1.9rem)/1 var(--mono); white-space: nowrap;
 td:last-child { font-weight: 700; }
 .highlight { background: #f2e6db; }
 .highlight td:last-child { color: var(--accent); }
+.results { min-width: 0; overflow-x: auto; }
+#native-learning td:last-child { font-weight: 500; }
+#native-learning td:nth-child(3) { color: var(--accent); font-weight: 700; }
 .table-links { margin-top: .7rem; }
 .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.4rem; margin-top: 2rem; }
 .steps article { border-top: 2px solid var(--ink); padding-top: .9rem; }
@@ -88,4 +91,6 @@ footer p { color: var(--muted); font-size: .83rem; }
   footer { align-items: flex-start; flex-direction: column; }
   footer nav { align-items: flex-start; flex-direction: column; gap: .45rem; }
   th, td { padding: .7rem .35rem; }
+  #native-learning tbody th { font-size: .9rem; }
+  #native-learning td { font-size: 1.12rem; }
 }

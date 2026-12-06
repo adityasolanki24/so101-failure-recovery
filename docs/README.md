@@ -1,0 +1,12 @@
+# Research guide
+
+RecoverArm studies whether a simulated SO-101 arm can pick a block on its own after learning from a failed attempt. The project page shows recorded rollouts. The experiment reports below link the corresponding weights, training programs, controls and per-layout results. [Project page](https://adityasolanki24.github.io/so101-failure-recovery/) · [Evidence index](evidence/README.md)
+
+| Research question | Report and implementation |
+| --- | --- |
+| How does GR00T turn camera images and an instruction into joint commands? | [VLA training objective and gradients](native-vla-math.md) · [Native action decoder and attention derivations](native-decoder-learning.md) |
+| Does native GR00T pick its own previously missed homes after teaching? Does the gain transfer? | [Native teaching experiments](native-decoder-learning.md#native-gr00t-returning-to-its-own-misses) · [Per-layout comparisons](evidence/native-decoder-study.json) · [Training entry points](../training/README.md) |
+| What changes when a learned spatial head connects the camera to the motor decoder? | [GR00T visual-head study](native-pair-experiment.md) · [Workcell visual connection](native-decoder-learning.md#a-spatial-connection-into-the-native-decoder) |
+| Does a sequentially taught color detector retain earlier targets? | [Three-color study](continual-learning.md) · [Independent replication](evidence/grounded-replication-64.json) |
+| How did the original student and teacher work? | [Original native GR00T experiments](learned-pick.md) · [System architecture](architecture.md) · [Teacher and recovery programs](../teacher/README.md) |
+| How do I rerun the experiments? | [Environment and simulator](reproduction.md) · [Reconstruct the V3 checkpoint](native-decoder-learning.md#reproducing-the-comparison) · [Weights, commands and teacher trajectories](https://github.com/adityasolanki24/so101-failure-recovery/releases/tag/native-decoder-studies-v2) |
