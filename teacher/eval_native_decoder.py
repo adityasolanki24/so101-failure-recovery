@@ -304,6 +304,8 @@ if __name__ == "__main__":
             "position_repeat",
             "grid_test",
             "grid_repeat",
+            "residual_test",
+            "residual_repeat",
         ),
         required=True,
     )

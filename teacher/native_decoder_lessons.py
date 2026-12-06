@@ -38,6 +38,8 @@ OFFSETS = {
     "position_repeat": 88000,
     "grid_test": 89000,
     "grid_repeat": 90000,
+    "residual_test": 91000,
+    "residual_repeat": 92000,
 }
 
 

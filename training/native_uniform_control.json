@@ -1,0 +1,6 @@
+{
+  "source": "Eight-miss workcell decoder, after its fixed 112-layout acquisition and before scoring its corrected checkpoint on fresh layouts.",
+  "comparison": "The student missed 65 acquisition homes. Sample 65 of the same 112 homes without replacement using NumPy PCG64 seed 90831, independent of outcomes. Teach from each sampled home and the exact state and camera pair reached at the second query. Record earlier successes and failures truthfully.",
+  "constant": "Same initial eight motor demonstrations, frozen patch classifier, 24 validation layouts, decoder fitting procedure, number of sampled new homes and two test cohorts. Report the actual number of physically verified takeovers and motor windows in each arm.",
+  "primary_question": "Whether selecting the learner's failures improves fresh first-attempt yield beyond labeling equally many new acquisition homes. Preserve the earlier comparisons against no update and old-data replay."
+}

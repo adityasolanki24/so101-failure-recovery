@@ -17,9 +17,29 @@
       "sha256": "a341e016ae85c2fd59738a249be50d782bf288ce1f250568c7f9fabed906f892"
     },
     {
+      "name": "native-few-study.zip",
+      "bytes": 310914298,
+      "sha256": "8abcbd94a36ee56d943c8492a788e9bd6a35359857f16f8462f69a33aa496dbb"
+    },
+    {
       "name": "native-four-study.zip",
       "bytes": 38912497,
       "sha256": "bb816ae549665fc9b1b3fb724ba8ae45c520b7b789bfcb62d6c3511a9622fa59"
+    },
+    {
+      "name": "native-mlp-confirm-a.zip",
+      "bytes": 13905164,
+      "sha256": "37b7205c71d6be67cb827886ef38808eecc4885d97c04d49bb6047e459f10842"
+    },
+    {
+      "name": "native-mlp-confirm-b.zip",
+      "bytes": 13941519,
+      "sha256": "6da80e11fa45f1c5ebaaebad31ad1f280ee254e659dab27d775ecfa019b5988e"
+    },
+    {
+      "name": "native-mlp-export-verification.json",
+      "bytes": 440,
+      "sha256": "40d008f7350bd5cf9741c877067b86735a68680ee7c39f5d2bbd34bda4d0d4af"
     },
     {
       "name": "native-mlp-study.zip",
@@ -30,6 +50,16 @@
       "name": "native-optics-study.zip",
       "bytes": 48538992,
       "sha256": "dd6f2b0a5826ec665617575dc80c1915a45d8b96c51dfd5cae38b5c62a9e68cd"
+    },
+    {
+      "name": "native-physical-study.zip",
+      "bytes": 972481,
+      "sha256": "42a0bcf50c8a2cd3cd194bd63848556c74d494cea2404f32fb80e7f5eace6106"
+    },
+    {
+      "name": "native-position-values.zip",
+      "bytes": 9268436,
+      "sha256": "963447212074163d41defdb2c31ce14bf1c969be197bab9e3bd9820a2e58a167"
     },
     {
       "name": "native-scale-study.zip",

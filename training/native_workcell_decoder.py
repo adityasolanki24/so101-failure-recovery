@@ -92,12 +92,18 @@ def fit(checkpoint, rows, held, init, path, stage, misses):
                 last[i] = -1
                 last[i + 1 : i + 7] = torch.eye(6)
             # Match native bfloat16 matrix products and float biases during validation.
-            h = (
-                (vx.bfloat16() @ w.bfloat16()).float()
-                + b.float()
-                + vu.float() @ vis.float()
-                + pos[v_ids].float()
-            )
+            protected = init.get("deployment", {}).get("residual_channels", {}).get("action_channels")
+            if protected:
+                w[:40] += pos
+                w[40:50] += vis
+                h = (vx.bfloat16() @ w.bfloat16()).float() + b.float()
+            else:
+                h = (
+                    (vx.bfloat16() @ w.bfloat16()).float()
+                    + b.float()
+                    + vu.float() @ vis.float()
+                    + pos[v_ids].float()
+                )
             actual = (h.relu().bfloat16() @ last.bfloat16()).float()
             error = (actual - vy).square()
             score = float(error.mean())
@@ -129,9 +135,15 @@ def fit(checkpoint, rows, held, init, path, stage, misses):
                             if "deployment" in init
                             else {"patch_model": init["patch_model"]}
                         ),
-                        "visual_weight": vis.float(),
-                        "workcell_moments": True,
-                        "slot_bias": pos.float(),
+                        **(
+                            {}
+                            if protected
+                            else {
+                                "visual_weight": vis.float(),
+                                "workcell_moments": True,
+                                "slot_bias": pos.float(),
+                            }
+                        ),
                     },
                     path,
                 )

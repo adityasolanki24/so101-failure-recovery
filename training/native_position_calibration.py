@@ -63,6 +63,10 @@ def calibrate(checkpoint, data, curriculum, out):
             )
         print("Vision position amplitude", amplitude, "held-out target error", metric, flush=True)
     (out / "calibration.json").write_text(json.dumps(scores, indent=2))
+    if not (out / "gradient.json").exists():
+        from finetune_native_position import train
+
+        train(runtime, windows, out)
 
 
 if __name__ == "__main__":

@@ -99,38 +99,119 @@ def acquisition(study, stage, metadata, test_ids):
     }
 
 
-def check(study, physical=None):
+def revisit_scores(study, transfer, meta):
+    info = json.loads((transfer / "source.json").read_bytes())
+    if info["study"] != study.name:
+        raise ValueError("Revisit references a different study")
+    original_path = study / "acquisition" / "round1"
+    _, original = load(original_path, info["original_acquisition"])
+    failures = {i for i, x in original.items() if not x["success"]}
+    if failures != set(info["revisited_misses"]):
+        raise ValueError("Incorrect revisited failure subset")
+    scores = {}
+    for split, ids in (("revisit", failures), ("retention", set(range(50000, 50016)))):
+        arms = {}
+        start = None
+        for label in ("round1", "round2", "replay"):
+            doc, rows = load(transfer / split / label, len(ids))
+            if doc["split"] != ("acquisition" if split == "revisit" else "retention") or set(rows) != ids:
+                raise ValueError("Unexpected transfer cohort")
+            if (
+                doc["checkpoint"] != meta[label]["checkpoint"]
+                or info["policy_hashes"][label] != doc["checkpoint"]
+            ):
+                raise ValueError("Changed transfer weights")
+            if doc["gate"] != meta[label]["gate"] or doc["parent"] != meta[label]["parent"]:
+                raise ValueError("Changed transfer contract")
+            if split == "revisit" and label == "round1" and any(rows[i] != original[i] for i in ids):
+                raise ValueError("Changed pre-correction outcomes")
+            keys = {
+                i: (r["seed"], r["initial_state_sha256"], r["initial_cameras_sha256"])
+                for i, r in rows.items()
+            }
+            if start is not None and start != keys:
+                raise ValueError("Different transfer starts")
+            start = keys
+            arms[label] = rows
+        scores[split] = describe(arms)
+    return scores
+
+
+def uniform_receipt(study, control):
+    policy = study / "acquisition" / "round1"
+    doc, rows = load(policy, 112)
+    fits = json.loads((control / "random.json").read_bytes())
+    takeovers = json.loads((control / "takeovers" / "verified.json").read_bytes())
+    misses = {i for i, row in rows.items() if not row["success"]}
+    selected = set(np.random.default_rng(90831).choice(sorted(rows), len(misses), replace=False).tolist())
+    if takeovers["checkpoint"] != doc["checkpoint"] or takeovers["gate"] != doc["gate"]:
+        raise ValueError("Uniform takeovers came from a different learner")
+    lessons = takeovers["lessons"]
+    if sorted(selected) != fits["selected_layouts"] or sorted(r["layout"] for r in lessons) != sorted(
+        selected
+    ):
+        raise ValueError("Uniform sampling receipt differs from the fixed draw")
+    if sorted(selected & misses) != fits["selected_were_misses"]:
+        raise ValueError("Wrong initial outcomes for uniformly sampled homes")
+    for lesson in lessons:
+        source = rows[lesson["layout"]]
+        query = source["queries"][1]
+        if (
+            lesson["student_success"] != source["success"]
+            or lesson["query_state_sha256"] != query["state_sha256"]
+            or lesson["query_cameras_sha256"] != query["camera_sha256"]
+            or lesson["stride4_lift_m"] < 0.03
+            or lesson["stride4_hold_s"] < 0.4 - 1e-9
+        ):
+            raise ValueError("Uniform lesson failed its starting-state or physical audit")
+    home = json.loads((control / "lessons" / "second.json").read_bytes())
+    homes = sum(r["layout"] in selected and r["stride4_verified"] for r in home["lessons"])
+    fixes = sum(bool(r["stride4_verified"]) for r in lessons)
+    windows, tokens = 2 * homes + fixes, 48 * homes + 40 * fixes
+    if (windows, tokens, fixes) != (
+        fits["added_windows"],
+        fits["added_tokens"],
+        fits["verified_new_takeovers"],
+    ):
+        raise ValueError("Uniform label budget differs from the verified training manifest")
+    return {
+        "sampled": len(selected),
+        "originally_missed": len(misses & selected),
+        "verified_takeovers": fixes,
+        "added_windows": windows,
+        "added_tokens": tokens,
+    }
+
+
+def check(study, physical=None, random=None, transfer=None):
     expected = None
     both = {}
     summary = {}
     meta = {}
     prior_hashes = {}
     scaled = (study / "confirm").is_dir()
-    splits = (
-        (("confirm", 75000, 64), ("confirm_repeat", 76000, 64))
-        if scaled
-        else (("test", 72000, 32), ("repeat", 73000, 32))
+    families = (
+        ("test", "repeat", 72000, 32),
+        ("confirm", "confirm_repeat", 75000, 64),
+        ("phase_test", "phase_repeat", 77000, 32),
+        ("few_test", "few_repeat", 79000, 32),
+        ("feedback_test", "feedback_repeat", 81000, 32),
+        ("mlp_confirm", "mlp_confirm_repeat", 83000, 64),
+        ("ground_test", "ground_repeat", 85000, 32),
+        ("position_test", "position_repeat", 87000, 32),
+        ("grid_test", "grid_repeat", 89000, 32),
+        ("residual_test", "residual_repeat", 91000, 32),
     )
-    if (study / "phase_test").is_dir():
-        splits = (("phase_test", 77000, 32), ("phase_repeat", 78000, 32))
-    if (study / "mlp_confirm").is_dir():
-        splits = (("mlp_confirm", 83000, 64), ("mlp_confirm_repeat", 84000, 64))
-    if (study / "grid_test").is_dir():
-        splits = (("grid_test", 89000, 32), ("grid_repeat", 90000, 32))
-    if (study / "position_test").is_dir():
-        splits = (("position_test", 87000, 32), ("position_repeat", 88000, 32))
-    if (study / "ground_test").is_dir():
-        splits = (("ground_test", 85000, 32), ("ground_repeat", 86000, 32))
-    if (study / "feedback_test").is_dir():
-        splits = (("feedback_test", 81000, 32), ("feedback_repeat", 82000, 32))
-    if (study / "few_test").is_dir():
-        splits = (("few_test", 79000, 32), ("few_repeat", 80000, 32))
+    ((first, repeat, offset, size),) = [row for row in families if (study / row[0]).is_dir()]
+    splits = ((first, offset, size), (repeat, offset + 1000, size))
     protocol = json.loads(Path(__file__).with_name("native_pairs_pilot.json").read_bytes())
     for split, start, size in splits:
         by_arm = {}
         dirs = sorted((study / split).iterdir())
         if scaled and physical is not None:
             dirs.append(physical / split / "physical")
+        if first == "few_test" and random is not None:
+            dirs.append(random / split / "random")
         for path in dirs:
             if not path.is_dir():
                 continue
@@ -142,8 +223,8 @@ def check(study, physical=None):
                 identity = protocol["parent_weights"]
             else:
                 folder = study / "weights" if (study / "weights").is_dir() else study
-                if label == "physical":
-                    folder = physical
+                if label in ("physical", "random"):
+                    folder = {"physical": physical, "random": random}[label]
                 identity = hashlib.sha256((folder / f"{label}.pt").read_bytes()).hexdigest()
             if identity != doc["checkpoint"]:
                 raise ValueError(f"Frozen checkpoint differs at {path}")
@@ -199,6 +280,10 @@ def check(study, physical=None):
     if (study / "acquisition").is_dir():
         stage = "round2" if scaled else "round1"
         result["acquisition"] = acquisition(study, stage, meta, set(both[stage]))
+    if first == "few_test" and random is not None:
+        result["uniform_control"] = uniform_receipt(study, random)
+    if transfer:
+        result["transfer"] = revisit_scores(study, transfer, meta)
     return result
 
 
@@ -214,6 +299,9 @@ def describe(arms):
         comparisons.extend([("round2", "physical"), ("round3", "physical"), ("replay", "physical")])
     if "matched-control" in arms:
         comparisons.append(("matched-control", "round2"))
+    if "random" in arms:
+        comparisons.extend([("round1", "random"), ("random", "round2"), ("replay", "random")])
+    comparisons = [(a, b) for a, b in comparisons if a in arms and b in arms]
     return {
         "counts": {
             label: {
@@ -232,6 +320,11 @@ if __name__ == "__main__":
     args.add_argument("output", type=Path)
     args.add_argument("studies", nargs="+", type=Path)
     args.add_argument("--physical", type=Path)
+    args.add_argument("--random", type=Path)
+    args.add_argument("--transfers", nargs="+", default=[], type=Path)
     args = args.parse_args()
-    result = {path.name: check(path, args.physical) for path in args.studies}
+    transfers = {json.loads((p / "source.json").read_bytes())["study"]: p for p in args.transfers}
+    result = {
+        path.name: check(path, args.physical, args.random, transfers.get(path.name)) for path in args.studies
+    }
     args.output.write_text(json.dumps(result, indent=2) + "\n")

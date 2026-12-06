@@ -66,13 +66,24 @@ def update_storage(path, update):
         length = struct.unpack("<Q", f.read(8))[0]
         header = json.loads(f.read(length))
         with mmap.mmap(f.fileno(), 0) as mapped:
-            for name, delta in names.items():
+
+            def parameter(name):
                 entry = header[name]
                 begin, end = entry["data_offsets"]
                 dtype = DTYPES[entry["dtype"]]
-                full = torch.frombuffer(
+                return torch.frombuffer(
                     mapped, dtype=dtype, count=(end - begin) // dtype.itemsize, offset=8 + length + begin
                 ).reshape(entry["shape"])
+
+            if "residual_channels" in update:
+                from native_residual_channels import program
+
+                with torch.no_grad():
+                    program(parameter, header.keys(), update["residual_channels"])
+
+            for name, delta in names.items():
+                full = parameter(name)
+                dtype = full.dtype
                 replace = ".layer1." in name or name in slices
                 view = active(full, name)
                 if delta.shape != view.shape:

@@ -980,7 +980,7 @@
       "verified_four_tick_replays": 24
     }
   },
-  "visual-study": {
+  "mlp-confirm": {
     "metadata": {
       "matched-control": {
         "parent": "9de2b282469d38d934a2ae8a9652a95fd8bf95dc2a7c9f3c22d414035cb81422",
@@ -1006,7 +1006,7 @@
       },
       "replay": {
         "parent": "9de2b282469d38d934a2ae8a9652a95fd8bf95dc2a7c9f3c22d414035cb81422",
-        "checkpoint": "3ef29a53722a1777fa2155b2d659d5ddf7fe51e1c1f96810e0deac0064e1e756",
+        "checkpoint": "9a5369ed50092327539f7ba253db8f2f4eb9928cd872a01ef1f8120abde7f33f",
         "gate": "fe1291e85b6143763e60bce6fe792bcf16299ad5ee8d186b81b61a15fc2e45fa",
         "stride": 4,
         "crop": false,
@@ -1017,7 +1017,7 @@
       },
       "round1": {
         "parent": "9de2b282469d38d934a2ae8a9652a95fd8bf95dc2a7c9f3c22d414035cb81422",
-        "checkpoint": "089c093369dc315105b2feccba1e3ddd2c38b7e220d826bd3adbc435d6bdc63b",
+        "checkpoint": "bb8979085d480ae74f20405c11d7333b802df1a77ba6ae0d1630830d5f2a0ecd",
         "gate": "fe1291e85b6143763e60bce6fe792bcf16299ad5ee8d186b81b61a15fc2e45fa",
         "stride": 4,
         "crop": false,
@@ -1028,7 +1028,7 @@
       },
       "round2": {
         "parent": "9de2b282469d38d934a2ae8a9652a95fd8bf95dc2a7c9f3c22d414035cb81422",
-        "checkpoint": "88637cce9d9c3ba7471c8837d3f31f7e46cb4ca66872edf7071678ffb0378361",
+        "checkpoint": "de0af74884a383bd970efc7accd1c0157481d3a7270b7f442bbc0e0ae2d152b3",
         "gate": "fe1291e85b6143763e60bce6fe792bcf16299ad5ee8d186b81b61a15fc2e45fa",
         "stride": 4,
         "crop": false,
@@ -1039,186 +1039,183 @@
       }
     },
     "scores": {
-      "test": {
+      "mlp_confirm": {
         "counts": {
           "matched-control": {
             "picked": 0,
-            "attempts": 32,
+            "attempts": 64,
             "successful_layouts": []
           },
           "parent": {
             "picked": 0,
-            "attempts": 32,
-            "successful_layouts": []
-          },
-          "replay": {
-            "picked": 3,
-            "attempts": 32,
-            "successful_layouts": [
-              72011,
-              72012,
-              72021
-            ]
-          },
-          "round1": {
-            "picked": 5,
-            "attempts": 32,
-            "successful_layouts": [
-              72010,
-              72011,
-              72019,
-              72023,
-              72027
-            ]
-          },
-          "round2": {
-            "picked": 7,
-            "attempts": 32,
-            "successful_layouts": [
-              72009,
-              72018,
-              72022,
-              72025,
-              72027,
-              72029,
-              72031
-            ]
-          }
-        },
-        "paired": {
-          "round1_vs_parent": {
-            "layouts": 32,
-            "paired_bootstrap_95_pp": [
-              3.125,
-              28.125
-            ],
-            "gained": 5,
-            "lost": 0,
-            "net_points": 15.625,
-            "exact_p": 0.0625
-          },
-          "round2_vs_parent": {
-            "layouts": 32,
-            "paired_bootstrap_95_pp": [
-              9.375,
-              37.5
-            ],
-            "gained": 7,
-            "lost": 0,
-            "net_points": 21.875,
-            "exact_p": 0.015625
-          },
-          "round2_vs_round1": {
-            "layouts": 32,
-            "paired_bootstrap_95_pp": [
-              -12.5,
-              25.0
-            ],
-            "gained": 6,
-            "lost": 4,
-            "net_points": 6.25,
-            "exact_p": 0.75390625
-          },
-          "replay_vs_round1": {
-            "layouts": 32,
-            "paired_bootstrap_95_pp": [
-              -21.875,
-              9.375
-            ],
-            "gained": 2,
-            "lost": 4,
-            "net_points": -6.25,
-            "exact_p": 0.6875
-          },
-          "round2_vs_replay": {
-            "layouts": 32,
-            "paired_bootstrap_95_pp": [
-              -6.25,
-              31.25
-            ],
-            "gained": 7,
-            "lost": 3,
-            "net_points": 12.5,
-            "exact_p": 0.34375
-          },
-          "round2_vs_matched-control": {
-            "layouts": 32,
-            "paired_bootstrap_95_pp": [
-              9.375,
-              37.5
-            ],
-            "gained": 7,
-            "lost": 0,
-            "net_points": 21.875,
-            "exact_p": 0.015625
-          }
-        }
-      },
-      "repeat": {
-        "counts": {
-          "matched-control": {
-            "picked": 0,
-            "attempts": 32,
-            "successful_layouts": []
-          },
-          "parent": {
-            "picked": 0,
-            "attempts": 32,
+            "attempts": 64,
             "successful_layouts": []
           },
           "replay": {
             "picked": 4,
-            "attempts": 32,
+            "attempts": 64,
             "successful_layouts": [
-              73013,
-              73015,
-              73023,
-              73027
+              83007,
+              83016,
+              83038,
+              83061
             ]
           },
           "round1": {
-            "picked": 1,
-            "attempts": 32,
+            "picked": 4,
+            "attempts": 64,
             "successful_layouts": [
-              73012
+              83007,
+              83016,
+              83038,
+              83061
             ]
           },
           "round2": {
-            "picked": 1,
-            "attempts": 32,
+            "picked": 7,
+            "attempts": 64,
             "successful_layouts": [
-              73027
+              83001,
+              83007,
+              83027,
+              83039,
+              83040,
+              83041,
+              83063
             ]
           }
         },
         "paired": {
           "round1_vs_parent": {
-            "layouts": 32,
+            "layouts": 64,
+            "paired_bootstrap_95_pp": [
+              1.5625,
+              12.5
+            ],
+            "gained": 4,
+            "lost": 0,
+            "net_points": 6.25,
+            "exact_p": 0.125
+          },
+          "round2_vs_parent": {
+            "layouts": 64,
+            "paired_bootstrap_95_pp": [
+              4.6875,
+              18.75
+            ],
+            "gained": 7,
+            "lost": 0,
+            "net_points": 10.938,
+            "exact_p": 0.015625
+          },
+          "round2_vs_round1": {
+            "layouts": 64,
+            "paired_bootstrap_95_pp": [
+              -4.6875,
+              14.0625
+            ],
+            "gained": 6,
+            "lost": 3,
+            "net_points": 4.688,
+            "exact_p": 0.5078125
+          },
+          "replay_vs_round1": {
+            "layouts": 64,
             "paired_bootstrap_95_pp": [
               0.0,
-              9.375
+              0.0
+            ],
+            "gained": 0,
+            "lost": 0,
+            "net_points": 0.0,
+            "exact_p": 1.0
+          },
+          "round2_vs_replay": {
+            "layouts": 64,
+            "paired_bootstrap_95_pp": [
+              -4.6875,
+              14.0625
+            ],
+            "gained": 6,
+            "lost": 3,
+            "net_points": 4.688,
+            "exact_p": 0.5078125
+          },
+          "round2_vs_matched-control": {
+            "layouts": 64,
+            "paired_bootstrap_95_pp": [
+              4.6875,
+              18.75
+            ],
+            "gained": 7,
+            "lost": 0,
+            "net_points": 10.938,
+            "exact_p": 0.015625
+          }
+        }
+      },
+      "mlp_confirm_repeat": {
+        "counts": {
+          "matched-control": {
+            "picked": 0,
+            "attempts": 64,
+            "successful_layouts": []
+          },
+          "parent": {
+            "picked": 0,
+            "attempts": 64,
+            "successful_layouts": []
+          },
+          "replay": {
+            "picked": 1,
+            "attempts": 64,
+            "successful_layouts": [
+              84058
+            ]
+          },
+          "round1": {
+            "picked": 1,
+            "attempts": 64,
+            "successful_layouts": [
+              84058
+            ]
+          },
+          "round2": {
+            "picked": 1,
+            "attempts": 64,
+            "successful_layouts": [
+              84034
+            ]
+          }
+        },
+        "paired": {
+          "round1_vs_parent": {
+            "layouts": 64,
+            "paired_bootstrap_95_pp": [
+              0.0,
+              4.6875
             ],
             "gained": 1,
             "lost": 0,
-            "net_points": 3.125,
+            "net_points": 1.562,
             "exact_p": 1.0
           },
           "round2_vs_parent": {
-            "layouts": 32,
+            "layouts": 64,
             "paired_bootstrap_95_pp": [
               0.0,
-              9.375
+              4.6875
             ],
             "gained": 1,
             "lost": 0,
-            "net_points": 3.125,
+            "net_points": 1.562,
             "exact_p": 1.0
           },
           "round2_vs_round1": {
-            "layouts": 32,
+            "layouts": 64,
             "paired_bootstrap_95_pp": [
-              -9.375,
-              9.375
+              -4.6875,
+              4.6875
             ],
             "gained": 1,
             "lost": 1,
@@ -1226,36 +1223,36 @@
             "exact_p": 1.0
           },
           "replay_vs_round1": {
-            "layouts": 32,
+            "layouts": 64,
             "paired_bootstrap_95_pp": [
-              -3.125,
-              21.875
-            ],
-            "gained": 4,
-            "lost": 1,
-            "net_points": 9.375,
-            "exact_p": 0.375
-          },
-          "round2_vs_replay": {
-            "layouts": 32,
-            "paired_bootstrap_95_pp": [
-              -18.75,
+              0.0,
               0.0
             ],
             "gained": 0,
-            "lost": 3,
-            "net_points": -9.375,
-            "exact_p": 0.25
+            "lost": 0,
+            "net_points": 0.0,
+            "exact_p": 1.0
+          },
+          "round2_vs_replay": {
+            "layouts": 64,
+            "paired_bootstrap_95_pp": [
+              -4.6875,
+              4.6875
+            ],
+            "gained": 1,
+            "lost": 1,
+            "net_points": 0.0,
+            "exact_p": 1.0
           },
           "round2_vs_matched-control": {
-            "layouts": 32,
+            "layouts": 64,
             "paired_bootstrap_95_pp": [
               0.0,
-              9.375
+              4.6875
             ],
             "gained": 1,
             "lost": 0,
-            "net_points": 3.125,
+            "net_points": 1.562,
             "exact_p": 1.0
           }
         }
@@ -1264,131 +1261,120 @@
         "counts": {
           "matched-control": {
             "picked": 0,
-            "attempts": 64,
+            "attempts": 128,
             "successful_layouts": []
           },
           "parent": {
             "picked": 0,
-            "attempts": 64,
+            "attempts": 128,
             "successful_layouts": []
           },
           "replay": {
-            "picked": 7,
-            "attempts": 64,
+            "picked": 5,
+            "attempts": 128,
             "successful_layouts": [
-              72011,
-              72012,
-              72021,
-              73013,
-              73015,
-              73023,
-              73027
+              83007,
+              83016,
+              83038,
+              83061,
+              84058
             ]
           },
           "round1": {
-            "picked": 6,
-            "attempts": 64,
+            "picked": 5,
+            "attempts": 128,
             "successful_layouts": [
-              72010,
-              72011,
-              72019,
-              72023,
-              72027,
-              73012
+              83007,
+              83016,
+              83038,
+              83061,
+              84058
             ]
           },
           "round2": {
             "picked": 8,
-            "attempts": 64,
+            "attempts": 128,
             "successful_layouts": [
-              72009,
-              72018,
-              72022,
-              72025,
-              72027,
-              72029,
-              72031,
-              73027
+              83001,
+              83007,
+              83027,
+              83039,
+              83040,
+              83041,
+              83063,
+              84034
             ]
           }
         },
         "paired": {
           "round1_vs_parent": {
-            "layouts": 64,
+            "layouts": 128,
             "paired_bootstrap_95_pp": [
-              3.125,
-              17.1875
+              0.78125,
+              7.8125
             ],
-            "gained": 6,
+            "gained": 5,
             "lost": 0,
-            "net_points": 9.375,
-            "exact_p": 0.03125
+            "net_points": 3.906,
+            "exact_p": 0.0625
           },
           "round2_vs_parent": {
-            "layouts": 64,
+            "layouts": 128,
             "paired_bootstrap_95_pp": [
-              4.6875,
-              20.3125
+              2.34375,
+              10.9375
             ],
             "gained": 8,
             "lost": 0,
-            "net_points": 12.5,
+            "net_points": 6.25,
             "exact_p": 0.0078125
           },
           "round2_vs_round1": {
-            "layouts": 64,
+            "layouts": 128,
             "paired_bootstrap_95_pp": [
-              -7.8125,
-              14.0625
+              -2.34375,
+              7.8125
             ],
             "gained": 7,
-            "lost": 5,
-            "net_points": 3.125,
-            "exact_p": 0.7744140625
+            "lost": 4,
+            "net_points": 2.344,
+            "exact_p": 0.548828125
           },
           "replay_vs_round1": {
-            "layouts": 64,
+            "layouts": 128,
             "paired_bootstrap_95_pp": [
-              -7.8125,
-              10.9375
+              0.0,
+              0.0
             ],
-            "gained": 6,
-            "lost": 5,
-            "net_points": 1.562,
+            "gained": 0,
+            "lost": 0,
+            "net_points": 0.0,
             "exact_p": 1.0
           },
           "round2_vs_replay": {
-            "layouts": 64,
+            "layouts": 128,
             "paired_bootstrap_95_pp": [
-              -9.375,
-              12.5
+              -2.34375,
+              7.8125
             ],
             "gained": 7,
-            "lost": 6,
-            "net_points": 1.562,
-            "exact_p": 1.0
+            "lost": 4,
+            "net_points": 2.344,
+            "exact_p": 0.548828125
           },
           "round2_vs_matched-control": {
-            "layouts": 64,
+            "layouts": 128,
             "paired_bootstrap_95_pp": [
-              4.6875,
-              20.3125
+              2.34375,
+              10.9375
             ],
             "gained": 8,
             "lost": 0,
-            "net_points": 12.5,
+            "net_points": 6.25,
             "exact_p": 0.0078125
           }
         }
       }
-    },
-    "acquisition": {
-      "stage": "round1",
-      "attempts": 24,
-      "picked": 1,
-      "misses": 23,
-      "verified_takeovers": 23,
-      "verified_four_tick_replays": 23
     }
   },
   "attention-stable": {
@@ -2118,6 +2104,417 @@
       "verified_four_tick_replays": 24
     }
   },
+  "visual-study": {
+    "metadata": {
+      "matched-control": {
+        "parent": "9de2b282469d38d934a2ae8a9652a95fd8bf95dc2a7c9f3c22d414035cb81422",
+        "checkpoint": "9de2b282469d38d934a2ae8a9652a95fd8bf95dc2a7c9f3c22d414035cb81422",
+        "gate": "fe1291e85b6143763e60bce6fe792bcf16299ad5ee8d186b81b61a15fc2e45fa",
+        "stride": 4,
+        "crop": false,
+        "noise": "zero",
+        "inference_steps": 1,
+        "image_edge": null,
+        "execution_knots": null
+      },
+      "parent": {
+        "parent": "9de2b282469d38d934a2ae8a9652a95fd8bf95dc2a7c9f3c22d414035cb81422",
+        "checkpoint": "9de2b282469d38d934a2ae8a9652a95fd8bf95dc2a7c9f3c22d414035cb81422",
+        "gate": "fe1291e85b6143763e60bce6fe792bcf16299ad5ee8d186b81b61a15fc2e45fa",
+        "stride": 1,
+        "crop": false,
+        "noise": "per-layout Gaussian",
+        "inference_steps": 4,
+        "image_edge": null,
+        "execution_knots": null
+      },
+      "replay": {
+        "parent": "9de2b282469d38d934a2ae8a9652a95fd8bf95dc2a7c9f3c22d414035cb81422",
+        "checkpoint": "3ef29a53722a1777fa2155b2d659d5ddf7fe51e1c1f96810e0deac0064e1e756",
+        "gate": "fe1291e85b6143763e60bce6fe792bcf16299ad5ee8d186b81b61a15fc2e45fa",
+        "stride": 4,
+        "crop": false,
+        "noise": "zero",
+        "inference_steps": 1,
+        "image_edge": null,
+        "execution_knots": null
+      },
+      "round1": {
+        "parent": "9de2b282469d38d934a2ae8a9652a95fd8bf95dc2a7c9f3c22d414035cb81422",
+        "checkpoint": "089c093369dc315105b2feccba1e3ddd2c38b7e220d826bd3adbc435d6bdc63b",
+        "gate": "fe1291e85b6143763e60bce6fe792bcf16299ad5ee8d186b81b61a15fc2e45fa",
+        "stride": 4,
+        "crop": false,
+        "noise": "zero",
+        "inference_steps": 1,
+        "image_edge": null,
+        "execution_knots": null
+      },
+      "round2": {
+        "parent": "9de2b282469d38d934a2ae8a9652a95fd8bf95dc2a7c9f3c22d414035cb81422",
+        "checkpoint": "88637cce9d9c3ba7471c8837d3f31f7e46cb4ca66872edf7071678ffb0378361",
+        "gate": "fe1291e85b6143763e60bce6fe792bcf16299ad5ee8d186b81b61a15fc2e45fa",
+        "stride": 4,
+        "crop": false,
+        "noise": "zero",
+        "inference_steps": 1,
+        "image_edge": null,
+        "execution_knots": null
+      }
+    },
+    "scores": {
+      "test": {
+        "counts": {
+          "matched-control": {
+            "picked": 0,
+            "attempts": 32,
+            "successful_layouts": []
+          },
+          "parent": {
+            "picked": 0,
+            "attempts": 32,
+            "successful_layouts": []
+          },
+          "replay": {
+            "picked": 3,
+            "attempts": 32,
+            "successful_layouts": [
+              72011,
+              72012,
+              72021
+            ]
+          },
+          "round1": {
+            "picked": 5,
+            "attempts": 32,
+            "successful_layouts": [
+              72010,
+              72011,
+              72019,
+              72023,
+              72027
+            ]
+          },
+          "round2": {
+            "picked": 7,
+            "attempts": 32,
+            "successful_layouts": [
+              72009,
+              72018,
+              72022,
+              72025,
+              72027,
+              72029,
+              72031
+            ]
+          }
+        },
+        "paired": {
+          "round1_vs_parent": {
+            "layouts": 32,
+            "paired_bootstrap_95_pp": [
+              3.125,
+              28.125
+            ],
+            "gained": 5,
+            "lost": 0,
+            "net_points": 15.625,
+            "exact_p": 0.0625
+          },
+          "round2_vs_parent": {
+            "layouts": 32,
+            "paired_bootstrap_95_pp": [
+              9.375,
+              37.5
+            ],
+            "gained": 7,
+            "lost": 0,
+            "net_points": 21.875,
+            "exact_p": 0.015625
+          },
+          "round2_vs_round1": {
+            "layouts": 32,
+            "paired_bootstrap_95_pp": [
+              -12.5,
+              25.0
+            ],
+            "gained": 6,
+            "lost": 4,
+            "net_points": 6.25,
+            "exact_p": 0.75390625
+          },
+          "replay_vs_round1": {
+            "layouts": 32,
+            "paired_bootstrap_95_pp": [
+              -21.875,
+              9.375
+            ],
+            "gained": 2,
+            "lost": 4,
+            "net_points": -6.25,
+            "exact_p": 0.6875
+          },
+          "round2_vs_replay": {
+            "layouts": 32,
+            "paired_bootstrap_95_pp": [
+              -6.25,
+              31.25
+            ],
+            "gained": 7,
+            "lost": 3,
+            "net_points": 12.5,
+            "exact_p": 0.34375
+          },
+          "round2_vs_matched-control": {
+            "layouts": 32,
+            "paired_bootstrap_95_pp": [
+              9.375,
+              37.5
+            ],
+            "gained": 7,
+            "lost": 0,
+            "net_points": 21.875,
+            "exact_p": 0.015625
+          }
+        }
+      },
+      "repeat": {
+        "counts": {
+          "matched-control": {
+            "picked": 0,
+            "attempts": 32,
+            "successful_layouts": []
+          },
+          "parent": {
+            "picked": 0,
+            "attempts": 32,
+            "successful_layouts": []
+          },
+          "replay": {
+            "picked": 4,
+            "attempts": 32,
+            "successful_layouts": [
+              73013,
+              73015,
+              73023,
+              73027
+            ]
+          },
+          "round1": {
+            "picked": 1,
+            "attempts": 32,
+            "successful_layouts": [
+              73012
+            ]
+          },
+          "round2": {
+            "picked": 1,
+            "attempts": 32,
+            "successful_layouts": [
+              73027
+            ]
+          }
+        },
+        "paired": {
+          "round1_vs_parent": {
+            "layouts": 32,
+            "paired_bootstrap_95_pp": [
+              0.0,
+              9.375
+            ],
+            "gained": 1,
+            "lost": 0,
+            "net_points": 3.125,
+            "exact_p": 1.0
+          },
+          "round2_vs_parent": {
+            "layouts": 32,
+            "paired_bootstrap_95_pp": [
+              0.0,
+              9.375
+            ],
+            "gained": 1,
+            "lost": 0,
+            "net_points": 3.125,
+            "exact_p": 1.0
+          },
+          "round2_vs_round1": {
+            "layouts": 32,
+            "paired_bootstrap_95_pp": [
+              -9.375,
+              9.375
+            ],
+            "gained": 1,
+            "lost": 1,
+            "net_points": 0.0,
+            "exact_p": 1.0
+          },
+          "replay_vs_round1": {
+            "layouts": 32,
+            "paired_bootstrap_95_pp": [
+              -3.125,
+              21.875
+            ],
+            "gained": 4,
+            "lost": 1,
+            "net_points": 9.375,
+            "exact_p": 0.375
+          },
+          "round2_vs_replay": {
+            "layouts": 32,
+            "paired_bootstrap_95_pp": [
+              -18.75,
+              0.0
+            ],
+            "gained": 0,
+            "lost": 3,
+            "net_points": -9.375,
+            "exact_p": 0.25
+          },
+          "round2_vs_matched-control": {
+            "layouts": 32,
+            "paired_bootstrap_95_pp": [
+              0.0,
+              9.375
+            ],
+            "gained": 1,
+            "lost": 0,
+            "net_points": 3.125,
+            "exact_p": 1.0
+          }
+        }
+      },
+      "combined": {
+        "counts": {
+          "matched-control": {
+            "picked": 0,
+            "attempts": 64,
+            "successful_layouts": []
+          },
+          "parent": {
+            "picked": 0,
+            "attempts": 64,
+            "successful_layouts": []
+          },
+          "replay": {
+            "picked": 7,
+            "attempts": 64,
+            "successful_layouts": [
+              72011,
+              72012,
+              72021,
+              73013,
+              73015,
+              73023,
+              73027
+            ]
+          },
+          "round1": {
+            "picked": 6,
+            "attempts": 64,
+            "successful_layouts": [
+              72010,
+              72011,
+              72019,
+              72023,
+              72027,
+              73012
+            ]
+          },
+          "round2": {
+            "picked": 8,
+            "attempts": 64,
+            "successful_layouts": [
+              72009,
+              72018,
+              72022,
+              72025,
+              72027,
+              72029,
+              72031,
+              73027
+            ]
+          }
+        },
+        "paired": {
+          "round1_vs_parent": {
+            "layouts": 64,
+            "paired_bootstrap_95_pp": [
+              3.125,
+              17.1875
+            ],
+            "gained": 6,
+            "lost": 0,
+            "net_points": 9.375,
+            "exact_p": 0.03125
+          },
+          "round2_vs_parent": {
+            "layouts": 64,
+            "paired_bootstrap_95_pp": [
+              4.6875,
+              20.3125
+            ],
+            "gained": 8,
+            "lost": 0,
+            "net_points": 12.5,
+            "exact_p": 0.0078125
+          },
+          "round2_vs_round1": {
+            "layouts": 64,
+            "paired_bootstrap_95_pp": [
+              -7.8125,
+              14.0625
+            ],
+            "gained": 7,
+            "lost": 5,
+            "net_points": 3.125,
+            "exact_p": 0.7744140625
+          },
+          "replay_vs_round1": {
+            "layouts": 64,
+            "paired_bootstrap_95_pp": [
+              -7.8125,
+              10.9375
+            ],
+            "gained": 6,
+            "lost": 5,
+            "net_points": 1.562,
+            "exact_p": 1.0
+          },
+          "round2_vs_replay": {
+            "layouts": 64,
+            "paired_bootstrap_95_pp": [
+              -9.375,
+              12.5
+            ],
+            "gained": 7,
+            "lost": 6,
+            "net_points": 1.562,
+            "exact_p": 1.0
+          },
+          "round2_vs_matched-control": {
+            "layouts": 64,
+            "paired_bootstrap_95_pp": [
+              4.6875,
+              20.3125
+            ],
+            "gained": 8,
+            "lost": 0,
+            "net_points": 12.5,
+            "exact_p": 0.0078125
+          }
+        }
+      }
+    },
+    "acquisition": {
+      "stage": "round1",
+      "attempts": 24,
+      "picked": 1,
+      "misses": 23,
+      "verified_takeovers": 23,
+      "verified_four_tick_replays": 23
+    }
+  },
   "scale-study": {
     "metadata": {
       "replay": {
@@ -2152,6 +2549,17 @@
         "inference_steps": 1,
         "image_edge": null,
         "execution_knots": null
+      },
+      "physical": {
+        "parent": "9de2b282469d38d934a2ae8a9652a95fd8bf95dc2a7c9f3c22d414035cb81422",
+        "checkpoint": "51bcddf86dbebe93648f370609b41afa6f42cd038e1271d345ccf54953574e03",
+        "gate": "fe1291e85b6143763e60bce6fe792bcf16299ad5ee8d186b81b61a15fc2e45fa",
+        "stride": 4,
+        "crop": true,
+        "noise": "fixed Gaussian 8049",
+        "inference_steps": 1,
+        "image_edge": null,
+        "execution_knots": null
       }
     },
     "scores": {
@@ -2179,6 +2587,14 @@
             "attempts": 64,
             "successful_layouts": [
               75047
+            ]
+          },
+          "physical": {
+            "picked": 2,
+            "attempts": 64,
+            "successful_layouts": [
+              75011,
+              75026
             ]
           }
         },
@@ -2215,6 +2631,39 @@
             "lost": 2,
             "net_points": -1.562,
             "exact_p": 1.0
+          },
+          "physical_vs_round2": {
+            "layouts": 64,
+            "paired_bootstrap_95_pp": [
+              -7.8125,
+              4.6875
+            ],
+            "gained": 2,
+            "lost": 3,
+            "net_points": -1.562,
+            "exact_p": 1.0
+          },
+          "physical_vs_round3": {
+            "layouts": 64,
+            "paired_bootstrap_95_pp": [
+              -3.125,
+              6.25
+            ],
+            "gained": 2,
+            "lost": 1,
+            "net_points": 1.562,
+            "exact_p": 1.0
+          },
+          "physical_vs_replay": {
+            "layouts": 64,
+            "paired_bootstrap_95_pp": [
+              -6.25,
+              6.25
+            ],
+            "gained": 2,
+            "lost": 2,
+            "net_points": 0.0,
+            "exact_p": 1.0
           }
         }
       },
@@ -2238,6 +2687,14 @@
             "picked": 0,
             "attempts": 64,
             "successful_layouts": []
+          },
+          "physical": {
+            "picked": 2,
+            "attempts": 64,
+            "successful_layouts": [
+              76015,
+              76056
+            ]
           }
         },
         "paired": {
@@ -2273,6 +2730,39 @@
             "lost": 0,
             "net_points": 0.0,
             "exact_p": 1.0
+          },
+          "physical_vs_round2": {
+            "layouts": 64,
+            "paired_bootstrap_95_pp": [
+              -7.8125,
+              4.6875
+            ],
+            "gained": 2,
+            "lost": 3,
+            "net_points": -1.562,
+            "exact_p": 1.0
+          },
+          "physical_vs_round3": {
+            "layouts": 64,
+            "paired_bootstrap_95_pp": [
+              0.0,
+              7.8125
+            ],
+            "gained": 2,
+            "lost": 0,
+            "net_points": 3.125,
+            "exact_p": 0.5
+          },
+          "physical_vs_replay": {
+            "layouts": 64,
+            "paired_bootstrap_95_pp": [
+              0.0,
+              7.8125
+            ],
+            "gained": 2,
+            "lost": 0,
+            "net_points": 3.125,
+            "exact_p": 0.5
           }
         }
       },
@@ -2303,6 +2793,16 @@
             "attempts": 128,
             "successful_layouts": [
               75047
+            ]
+          },
+          "physical": {
+            "picked": 4,
+            "attempts": 128,
+            "successful_layouts": [
+              75011,
+              75026,
+              76015,
+              76056
             ]
           }
         },
@@ -2339,6 +2839,39 @@
             "lost": 2,
             "net_points": -0.781,
             "exact_p": 1.0
+          },
+          "physical_vs_round2": {
+            "layouts": 128,
+            "paired_bootstrap_95_pp": [
+              -6.25,
+              3.125
+            ],
+            "gained": 4,
+            "lost": 6,
+            "net_points": -1.562,
+            "exact_p": 0.75390625
+          },
+          "physical_vs_round3": {
+            "layouts": 128,
+            "paired_bootstrap_95_pp": [
+              -0.78125,
+              6.25
+            ],
+            "gained": 4,
+            "lost": 1,
+            "net_points": 2.344,
+            "exact_p": 0.375
+          },
+          "physical_vs_replay": {
+            "layouts": 128,
+            "paired_bootstrap_95_pp": [
+              -2.34375,
+              5.46875
+            ],
+            "gained": 4,
+            "lost": 2,
+            "net_points": 1.562,
+            "exact_p": 0.6875
           }
         }
       },
@@ -2364,6 +2897,13 @@
             "attempts": 16,
             "successful_layouts": [
               50001,
+              50003
+            ]
+          },
+          "physical": {
+            "picked": 1,
+            "attempts": 16,
+            "successful_layouts": [
               50003
             ]
           }
@@ -2400,6 +2940,39 @@
             "gained": 1,
             "lost": 0,
             "net_points": 6.25,
+            "exact_p": 1.0
+          },
+          "physical_vs_round2": {
+            "layouts": 16,
+            "paired_bootstrap_95_pp": [
+              -25.0,
+              12.5
+            ],
+            "gained": 1,
+            "lost": 2,
+            "net_points": -6.25,
+            "exact_p": 1.0
+          },
+          "physical_vs_round3": {
+            "layouts": 16,
+            "paired_bootstrap_95_pp": [
+              -18.75,
+              0.0
+            ],
+            "gained": 0,
+            "lost": 1,
+            "net_points": -6.25,
+            "exact_p": 1.0
+          },
+          "physical_vs_replay": {
+            "layouts": 16,
+            "paired_bootstrap_95_pp": [
+              -18.75,
+              18.75
+            ],
+            "gained": 1,
+            "lost": 1,
+            "net_points": 0.0,
             "exact_p": 1.0
           }
         }
@@ -3137,6 +3710,597 @@
       "misses": 10,
       "verified_takeovers": 10,
       "verified_four_tick_replays": 10
+    }
+  },
+  "few-study": {
+    "metadata": {
+      "matched-control": {
+        "parent": "9de2b282469d38d934a2ae8a9652a95fd8bf95dc2a7c9f3c22d414035cb81422",
+        "checkpoint": "9de2b282469d38d934a2ae8a9652a95fd8bf95dc2a7c9f3c22d414035cb81422",
+        "gate": "fe1291e85b6143763e60bce6fe792bcf16299ad5ee8d186b81b61a15fc2e45fa",
+        "stride": 4,
+        "crop": false,
+        "noise": "zero",
+        "inference_steps": 1,
+        "image_edge": null,
+        "execution_knots": null
+      },
+      "parent": {
+        "parent": "9de2b282469d38d934a2ae8a9652a95fd8bf95dc2a7c9f3c22d414035cb81422",
+        "checkpoint": "9de2b282469d38d934a2ae8a9652a95fd8bf95dc2a7c9f3c22d414035cb81422",
+        "gate": "fe1291e85b6143763e60bce6fe792bcf16299ad5ee8d186b81b61a15fc2e45fa",
+        "stride": 1,
+        "crop": false,
+        "noise": "per-layout Gaussian",
+        "inference_steps": 4,
+        "image_edge": null,
+        "execution_knots": null
+      },
+      "replay": {
+        "parent": "9de2b282469d38d934a2ae8a9652a95fd8bf95dc2a7c9f3c22d414035cb81422",
+        "checkpoint": "77acc58ca67c569b671b4608d930d0d42a28eddb84cc5b6576628ef6f33781e5",
+        "gate": "fe1291e85b6143763e60bce6fe792bcf16299ad5ee8d186b81b61a15fc2e45fa",
+        "stride": 4,
+        "crop": false,
+        "noise": "zero",
+        "inference_steps": 1,
+        "image_edge": null,
+        "execution_knots": null
+      },
+      "round1": {
+        "parent": "9de2b282469d38d934a2ae8a9652a95fd8bf95dc2a7c9f3c22d414035cb81422",
+        "checkpoint": "de9036ed379cc769ea7b46a33a3d20ee7f6b879beb0d1a6aafc02b0a5d6eda40",
+        "gate": "fe1291e85b6143763e60bce6fe792bcf16299ad5ee8d186b81b61a15fc2e45fa",
+        "stride": 4,
+        "crop": false,
+        "noise": "zero",
+        "inference_steps": 1,
+        "image_edge": null,
+        "execution_knots": null
+      },
+      "round2": {
+        "parent": "9de2b282469d38d934a2ae8a9652a95fd8bf95dc2a7c9f3c22d414035cb81422",
+        "checkpoint": "9d11866239b5efac765fa6e976a00e7c7ea9792b1fbd9e073776de5e547a16c8",
+        "gate": "fe1291e85b6143763e60bce6fe792bcf16299ad5ee8d186b81b61a15fc2e45fa",
+        "stride": 4,
+        "crop": false,
+        "noise": "zero",
+        "inference_steps": 1,
+        "image_edge": null,
+        "execution_knots": null
+      }
+    },
+    "scores": {
+      "few_test": {
+        "counts": {
+          "matched-control": {
+            "picked": 0,
+            "attempts": 32,
+            "successful_layouts": []
+          },
+          "parent": {
+            "picked": 0,
+            "attempts": 32,
+            "successful_layouts": []
+          },
+          "replay": {
+            "picked": 14,
+            "attempts": 32,
+            "successful_layouts": [
+              79001,
+              79003,
+              79004,
+              79005,
+              79008,
+              79011,
+              79012,
+              79013,
+              79014,
+              79018,
+              79022,
+              79025,
+              79026,
+              79029
+            ]
+          },
+          "round1": {
+            "picked": 14,
+            "attempts": 32,
+            "successful_layouts": [
+              79001,
+              79003,
+              79004,
+              79005,
+              79008,
+              79011,
+              79012,
+              79013,
+              79014,
+              79018,
+              79022,
+              79025,
+              79026,
+              79029
+            ]
+          },
+          "round2": {
+            "picked": 29,
+            "attempts": 32,
+            "successful_layouts": [
+              79000,
+              79001,
+              79002,
+              79003,
+              79004,
+              79005,
+              79006,
+              79007,
+              79008,
+              79009,
+              79010,
+              79011,
+              79012,
+              79013,
+              79014,
+              79015,
+              79018,
+              79019,
+              79020,
+              79021,
+              79022,
+              79023,
+              79024,
+              79025,
+              79026,
+              79027,
+              79028,
+              79029,
+              79030
+            ]
+          }
+        },
+        "paired": {
+          "round1_vs_parent": {
+            "layouts": 32,
+            "paired_bootstrap_95_pp": [
+              28.125,
+              62.5
+            ],
+            "gained": 14,
+            "lost": 0,
+            "net_points": 43.75,
+            "exact_p": 0.0001220703125
+          },
+          "round2_vs_parent": {
+            "layouts": 32,
+            "paired_bootstrap_95_pp": [
+              78.125,
+              100.0
+            ],
+            "gained": 29,
+            "lost": 0,
+            "net_points": 90.625,
+            "exact_p": 3.725290298461914e-09
+          },
+          "round2_vs_round1": {
+            "layouts": 32,
+            "paired_bootstrap_95_pp": [
+              31.25,
+              65.625
+            ],
+            "gained": 15,
+            "lost": 0,
+            "net_points": 46.875,
+            "exact_p": 6.103515625e-05
+          },
+          "replay_vs_round1": {
+            "layouts": 32,
+            "paired_bootstrap_95_pp": [
+              0.0,
+              0.0
+            ],
+            "gained": 0,
+            "lost": 0,
+            "net_points": 0.0,
+            "exact_p": 1.0
+          },
+          "round2_vs_replay": {
+            "layouts": 32,
+            "paired_bootstrap_95_pp": [
+              31.25,
+              65.625
+            ],
+            "gained": 15,
+            "lost": 0,
+            "net_points": 46.875,
+            "exact_p": 6.103515625e-05
+          },
+          "round2_vs_matched-control": {
+            "layouts": 32,
+            "paired_bootstrap_95_pp": [
+              78.125,
+              100.0
+            ],
+            "gained": 29,
+            "lost": 0,
+            "net_points": 90.625,
+            "exact_p": 3.725290298461914e-09
+          }
+        }
+      },
+      "few_repeat": {
+        "counts": {
+          "matched-control": {
+            "picked": 0,
+            "attempts": 32,
+            "successful_layouts": []
+          },
+          "parent": {
+            "picked": 0,
+            "attempts": 32,
+            "successful_layouts": []
+          },
+          "replay": {
+            "picked": 15,
+            "attempts": 32,
+            "successful_layouts": [
+              80000,
+              80001,
+              80003,
+              80004,
+              80007,
+              80008,
+              80009,
+              80014,
+              80018,
+              80021,
+              80022,
+              80025,
+              80026,
+              80029,
+              80030
+            ]
+          },
+          "round1": {
+            "picked": 13,
+            "attempts": 32,
+            "successful_layouts": [
+              80000,
+              80001,
+              80003,
+              80007,
+              80008,
+              80009,
+              80014,
+              80021,
+              80022,
+              80025,
+              80026,
+              80029,
+              80030
+            ]
+          },
+          "round2": {
+            "picked": 26,
+            "attempts": 32,
+            "successful_layouts": [
+              80000,
+              80001,
+              80002,
+              80004,
+              80005,
+              80006,
+              80007,
+              80008,
+              80009,
+              80010,
+              80011,
+              80012,
+              80013,
+              80014,
+              80015,
+              80016,
+              80017,
+              80018,
+              80019,
+              80022,
+              80023,
+              80026,
+              80027,
+              80028,
+              80029,
+              80031
+            ]
+          }
+        },
+        "paired": {
+          "round1_vs_parent": {
+            "layouts": 32,
+            "paired_bootstrap_95_pp": [
+              25.0,
+              56.25
+            ],
+            "gained": 13,
+            "lost": 0,
+            "net_points": 40.625,
+            "exact_p": 0.000244140625
+          },
+          "round2_vs_parent": {
+            "layouts": 32,
+            "paired_bootstrap_95_pp": [
+              65.625,
+              93.75
+            ],
+            "gained": 26,
+            "lost": 0,
+            "net_points": 81.25,
+            "exact_p": 2.9802322387695312e-08
+          },
+          "round2_vs_round1": {
+            "layouts": 32,
+            "paired_bootstrap_95_pp": [
+              15.625,
+              62.5
+            ],
+            "gained": 17,
+            "lost": 4,
+            "net_points": 40.625,
+            "exact_p": 0.007197380065917969
+          },
+          "replay_vs_round1": {
+            "layouts": 32,
+            "paired_bootstrap_95_pp": [
+              0.0,
+              15.625
+            ],
+            "gained": 2,
+            "lost": 0,
+            "net_points": 6.25,
+            "exact_p": 0.5
+          },
+          "round2_vs_replay": {
+            "layouts": 32,
+            "paired_bootstrap_95_pp": [
+              9.375,
+              56.25
+            ],
+            "gained": 15,
+            "lost": 4,
+            "net_points": 34.375,
+            "exact_p": 0.0192108154296875
+          },
+          "round2_vs_matched-control": {
+            "layouts": 32,
+            "paired_bootstrap_95_pp": [
+              65.625,
+              93.75
+            ],
+            "gained": 26,
+            "lost": 0,
+            "net_points": 81.25,
+            "exact_p": 2.9802322387695312e-08
+          }
+        }
+      },
+      "combined": {
+        "counts": {
+          "matched-control": {
+            "picked": 0,
+            "attempts": 64,
+            "successful_layouts": []
+          },
+          "parent": {
+            "picked": 0,
+            "attempts": 64,
+            "successful_layouts": []
+          },
+          "replay": {
+            "picked": 29,
+            "attempts": 64,
+            "successful_layouts": [
+              79001,
+              79003,
+              79004,
+              79005,
+              79008,
+              79011,
+              79012,
+              79013,
+              79014,
+              79018,
+              79022,
+              79025,
+              79026,
+              79029,
+              80000,
+              80001,
+              80003,
+              80004,
+              80007,
+              80008,
+              80009,
+              80014,
+              80018,
+              80021,
+              80022,
+              80025,
+              80026,
+              80029,
+              80030
+            ]
+          },
+          "round1": {
+            "picked": 27,
+            "attempts": 64,
+            "successful_layouts": [
+              79001,
+              79003,
+              79004,
+              79005,
+              79008,
+              79011,
+              79012,
+              79013,
+              79014,
+              79018,
+              79022,
+              79025,
+              79026,
+              79029,
+              80000,
+              80001,
+              80003,
+              80007,
+              80008,
+              80009,
+              80014,
+              80021,
+              80022,
+              80025,
+              80026,
+              80029,
+              80030
+            ]
+          },
+          "round2": {
+            "picked": 55,
+            "attempts": 64,
+            "successful_layouts": [
+              79000,
+              79001,
+              79002,
+              79003,
+              79004,
+              79005,
+              79006,
+              79007,
+              79008,
+              79009,
+              79010,
+              79011,
+              79012,
+              79013,
+              79014,
+              79015,
+              79018,
+              79019,
+              79020,
+              79021,
+              79022,
+              79023,
+              79024,
+              79025,
+              79026,
+              79027,
+              79028,
+              79029,
+              79030,
+              80000,
+              80001,
+              80002,
+              80004,
+              80005,
+              80006,
+              80007,
+              80008,
+              80009,
+              80010,
+              80011,
+              80012,
+              80013,
+              80014,
+              80015,
+              80016,
+              80017,
+              80018,
+              80019,
+              80022,
+              80023,
+              80026,
+              80027,
+              80028,
+              80029,
+              80031
+            ]
+          }
+        },
+        "paired": {
+          "round1_vs_parent": {
+            "layouts": 64,
+            "paired_bootstrap_95_pp": [
+              29.6875,
+              54.6875
+            ],
+            "gained": 27,
+            "lost": 0,
+            "net_points": 42.188,
+            "exact_p": 1.4901161193847656e-08
+          },
+          "round2_vs_parent": {
+            "layouts": 64,
+            "paired_bootstrap_95_pp": [
+              76.5625,
+              93.75
+            ],
+            "gained": 55,
+            "lost": 0,
+            "net_points": 85.938,
+            "exact_p": 5.551115123125783e-17
+          },
+          "round2_vs_round1": {
+            "layouts": 64,
+            "paired_bootstrap_95_pp": [
+              28.125,
+              57.8125
+            ],
+            "gained": 32,
+            "lost": 4,
+            "net_points": 43.75,
+            "exact_p": 1.941574737429619e-06
+          },
+          "replay_vs_round1": {
+            "layouts": 64,
+            "paired_bootstrap_95_pp": [
+              0.0,
+              7.8125
+            ],
+            "gained": 2,
+            "lost": 0,
+            "net_points": 3.125,
+            "exact_p": 0.5
+          },
+          "round2_vs_replay": {
+            "layouts": 64,
+            "paired_bootstrap_95_pp": [
+              26.5625,
+              54.6875
+            ],
+            "gained": 30,
+            "lost": 4,
+            "net_points": 40.625,
+            "exact_p": 6.16488978266716e-06
+          },
+          "round2_vs_matched-control": {
+            "layouts": 64,
+            "paired_bootstrap_95_pp": [
+              76.5625,
+              93.75
+            ],
+            "gained": 55,
+            "lost": 0,
+            "net_points": 85.938,
+            "exact_p": 5.551115123125783e-17
+          }
+        }
+      }
+    },
+    "acquisition": {
+      "stage": "round1",
+      "attempts": 112,
+      "picked": 47,
+      "misses": 65,
+      "verified_takeovers": 65,
+      "verified_four_tick_replays": 65
     }
   }
 }

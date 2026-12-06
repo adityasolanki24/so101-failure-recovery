@@ -27,6 +27,10 @@ def installed_model(policy, package):
     from contextlib import ExitStack
 
     with ExitStack() as stack:
+        if "residual_channels" in package:
+            from native_residual_channels import installed as residual_weights
+
+            stack.enter_context(residual_weights(policy, package["residual_channels"]))
         if "position_delta" in package:
             stack.enter_context(position_update(policy, package["position_delta"]))
         stack.enter_context(installed(policy._groot_model.action_head, package["native_visual_heads"]))
@@ -76,7 +80,7 @@ def replacements(fit):
     n, d, width = v.shape
     dh = fit["head_dim"]
     out_dim = carrier.shape[0]
-    if d > dh or width != 2048 or out_dim != 1536 or n not in (1, 8) or dh != 48:
+    if d > dh or width != 2048 or out_dim != 1536 or n not in (1, 4, 8) or dh != 48:
         raise ValueError("Projection does not fit the native GR00T attention heads")
     q = torch.zeros(n, dh, out_dim)
     qb = torch.zeros(n, dh)

@@ -23,7 +23,7 @@ def restore(sim, source, layout):
     return score
 
 
-def collect(run, lessons, out):
+def collect(run, lessons, out, selected=None):
     receipt = json.loads((run / "trials.json").read_bytes())
     if receipt["gate"] != GATE_SHA or receipt["split"] != "acquisition":
         raise ValueError("Expected the scored acquisition cohort")
@@ -36,9 +36,17 @@ def collect(run, lessons, out):
     with MatchedRenderer() as renderer:
         for r in receipt["trials"]:
             layout = r["layout"]
-            if r["success"]:
+            if (selected is None and r["success"]) or (selected is not None and layout not in selected):
                 continue
-            record = {"layout": layout, "takeover": True, "student_failure": r["reason"]}
+            record = {"layout": layout, "takeover": True}
+            if selected is None:
+                record["student_failure"] = r["reason"]
+            else:
+                record.update(
+                    student_success=r["success"],
+                    student_verdict=r["reason"],
+                    selection="uniform acquisition sample",
+                )
             episodes.append(record)
             if not (source / f"{layout}.npz").exists():
                 record["rejected"] = "Trial ended before its second query"
