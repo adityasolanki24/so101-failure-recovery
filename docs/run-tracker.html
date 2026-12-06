@@ -521,6 +521,13 @@
         (!["localhost", "127.0.0.1", "[::1]"].includes(location.hostname) ||
           new URLSearchParams(location.search).has("recording"));
       let frames = null;
+      const landmarkRecording =
+        new URLSearchParams(location.search).get("study") === "landmark";
+      const evidenceFolder = landmarkRecording
+        ? "evidence/continual-landmark"
+        : "evidence/continual-three-task";
+      const isLandmark = () =>
+        landmarkRecording || packet?.run === "continual-landmark-v1";
       function frameUrl(path) {
         if (!archived) return "/" + path;
         const data = frames?.jpeg[frames.names[path]];
@@ -547,7 +554,7 @@
           2: "Place",
           3: "Push",
           4: "Confirmation",
-          5: "Recoveries",
+          5: isLandmark() ? "Replication and live system" : "Recoveries",
         })[r] || String(r);
       function pause() {
         if (playback !== null) clearInterval(playback);
@@ -677,7 +684,7 @@
                 : round === 4
                   ? "Untouched confirmation"
                   : round === 5
-                    ? "Taught-state recovery audit"
+                    ? roundName(round)
                     : "Round " + round + " · " + roundName(round))
             : "");
         el("follow").hidden = !selected && !chosen && menu.value === "live";
@@ -821,14 +828,12 @@
       async function poll() {
         try {
           if (archived && !frames) {
-            const images = await fetch(
-              "evidence/continual-three-task/frames.json",
-            );
+            const images = await fetch(evidenceFolder + "/frames.json");
             if (!images.ok) throw Error();
             frames = await images.json();
           }
           const res = await fetch(
-            archived ? "evidence/continual-three-task/events.json" : "/events",
+            archived ? evidenceFolder + "/events.json" : "/events",
             { cache: "no-store", signal: AbortSignal.timeout(7000) },
           );
           if (!res.ok) throw Error();
@@ -867,7 +872,10 @@
                 draw();
                 const step = query.get("step") || (archived ? "train" : null);
                 const index = roundEvents.findIndex(
-                  (e) => e.stage === step && e.data.done > 0,
+                  (e) =>
+                    e.stage === step &&
+                    (e.data.done > 0 ||
+                      (isLandmark() && e.state === "complete")),
                 );
                 if (index >= 0) seek(index);
                 if (

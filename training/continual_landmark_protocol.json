@@ -1,0 +1,41 @@
+{
+  "name": "continual-landmark-v1",
+  "prior": "continual-three-task-r1",
+  "prior_archive_sha256": "5f3ff291be4be1341bb54991ac4a71fd0b1616af0b2c6c2f75c0723e946a0dea",
+  "prior_public_release_sha256": "32eaa0abba394514c1a097ad7c16115677f0b9c19bc7758bb26b3b831c031c68",
+  "tasks": [
+    "pick",
+    "place",
+    "push"
+  ],
+  "colors": [
+    "red",
+    "blue"
+  ],
+  "splits": {
+    "acquisition": 4,
+    "confirmation": 8,
+    "replication": 8
+  },
+  "order": "Fit the initial and ordinary heads from the matched verified pilot arms. On acquisition, take at most four failed attempts per task in layout/color order; refit using only newly verified teaching interventions. Freeze all heads before opening confirmation and replication outcomes.",
+  "arms": [
+    "native V3",
+    "ordinary",
+    "corrections before",
+    "corrections after",
+    "equal fresh",
+    "world frame"
+  ],
+  "prefix_ticks": 40,
+  "total_ticks": 300,
+  "sequential_comparison": "Teach at most the first six native acquisition misses per task from the shared 40-tick state. Match the number and target-color sequence of successful lessons with fresh home demonstrations. Fit the new task module using only lessons observed so far, freeze all earlier modules, and evaluate both curricula on the same 16 held-out layouts.",
+  "native_adapter_comparison": "Score the final pilot correction adapter on both colors of all three tasks in layouts 0 and 1 of each held-out split. Reuse the exact applied V3 prefix. This subset was selected before observing the new students' held-out outcomes.",
+  "followups": {
+    "revised_teacher": "Show Astra only the four acquisition placement misses, their actual cameras, contact and target-to-bowl telemetry. Distill verified revised programs in binary or blended coordinate frames and compare with equal numbers of fresh verified homes. Both versions are exploratory.",
+    "router": "Fit a Gaussian-kernel regression to the change in teacher-off success on the eight acquisition placement attempts. Choose the revised head if predicted gain is positive. Evaluate against both ungated heads and the fresh-demonstration controls on 12 layouts in each of two disjoint new splits.",
+    "independent_training": "Restart each sequential curriculum with a second demonstration bank. The first six eligible native misses per task are taken in order from the earlier replication split; these layouts now serve only as training for this second fit. Use a new fresh-home comparison bank. Test both independently trained pairs through live VoLo on eight entirely new layouts."
+  },
+  "teacher_off": "Frozen native V3 supplies the common first 40 commands. From that state each trained head uses RGB, a canonical instruction and robot proprioception with the same low-level Cartesian servo. Full teacher-free V3 continues for its matched baseline.",
+  "primary": "Autonomous per-task success after an update on new layouts. Compare on the same layouts and both instructions. Use layout-clustered differences; validation and replication are distinct.",
+  "distractors": "Named-object scoring from the original three-task study."
+}
