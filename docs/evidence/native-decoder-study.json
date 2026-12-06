@@ -1,0 +1,220 @@
+{
+  "clock-study": {
+    "metadata": {
+      "matched-control": {
+        "parent": "9de2b282469d38d934a2ae8a9652a95fd8bf95dc2a7c9f3c22d414035cb81422",
+        "checkpoint": "9de2b282469d38d934a2ae8a9652a95fd8bf95dc2a7c9f3c22d414035cb81422",
+        "gate": "fe1291e85b6143763e60bce6fe792bcf16299ad5ee8d186b81b61a15fc2e45fa",
+        "stride": 4,
+        "crop": true,
+        "noise": "fixed Gaussian 8049",
+        "inference_steps": 1
+      },
+      "parent": {
+        "parent": "9de2b282469d38d934a2ae8a9652a95fd8bf95dc2a7c9f3c22d414035cb81422",
+        "checkpoint": "9de2b282469d38d934a2ae8a9652a95fd8bf95dc2a7c9f3c22d414035cb81422",
+        "gate": "fe1291e85b6143763e60bce6fe792bcf16299ad5ee8d186b81b61a15fc2e45fa",
+        "stride": 1,
+        "crop": false,
+        "noise": "per-layout Gaussian",
+        "inference_steps": 4
+      },
+      "round1": {
+        "parent": "9de2b282469d38d934a2ae8a9652a95fd8bf95dc2a7c9f3c22d414035cb81422",
+        "checkpoint": "75ac076ff5f598350b5aadcf3354e172314be163b6e2114a9d3723c3a575deeb",
+        "gate": "fe1291e85b6143763e60bce6fe792bcf16299ad5ee8d186b81b61a15fc2e45fa",
+        "stride": 4,
+        "crop": true,
+        "noise": "fixed Gaussian 8049",
+        "inference_steps": 1
+      },
+      "round2": {
+        "parent": "9de2b282469d38d934a2ae8a9652a95fd8bf95dc2a7c9f3c22d414035cb81422",
+        "checkpoint": "8f8105bb2bee29aaf158df39d8f44c495fbcabab7a35c2606840db5c0a706531",
+        "gate": "fe1291e85b6143763e60bce6fe792bcf16299ad5ee8d186b81b61a15fc2e45fa",
+        "stride": 4,
+        "crop": true,
+        "noise": "fixed Gaussian 8049",
+        "inference_steps": 1
+      }
+    },
+    "scores": {
+      "test": {
+        "counts": {
+          "matched-control": {
+            "picked": 0,
+            "attempts": 32,
+            "successful_layouts": []
+          },
+          "parent": {
+            "picked": 0,
+            "attempts": 32,
+            "successful_layouts": []
+          },
+          "round1": {
+            "picked": 0,
+            "attempts": 32,
+            "successful_layouts": []
+          },
+          "round2": {
+            "picked": 3,
+            "attempts": 32,
+            "successful_layouts": [
+              72007,
+              72018,
+              72025
+            ]
+          }
+        },
+        "paired": {
+          "round1_vs_parent": {
+            "layouts": 32,
+            "gained": 0,
+            "lost": 0,
+            "net_points": 0.0,
+            "exact_p": 1.0
+          },
+          "round2_vs_parent": {
+            "layouts": 32,
+            "gained": 3,
+            "lost": 0,
+            "net_points": 9.375,
+            "exact_p": 0.25
+          },
+          "round2_vs_round1": {
+            "layouts": 32,
+            "gained": 3,
+            "lost": 0,
+            "net_points": 9.375,
+            "exact_p": 0.25
+          },
+          "round2_vs_matched-control": {
+            "layouts": 32,
+            "gained": 3,
+            "lost": 0,
+            "net_points": 9.375,
+            "exact_p": 0.25
+          }
+        }
+      },
+      "repeat": {
+        "counts": {
+          "matched-control": {
+            "picked": 0,
+            "attempts": 32,
+            "successful_layouts": []
+          },
+          "parent": {
+            "picked": 0,
+            "attempts": 32,
+            "successful_layouts": []
+          },
+          "round1": {
+            "picked": 2,
+            "attempts": 32,
+            "successful_layouts": [
+              73014,
+              73026
+            ]
+          },
+          "round2": {
+            "picked": 0,
+            "attempts": 32,
+            "successful_layouts": []
+          }
+        },
+        "paired": {
+          "round1_vs_parent": {
+            "layouts": 32,
+            "gained": 2,
+            "lost": 0,
+            "net_points": 6.25,
+            "exact_p": 0.5
+          },
+          "round2_vs_parent": {
+            "layouts": 32,
+            "gained": 0,
+            "lost": 0,
+            "net_points": 0.0,
+            "exact_p": 1.0
+          },
+          "round2_vs_round1": {
+            "layouts": 32,
+            "gained": 0,
+            "lost": 2,
+            "net_points": -6.25,
+            "exact_p": 0.5
+          },
+          "round2_vs_matched-control": {
+            "layouts": 32,
+            "gained": 0,
+            "lost": 0,
+            "net_points": 0.0,
+            "exact_p": 1.0
+          }
+        }
+      },
+      "combined": {
+        "counts": {
+          "matched-control": {
+            "picked": 0,
+            "attempts": 64,
+            "successful_layouts": []
+          },
+          "parent": {
+            "picked": 0,
+            "attempts": 64,
+            "successful_layouts": []
+          },
+          "round1": {
+            "picked": 2,
+            "attempts": 64,
+            "successful_layouts": [
+              73014,
+              73026
+            ]
+          },
+          "round2": {
+            "picked": 3,
+            "attempts": 64,
+            "successful_layouts": [
+              72007,
+              72018,
+              72025
+            ]
+          }
+        },
+        "paired": {
+          "round1_vs_parent": {
+            "layouts": 64,
+            "gained": 2,
+            "lost": 0,
+            "net_points": 3.125,
+            "exact_p": 0.5
+          },
+          "round2_vs_parent": {
+            "layouts": 64,
+            "gained": 3,
+            "lost": 0,
+            "net_points": 4.688,
+            "exact_p": 0.25
+          },
+          "round2_vs_round1": {
+            "layouts": 64,
+            "gained": 3,
+            "lost": 2,
+            "net_points": 1.562,
+            "exact_p": 1.0
+          },
+          "round2_vs_matched-control": {
+            "layouts": 64,
+            "gained": 3,
+            "lost": 0,
+            "net_points": 4.688,
+            "exact_p": 0.25
+          }
+        }
+      }
+    }
+  }
+}

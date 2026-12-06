@@ -15,7 +15,7 @@
     <header>
       <a class="brand" href="./"><span class="mark" aria-hidden="true"></span>RecoverArm</a>
       <nav aria-label="Project navigation">
-        <a href="#results">Results</a><a href="report.html">Full report</a><a href="https://github.com/adityasolanki24/so101-failure-recovery">GitHub <span aria-hidden="true">↗</span></a>
+        <a href="#results">Results</a><a href="#native-learning">Native GR00T</a><a href="report.html">Full report</a><a href="https://github.com/adityasolanki24/so101-failure-recovery">GitHub <span aria-hidden="true">↗</span></a>
       </nav>
     </header>
     <main id="main">
@@ -77,6 +77,19 @@
           <p class="table-links">In the initial test, the same update raised all-three successes from 14/32 to 28/32. <a href="evidence/grounded-calibration-fresh32.json">Initial 32-layout results</a> · <a href="evidence/continual-grounding-three-targets.mp4">Three-color replay</a></p>
           <p class="table-links"><a href="report.html#continual-learning">Method and paired analysis</a> · <a href="evidence/grounded-replication-64.json">All 64 replication layouts</a></p>
         </div>
+      </section>
+      <section class="section data-section" id="native-learning" aria-labelledby="decoder-heading">
+        <div class="section-intro">
+          <p class="overline">Native GR00T / Learning from its own misses</p>
+          <h2 id="decoder-heading">Can the action decoder learn the whole pick?</h2>
+          <p>GR00T generated the clearing motion, approach, gripper closure and lift. After its first 24 acquisition attempts missed, a teacher demonstrated successful picks from the learner’s own states.</p>
+          <p class="definition">Across two fresh cohorts, the one-step decoder picked 2/64 before retraining and 3/64 afterwards. Three layouts gained a pick and two lost one.</p>
+          <p class="table-links"><a href="report.html#native-decoder">Experiment and controls</a> · <a href="evidence/native-decoder-study.json">Paired counts</a></p>
+        </div>
+        <figure class="replay">
+          <div class="monitor"><video width="960" height="418" playsinline muted controls preload="metadata" aria-label="Native GR00T before and after learning from failed picks on the same simulated layout" src="evidence/native-decoder-pick.mp4"></video></div>
+          <figcaption>First newly successful layout in the 32-layout test. The red block rose from 0 to 48.1 mm and passed the two-jaw hold gate. The repeat cohort fell from two picks to zero.</figcaption>
+        </figure>
       </section>
       <section class="section data-section" id="native-results" aria-labelledby="native-heading">
         <div class="section-intro">

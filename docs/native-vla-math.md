@@ -1,5 +1,7 @@
 # How GR00T learns a pick
 
+The follow-up derives how a weight change passes through the one-step and four-step action solvers. It then tests those updates on complete teacher-off picks, including a second round learned from the student’s own failures. [Native decoder derivations and outcomes](native-decoder-learning.md)
+
 We ran the matched retraining experiment derived below, then tested a second architecture that reads early image patches and contextual tokens from frozen GR00T. The experiment report gives the paired physical outcomes, retention measurements, training controls and checkpoints. [Results and reproduction](native-pair-experiment.md)
 
 **Original experimental decision.** Start the native continual-learning experiment from absolute-action V3. Keep the cameras, instruction, vision-language backbone, joint processor and execution cadence fixed. Compare ordinary action-head training with a version that explicitly teaches how the reach must change when the target moves. Give both versions the same verified demonstrations, the same interventions from states the robot actually visits, and the same replay of earlier lessons. Advance a checkpoint on first-attempt picks and retention.

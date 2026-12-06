@@ -15,9 +15,13 @@ PARENT_SHA = "9de2b282469d38d934a2ae8a9652a95fd8bf95dc2a7c9f3c22d414035cb81422"
 
 
 def load_parent(checkpoint, *, backbone_only=False):
+    return load_verified(checkpoint, PARENT_SHA, backbone_only=backbone_only)
+
+
+def load_verified(checkpoint, expected_sha, *, backbone_only=False):
     with (checkpoint / "model.safetensors").open("rb") as stream:
-        if hashlib.file_digest(stream, "sha256").hexdigest() != PARENT_SHA:
-            raise ValueError("Expected absolute-action V3")
+        if hashlib.file_digest(stream, "sha256").hexdigest() != expected_sha:
+            raise ValueError("Checkpoint weights differ from the expected SHA-256")
     cfg = PreTrainedConfig.from_pretrained(checkpoint)
     cfg.device = "cpu" if backbone_only else "cuda"
     policy = get_policy_class(cfg.type).from_pretrained(checkpoint, config=cfg).eval()

@@ -22,7 +22,7 @@
     <p class="subtitle">Failure-triggered distillation from a coding-agent teacher into robot policies</p>
     <p class="publication-authors"><a href="https://github.com/adityasolanki24">Aditya Solanki</a> · <a href="https://github.com/AryanRai">Aryan Rai</a> · <a href="https://github.com/LeoZFG">Leo</a> · <a href="https://github.com/Aniela13">Aniela Ubillus</a></p>
     <nav aria-label="Report resources" class="report-links">
-      <a href="#spatial-head">Latest GR00T head experiment</a> · <a href="#results">Earlier results</a> · <a href="presentation/Teach-the-Miss.pdf">Slides (PDF)</a> · <a href="https://github.com/adityasolanki24/so101-failure-recovery/tree/main/docs/evidence">Trial records</a>
+      <a href="#native-decoder">Native GR00T</a> · <a href="#spatial-head">Structured visual head</a> · <a href="#results">Earlier results</a> · <a href="presentation/Teach-the-Miss.pdf">Slides (PDF)</a> · <a href="https://github.com/adityasolanki24/so101-failure-recovery/tree/main/docs/evidence">Trial records</a>
     </nav>
   </div>
 </header>
@@ -125,6 +125,17 @@
 θ' ← finetune(θ, D)                         <span class="c"># cloud A100, LeRobot episodes</span>
 <span class="k">promote</span> θ' <span class="k">iff</span> teacher-off success(θ') > success(θ) on frozen layouts</div>
       <p>Two kinds of lesson enter <i>D</i>. <b>Complete picks from reset</b> teach the approach, closure and lift. <b>Corrections from the student’s own near-miss states</b> teach recovery from off-centre or slipping grasps. We also record 40 post-success ticks of the held block, so the action chunker sees what “holding” looks like.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="native-decoder">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Learning from misses in GR00T’s native action decoder</h2>
+    <div class="content">
+      <p>The original V3 parent and its matching one-step control each scored 0/64 on fresh home starts. A first native decoder update learned from 32 earlier V3 failure layouts. That learner missed 24 separate acquisition attempts. All 24 yielded physically verified teacher corrections from the exact state and camera views reached on the second policy query.</p>
+      <table class="table"><caption>Native one-step decoder, teacher off</caption><thead><tr><th>Fresh layouts</th><th>Before the 24 corrections</th><th>After corrections</th></tr></thead><tbody><tr><th>Test</th><td>0/32</td><td>3/32</td></tr><tr><th>Repeat</th><td>2/32</td><td>0/32</td></tr><tr><th>Combined</th><td>2/64</td><td>3/64</td></tr></tbody></table>
+      <p>Three layouts gained a pick and two lost one (two-sided paired exact <i>p</i> = 1.0). The update produced individual native lifts. The two cohorts did not establish a reliable yield gain. <a href="evidence/native-decoder-study.json">Full counts and exact tests</a> · <a href="evidence/native-decoder-pick.mp4">Matched native replay</a> · <a href="https://github.com/adityasolanki24/so101-failure-recovery/blob/main/docs/native-decoder-learning.md">Derivation, fitting and reproduction</a>.</p>
     </div>
   </div>
 </section>

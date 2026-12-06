@@ -68,6 +68,11 @@ def render(run, motor_file, dest, refinement=False):
                 panels.append(frames)
             finally:
                 sim.env.close()
+    write_panels(panels, before, after, dest)
+    print("Verified replay of layout", row["id"], "with original verdicts and contact-gate measurements")
+
+
+def write_panels(panels, before, after, dest):
     n = max(map(len, panels)) + 15
     args = [
         "ffmpeg",
@@ -130,7 +135,6 @@ def render(run, motor_file, dest, refinement=False):
         writer.stdin.close()
         if writer.wait():
             raise RuntimeError("Video encoder failed")
-    print("Verified replay of layout", row["id"], "with original verdicts and contact-gate measurements")
 
 
 if __name__ == "__main__":

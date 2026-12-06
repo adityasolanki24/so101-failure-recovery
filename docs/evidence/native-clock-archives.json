@@ -1,0 +1,14 @@
+{
+  "native-clock-pilot.zip": {
+    "bytes": 500602,
+    "sha256": "6d253805d7c1622275d1081edfbc97e7b69dd0692fea106e214ebe846d1a8aac"
+  },
+  "native-clock-study.zip": {
+    "bytes": 37234853,
+    "sha256": "6aa64f5fed6c863e4b3544adfee4b2283673090a2ccf927482b498f7e6bea126"
+  },
+  "side-lessons.zip": {
+    "bytes": 104791336,
+    "sha256": "232b0960ef260304f1635eed303e17493ef46f50d19f1444ecc1ce475da453cc"
+  }
+}

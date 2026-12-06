@@ -1,0 +1,67 @@
+# Learning from failed picks in GR00T’s native action decoder
+
+NVIDIA describes GR00T N1.7 as a vision-, language- and state-conditioned action transformer. The released model predicts a 40-position action chunk. The project’s SO-101 uses the first six motor channels at each position. [NVIDIA model card](https://huggingface.co/nvidia/GR00T-N1.7-3B) · [NVIDIA inference guide](https://github.com/NVIDIA/Isaac-GR00T/blob/main/getting_started/policy.md)
+
+## What changes inside the model
+
+GR00T receives overhead RGB, wrist RGB, joint position and the red-block instruction. Its vision-language backbone, state and action encoders, action transformer and embodiment-specific decoder remain on the inference path. We update the existing SO-101 decoder’s final affine layer. The first movement, gripper closure and lift are all commands predicted by GR00T. The experiment uses a fixed simulated station and a single instruction. [Native flow derivation](native-vla-math.md) · [Implementation](../training/native_decoder_fit.py)
+
+For the deployed one-step Euler solver, let $h_{ij}$ be the existing decoder’s penultimate activation at observation $i$ and action position $j$. It is the output of the native embodiment-specific first decoder layer and ReLU. Let $W,b$ be the last layer restricted to the six physical channels. When the solver starts from a fixed Gaussian draw $\epsilon$, the normalized action is
+
+$$
+\hat a_{ij}=\epsilon_j+h_{ij}W+b.
+$$
+
+Here $h$ includes the native transformer’s response to the images, instruction, robot state, action noise and token position. A single solver step makes the endpoint affine in the last layer. For expert action $a$, form residuals $R=a-\hat a$. Center the activation matrix and divide each column by its training standard deviation, floored at 0.025, to obtain $X$. The fitted correction in those coordinates is
+
+$$
+D=(X^\top X+n\lambda I)^{-1} X^\top(R-\bar R).
+$$
+
+We convert $D$ back to the native feature coordinates and adjust the native bias to account for centering. At deployment the normal GR00T decoder calculates the action. The fit uses the checkpoint’s own action normalizer. We select the ridge penalty using whole held-out training layouts, then refit on the full set. The equality above is in real arithmetic. The deployed forward pass uses the checkpoint’s finite-precision kernels. With multiple Euler steps the hidden states depend on earlier predictions, so this closed-form fit is specific to the one-step solver.
+
+## Failure data and controls
+
+The original V3 checkpoint missed on a published 32-layout evaluation and a separate 24-layout acquisition cohort. We turned the first 32 layouts into training data for this study and reserved distinct new seeds for evaluation. A teacher cleared the camera view, localized the red block using RGB-D, and demonstrated the complete pick. It had to lift the block at least 30 mm with continuous force from both jaws for 0.4 seconds within eight seconds. Moving farther to the side improved teacher coverage from 24/32 and 18/24 to 32/32 and 24/24. The same 56 trajectories also passed when replayed using four-tick knots and joint interpolation. [Teacher and trajectory verification](../teacher/native_decoder_lessons.py)
+
+We compare the original 30 Hz action clock with a 7.5 Hz representation. In the latter, GR00T predicts 40 six-joint targets per call. The actuator interpolates between successive predictions at 30 Hz. The first call executes eight knots before observing again. No phase-specific finger pose, clearing command or motor trajectory is inserted. We also compare the full overhead image with one fixed rectangular crop of the same camera. The wrist image stays full-frame. A separate pilot chooses the candidate before the next acquisition round. [Protocol](../training/native_decoder_protocol.json) · [Teacher-off evaluator](../teacher/eval_native_decoder.py)
+
+## The original four-step action solver
+
+With an initial Gaussian sample $x_0$, GR00T predicts a velocity and takes four steps of size $\Delta=1/4$. Write $J_k=\partial v_k/\partial x_k$. A small change to the output projection obeys
+
+$$
+\delta x_{k+1}=(I+\Delta J_k)\delta x_k+\Delta(h_k\delta W+\delta b).
+$$
+
+This follows by differentiating each Euler step at its current state. Successive state Jacobians can amplify or cancel an update. The experiment approximates the direct derivative using the average $h_k$, solves a regularized least-squares problem, takes 60% of the proposed step, and reruns the actual four-step solver. It keeps the candidate when endpoint error falls on six reserved training layouts. All four steps, the original 30 Hz action clock, fresh Gaussian noise per episode and both uncropped cameras are present at evaluation. The replay-only continuation matches the number of training windows and update sweeps. [Four-step implementation](../training/native_multistep_decoder.py) · [Protocol](../training/native_four_step_protocol.json)
+
+## Training both native decoder layers
+
+The final GR00T action token $r_j$ contains information from the VLM, robot state, action noise and learned sequence position. With a zero initial sample and one Euler step, its six commands are $\operatorname{ReLU}(r_j W_1+b_1)W_2+b_2$. We fit the same two layers to normalized joint trajectories. On the training set we center the tokens at $m$ and estimate a projection $P$ from temporal and between-scene variation. Fitting a network on $z_j=(r_j-m)P$ gives native weights $W_1=P A$ and $b_1=c-m P A$, where $A,c$ are its fitted first layer. Folding these tensors into the checkpoint preserves the native inference graph. Old examples and physically verified corrections from the current learner are replayed together during retraining. Its control continues from exactly the same weights on an equal number of old training tokens. [Two-layer fit](../training/native_decoder_mlp.py) · [Data and controls](../training/native_mlp_protocol.json)
+
+A separate architecture adds an early-vision connection. Its first native decoder activation becomes $\operatorname{ReLU}(r_jW_1+b_1+uV)$. The same three numbers $u$ condition every action position. They are the two image-plane moments and confidence from a frozen patch classifier trained on GR00T's own overhead patch embeddings. The native transformer supplies the time-varying action tokens. All six commands, including the opening camera-clearing motion, come from the two native decoder layers. This variant requires the additional visual connection at inference. [Visual conditioning](../training/native_visual_conditioning.py)
+
+## Teaching the native transformer where to attend
+
+The attention experiment starts from the first cropped, four-tick native output-layer fit. It optimizes both native decoder layers and low-rank changes to the queries, keys and values of the action transformer's visual cross-attention. For a native projection $W$, the trained map is $W+UD$. The evaluator merges the product into $W$, so no added visual module is needed for this variant.
+
+Let $e_{ij}=\hat a_{ij}-a_{ij}$. The first loss averages $e^2$ over executed knots and the six active joints. For examples after the clearing motion, a second loss averages $(e_{ij}-\bar e_j)^2$ over knots 12–32 and the first four joints. This penalizes errors in *differences between layouts* at the same action position, including differences hidden by a good mean trajectory. During training only, a linear probe predicts the visibly segmented block's two image coordinates from the native decoder activations. Its gradient trains the native visual-attention projections. The first learning rate and loss combination selected the unchanged initial weights in every arm. The second fit uses 1, 0.35 and 0.005 for action, between-layout and coordinate losses. It averages gradients from two minibatches and uses smaller updates for the native weights than for the auxiliary probe. The target coordinate and the probe are absent from the evaluated action path. The round-two replay control matches training updates and token counts. [Native attention and decoder trainer](../training/native_attention_decoder.py)
+
+## Physical results
+
+The one-step final-layer experiment produced three new simulated picks and lost two after retraining. The first 32-layout test went from 0/32 to 3/32. The disjoint repeat went from 2/32 to 0/32 with the same frozen weights. Across 64 layouts that is 2/64 before teaching and 3/64 after teaching, a paired difference of 1.56 percentage points (two-sided exact McNemar $p=1.0$). Frozen V3 and a frozen V3 using the same modified action clock each scored 0/64. The teacher successfully demonstrated all 24 second-query corrections on the learner's own failed acquisition trajectories. The aggregate change is inconclusive. [Paired outcomes and checkpoints](evidence/native-decoder-study.json) · [Replay of the first newly successful layout](evidence/native-decoder-pick.mp4)
+
+Layout 72007 ended at 0 mm lift before this update. Afterwards the native decoder lifted the red block 48.1 mm and held it for 0.4 seconds. Replaying the recorded six-joint commands on the evaluation worker reproduced the original stop reason, tick count, peak lift and hold duration in both arms. The video shows one selected gain. The other two gained layouts were 72018 and 72025.
+
+## Reproducing the comparison
+
+The first release contains the four 16-layout pilot comparisons, all 56 home-start demonstrations, both selected native weight deltas, acquisition snapshots, teacher corrections and test commands. Computing the paired counts uses Python and NumPy. Running the policies also requires the matching V3 base weights, its native LeRobot processor, CUDA and the pinned simulator. Use the commands below from the repository root after unpacking the archives. [Download the native clock experiment](https://github.com/adityasolanki24/so101-failure-recovery/releases/tag/native-clock-v1) · [Archive hashes](evidence/native-clock-archives.json) · [Environment and simulator](reproduction.md)
+
+~~~sh
+python training/compare_native_decoders.py comparison.json clock-study
+python training/package_native_decoder.py "$V3" clock-study/weights/round2.pt exported-clock
+PYTHONPATH="training:teacher:src:$PYTHONPATH" python training/verify_native_export.py exported-clock clock-study/test/round2 export-replay.json
+~~~
+
+The one-step deployment uses the stored crop, fixed noise and knot timing. These settings accompany the exported LeRobot weights in `decoder_training.json`. The evaluator records the hash of every applied action trace and both initial RGB frames.

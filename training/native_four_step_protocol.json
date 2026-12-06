@@ -1,0 +1,8 @@
+{
+  "purpose": "Separate primary evaluation of native GR00T with the original model architecture, two uncropped cameras, per-layout Gaussian noise stream, four Euler steps, 40 consecutive 30 Hz actions per query and the original physical gate. Only the six active columns and biases of the last native action-decoder projection can change.",
+  "parent": "9de2b282469d38d934a2ae8a9652a95fd8bf95dc2a7c9f3c22d414035cb81422",
+  "round_one": "Fit on verified home-start teacher actions from V3's earlier 32 misses. Reserve the same six whole layouts for endpoint validation, using two fixed noise draws. Use all captured phase-spaced observations on admitted training layouts.",
+  "algorithm": "Starting with frozen V3, run the actual four-step native solver, fit a ridge correction on the per-step average hidden activation with coefficient .002 and take 60% of that correction. Vary training noise between six sweeps, keep the best validation checkpoint, and reevaluate after each actual weight change. This is a local approximation to the full solver derivative.",
+  "round_two": "Run the four-step round-one learner on the separate 24 acquisition scenes. Replay old data and add only physically verified demonstrations of its missed layouts and, when eligible, verified corrections beginning on its own second-query state. Initialize from round one. Preserve the same old validation layouts.",
+  "evaluation": "Independently compare the unchanged parent and both four-step native snapshots with the same per-layout action-noise seed, incoming images, eight-second horizon and abstention-free first attempt on 32 new test and 32 new repeat layouts. Report each frozen comparison, including losses as well as gains. Keep the one-step experiment separate."
+}
