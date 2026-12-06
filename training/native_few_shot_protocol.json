@@ -1,0 +1,8 @@
+{
+  "architecture": "GR00T with the previously trained frozen workcell patch connection and action-slot biases in its native decoder",
+  "initial_data": "First eight physically verified original V3 misses, in ascending recorded layout order. No additional training demonstrations in round one.",
+  "validation": "The 24 existing physically verified validation layouts select regularization in both rounds.",
+  "acquisition": "112 untrained layouts from 74064 through 74191, excluding the 16 previously allocated validation layouts in this interval. Collect only failed trials and verify takeovers at their exact saved second-query state.",
+  "primary_comparison": "Round two trained with newly verified correction windows versus equal-sized replay of round-one windows, stratified by window length. Report change from round one and both independent cohorts.",
+  "evaluation": "32 new layouts with seed domain few_test (79000) and 32 with few_repeat (80000), same homes and raw cameras for all arms, frozen gate, teacher off. No tuning on these splits."
+}

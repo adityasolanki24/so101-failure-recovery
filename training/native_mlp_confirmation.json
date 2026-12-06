@@ -1,0 +1,8 @@
+{
+  "parent": "9de2b282469d38d934a2ae8a9652a95fd8bf95dc2a7c9f3c22d414035cb81422",
+  "study": "Independent confirmation of the frozen native two-layer decoder",
+  "basis": "The 72000 and 73000 discovery cohorts scored 1/64 before the correction round, 6/64 after and 1/64 with old-data replay. These data selected the native MLP for confirmation.",
+  "frozen_snapshots": "The round1, round2 and replay snapshots in native-mlp-study.zip. Compare the exact SHA-256s published for the discovery cohorts.",
+  "test": "Two disjoint new 64-layout cohorts mlp_confirm and mlp_confirm_repeat. Start every arm at the same home state and raw camera pair. No teacher at evaluation. No refitting, post hoc threshold selection or replacement of snapshots.",
+  "primary": "Two-sided exact paired test of round2 versus old-data replay at 0.05 across 128 confirmatory layouts. Report absolute success, gained and lost layouts and both cohorts. Round1 comparison secondary."
+}

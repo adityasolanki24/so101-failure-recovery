@@ -1,5 +1,17 @@
 # Cloud post-training
 
+For the native decoder experiments, start with the [model derivation](../docs/native-vla-math.md) and [two-round learning study](../docs/native-decoder-learning.md). The same [teacher-off evaluator](../teacher/eval_native_decoder.py) runs the frozen checkpoints from home. The [paired audit](compare_native_decoders.py) verifies action traces and initial cameras.
+
+| Native decoder experiment | Training entry point | Evaluation plan |
+| --- | --- | --- |
+| Final projection and original four-step flow | [One-step ridge update](native_decoder_fit.py) · [Four-step fit](native_multistep_decoder.py) | [One-step protocol](native_decoder_protocol.json) · [Four-step protocol](native_four_step_protocol.json) |
+| Both native motor layers | [Native decoder training](native_decoder_mlp.py) | [Discovery](native_mlp_protocol.json) · [Independent frozen confirmation](native_mlp_confirmation.json) |
+| Camera attention and replanning | [Native attention updates](native_attention_decoder.py) · [Grounded native weights](native_grounded_decoder.py) · [Receding horizon](native_feedback_decoder.py) | [Exact-state takeovers](../teacher/native_decoder_takeovers.py) |
+| More misses and physical selection | [Larger acquisition cohort](scale_native_corrections.py) · [Simulated selection and joint substitutions](native_physical_fit.py) | Two 64-layout cohorts and 16 retention layouts |
+| Early camera connection and native motor decoder | [Visual conditioning](native_visual_conditioning.py) · [Workcell fitting](native_workcell_decoder.py) | [Eight-miss curriculum](native_few_shot_protocol.json) |
+
+## Earlier experiments
+
 | Experiment | Frozen training or evaluation plan | Results |
 | --- | --- | --- |
 | Retrain native GR00T on matched target shifts and learner-state corrections | [Two-round protocol](native_pairs_pilot.json) · [Trainer](train_native_pairs.py) | [Physical results and retention](../docs/evidence/native-pairs-pilot.json) |

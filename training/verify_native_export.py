@@ -8,7 +8,7 @@ import numpy as np
 import torch
 from eval_native_decoder import attempt
 from matched_frames import MatchedRenderer
-from native_decoder_lessons import scene
+from native_decoder_lessons import OFFSETS, scene
 from native_pair_model import load_verified
 
 
@@ -19,7 +19,7 @@ def verify(model, arm):
         raise ValueError("Different trained snapshot")
     truth = next((r for r in doc["trials"] if r["success"]), doc["trials"][0])
     split = doc["split"]
-    geom = scene(split, truth["layout"] - {"test": 72000, "repeat": 73000}[split])
+    geom = scene(split, truth["layout"] - OFFSETS[split])
     policy, pre, post = load_verified(model, contract["weights_sha256"])
     if policy._groot_model.action_head.num_inference_timesteps != contract["inference_steps"]:
         raise ValueError("Saved LeRobot config restored the wrong solver")
@@ -35,6 +35,9 @@ def verify(model, arm):
             contract["noise"] == "normal",
             None,
             0.0 if contract["noise"] == "zero" else 1.0,
+            edge=contract.get("image_edge"),
+            latent=contract["noise"] == "latent-seed-8049",
+            execution_knots=contract.get("execution_knots"),
         )
     for key in (
         "initial_state_sha256",

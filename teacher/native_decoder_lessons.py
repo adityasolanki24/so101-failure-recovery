@@ -17,22 +17,32 @@ ANCHORS = (0, 32, 40, 64, 80, 96, 120, 128, 144, 160)
 CLEAR = (0.135, -0.185, 0.105)
 
 
+OFFSETS = {
+    "pilot": 71000,
+    "test": 72000,
+    "repeat": 73000,
+    "additional": 74000,
+    "confirm": 75000,
+    "confirm_repeat": 76000,
+    "phase_test": 77000,
+    "phase_repeat": 78000,
+    "few_test": 79000,
+    "few_repeat": 80000,
+    "feedback_test": 81000,
+    "feedback_repeat": 82000,
+    "mlp_confirm": 83000,
+    "mlp_confirm_repeat": 84000,
+    "ground_test": 85000,
+    "ground_repeat": 86000,
+}
+
+
 def scene(split, i):
-    offsets = {
-        "pilot": 71000,
-        "test": 72000,
-        "repeat": 73000,
-        "additional": 74000,
-        "confirm": 75000,
-        "confirm_repeat": 76000,
-        "phase_test": 77000,
-        "phase_repeat": 78000,
-    }
     for attempt in range(100):
         domain = f"native-decoder-v1/{split}/{i}/{attempt}"
         seed = int.from_bytes(hashlib.sha256(domain.encode()).digest()[:4], "big")
         try:
-            return _sample(i, seed, offsets[split] + i, split)
+            return _sample(i, seed, OFFSETS[split] + i, split)
         except RuntimeError as exc:
             if str(exc) != "Could not place the object with frozen clearance":
                 raise

@@ -1,0 +1,35 @@
+{
+  "release": "https://github.com/adityasolanki24/so101-failure-recovery/releases/tag/native-decoder-studies-v2",
+  "assets": [
+    {
+      "name": "curriculum.zip",
+      "bytes": 358705925,
+      "sha256": "16a434b0dce424eda59af593eaf1e44875af6a7556e7b20070268d9778782751"
+    },
+    {
+      "name": "native-export-verification.json",
+      "bytes": 440,
+      "sha256": "a341e016ae85c2fd59738a249be50d782bf288ce1f250568c7f9fabed906f892"
+    },
+    {
+      "name": "native-four-study.zip",
+      "bytes": 38912497,
+      "sha256": "bb816ae549665fc9b1b3fb724ba8ae45c520b7b789bfcb62d6c3511a9622fa59"
+    },
+    {
+      "name": "native-mlp-study.zip",
+      "bytes": 49381393,
+      "sha256": "f892a23cc6dca2d1f78df8a2b183430693cda2e9378187b7c046385d941b24d9"
+    },
+    {
+      "name": "native-visual-study.zip",
+      "bytes": 49219547,
+      "sha256": "96ac1c169992aecd65b6fc7586addcf5d4abaec39211abc75c5d5f7f4bb4772d"
+    },
+    {
+      "name": "original-homes.npz",
+      "bytes": 84287,
+      "sha256": "acbbf5d80645cded7099c84e6adc952e7e346885b6928ad1ae3fd4522b922ad2"
+    }
+  ]
+}

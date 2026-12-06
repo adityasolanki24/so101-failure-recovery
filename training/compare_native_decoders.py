@@ -43,8 +43,16 @@ def paired(a, b):
     loss = int((delta == -1).sum())
     n = gain + loss
     exact = min(1.0, 2 * sum(math.comb(n, k) for k in range(min(gain, loss) + 1)) / 2**n)
+    rng = np.random.default_rng(51203)
+    ids = np.array(sorted(a))
+    averages = np.zeros(20000)
+    for cohort in np.unique(ids // 1000):
+        v = delta[ids // 1000 == cohort]
+        averages += rng.choice(v, (len(averages), len(v))).sum(1) / len(delta)
+    interval = (100 * np.quantile(averages, [0.025, 0.975])).tolist()
     return {
         "layouts": len(delta),
+        "paired_bootstrap_95_pp": interval,
         "gained": gain,
         "lost": loss,
         "net_points": round(100 * delta.mean(), 3),
@@ -52,7 +60,7 @@ def paired(a, b):
     }
 
 
-def check(study):
+def check(study, physical=None):
     expected = None
     both = {}
     summary = {}
@@ -64,10 +72,23 @@ def check(study):
         if scaled
         else (("test", 72000, 32), ("repeat", 73000, 32))
     )
+    if (study / "phase_test").is_dir():
+        splits = (("phase_test", 77000, 32), ("phase_repeat", 78000, 32))
+    if (study / "mlp_confirm").is_dir():
+        splits = (("mlp_confirm", 83000, 64), ("mlp_confirm_repeat", 84000, 64))
+    if (study / "ground_test").is_dir():
+        splits = (("ground_test", 85000, 32), ("ground_repeat", 86000, 32))
+    if (study / "feedback_test").is_dir():
+        splits = (("feedback_test", 81000, 32), ("feedback_repeat", 82000, 32))
+    if (study / "few_test").is_dir():
+        splits = (("few_test", 79000, 32), ("few_repeat", 80000, 32))
     protocol = json.loads(Path(__file__).with_name("native_pairs_pilot.json").read_bytes())
     for split, start, size in splits:
         by_arm = {}
-        for path in sorted((study / split).iterdir()):
+        dirs = sorted((study / split).iterdir())
+        if scaled and physical is not None:
+            dirs.append(physical / split / "physical")
+        for path in dirs:
             if not path.is_dir():
                 continue
             doc, rows = load(path, size)
@@ -78,6 +99,8 @@ def check(study):
                 identity = protocol["parent_weights"]
             else:
                 folder = study / "weights" if (study / "weights").is_dir() else study
+                if label == "physical":
+                    folder = physical
                 identity = hashlib.sha256((folder / f"{label}.pt").read_bytes()).hexdigest()
             if identity != doc["checkpoint"]:
                 raise ValueError(f"Frozen checkpoint differs at {path}")
@@ -85,10 +108,14 @@ def check(study):
                 raise ValueError("Wrong cohort")
             if prior_hashes and prior_hashes.get(label) != doc["checkpoint"]:
                 raise ValueError("Changed frozen checkpoint")
-            meta[label] = {
+            contract = {
                 k: doc[k]
                 for k in ("parent", "checkpoint", "gate", "stride", "crop", "noise", "inference_steps")
             }
+            contract.update(image_edge=doc.get("image_edge"), execution_knots=doc.get("execution_knots"))
+            if label in meta and meta[label] != contract:
+                raise ValueError(f"Changed inference contract at {path}")
+            meta[label] = contract
             keys = {
                 i: (r["seed"], r["initial_state_sha256"], r["initial_cameras_sha256"])
                 for i, r in rows.items()
@@ -106,6 +133,25 @@ def check(study):
         prior_hashes = {a: meta[a]["checkpoint"] for a in by_arm}
         expected = None
     summary["combined"] = describe(both)
+    if scaled:
+        retention = {}
+        for label in both:
+            root = physical if label == "physical" else study
+            doc, rows = load(root / "retention" / label, 16)
+            if doc["checkpoint"] != meta[label]["checkpoint"] or set(rows) != set(range(50000, 50016)):
+                raise ValueError("Retention checkpoint or offsets differ")
+            if retention:
+                reference = next(iter(retention.values()))
+                if any(
+                    any(
+                        r[k] != reference[i][k]
+                        for k in ("seed", "initial_state_sha256", "initial_cameras_sha256")
+                    )
+                    for i, r in rows.items()
+                ):
+                    raise ValueError("Unmatched retention starts")
+            retention[label] = rows
+        summary["retention"] = describe(retention)
     return {"metadata": meta, "scores": summary}
 
 
@@ -117,6 +163,8 @@ def describe(arms):
     )
     if "replay" in arms and "round3" not in arms:
         comparisons.extend([("round1", "replay"), ("replay", "round2")])
+    if "physical" in arms:
+        comparisons.extend([("round2", "physical"), ("round3", "physical"), ("replay", "physical")])
     if "matched-control" in arms:
         comparisons.append(("matched-control", "round2"))
     return {
@@ -136,6 +184,7 @@ if __name__ == "__main__":
     args = argparse.ArgumentParser(description=__doc__)
     args.add_argument("output", type=Path)
     args.add_argument("studies", nargs="+", type=Path)
+    args.add_argument("--physical", type=Path)
     args = args.parse_args()
-    result = {path.name: check(path) for path in args.studies}
+    result = {path.name: check(path, args.physical) for path in args.studies}
     args.output.write_text(json.dumps(result, indent=2) + "\n")

@@ -136,7 +136,7 @@ def encode(runtime, examples, visual=None, optics=False):
     return result
 
 
-def train(runtime, rows, path, held, misses, stage, parent_rows=None, patch_model=None):
+def train(runtime, rows, path, held, misses, stage, parent_rows=None, patch_model=None, deployment=None):
     # Fixed held-out whole scenes and initialization across the three fitted models.
     # The round-two arms continue from the exact same round-one parameters.
     torch.manual_seed(429)
@@ -251,6 +251,8 @@ def train(runtime, rows, path, held, misses, stage, parent_rows=None, patch_mode
             "weight": (w2 - last.W[robot, :, :6]).cpu(),
             "bias": (b2 - last.b[robot, :6]).cpu(),
         }
+    if deployment:
+        package.update(deployment)
     if patch_model is not None:
         package.update(patch_model=patch_model, visual_weight=visual_weight.detach().cpu())
     torch.save(package, path)

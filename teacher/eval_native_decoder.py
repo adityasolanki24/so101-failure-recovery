@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+from contextlib import nullcontext
 from pathlib import Path
 
 import numpy as np
@@ -58,6 +59,7 @@ def attempt(
     conditioning=None,
     edge=None,
     latent=False,
+    execution_knots=None,
 ):
     layout = row["id"]
     LAYOUTS[layout] = row
@@ -100,7 +102,7 @@ def attempt(
             knots = to_sim_units(post(native.float()).cpu().numpy()[0])
             if knots.shape != (40, 6) or not np.isfinite(knots).all():
                 raise ValueError("Invalid native action")
-            used = 8 if not queries and stride == 4 else 40
+            used = execution_knots or (8 if not queries and stride == 4 else 40)
             queries.append(
                 {
                     "tick": sim.ticks,
@@ -186,6 +188,9 @@ def run(checkpoint, out, split, count, models, lessons, controls=False, snapshot
             random_noise = parent or setting.get("random_noise", False)
             scale = 1.0 if parent else setting.get("noise_scale", 1.0)
             edge = None if parent else setting.get("image_edge")
+            execution_knots = None if parent else setting.get("execution_knots")
+            if execution_knots is not None and not 1 <= execution_knots <= 40:
+                raise ValueError("Invalid number of native knots to execute")
             latent = False if parent else setting.get("latent_noise", False)
             head.num_inference_timesteps = default_steps if parent else setting.get("inference_steps", 1)
             if package is not None:
@@ -211,6 +216,7 @@ def run(checkpoint, out, split, count, models, lessons, controls=False, snapshot
                 "crop": crop,
                 "inference_steps": head.num_inference_timesteps,
                 "image_edge": edge,
+                "execution_knots": execution_knots,
                 "noise": "per-layout Gaussian"
                 if random_noise
                 else (
@@ -221,30 +227,41 @@ def run(checkpoint, out, split, count, models, lessons, controls=False, snapshot
                 "trials": [],
             }
             traces = {}
-            for spec in scenes:
-                trial, actions = attempt(
-                    policy,
-                    pre,
-                    post,
-                    renderer,
-                    spec,
-                    stride,
-                    crop,
-                    random_noise,
-                    save,
-                    scale,
-                    conditioning,
-                    edge,
-                    latent,
-                )
-                result["trials"].append(trial)
-                traces[str(trial["layout"])] = actions
-                tmp = location / "trials.tmp"
-                tmp.write_text(json.dumps(result, indent=2))
-                tmp.replace(location / "trials.json")
-                print(
-                    label, trial["layout"], trial["reason"], round(trial["max_lift_m"] * 1000, 1), flush=True
-                )
+            grounding = nullcontext()
+            if package is not None and "native_visual_heads" in package:
+                from native_attention_weights import installed
+
+                grounding = installed(head, package["native_visual_heads"])
+            with grounding:
+                for spec in scenes:
+                    trial, actions = attempt(
+                        policy,
+                        pre,
+                        post,
+                        renderer,
+                        spec,
+                        stride,
+                        crop,
+                        random_noise,
+                        save,
+                        scale,
+                        conditioning,
+                        edge,
+                        latent,
+                        execution_knots,
+                    )
+                    result["trials"].append(trial)
+                    traces[str(trial["layout"])] = actions
+                    tmp = location / "trials.tmp"
+                    tmp.write_text(json.dumps(result, indent=2))
+                    tmp.replace(location / "trials.json")
+                    print(
+                        label,
+                        trial["layout"],
+                        trial["reason"],
+                        round(trial["max_lift_m"] * 1000, 1),
+                        flush=True,
+                    )
             if conditioning is not None:
                 conditioning.close()
             np.savez_compressed(location / "actions.npz", **traces)
@@ -275,6 +292,14 @@ if __name__ == "__main__":
             "confirm_repeat",
             "phase_test",
             "phase_repeat",
+            "few_test",
+            "few_repeat",
+            "feedback_test",
+            "feedback_repeat",
+            "mlp_confirm",
+            "mlp_confirm_repeat",
+            "ground_test",
+            "ground_repeat",
         ),
         required=True,
     )

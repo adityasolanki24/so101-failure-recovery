@@ -35,9 +35,22 @@ def update_storage(path, update):
         )
     for module, (down, up) in update.get("attention_factors", {}).items():
         names[f"_groot_model.action_head.{module}.weight"] = up.float() @ down.float()
+    slices = {}
+    if "native_visual_heads" in update:
+        from native_attention_weights import replacements
+
+        for module, (axis, value) in replacements(update["native_visual_heads"]).items():
+            name = f"_groot_model.action_head.{module}"
+            if name in names:
+                raise ValueError(f"Overlapping projection updates at {name}")
+            slices[name] = (axis, value.shape[axis])
+            names[name] = value
     expected = {}
 
     def active(tensor, name):
+        if name in slices:
+            axis, size = slices[name]
+            return tensor.narrow(axis, 0, size)
         if ".attn1." in name:
             return tensor
         selected = tensor[update["robot"]]
@@ -54,7 +67,7 @@ def update_storage(path, update):
                 full = torch.frombuffer(
                     mapped, dtype=dtype, count=(end - begin) // dtype.itemsize, offset=8 + length + begin
                 ).reshape(entry["shape"])
-                replace = ".layer1." in name
+                replace = ".layer1." in name or name in slices
                 view = active(full, name)
                 if delta.shape != view.shape:
                     raise ValueError("Unexpected native decoder dimensions")
@@ -92,9 +105,15 @@ def export(parent, delta, destination):
             "stride": update["stride"],
             "crop": update["crop"],
             "inference_steps": cfg["num_inference_timesteps"],
+            "image_edge": update.get("image_edge"),
+            "execution_knots": update.get("execution_knots"),
             "noise": "normal"
             if update.get("random_noise")
-            else ("zero" if update.get("noise_scale") == 0 else "fixed-seed-8049"),
+            else (
+                "latent-seed-8049"
+                if update.get("latent_noise")
+                else ("zero" if update.get("noise_scale") == 0 else "fixed-seed-8049")
+            ),
         }
         (tmp / "decoder_training.json").write_text(json.dumps(contract, indent=2) + "\n")
         tmp.rename(destination)

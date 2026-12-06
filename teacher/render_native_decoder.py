@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 
 import numpy as np
-from native_decoder_lessons import scene
+from native_decoder_lessons import OFFSETS, scene
 from render_readout_pair import write_panels
 
 from so101_recovery.volo.pick_gate import GATE, LAYOUTS, PickScene, PickScore
@@ -17,8 +17,9 @@ def sample(sim, score):
     return rgb, max(0.0, score.max_lift_m * 1000)
 
 
-def render(split, out):
-    arms = [json.loads((split / label / "trials.json").read_bytes()) for label in ("round1", "round2")]
+def render(split, out, before_arm="round1", after_arm="round2"):
+    labels = (before_arm, after_arm)
+    arms = [json.loads((split / label / "trials.json").read_bytes()) for label in labels]
     before, after = next(
         (a, b)
         for a, b in zip(*(arm["trials"] for arm in arms), strict=True)
@@ -29,10 +30,10 @@ def render(split, out):
             raise ValueError("Unmatched pair")
     layout = before["layout"]
     cohort = arms[0]["split"]
-    spec = scene(cohort, layout - {"test": 72000, "repeat": 73000}[cohort])
+    spec = scene(cohort, layout - OFFSETS[cohort])
     LAYOUTS[layout] = spec
     panels = []
-    for label, trial in zip(("round1", "round2"), (before, after), strict=True):
+    for label, trial in zip(labels, (before, after), strict=True):
         sim = PickScene(layout, hz=30, width=640, height=480)
         try:
             score = PickScore(float(sim.object_pos(GATE["target"])[2]))
@@ -68,4 +69,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("split", "out"):
         parser.add_argument(name, type=Path)
+    parser.add_argument("--before-arm", default="round1")
+    parser.add_argument("--after-arm", default="round2")
     render(**vars(parser.parse_args()))
