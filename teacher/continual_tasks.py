@@ -49,8 +49,9 @@ def new_scene(row):
 
 
 class TaskScore:
-    def __init__(self, sim, task, color, origins=None):
+    def __init__(self, sim, task, color, origins=None, *, bowl_xy=BOWL):
         self.sim, self.task, self.name = sim, task, color + "_block"
+        self.bowl_xy = bowl_xy
         sim._red = sim.env.model.geom(self.name).id
         self.origins = origins or {n: sim.object_pos(n).tolist() for n in sim.objects}
         self.reason = None
@@ -81,7 +82,7 @@ class TaskScore:
         elif self.task == "place":
             good = (
                 self.bilateral_lift
-                and np.linalg.norm(pos[:2] - BOWL) <= 0.032
+                and np.linalg.norm(pos[:2] - self.bowl_xy) <= 0.032
                 and pos[2] < 0.018
                 and not fixed
                 and not moving
