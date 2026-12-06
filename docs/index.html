@@ -38,9 +38,10 @@
       <section class="section data-section" id="transfer" aria-labelledby="transfer-heading">
         <div class="section-intro">
           <h2 id="transfer-heading">Recovery on longer tasks and a different arm</h2>
+          <p>On 64 unseen layouts the native pick checkpoint picked 46 times and placed once. After learning from eight placement corrections per training run, it picked 34 times and placed twice. The second independent fit added no placements.</p>
           <p>The original SO-101 hybrid completed 33/36 single tasks, 6/12 two-stage tasks and 2/12 three-stage tasks. On 64 new starts, a placement controller trained on four demonstrations finished the full push–place–pick sequence <strong>39/64</strong> times when it took over immediately and <strong>7/64</strong> times when it waited six native commands.</p>
           <p>On all 50 Meta-World tasks, choosing between a trained Sawyer waypoint policy and frozen SmolVLA by task completed <strong>322/500</strong> unseen starts. SmolVLA alone completed 277/500, and the privileged scripted experts completed 493/500.</p>
-          <p><a href="transfer-benchmark.html#placement-feedback">See what changed with an earlier placement handoff</a> · <a href="transfer-benchmark.html#metaworld">Compare all 50 Sawyer tasks</a></p>
+          <p><a href="transfer-benchmark.html#native-retention">See what happened to picking after native placement training</a> · <a href="transfer-benchmark.html#placement-feedback">Compare placement handoffs</a> · <a href="transfer-benchmark.html#metaworld">Compare all 50 Sawyer tasks</a></p>
         </div>
         <figure class="replay"><video width="960" height="390" playsinline muted controls preload="metadata" aria-label="Matched continuous two- and three-stage SO-101 trials" src="evidence/native-transfer/so101-chains.mp4"></video><figcaption>First layout and color order in both long-horizon cohorts. The left panel shows retrained native motor weights. The right panel shows V3 with the learned recovery head.</figcaption></figure>
       </section>

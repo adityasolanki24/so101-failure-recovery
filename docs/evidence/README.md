@@ -8,6 +8,7 @@ Each row links an experimental question to its recorded outcomes. The videos sho
 
 | Question | Records |
 | --- | --- |
+| Did the native pick checkpoint learn placement and retain picking? | [Paired outcomes](native-retention/scorecard.json) · [Same-scene replay](native-retention/comparison.mp4) · [Method](../native-retention.md) |
 | Why did the second stage fail, and did corrections beat fresh teaching after an earlier handoff? | [Paired placements and full chains](placement-feedback/scorecard.json) · [Video](placement-feedback/comparison.mp4) · [Study](../placement-feedback.md) |
 | What did native retraining, longer SO-101 sequences and the comparison to SmolVLA produce? | [Paired scorecard](native-transfer/scorecard.json) · [All 50 tasks](../transfer-benchmark.html) · [Six matched replays](native-transfer/metaworld.mp4) |
 | Can a new recovery head learn three skills from native V3 failures? | [Paired scorecard](continual-landmark/result.json) · [Video of matched trials](continual-landmark/examples.mp4) · [Mathematics and study](../landmark-learning.md) |

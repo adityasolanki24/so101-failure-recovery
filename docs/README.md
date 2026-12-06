@@ -4,6 +4,7 @@ RecoverArm studies whether a simulated SO-101 arm can pick a block on its own af
 
 | Research question | Report and implementation |
 | --- | --- |
+| Can the trained pick checkpoint learn placement and retain picking with shared native weights? | [Matched native retraining and retention](native-retention.md) · [Teacher-off footage and scores](transfer-benchmark.html#native-retention) |
 | Does an earlier placement handoff or teaching from the student's own misses help? | [Paired placement study](placement-feedback.md) · [Nine controllers on two independent cohorts](transfer-benchmark.html#placement-feedback) |
 | Does the recovery head work on longer tasks or on a different arm? | [Public-policy benchmark](transfer-benchmark.html) · [Method and reproduction](transfer-benchmark.md) |
 | Can a hybrid policy learn pick, place and push sequentially from native GR00T failures? | [Architecture, results and paired controls](landmark-learning.md) · [Experiment tracker](run-tracker.html?study=landmark&round=3&step=train) |

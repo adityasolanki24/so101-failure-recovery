@@ -27,7 +27,7 @@
 <div class="wrap">
   <header>
     <a class="brand" href="./"><span class="mark" aria-hidden="true"></span>RecoverArm</a>
-    <nav aria-label="Study navigation"><a href="#placement-feedback">Placement feedback</a><a href="#metaworld">Meta-World</a><a href="#variants">Unseen tasks</a><a href="#so101">SO-101</a><a href="#corrections">Learning from misses</a></nav>
+    <nav aria-label="Study navigation"><a href="#native-retention">Native skill retention</a><a href="#placement-feedback">Placement feedback</a><a href="#metaworld">Meta-World</a><a href="#variants">Unseen tasks</a><a href="#so101">SO-101</a><a href="#corrections">Learning from misses</a></nav>
   </header>
   <main>
     <div class="intro">
@@ -37,6 +37,14 @@
     </div>
     <p id="status" role="status">Loading recorded outcomes…</p>
     <p><a href="run-tracker.html?study=transfer&amp;round=1&amp;step=train">Replay the native weight update</a></p>
+    <section class="section" id="native-retention">
+      <h2>Can GR00T learn to place and still pick?</h2>
+      <p>We started from the verified native pick checkpoint. Two copies learned placement from eight demonstrations each, one selected from the robot’s misses and one from fresh homes. For each independent training run, all three checkpoints received the same 32 unseen layouts under both instructions. The bowl and distractors changed position with every layout.</p>
+      <p id="retention-result" role="status">Loading native outcomes…</p>
+      <div class="table-wrap"><table><caption>Teacher-off successes out of 32 per training run. The last column counts placements under the pick instruction.</caption><thead><tr><th>Native policy</th><th>Run</th><th>Pick</th><th>Place</th><th>Placed when asked to pick</th></tr></thead><tbody id="retention-rows"></tbody></table></div>
+      <figure><video controls playsinline preload="metadata" width="960" aria-label="The native checkpoint before and after teaching, picking and placing on the first test home of each run" src="evidence/native-retention/comparison.mp4"></video><figcaption>Top row, pick instruction. Bottom row, placement instruction. The first scheduled layout from each independent run is shown for all three policies. Each panel holds its final frame when the judge ends the attempt.</figcaption></figure>
+      <p><a href="https://github.com/adityasolanki24/so101-failure-recovery/blob/main/docs/native-retention.md">Method and retention criterion</a> · <a href="run-tracker.html?study=retention&amp;round=2&amp;step=train">Training flowchart</a> · <a href="evidence/native-retention/scorecard.json">Individual trials</a> · <a href="https://github.com/adityasolanki24/so101-failure-recovery/releases/tag/native-retention-v1">Weights and trajectories</a></p>
+    </section>
     <section class="section" id="placement-feedback">
       <h2>Can a robot learn better placement from its misses?</h2>
       <p>In the earlier three-stage test, all nine collateral-motion failures happened on GR00T’s third placement command. This follow-up tests immediate handoff, a lift before moving sideways, and a fresh camera observation every six commands. Each of two independent training runs compared corrections from eight student misses with eight fresh demonstrations.</p>
@@ -152,6 +160,22 @@
     byId('placement-effect').textContent='On the same 64 starts, teaching from misses gained '+pair.wins+' placements and lost '+pair.losses+' compared with fresh demonstrations. The difference was '+(100*pair.difference).toFixed(1)+' percentage points (95% paired interval '+span[0]+' to '+span[1]+'). '+(data.passed?'This met the prespecified threshold for a repeatable advantage.':'That interval includes zero. These trials leave open whether selecting misses is better than collecting fresh demonstrations.');
   }
   loadPlacement().catch(()=>{byId('placement-effect').textContent='Placement outcomes could not be loaded. Reload to try again.'});
+  async function loadRetention() {
+    const response=await fetch('evidence/native-retention/scorecard.json');
+    if(!response.ok)throw Error('Missing native retention outcomes');
+    const data=await response.json();
+    const names={parent:'Starting pick checkpoint',misses:'Taught from placement misses',fresh:'Taught from fresh placements'};
+    for(const [arm,label] of Object.entries(names)){
+      const scores=data.counts[arm];
+      ['A','B'].forEach((bank,i)=>row(byId('retention-rows'),[label,bank,scores.pick[i],scores.place[i],scores.place_on_pick[i]]));
+    }
+    const sum=values=>values.reduce((total,n)=>total+n,0);
+    const counts=data.counts;
+    const passed=Object.keys(data.decision).filter(arm=>data.decision[arm].passes);
+    const verdict=passed.length ? 'The combined learning and retention criterion was met by '+passed.map(arm=>names[arm]).join(' and ')+'.' : 'Neither update met the combined placement-learning and pick-retention criterion.';
+    byId('retention-result').textContent='Across 64 unseen homes, the starting checkpoint picked '+sum(counts.parent.pick)+' and placed '+sum(counts.parent.place)+'. After teaching from misses it picked '+sum(counts.misses.pick)+' and placed '+sum(counts.misses.place)+'. With fresh demonstrations it picked '+sum(counts.fresh.pick)+' and placed '+sum(counts.fresh.place)+'. '+verdict;
+  }
+  loadRetention().catch(()=>{byId('retention-result').textContent='Native retention outcomes could not be loaded. Reload to try again.'});
 </script>
 </body>
 </html>
