@@ -5,6 +5,7 @@
     "train_seeds": [64000,64059],
     "test_seeds": [104000,104009],
     "routing_calibration_seeds": [99000,99004],
+    "routing_control": "Apply the identical five-start rule to the same frozen SmolVLA and the absolute-waypoint ablation. This uses equal task calibration, demonstrations and action interface. Compare selected policies on the identical 500 test starts.",
     "routing": "Exploratory task-level combination declared before reading full-suite test scores. On five disjoint calibration starts per task, evaluate both frozen policies with the same first image. Select the waypoint student only if it wins more calibration episodes; ties retain the public SmolVLA. Reuse the exact selected constituent's actual test rollout for each of the 500 paired starts, and verify its action trace and a seeded physical replay per task. No test outcomes or online success signal select the policy.",
     "lessons": 12,
     "horizon": 500,

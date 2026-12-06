@@ -34,7 +34,7 @@ def run(args):
                 finally:
                     env.close()
             continue
-        if args.mode == "rgb-landmark":
+        if args.mode in ("rgb-landmark", "absolute"):
             while (
                 not (source / "model.json").exists()
                 and not (source / "unavailable.json").exists()
@@ -42,12 +42,18 @@ def run(args):
                 time.sleep(3)
             if (source / "model.json").exists():
                 for f in ("model.json", "sensor.npz"):
-                    shutil.copyfile(source / f, part / f)
+                    if not (part / f).exists():
+                        staged = part / f".{args.mode}-{f}.tmp"
+                        shutil.copyfile(source / f, staged)
+                        staged.replace(part / f)
         path = part / (args.mode + ".json")
         rows = json.loads(path.read_bytes()) if path.exists() else []
         for seed in list(seeds)[len(rows) :]:
             first = part / f"first-{seed}.npz"
-            if args.mode == "rgb-landmark" and (source / "unavailable.json").exists():
+            if (
+                args.mode in ("rgb-landmark", "absolute")
+                and (source / "unavailable.json").exists()
+            ):
                 with np.load(first) as z:
                     row = {
                         "arm": args.mode,
@@ -70,5 +76,5 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for k in ("protocol", "out", "assets"):
         p.add_argument(k, type=Path)
-    p.add_argument("mode", choices=("frames", "rgb-landmark", "smolvla"))
+    p.add_argument("mode", choices=("frames", "rgb-landmark", "absolute", "smolvla"))
     run(p.parse_args())

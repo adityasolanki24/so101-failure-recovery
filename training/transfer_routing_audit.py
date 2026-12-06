@@ -19,6 +19,8 @@ def run(protocol, out):
     full = read(out / "mt50-audit.json")
     calibrated = {}
     selected = {}
+    control = {}
+    control_counts = {}
     count = {}
     replayed = 0
     trace_hashes = {}
@@ -28,18 +30,29 @@ def run(protocol, out):
     }
     for i, t in enumerate(sorted(ENV_POLICY_MAP)):
         folder = out / "routing" / t
-        records = {a: read(folder / (a + ".json")) for a in ("rgb-landmark", "smolvla")}
+        records = {
+            a: read(folder / (a + ".json"))
+            for a in ("rgb-landmark", "smolvla", "absolute")
+        }
         for rows in records.values():
             if [r["seed"] for r in rows] != seeds:
                 raise ValueError("Incomplete router calibration")
-        for a, b in zip(*records.values(), strict=True):
-            if (a["initial"], a["image"]) != (b["initial"], b["image"]):
+        for matched in zip(*records.values(), strict=True):
+            if len({(a["initial"], a["image"]) for a in matched}) != 1:
                 raise ValueError("Unmatched calibration")
         totals = {a: sum(r["success"] for r in rows) for a, rows in records.items()}
         choice = (
             "rgb-landmark" if totals["rgb-landmark"] > totals["smolvla"] else "smolvla"
         )
-        calibrated[t] = {"counts": totals, "selected": choice}
+        control_choice = (
+            "absolute" if totals["absolute"] > totals["smolvla"] else "smolvla"
+        )
+        calibrated[t] = {
+            "counts": totals,
+            "selected": choice,
+            "control_selected": control_choice,
+        }
+        control_counts[t] = full["counts"][t][control_choice]
         count[t] = 0
         for key, row in reference[choice].items():
             if key[0] != t:
@@ -49,6 +62,7 @@ def run(protocol, out):
             count[t] += int(row["success"])
             trace = out / "mt50" / t / f"{choice}-{key[1]}.npz"
             selected[key] = dict(row, selected=choice)
+            control[key] = reference[control_choice][key]
             trace_hashes[f"{t}/{key[1]}"] = hashlib.sha256(
                 trace.read_bytes()
             ).hexdigest()
@@ -61,11 +75,13 @@ def run(protocol, out):
         a: paired(selected, reference[a], lambda k: k[0])
         for a in ("smolvla", "rgb-landmark", "expert")
     }
+    comparisons["absolute selector"] = paired(selected, control, lambda k: k[0])
     atomic(
         out / "router-audit.json",
         {
             "calibration": calibrated,
             "counts": count,
+            "control_counts": control_counts,
             "comparisons": comparisons,
             "audited_replays": replayed,
             "trace_sha256": trace_hashes,
