@@ -1,0 +1,18 @@
+{
+  "study": "native-retention-v1",
+  "parent_sha256": "0e03ff9b8fcea99e2c531b30edb3311d27fcf19100038a4eeaca7e3446e891ea",
+  "banks": [
+    "a",
+    "b"
+  ],
+  "training_examples": 8,
+  "max_candidates": 64,
+  "replay_homes": 8,
+  "test_layouts": 32,
+  "teacher": "Frozen Astra-authored ASPIRE placement program from placement-feedback-v1, without the post-push retract. Start from home. Calibrate the bowl reference to the actual randomized fixture; localize the red block with existing RGB-D tools. Admit only full successful demonstrations replayed through the deployed four-tick knot clock.",
+  "selection": "Use disjoint, independently seeded geometry streams for both arms, both banks, replay homes, and held-out tests. Screen the unmodified native pick checkpoint under the place instruction. Rewind its misses to the identical starting state. In the fresh arm accept the same number of verified demonstrations without screening the parent outcome. Report failure prevalence and screening cost.",
+  "tasks": "Red-block pick uses the published gate, instructions and 240-tick horizon. Red-block placement requires bilateral lift, release inside the actual bowl and 0.4 s of open-jaw settling without disturbing another block, within 300 ticks. Pick and place tests share the exact same layouts and start states. Each bank includes one complete 4 by 8 stratified workcell grid with independent random block and bowl positions.",
+  "deployment": "Same two cameras, published workcell crop, deterministic OSMesa frames, one Euler step, seed 8049 latent noise, four ticks per action knot and native observation at ticks 0,32,192. A single shared checkpoint acts on the language instruction for both skills.",
+  "training": "Cache frozen native action-token inputs and normalized six-joint targets. Learn a residual in 512 available hidden units of the existing shared two-layer ReLU motor decoder. Start each arm at identical parent outputs. Distill parent pick predictions from eight independent training homes and from the same teacher views with the pick instruction. Equal weight to placement and pick distillation, split the latter equally by source. Train 400 AdamW steps with fixed seed 3049, RMS input scaling, learning rate 0.0015, no weight decay; fold learned units into the native tensors. No task switch or extra model at inference.",
+  "decision": "A branch passes sequential learning if placement improves on its parent in each bank and the pooled paired 95% percentile interval excludes zero, while pick success declines by no more than 10 percentage points in each bank and the lower one-sided 95% pooled bound exceeds -10 points. A benefit specific to selecting failures additionally requires placement wins over fresh in each bank and a positive lower two-sided 95% bound. Bootstrap 20000 times within each bank, keeping the two tasks paired by layout. No retraining or threshold tuning after observing held-out outcomes."
+}
