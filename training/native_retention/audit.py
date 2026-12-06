@@ -27,7 +27,7 @@ def paired(first, second):
     }
 
 
-def replay(path):
+def replay(path, placement_diagnostics=None):
     r = read(path)
     with np.load(path.with_suffix(".npz")) as z:
         a = z["actions"]
@@ -56,12 +56,35 @@ def replay(path):
             or len(a) != r["ticks"]
         ):
             raise ValueError(f"Different physical outcome: {path}")
+        if r["task"] == "place" and placement_diagnostics is not None:
+            xy = sim.object_pos("red_block")[:2]
+            placement_diagnostics.append(
+                {
+                    "bank": r["bank"],
+                    "arm": r["arm"],
+                    "index": r["index"],
+                    "bilateral_lift": score.bilateral_lift,
+                    "final_bowl_distance_mm": float(
+                        1000 * np.linalg.norm(xy - sim.layout["bowl_xy"])
+                    ),
+                }
+            )
     finally:
         sim.env.close()
     return r
 
 
 def main(out):
+    publish(
+        out,
+        "verify",
+        "running",
+        "Replaying all held-out joint-command traces in physics",
+        round_id=4,
+        done=0,
+        total=576,
+        unit="held-out trials",
+    )
     arms = ("parent", "misses", "fresh")
     tasks = ("pick", "place", "place_on_pick")
     data = {
@@ -70,6 +93,7 @@ def main(out):
         for t in tasks
     }
     rows, scans, fits = [], {}, {}
+    placement_diagnostics = []
     training_seeds, test_seeds = set(), set()
     for b, bank in enumerate(CFG["banks"]):
         acquisition = [
@@ -100,7 +124,10 @@ def main(out):
             group = []
             for arm in arms:
                 for task in tasks:
-                    r = replay(out / "test" / bank / str(i) / f"{arm}-{task}.json")
+                    r = replay(
+                        out / "test" / bank / str(i) / f"{arm}-{task}.json",
+                        placement_diagnostics,
+                    )
                     if (r["arm"], r["task"], r["index"], r["bank"]) != (
                         arm,
                         task,
@@ -129,6 +156,17 @@ def main(out):
                 raise ValueError("Duplicate held-out layout")
             test_seeds.add(seed)
             rows.extend(group)
+            if (i + 1) % 4 == 0:
+                publish(
+                    out,
+                    "verify",
+                    "running",
+                    "Verified terminal state and both camera-matched inputs",
+                    round_id=4,
+                    done=len(rows),
+                    total=576,
+                    unit="held-out trials",
+                )
     if training_seeds & test_seeds or len(rows) != len(arms) * len(tasks) * len(
         test_seeds
     ):
@@ -175,6 +213,7 @@ def main(out):
         "training": fits,
         "acquisition": scans,
         "training_home_placement": revisit,
+        "placement_replay_diagnostics": placement_diagnostics,
         "decision": decision,
         "selection_wins": selection_wins,
         "verified_trials": len(rows),

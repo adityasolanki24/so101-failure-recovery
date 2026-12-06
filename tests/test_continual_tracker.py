@@ -45,3 +45,30 @@ def test_wrong_object_fails_the_named_block_task(monkeypatch):
         assert not score.metrics()["success"]
     finally:
         sim.env.close()
+
+
+def test_placement_judge_scores_the_configured_bowl(monkeypatch):
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "teacher"))
+    from continual_tasks import TaskScore, geometry, new_scene
+
+    from so101_recovery.volo.pick_gate import LAYOUTS
+
+    row = geometry("variable-bowl", 0)
+    row["bowl_xy"] = [0.27, -0.10]
+    monkeypatch.setitem(LAYOUTS, row["id"], row)
+    sim = new_scene(row)
+    try:
+        actual = TaskScore(sim, "place", "red", bowl_xy=row["bowl_xy"])
+        fixed = TaskScore(sim, "place", "red")
+        block = sim.env.data.body("red_block").xpos
+        block[2] += 0.05
+        for score in (actual, fixed):
+            score.observe(0.1, block[2], True, True, 0.0)
+        block[:] = [*row["bowl_xy"], 0.01]
+        for time in (0.2, 0.6):
+            for score in (actual, fixed):
+                score.observe(time, block[2], False, False, 1.0)
+        assert actual.metrics()["success"]
+        assert not fixed.metrics()["success"]
+    finally:
+        sim.env.close()
