@@ -36,6 +36,7 @@ On its own blind cohort, SmolVLA recorded **1/32** finalized picks after fine-tu
 | Watch the experiment or present it | [Project page](https://adityasolanki24.github.io/so101-failure-recovery/) · [Interactive pipeline](https://adityasolanki24.github.io/so101-failure-recovery/presentation/pipeline.html) · [Presenter notes and slide downloads](docs/presentation/present.md) |
 | Check a number against its trials | [Evidence index](docs/evidence/README.md) · [Detailed GR00T analysis](docs/learned-pick.md) |
 | Understand the system | [Architecture](docs/architecture.md) · [How complete picks and corrections enter training](docs/vla-training-design.md) |
+| Understand how the VLA learns | [Action-head mathematics, measured joint response and the next continual-learning experiment](docs/native-vla-math.md) |
 | Run a demo or replay a recording | [Standalone ASPIRE-inspired demo](aspire_demo/README.md) · [Reproduction and setup](docs/reproduction.md) |
 | Work on the runtime or a physical arm | [VoLo runtime](src/so101_recovery/volo/) · [Proxy and hardware guide](docs/volo-howto.md) · [Physical VLA interface](docs/hardware-vla.md) |
 | Collect lessons, train, or serve a policy | [Teacher](teacher/README.md) · [Training](training/README.md) · [Cloud inference](cloud/README.md) · [Antioch simulation](docs/antioch-howto.md) |
