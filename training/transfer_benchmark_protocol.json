@@ -1,0 +1,89 @@
+{
+  "study": "native-transfer-v1",
+  "full_metaworld": {
+    "tasks": "All 50 task names from Meta-World 3.1.2 ENV_POLICY_MAP, in sorted order",
+    "train_seeds": [64000,64059],
+    "test_seeds": [104000,104009],
+    "routing_calibration_seeds": [99000,99004],
+    "routing": "Exploratory task-level combination declared before reading full-suite test scores. On five disjoint calibration starts per task, evaluate both frozen policies with the same first image. Select the waypoint student only if it wins more calibration episodes; ties retain the public SmolVLA. Reuse the exact selected constituent's actual test rollout for each of the 500 paired starts, and verify its action trace and a seeded physical replay per task. No test outcomes or online success signal select the policy.",
+    "lessons": 12,
+    "horizon": 500,
+    "arms": ["rgb-landmark","absolute","smolvla","expert"],
+    "evaluation": "Independent demonstration bank, fresh randomized physical starts. Use official physics success, original published expert per task and pinned lerobot/smolvla_metaworld. Every arm gets the same first camera exposure. Count an unavailable task model as zero autonomous successes on its ten starts and disclose it. Do not discard difficult tasks. Full task coverage under this few-shot protocol is distinct from a published leaderboard score."
+  },
+  "prior": "continual-landmark-v1",
+  "unseen_wall_variants": {
+    "targets": "Every official name ending in -wall-v3 whose counterpart without -wall exists. Map each target to that counterpart by name only. Deploy the exact frozen source sensor and waypoints on the target without target examples or selection.",
+    "test_seeds": [114000,114009],
+    "arms": ["source-only","target-trained","smolvla","expert"],
+    "evaluation": "Exploratory paired test on new seeds following the six-task confirmation. All four methods receive the same first image and the same 500-step limit. Compare source-only to independently fitted target-specific weights, released SmolVLA and privileged scripted experts. Replay one predetermined seed for every method and task."
+  },
+  "prior_release_sha256": "92656e4fb9421e8be668b3ca47d172e86de297df25a8ebf42e75734a31afa9d8",
+  "native_fit": "Fit a shared 6-channel residual on the stock SO-101 motor decoder using dense 20-tick windows and a 0.5-weight target-color contrast. Choose ridge regularization on the second bank, then refit both banks. Test only on new layouts.",
+  "so101": {
+    "layouts": 6,
+    "single_tasks": [
+      "pick",
+      "place",
+      "push"
+    ],
+    "colors": [
+      "red",
+      "blue"
+    ],
+    "chains": [
+      "push first named block then place the other",
+      "place first named block then push the other"
+    ],
+    "phase_ticks": 300,
+    "long_confirmation": "Six further unseen layouts, both color assignments: push A, place B in the bowl, then pick and hold A. All five policies receive the current instruction at fixed 300-tick boundaries. Require three ordered scores plus both final goal states. A's pickup supersedes its initial push position. Share the exact first camera pair.",
+    "native_chunk": 40,
+    "arms": [
+      "public",
+      "parent",
+      "misses",
+      "uniform",
+      "hybrid"
+    ],
+    "scoring": "Both stages get 300 ticks with an explicit stage instruction and no reset. Require both original stage verdicts and retain the first object's goal at the end. Every policy transitions at the fixed deadline. The hybrid also gets an explicit task parser."
+  },
+  "metaworld": {
+    "version": "3.1.2",
+    "correction_followup": {
+      "acquisition_range": [72000, 72012],
+      "fresh_range": [73000, 73032],
+      "confirmation_range": [93000, 93016],
+      "setup_audit": "An initial diagnostic used y=0.6 for every Sawyer home. The public environment specifies y=0.4 for faucet and hammer. Use env.hand_init_pos for every task, replay the original cohort, repeat acquisition and compare all policies on fresh 93000-series seeds with shared first exposures.",
+      "max_added": 8,
+      "method": "Exploratory follow-up after early original benchmark scores. For each of the same six tasks, collect the first eight successful teacher takeovers from failed acquisitions at half the original median demo duration, capped at 75 steps. Refit from the 12 original examples plus these full spliced trajectories or equally many new successful expert trajectories. Freeze all three branches and compare on entirely new matched seeds. All ranges are half-open."
+    },
+    "mujoco": "3.3.0",
+    "tasks": [
+      "drawer-open-v3",
+      "door-open-v3",
+      "faucet-close-v3",
+      "hammer-v3",
+      "peg-insert-side-v3",
+      "assembly-v3"
+    ],
+    "lessons": 12,
+    "train_seeds": [
+      61000,
+      61059
+    ],
+    "test_seeds": [
+      81000,
+      81015
+    ],
+    "horizon": 500,
+    "arms": [
+      "expert",
+      "rgb-landmark",
+      "state-landmark",
+      "absolute",
+      "smolvla"
+    ],
+    "reference": "Public Farama scripted policy for each task. Collect first 12 successful expert demonstrations by training seed. Learn task-specific relative waypoint heads; estimate object reference once from initial corner2 RGB via centered image ridge. Absolute control matches fitter and servo. State-landmark supplied object position as a privileged reference. Released SmolVLA gets official RGB orientation, state, task prompt and both saved processors.",
+    "success": "Official task success reached at any step, same reset and horizon. Randomized held-out geometries, custom six-task subset. No tuning on test seeds."
+  }
+}
