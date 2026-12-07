@@ -11,6 +11,7 @@ from episodes import digest, read, write
 from handoff import advance, place_gate
 from matched_frames import MatchedRenderer
 from physical_ai.control import end_effector_pose
+from run_tracker import publish
 from transport_audit import paired
 
 HORIZON = 108
@@ -199,6 +200,17 @@ def main(prior, wait):
                 }
                 write(folder / "result.json", row)
                 rows.append(row)
+                if len(rows) % 4 == 0:
+                    publish(
+                        prior,
+                        "evaluate",
+                        "running",
+                        "Compared the visual and fixed destinations on reserved layouts",
+                        round_id=3,
+                        done=len(rows),
+                        total=32,
+                        unit="reserved layouts",
+                    )
     scores = {
         arm: np.array(
             [[r["arms"][arm]["success"] for r in rows if r["bank"] == b] for b in BANKS]

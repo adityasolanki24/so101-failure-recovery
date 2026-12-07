@@ -38,8 +38,15 @@ def test_mirror_follows_teaching_images_in_both_worker_layouts(tmp_path, monkeyp
     worker, local = tmp_path / "worker", tmp_path / "local"
     publish(worker, "teacher", "running", "Captured grasp", overhead="front.jpg", wrist="wrist.jpg")
     publish(worker, "decision", "complete", "Finished", run_finished=True)
-    files = {"events.jsonl": (worker / "events.jsonl").read_bytes(),
-             prefix + "front.jpg": b"front", prefix + "wrist.jpg": b"wrist"}
+    # Distinct events may share a timestamp on a coarser system clock.
+    records = events(worker)
+    records[1]["time"] = records[0]["time"]
+    (worker / "events.jsonl").write_bytes(b"".join((json.dumps(e) + "\n").encode() for e in records))
+    files = {
+        "events.jsonl": (worker / "events.jsonl").read_bytes(),
+        prefix + "front.jpg": b"front",
+        prefix + "wrist.jpg": b"wrist",
+    }
     origin = "http://127.0.0.1:19052/"
 
     def open_worker(url, timeout):

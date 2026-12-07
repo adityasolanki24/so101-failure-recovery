@@ -8,6 +8,7 @@ import torch
 from bowl_cue import test_cue
 from continual_tasks import new_scene
 from episodes import CFG, digest, read, write
+from frame_transport import locate_bowl, trial
 from handoff import advance, place_gate
 from matched_frames import MatchedRenderer
 from native_decoder_lessons import commands
@@ -23,7 +24,9 @@ def load_head(student, path):
     return weights
 
 
-def place(student, camera, row, head):
+def place(student, camera, row, head=None, *, profile=None):
+    if (head is None) == (profile is None):
+        raise ValueError("Choose a native head or a goal-relative profile")
     sim = new_scene(row)
     try:
         gate = place_gate(sim)
@@ -33,8 +36,13 @@ def place(student, camera, row, head):
                 break
             if sim.ticks != tick:
                 raise ValueError("Unexpected query clock")
-            student.install(head if tick == 192 else student.original)
             obs = camera.observation(sim)
+            if tick == 192 and profile is not None:
+                xy = locate_bowl(obs["observation.images.overhead"])
+                goal = np.array(profile["fixed_goal"]) if xy is None else xy
+                tape.extend(trial(sim, gate, profile, goal))
+                break
+            student.install(head if tick == 192 else student.original)
             knots, *_ = student.query(obs, "place" if tick == 192 else "pick")
             tape.extend(
                 advance(sim, gate, commands(knots[:used], sim.env.data.ctrl.copy(), 4))
@@ -84,6 +92,32 @@ def verify(checkpoint, out):
                 "demonstration_revisits": attempts,
             }
         test_cue(student, camera, out, heads)
+        frame_scores = read(out / "frame" / "scorecard.json")
+        for bank in heads:
+            chosen = next(
+                (
+                    r
+                    for r in frame_scores["trials"]
+                    if r["bank"] == bank and r["arms"]["visual"]["success"]
+                ),
+                next(r for r in frame_scores["trials"] if r["bank"] == bank),
+            )
+            key = Path("test") / bank / str(chosen["index"])
+            layout = read(out / key / "new_fit.json")["layout"]
+            result, actions = place(
+                student, camera, layout, profile=read(out / "frame" / f"{bank}.json")
+            )
+            prefix = np.load(out / key / "shared.npz")["prefix"]
+            suffix = np.load(out / "frame" / key / "visual.npz")["actions"]
+            np.testing.assert_array_equal(actions, np.concatenate((prefix, suffix)))
+            if result != chosen["arms"]["visual"]["metrics"]:
+                raise ValueError("Uninterrupted goal-relative rollout differs")
+            report[bank]["goal_relative"] = {
+                "layout": layout["id"],
+                "ticks": len(actions),
+                "metrics": result,
+                "actions_sha256": digest(actions),
+            }
     write(out / "uninterrupted.json", report)
     print(
         {
@@ -99,11 +133,14 @@ if __name__ == "__main__":
     sub = p.add_subparsers(dest="command", required=True)
     check = sub.add_parser("verify")
     check.add_argument("out", type=Path)
-    run = sub.add_parser("place")
-    run.add_argument("head", type=Path)
-    run.add_argument(
-        "layout", type=Path, help="JSON geometry or study trial containing a layout"
-    )
+    for mode in ("place", "frame-place"):
+        run = sub.add_parser(mode)
+        run.add_argument(
+            "weights", type=Path, help="Native .pt head or goal-relative .json profile"
+        )
+        run.add_argument(
+            "layout", type=Path, help="JSON geometry or study trial containing a layout"
+        )
     args = p.parse_args()
     if args.command == "verify":
         verify(args.checkpoint, args.out)
@@ -111,7 +148,10 @@ if __name__ == "__main__":
         student = Student(args.checkpoint)
         row = read(args.layout)
         with MatchedRenderer() as camera:
-            score, tape = place(
-                student, camera, row.get("layout", row), load_head(student, args.head)
+            policy = (
+                {"head": load_head(student, args.weights)}
+                if args.command == "place"
+                else {"profile": read(args.weights)}
             )
+            score, tape = place(student, camera, row.get("layout", row), **policy)
         print(score, digest(tape))

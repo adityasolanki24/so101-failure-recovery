@@ -27,7 +27,7 @@
 <div class="wrap">
   <header>
     <a class="brand" href="./"><span class="mark" aria-hidden="true"></span>RecoverArm</a>
-    <nav aria-label="Study navigation"><a href="#native-retention">Native skill retention</a><a href="#placement-feedback">Placement feedback</a><a href="#metaworld">Meta-World</a><a href="#variants">Unseen tasks</a><a href="#so101">SO-101</a><a href="#corrections">Learning from misses</a></nav>
+    <nav aria-label="Study navigation"><a href="#native-transport">Grasp to release</a><a href="#native-retention">Skill retention</a><a href="#placement-feedback">Placement feedback</a><a href="#metaworld">Meta-World</a><a href="#variants">Unseen tasks</a><a href="#so101">SO-101</a><a href="#corrections">Learning from misses</a></nav>
   </header>
   <main>
     <div class="intro">
@@ -37,6 +37,22 @@
     </div>
     <p id="status" role="status">Loading recorded outcomes…</p>
     <p><a href="run-tracker.html?study=transfer&amp;round=1&amp;step=train">Replay the native weight update</a></p>
+    <section class="section" id="native-transport">
+      <h2>From a GR00T grasp to a released block</h2>
+      <p id="transport-finding"></p>
+      <p>Each bank trained on eight verified corrections from states the robot reached using its original pick policy. On a placement request, that policy moved the arm for 192 ticks. The new motor weights then controlled the final 108 ticks. All controllers attempted the same 32 new layouts in each bank.</p>
+      <div class="table-wrap"><table><caption>Successful releases in the bowl, scored from the start of the episode</caption><thead><tr><th scope="col">Placement controller</th><th scope="col">Bank A</th><th scope="col">Bank B</th><th scope="col">Total</th></tr></thead><tbody id="transport-results"></tbody></table></div>
+      <p id="transport-comparison" role="status">Loading paired outcomes…</p>
+      <p id="transport-cue"></p>
+      <figure><video controls playsinline preload="metadata" width="1280" aria-label="Four transport controllers replay the same starting grasp in each bank" src="evidence/native-transport/comparison.mp4"></video><figcaption>First scheduled test layout in each bank. All four columns share the same native pickup. The last column gives the calibrated teacher the bowl coordinates.</figcaption></figure>
+      <p><a href="https://github.com/adityasolanki24/so101-failure-recovery/blob/main/docs/native-transport.md">System diagram and methods</a> · <a href="run-tracker.html?study=transport&amp;round=2&amp;step=train">Watch the training flowchart</a> · <a href="evidence/native-transport/scorecard.json">Per-layout outcomes</a> · <a href="https://github.com/adityasolanki24/so101-failure-recovery/releases/tag/native-transport-v1">Weights and trajectories</a></p>
+      <h3 id="goal-relative">Does learning the movement relative to the visible goal help?</h3>
+      <p>After the first 12 primary layouts, we reserved 32 still-unopened layouts for this comparison. GR00T performed the same pickup. A separate controller learned the path from the same eight demonstrations per bank and tracked it using inverse kinematics and joint feedback. Its matched control always aimed at the mean training destination. The simulated bowl is a flat circular target.</p>
+      <div class="table-wrap"><table><caption>Placements on the reserved layouts</caption><thead><tr><th scope="col">Controller after pickup</th><th scope="col">Bank A</th><th scope="col">Bank B</th><th scope="col">Total</th></tr></thead><tbody id="relative-results"></tbody></table></div>
+      <p id="relative-comparison" role="status">Loading goal-relative outcomes…</p>
+      <figure><video controls playsinline preload="metadata" width="1280" aria-label="Same pickup followed by native, fixed-goal, camera-guided or teacher commands" src="evidence/native-transport/frame-comparison.mp4"></video><figcaption>First successful camera-guided placement in each bank, or the first scheduled layout if that bank had no success. The table includes every reserved layout.</figcaption></figure>
+      <p><a href="evidence/native-transport/frame-scorecard.json">All reserved trials</a> · <a href="evidence/native-transport/bowl-cue.json">Native camera intervention</a> · <a href="https://github.com/adityasolanki24/so101-failure-recovery/blob/73dc582/training/native_transport/frame-protocol.json">Secondary comparison protocol</a></p>
+    </section>
     <section class="section" id="native-retention">
       <h2>Can GR00T learn to place and still pick?</h2>
       <p>We started from the verified native pick checkpoint. Two copies learned placement from eight demonstrations each, one selected from the robot’s misses and one from fresh homes. For each independent training run, all three checkpoints received the same 32 unseen layouts under both instructions. The bowl and distractors changed position with every layout.</p>
@@ -160,6 +176,59 @@
     byId('placement-effect').textContent='On the same 64 starts, teaching from misses gained '+pair.wins+' placements and lost '+pair.losses+' compared with fresh demonstrations. The difference was '+(100*pair.difference).toFixed(1)+' percentage points (95% paired interval '+span[0]+' to '+span[1]+'). '+(data.passed?'This met the prespecified threshold for a repeatable advantage.':'That interval includes zero. These trials leave open whether selecting misses is better than collecting fresh demonstrations.');
   }
   loadPlacement().catch(()=>{byId('placement-effect').textContent='Placement outcomes could not be loaded. Reload to try again.'});
+  async function loadTransport() {
+    const response = await fetch('evidence/native-transport/scorecard.json');
+    if (!response.ok) throw Error('Missing transport scorecard');
+    const data = await response.json();
+    const names = {
+      'direct-place': 'Original checkpoint, place instruction throughout',
+      parent: 'Original checkpoint, switch instructions at tick 192',
+      previous_fit: 'Earlier whole-episode fit, used after tick 192',
+      new_fit: 'New native fit from reached grasps',
+      mean: 'Fixed mean of the same eight demonstrations',
+      teacher: 'Calibrated teacher from the same grasp'
+    };
+    const total = arm => data.counts[arm].reduce((a, b) => a + b, 0);
+    for (const [arm, name] of Object.entries(names)) {
+      row(byId('transport-results'), [name, ...data.counts[arm].map(n => n + '/32'), total(arm) + '/64']);
+    }
+    byId('transport-finding').textContent =
+      'GR00T placed ' + total('new_fit') + '/64 blocks with the newly trained weights. Switching instructions at the same time with the original weights placed ' +
+      total('parent') + '/64. Replaying a fixed average of the demonstrations placed ' + total('mean') + '/64.';
+    const paired = data.paired.parent;
+    const points = x => (x > 0 ? '+' : '') + (x * 100).toFixed(1);
+    byId('transport-comparison').textContent =
+      'Against the routed original, retraining gained ' + paired.wins + ' placements and lost ' + paired.losses +
+      ' on matched layouts. The success rate changed by ' + points(paired.delta) +
+      ' percentage points (paired 95% interval ' + paired.ci95.map(points).join(' to ') +
+      '). The separate original pick instruction succeeded on ' + total('direct-pick') + '/64 layouts.';
+    const cueResponse = await fetch('evidence/native-transport/bowl-cue.json');
+    if (cueResponse.ok) {
+      const cue = await cueResponse.json();
+      const sum = values => values.reduce((a, b) => a + b, 0);
+      byId('transport-cue').textContent = 'When only the bowl in the final camera views was moved, the native head placed ' +
+        sum(cue.wrong_counts) + '/64 blocks in the true target, compared with ' + sum(cue.true_counts) +
+        '/64 using the correct views. Across the ' + cue.queries + ' starts reaching that query, the median change in jaw position toward the displayed target was ' +
+        cue.median_projection_mm.toFixed(1) + ' mm at tick 252.';
+    }
+  }
+  loadTransport().catch(() => { byId('transport-comparison').textContent = 'The recorded transport scores could not be loaded.'; });
+  async function loadRelative() {
+    const response = await fetch('evidence/native-transport/frame-scorecard.json');
+    if (!response.ok) throw Error('Missing goal-relative scorecard');
+    const data = await response.json();
+    const names = {visual: 'Learned path to the visible bowl', fixed: 'Same path to a fixed goal',
+      new_fit: 'Retrained native placement weights', parent: 'Routed original checkpoint', teacher: 'Calibrated teacher'};
+    for (const [arm, name] of Object.entries(names)) {
+      const [a, b] = data.counts[arm];
+      row(byId('relative-results'), [name, a + '/16', b + '/16', (a + b) + '/32']);
+    }
+    const paired = data.paired.fixed;
+    byId('relative-comparison').textContent = 'Using the observed goal gained ' + paired.wins +
+      ' placements and lost ' + paired.losses + ' compared with using a fixed destination on the same starts. The paired 95% interval for the difference was ' +
+      paired.ci95.map(x => (100 * x).toFixed(1)).join(' to ') + ' percentage points.';
+  }
+  loadRelative().catch(() => { byId('relative-comparison').textContent = 'The goal-relative scores could not be loaded.'; });
   async function loadRetention() {
     const response=await fetch('evidence/native-retention/scorecard.json');
     if(!response.ok)throw Error('Missing native retention outcomes');

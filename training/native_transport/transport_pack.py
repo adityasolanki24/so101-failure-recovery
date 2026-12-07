@@ -8,6 +8,8 @@ from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
+from run_tracker import publish
+
 
 def pack(out, source, dest):
     report = json.loads((out / "scorecard.json").read_bytes())
@@ -36,6 +38,21 @@ def pack(out, source, dest):
     (out / "runtime.json").write_text(json.dumps(runtime, indent=2))
     if not (out / "comparison.mp4").stat().st_size:
         raise ValueError("Missing video")
+    if (
+        not (out / "frame" / "comparison.mp4").stat().st_size
+        or not (out / "bowl-cue.json").is_file()
+    ):
+        raise ValueError("Incomplete secondary evidence")
+    publish(
+        out,
+        "decision",
+        "complete",
+        "Verified the native head, the camera intervention and the goal-relative controller",
+        round_id=4,
+        run_finished=True,
+        native=report["counts"],
+        goal_relative=frame["counts"],
+    )
     with ZipFile(dest.with_suffix(".partial"), "w", ZIP_DEFLATED, compresslevel=3) as z:
         for file in sorted(out.rglob("*")):
             if (

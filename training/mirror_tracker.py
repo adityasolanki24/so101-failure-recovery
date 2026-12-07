@@ -20,7 +20,7 @@ def mirror(worker, folder):
     frames = folder / "frames"
     frames.mkdir(exist_ok=True)
     existing = events(folder)
-    seen = {e["time"] for e in existing}
+    seen = {json.dumps(e, sort_keys=True) for e in existing}
 
     def fetch(name):
         with urlopen(worker.rstrip("/") + "/" + name, timeout=8) as response:
@@ -89,7 +89,8 @@ def mirror(worker, folder):
                     continue
                 event = json.loads(line)
                 data = event["data"]
-                if event["time"] in seen:
+                key = json.dumps(event, sort_keys=True)
+                if key in seen:
                     continue
                 weights(event)
                 if data.get("camera"):
@@ -100,7 +101,7 @@ def mirror(worker, folder):
                     image(data["wrist"])
                 with (folder / "events.jsonl").open("ab") as out:
                     out.write(line)
-                seen.add(event["time"])
+                seen.add(key)
                 if data.get("run_finished"):
                     return
         except OSError as exc:

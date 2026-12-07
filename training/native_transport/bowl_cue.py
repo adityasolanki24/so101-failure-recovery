@@ -7,6 +7,7 @@ from continual_tasks import new_scene
 from episodes import digest, read, write
 from handoff import advance, place_gate
 from native_decoder_lessons import commands
+from run_tracker import publish
 from transport_audit import paired
 
 
@@ -48,6 +49,17 @@ def test_cue(student, camera, out, heads):
     for bank in ("a", "b"):
         student.install(heads[bank])
         for i in range(32):
+            if i % 8 == 0:
+                publish(
+                    out,
+                    "verify",
+                    "running",
+                    "Moving only the bowl in the final camera views",
+                    round_id=4,
+                    done=(0 if bank == "a" else 32) + i,
+                    total=64,
+                    unit="paired camera interventions",
+                )
             folder = out / "test" / bank / str(i)
             r = read(folder / "new_fit.json")
             row = r["layout"]

@@ -1,0 +1,14 @@
+{
+  "worker_utc_file_times": {
+    "native_heads_frozen": "2026-12-07T03:23:25.294087+00:00",
+    "first_primary_score": "2026-12-07T03:23:29.647501+00:00",
+    "relative_heads_frozen": "2026-12-07T03:29:26.525447+00:00",
+    "first_reserved_score": "2026-12-07T03:33:35.196104+00:00"
+  },
+  "files": {
+    "native_heads_frozen": "frozen.json",
+    "first_primary_score": "test/a/0/direct-pick.json",
+    "relative_heads_frozen": "frame/frozen.json",
+    "first_reserved_score": "test/a/16/direct-pick.json"
+  }
+}

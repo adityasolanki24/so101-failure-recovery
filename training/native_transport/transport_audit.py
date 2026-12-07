@@ -165,11 +165,10 @@ def summarize(out, wait):
     write(out / "scorecard.json", results)
     publish(
         out,
-        "decision",
+        "verify",
         "complete",
         "Verified all 448 physical replays and compared the frozen controllers",
         round_id=4,
-        run_finished=True,
         counts=counts,
         paired=results["paired"]["parent"],
     )

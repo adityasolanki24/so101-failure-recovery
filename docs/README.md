@@ -4,6 +4,7 @@ RecoverArm studies whether a simulated SO-101 arm can pick a block on its own af
 
 | Research question | Report and implementation |
 | --- | --- |
+| Can a placement head learn from the grasps GR00T actually reaches? | [Phase swaps, system diagram and training method](native-transport.md) · [Matched placements](transfer-benchmark.html#native-transport) |
 | Can the trained pick checkpoint learn placement and retain picking with shared native weights? | [Matched native retraining and retention](native-retention.md) · [Teacher-off footage and scores](transfer-benchmark.html#native-retention) |
 | Does an earlier placement handoff or teaching from the student's own misses help? | [Paired placement study](placement-feedback.md) · [Nine controllers on two independent cohorts](transfer-benchmark.html#placement-feedback) |
 | Does the recovery head work on longer tasks or on a different arm? | [Public-policy benchmark](transfer-benchmark.html) · [Method and reproduction](transfer-benchmark.md) |
