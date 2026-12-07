@@ -524,7 +524,9 @@
       let frames = null;
       const recording = new URLSearchParams(location.search).get("study");
       const landmarkRecording = recording === "landmark";
-      const evidenceFolder = recording === "retention"
+      const evidenceFolder = recording === "transport"
+        ? "evidence/native-transport"
+        : recording === "retention"
         ? "evidence/native-retention"
         : recording === "placement"
         ? "evidence/placement-feedback"
@@ -538,6 +540,14 @@
       const isTransfer = () => recording === "transfer" || packet?.run === "native-transfer-v1";
       const isPlacement = () => recording === "placement" || packet?.run === "placement-feedback-v1";
       const isRetention = () => recording === "retention" || packet?.run === "native-retention-v1";
+      const isTransport = () => recording === "transport" || packet?.run === "native-transport-v1";
+      const transportSteps = {
+        setup: "Load the trained GR00T pick checkpoint",
+        teacher: "Replay placement failures and verify corrections",
+        train: "Fit the two native motor layers for placement",
+        evaluate: "Compare controllers from the same grasp",
+        decision: "Score placements on both unseen banks",
+      };
       const retentionSteps = {
         setup: "Verify the trained native pick checkpoint",
         rollout: "Attempt placement with the pick checkpoint",
@@ -576,7 +586,7 @@
       let playback = null,
         roundEvents = [];
       const roundName = (r) =>
-        (isRetention() ? {0: "Verify the parent", 1: "Collect teaching data", 2: "Fit shared native weights", 3: "Test both instructions", 4: "Replay and decision"} : isPlacement() ? {0: "Shared push trajectories", 1: "Fit the placement parents", 2: "Matched teaching", 4: "Held-out placements", 5: "Replayed chains and decision"} : isTransfer() ? {1: "Native motor training", 3: "Sawyer correction lessons", 4: "SO-101 trials", 5: "Public benchmark"} : {
+        (isTransport() ? {0: "Load the checkpoint", 1: "Collect corrections", 2: "Train the transport weights", 3: "Test matched placements", 4: "Compare outcomes"} : isRetention() ? {0: "Verify the parent", 1: "Collect teaching data", 2: "Fit shared native weights", 3: "Test both instructions", 4: "Replay and decision"} : isPlacement() ? {0: "Shared push trajectories", 1: "Fit the placement parents", 2: "Matched teaching", 4: "Held-out placements", 5: "Replayed chains and decision"} : isTransfer() ? {1: "Native motor training", 3: "Sawyer correction lessons", 4: "SO-101 trials", 5: "Public benchmark"} : {
           0: "Setup",
           1: "Pick",
           2: "Place",
@@ -652,8 +662,9 @@
           Number(el("cursor").value) + 1 + "/" + view.length;
         el("play").textContent = playback === null ? "Replay round" : "Pause";
         const placement = isPlacement();
-        const retention = isRetention();
-        const stages = retention ? retentionSteps : placement ? placementSteps : steps;
+        const transport = isTransport();
+        const retention = isRetention() || transport;
+        const stages = transport ? transportSteps : retention ? retentionSteps : placement ? placementSteps : steps;
         const order = (placement || retention) ? Object.keys(stages) : keys;
         const observed = (placement || retention) && head ? all.slice(0, all.indexOf(head) + 1) : history;
         const states = Object.fromEntries(observed.map((e) => [e.stage, e]));
@@ -737,7 +748,7 @@
           archived || latest?.data?.run_finished
             ? "Latest event"
             : "Follow live";
-        el("loop").textContent = retention ? "Both instructions use the same native weights."
+        el("loop").textContent = transport ? "The original pick policy controls the first 192 ticks. A placement request switches motor weights for the last 108." : retention ? "Both instructions use the same native weights."
           : placement
           ? "Pair the same test layouts across both teaching methods."
           : "↳ Next round begins with the accepted policy";
@@ -948,7 +959,7 @@
                   (e) =>
                     e.stage === step &&
                     (e.data.done > 0 ||
-                      ((isLandmark() || isTransfer() || isPlacement() || isRetention()) && e.state === "complete")),
+                      ((isLandmark() || isTransfer() || isPlacement() || isRetention() || isTransport()) && e.state === "complete")),
                 );
                 if (index >= 0) seek(index);
                 if (
