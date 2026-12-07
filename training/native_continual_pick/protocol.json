@@ -1,0 +1,9 @@
+{
+  "name": "native-continual-pick-v1",
+  "task": "Red-block lift ≥30 mm with bilateral jaw contact held 0.4 seconds under the original 240-tick force gate. Two camera images and proprioception. All test actions come from native GR00T.",
+  "start": "Earlier eight-demo native pick model R1 and the previously published failure-corrected R2. R2's delta SHA256 is 97d8346d3c940a9e2d1f4085c2e6437c8c8b5f598699ac4428869c3896053e8a.",
+  "acquisition": "R2 attempts 48 fresh starts and R3 attempts another 48 independent starts. Teacher restores each actual failed policy's state at its tick-32 query. Retain only verified four-tick-clock teacher takeovers. Recoveries contribute one labeled 40-knot window each. Add new windows to R2's historic feature bank, preserving its labels and validation split, and refit the two native action-decoder layers with the existing native ridge procedure. The frozen native visual pathway is identical throughout. No skill router, separate controller or runtime teacher.",
+  "control": "Retrain the same two layers on R2's original corpus plus an equal number of replayed old 40-knot windows. Two updates share identical supervision, solver and validation budgets apart from the source of added labels.",
+  "test": "Freeze R3, R4 and the replay control before opening two unseen stratified banks of 32 starts each. Compare R1, R2, R3, R4, R4-replay on paired starts, unchanged cameras, solver and action clock. The two banks are independent test layouts for one training chain. Also replay R3 and R4 on both acquisition cohorts to diagnose correction and retention.",
+  "decision": "Primary R4 vs R2 on 64 fresh layouts. Require a win in each bank and an exact two-sided paired binomial p<0.05. For a successive-improvement claim require both adjacent comparisons R3 vs R2 and R4 vs R3 to pass the same rule. Report discordant pairs and 95% bank-stratified paired bootstrap intervals (20,000 replicates, seed 8049)."
+}
