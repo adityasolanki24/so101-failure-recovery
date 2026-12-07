@@ -524,7 +524,7 @@
       let frames = null;
       const recording = new URLSearchParams(location.search).get("study");
       const landmarkRecording = recording === "landmark";
-      const evidenceFolder = recording === "transport"
+      const evidenceFolder = recording === "native-pick" ? "evidence/native-continual-pick" : recording === "transport"
         ? "evidence/native-transport"
         : recording === "retention"
         ? "evidence/native-retention"
@@ -541,6 +541,16 @@
       const isPlacement = () => recording === "placement" || packet?.run === "placement-feedback-v1";
       const isRetention = () => recording === "retention" || packet?.run === "native-retention-v1";
       const isTransport = () => recording === "transport" || packet?.run === "native-transport-v1";
+      const isNativePick = () => recording === "native-pick" || packet?.run === "native-continual-pick-v1";
+      const nativePickSteps = {
+        setup: "Load the native GR00T pick checkpoint",
+        rollout: "Attempt 48 fresh layouts",
+        teacher: "Restore misses and verify corrections",
+        train: "Refit and freeze the native motor weights",
+        evaluate: "Test frozen policies on paired unseen layouts",
+        verify: "Replay saved commands and reload the checkpoint",
+        decision: "Compare gains and regressions",
+      };
       const transportSteps = {
         setup: "Load the trained GR00T pick checkpoint",
         teacher: "Replay placement failures and verify corrections",
@@ -587,7 +597,7 @@
       let playback = null,
         roundEvents = [];
       const roundName = (r) =>
-        (isTransport() ? {0: "Load the checkpoint", 1: "Collect corrections", 2: "Train the transport weights", 3: "Test matched placements", 4: "Compare outcomes"} : isRetention() ? {0: "Verify the parent", 1: "Collect teaching data", 2: "Fit shared native weights", 3: "Test both instructions", 4: "Replay and decision"} : isPlacement() ? {0: "Shared push trajectories", 1: "Fit the placement parents", 2: "Matched teaching", 4: "Held-out placements", 5: "Replayed chains and decision"} : isTransfer() ? {1: "Native motor training", 3: "Sawyer correction lessons", 4: "SO-101 trials", 5: "Public benchmark"} : {
+        (isNativePick() ? {0: "Starting checkpoint", 3: "First new update", 4: "Second new update", 5: "Unseen layouts", 6: "Verification and decision"} : isTransport() ? {0: "Load the checkpoint", 1: "Collect corrections", 2: "Train the transport weights", 3: "Test matched placements", 4: "Compare outcomes"} : isRetention() ? {0: "Verify the parent", 1: "Collect teaching data", 2: "Fit shared native weights", 3: "Test both instructions", 4: "Replay and decision"} : isPlacement() ? {0: "Shared push trajectories", 1: "Fit the placement parents", 2: "Matched teaching", 4: "Held-out placements", 5: "Replayed chains and decision"} : isTransfer() ? {1: "Native motor training", 3: "Sawyer correction lessons", 4: "SO-101 trials", 5: "Public benchmark"} : {
           0: "Setup",
           1: "Pick",
           2: "Place",
@@ -664,8 +674,9 @@
         el("play").textContent = playback === null ? "Replay round" : "Pause";
         const placement = isPlacement();
         const transport = isTransport();
-        const retention = isRetention() || transport;
-        const stages = transport ? transportSteps : retention ? retentionSteps : placement ? placementSteps : steps;
+        const nativePick = isNativePick();
+        const retention = isRetention() || transport || nativePick;
+        const stages = nativePick ? nativePickSteps : transport ? transportSteps : retention ? retentionSteps : placement ? placementSteps : steps;
         const order = (placement || retention) ? Object.keys(stages) : keys;
         const observed = (placement || retention) && head ? all.slice(0, all.indexOf(head) + 1) : history;
         const states = Object.fromEntries(observed.map((e) => [e.stage, e]));
@@ -687,7 +698,7 @@
         for (const key of order) {
           const rec = states[key];
           const complete = (retention && rec && (states.decision?.data.run_finished ||
-            (key === "evaluate" && rec.data.done === rec.data.total) ||
+            (key === "evaluate" && rec.data.done !== undefined && rec.data.done === rec.data.total) ||
             (transport && key === "teacher" && rec.data.done === rec.data.total))) || placement && rec && (
             states.decision?.data.run_finished ||
             (key === "setup" && states.rollout) ||
@@ -750,7 +761,7 @@
           archived || latest?.data?.run_finished
             ? "Latest event"
             : "Follow live";
-        el("loop").textContent = transport ? "The original pick policy controls the first 192 ticks. A placement request switches motor weights for the last 108." : retention ? "Both instructions use the same native weights."
+        el("loop").textContent = nativePick ? "Each updated GR00T policy generates the next round of misses. The teacher acts during data collection." : transport ? "The original pick policy controls the first 192 ticks. A placement request switches motor weights for the last 108." : retention ? "Both instructions use the same native weights."
           : placement
           ? "Pair the same test layouts across both teaching methods."
           : "↳ Next round begins with the accepted policy";
