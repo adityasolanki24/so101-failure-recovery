@@ -1,0 +1,14 @@
+{
+  "study": "native-continual-pick-v1/reward-confirmation",
+  "reason": "The prespecified secondary reward endpoint gained six and lost zero picks against R2 on the first 64 reserved homes. This confirmation was registered after that comparison and before evaluating either checkpoint on the new layouts. No fitting, search or checkpoint selection on confirmation layouts.",
+  "frozen_baseline": "97d8346d3c940a9e2d1f4085c2e6437c8c8b5f598699ac4428869c3896053e8a",
+  "frozen_candidate": "f7803d754110b820ce6dee0656870f44d5642c41b9ea745047f89a18521d8c5d",
+  "cohorts": {
+    "spatial_a": 254000,
+    "spatial_b": 255000,
+    "reward_rep_c": 256000,
+    "reward_rep_d": 257000
+  },
+  "test": "32 homes per bank in the native-continual-pick-v1/ domain. The first two banks were already allocated to the separate spatial architecture test and have not been evaluated at registration. The other two banks are new. Run the two frozen policies side by side from home with matching seeds, initial images, joint states and native inference settings. Independently replay all 256 trajectories in physics. Verify that the repeated baseline on spatial_a and spatial_b agrees with the independently run spatial benchmark at every control tick.",
+  "decision": "Single confirmatory contrast is reward4 versus R2 on the new 128 homes, excluding the discovery 64. Require positive net change on each 64-home half and a two-sided exact paired binomial p<0.05 on all 128. Report all four bank counts, gains and regressions, a bank-stratified 95% paired bootstrap interval with 20,000 resamples and seed 8049, and the earlier results separately. One frozen training chain, same simulated pick task. This validates the endpoint only; it does not test monotonic improvement across adjacent training rounds."
+}
