@@ -106,7 +106,21 @@ def events(folder, *, with_controls=False):
     lines = path.read_bytes().splitlines(keepends=True)
     records = [json.loads(line) for line in lines if line.endswith(b"\n")]
     if with_controls:
+        changes_file = folder / "decoder-changes.json"
+        changes = (
+            {item["sha256"]: item for item in json.loads(changes_file.read_bytes()).values()}
+            if changes_file.is_file()
+            else {}
+        )
         for record in records:
+            digest = record["data"].get("weights")
+            updated = changes.get(digest) if isinstance(digest, str) else None
+            if updated and record["stage"] == "train":
+                tensors = updated["tensors"]
+                record["data"]["parent_checkpoint"] = updated["parent"]
+                record["data"]["motor_entries_changed"] = sum(t["changed_entries"] for t in tensors.values())
+                for name, tensor in tensors.items():
+                    record["data"][name + " change L2"] = round(tensor["change_l2"], 6)
             fitted = landmark_waypoints(folder, record)
             if fitted:
                 record["data"]["fitted_waypoints"] = fitted

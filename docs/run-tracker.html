@@ -698,7 +698,7 @@
         for (const key of order) {
           const rec = states[key];
           const complete = (retention && rec && (states.decision?.data.run_finished ||
-            (key === "evaluate" && rec.data.done !== undefined && rec.data.done === rec.data.total) ||
+            (!nativePick && key === "evaluate" && rec.data.done !== undefined && rec.data.done === rec.data.total) ||
             (transport && key === "teacher" && rec.data.done === rec.data.total))) || placement && rec && (
             states.decision?.data.run_finished ||
             (key === "setup" && states.rollout) ||
