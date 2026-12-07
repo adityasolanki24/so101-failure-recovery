@@ -7,7 +7,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 from continual_tasks import new_scene
-from episodes import read
+from episodes import read, write
 from handoff import HANDOFF, place_gate
 
 PANELS = {
@@ -18,10 +18,13 @@ PANELS = {
 }
 
 
-def frames(folder, arm):
-    trial = read(folder / f"{arm}.json")
+def frames(folder, arm, alternate=None):
+    trial = read(folder / ("new_fit.json" if alternate else f"{arm}.json"))
+    success = (
+        read(alternate / "result.json")["arms"][arm] if alternate else trial["metrics"]
+    )["success"]
     prefix = np.load(folder / "shared.npz")["prefix"]
-    suffix = np.load(folder / f"{arm}.npz")["actions"]
+    suffix = np.load((alternate or folder) / f"{arm}.npz")["actions"]
     tape = np.concatenate((prefix, suffix.reshape(-1, 6)))
     sim = new_scene(trial["layout"])
     result = []
@@ -36,19 +39,45 @@ def frames(folder, arm):
                 else:
                     rgb = sim.env.camera_observation(320, 192, camera="overview")["rgb"]
                     result.append(rgb[:, :, ::-1].copy())
-        if gate.metrics()["success"] != trial["metrics"]["success"]:
+        if gate.metrics()["success"] != success:
             raise ValueError("Video outcome differs")
-        return result, len(tape), trial["metrics"]["success"]
+        return result, len(tape), success
     finally:
         sim.env.close()
 
 
-def render(out):
-    panels = {
-        (bank, arm): frames(out / "test" / bank / "0", arm)
-        for bank in ("a", "b")
-        for arm in PANELS
-    }
+def render(out, relative=False):
+    titles = PANELS
+    dest = out
+    indices = {"a": 0, "b": 0}
+    if relative:
+        dest = out / "frame"
+        titles = {
+            "new_fit": "Retrained native weights",
+            "fixed": "Fixed destination",
+            "visual": "Camera-guided destination",
+            "teacher": "Calibrated teacher",
+        }
+        rows = read(dest / "scorecard.json")["trials"]
+        for bank in indices:
+            indices[bank] = next(
+                (
+                    r["index"]
+                    for r in rows
+                    if r["bank"] == bank and r["arms"]["visual"]["success"]
+                ),
+                16,
+            )
+        write(
+            dest / "video-layouts.json",
+            {"first_visual_success_or_first_scheduled": indices},
+        )
+    panels = {}
+    for bank, index in indices.items():
+        folder = Path("test") / bank / str(index)
+        for arm in titles:
+            alternate = dest / folder if arm in ("fixed", "visual") else None
+            panels[bank, arm] = frames(out / folder, arm, alternate)
     command = [
         "ffmpeg",
         "-v",
@@ -73,7 +102,7 @@ def render(out):
         "yuv420p",
         "-movflags",
         "+faststart",
-        str(out / "comparison.mp4"),
+        str(dest / "comparison.mp4"),
     ]
 
     def label(image, text, x, y):
@@ -92,7 +121,7 @@ def render(out):
         for k in range(60):
             canvas = np.full((490, 1280, 3), 248, np.uint8)
             tick = min(300, 6 * (k + 1))
-            for j, (arm, title) in enumerate(PANELS.items()):
+            for j, (arm, title) in enumerate(titles.items()):
                 x = j * 320
                 label(canvas, title, x + 8, 23)
                 for r, bank in enumerate(("a", "b")):
@@ -117,4 +146,6 @@ def render(out):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("out", type=Path)
-    render(p.parse_args().out)
+    p.add_argument("--relative", action="store_true")
+    args = p.parse_args()
+    render(args.out, args.relative)

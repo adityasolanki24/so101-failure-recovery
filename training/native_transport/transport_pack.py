@@ -11,6 +11,9 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 def pack(out, source, dest):
     report = json.loads((out / "scorecard.json").read_bytes())
+    frame = json.loads((out / "frame" / "scorecard.json").read_bytes())
+    if frame["replayed"] != 64:
+        raise ValueError("Incomplete goal-relative comparison")
     verify = json.loads((out / "uninterrupted.json").read_bytes())
     if report["replayed"] != 448 or any(
         len(verify[b]["demonstration_revisits"]) != 8 for b in ("a", "b")

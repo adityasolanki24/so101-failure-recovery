@@ -1,5 +1,7 @@
 import json
+from io import BytesIO
 from pathlib import Path
+from urllib.error import HTTPError
 
 import pytest
 
@@ -25,6 +27,33 @@ def test_tracker_waits_for_complete_events_and_deduplicates_frames(tmp_path, mon
     assert result == {"events": 3, "camera_references": 2, "distinct_images": 1}
     pictures = json.loads((tmp_path / "recording" / "frames.json").read_bytes())
     assert pictures["names"]["frames/a.jpg"] == pictures["names"]["frames/b.jpg"]
+
+
+@pytest.mark.parametrize("prefix", ["", "frames/"])
+def test_mirror_follows_teaching_images_in_both_worker_layouts(tmp_path, monkeypatch, prefix):
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "training"))
+    import mirror_tracker
+    from run_tracker import events, publish
+
+    worker, local = tmp_path / "worker", tmp_path / "local"
+    publish(worker, "teacher", "running", "Captured grasp", overhead="front.jpg", wrist="wrist.jpg")
+    publish(worker, "decision", "complete", "Finished", run_finished=True)
+    files = {"events.jsonl": (worker / "events.jsonl").read_bytes(),
+             prefix + "front.jpg": b"front", prefix + "wrist.jpg": b"wrist"}
+    origin = "http://127.0.0.1:19052/"
+
+    def open_worker(url, timeout):
+        path = url.removeprefix(origin)
+        if path not in files:
+            raise HTTPError(url, 404, "Missing", {}, None)
+        return BytesIO(files[path])
+
+    monkeypatch.setattr(mirror_tracker, "urlopen", open_worker)
+    monkeypatch.setattr(mirror_tracker.time, "sleep", lambda _: pytest.fail("Incomplete mirror"))
+    mirror_tracker.mirror(origin, local)
+    assert (local / "frames" / "front.jpg").read_bytes() == b"front"
+    assert (local / "frames" / "wrist.jpg").read_bytes() == b"wrist"
+    assert events(local) == events(worker)
 
 
 def test_wrong_object_fails_the_named_block_task(monkeypatch):
