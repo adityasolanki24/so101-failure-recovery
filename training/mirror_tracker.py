@@ -35,7 +35,13 @@ def mirror(worker, folder):
         target = frames / leaf
         if not target.exists():
             pending = target.with_suffix(".part")
-            pending.write_bytes(fetch(name))
+            try:
+                raw = fetch(name)
+            except HTTPError as err:
+                if err.code != 404 or name.startswith("frames/"):
+                    raise
+                raw = fetch("frames/" + leaf)
+            pending.write_bytes(raw)
             pending.replace(target)
 
     def controls(cam):
