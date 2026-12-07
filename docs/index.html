@@ -59,6 +59,7 @@
         <div class="section-intro">
           <p class="overline">Native GR00T / Learning from its own misses</p>
           <h2 id="decoder-heading">Can the robot learn the pick it missed?</h2>
+          <p>Changing GR00T’s own motor biases raised held-out picks from 40/64 to 46/64. In the independent confirmation, the same two checkpoints picked <strong>84/128 and 90/128</strong>. <a href="transfer-benchmark.html#native-picking">See the paired results and replay</a></p>
           <p>After eight initial motor demonstrations, GR00T picked 58/112 acquisition homes. A fixed grasp script recovered 54 misses from the learner’s actual states. The next native motor fit used those lessons and the original demonstrations.</p>
           <p class="definition">From the same original missed homes, the corrected learner picked 43/54 and old-data replay picked 4/54. On 16 older homes the learner went from 8 to 9 picks.</p>
           <p class="table-links"><a href="report.html#native-decoder">Method and controls</a> · <a href="evidence/native-decoder-study.json">Paired outcomes</a> · <a href="evidence/native-mass-export-verification.json">Checkpoint replay</a></p>

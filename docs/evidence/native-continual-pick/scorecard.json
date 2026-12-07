@@ -1,0 +1,335 @@
+{
+  "study": "native-continual-pick-v1",
+  "counts": {
+    "round1": {
+      "confirm_a": 17,
+      "confirm_b": 14
+    },
+    "round2": {
+      "confirm_a": 19,
+      "confirm_b": 21
+    },
+    "round3": {
+      "confirm_a": 21,
+      "confirm_b": 20
+    },
+    "round4": {
+      "confirm_a": 20,
+      "confirm_b": 21
+    },
+    "replay4": {
+      "confirm_a": 24,
+      "confirm_b": 18
+    },
+    "reward3": {
+      "confirm_a": 22,
+      "confirm_b": 23
+    },
+    "reward4": {
+      "confirm_a": 22,
+      "confirm_b": 24
+    },
+    "public-default": {
+      "confirm_a": 0,
+      "confirm_b": 0
+    },
+    "public-matched": {
+      "confirm_a": 0,
+      "confirm_b": 0
+    }
+  },
+  "pairs": {
+    "round1 to round2": {
+      "n": 64,
+      "gained": 21,
+      "lost": 12,
+      "net": 9,
+      "delta_pp": 14.062,
+      "bank_net": [
+        2,
+        7
+      ],
+      "exact_p": 0.16275565745308995,
+      "ci95_pp": [
+        -3.125,
+        31.25
+      ],
+      "passes_rule": false
+    },
+    "round2 to round3": {
+      "n": 64,
+      "gained": 8,
+      "lost": 7,
+      "net": 1,
+      "delta_pp": 1.562,
+      "bank_net": [
+        2,
+        -1
+      ],
+      "exact_p": 1.0,
+      "ci95_pp": [
+        -10.938,
+        12.5
+      ],
+      "passes_rule": false
+    },
+    "round3 to round4": {
+      "n": 64,
+      "gained": 11,
+      "lost": 11,
+      "net": 0,
+      "delta_pp": 0.0,
+      "bank_net": [
+        -1,
+        1
+      ],
+      "exact_p": 1.0,
+      "ci95_pp": [
+        -14.062,
+        14.062
+      ],
+      "passes_rule": false
+    },
+    "round2 to round4": {
+      "n": 64,
+      "gained": 8,
+      "lost": 7,
+      "net": 1,
+      "delta_pp": 1.562,
+      "bank_net": [
+        1,
+        0
+      ],
+      "exact_p": 1.0,
+      "ci95_pp": [
+        -10.938,
+        14.062
+      ],
+      "passes_rule": false
+    },
+    "round2 to replay4": {
+      "n": 64,
+      "gained": 8,
+      "lost": 6,
+      "net": 2,
+      "delta_pp": 3.125,
+      "bank_net": [
+        5,
+        -3
+      ],
+      "exact_p": 0.79052734375,
+      "ci95_pp": [
+        -7.812,
+        14.062
+      ],
+      "passes_rule": false
+    },
+    "replay4 to round4": {
+      "n": 64,
+      "gained": 11,
+      "lost": 12,
+      "net": -1,
+      "delta_pp": -1.562,
+      "bank_net": [
+        -4,
+        3
+      ],
+      "exact_p": 1.0,
+      "ci95_pp": [
+        -15.625,
+        12.5
+      ],
+      "passes_rule": false
+    },
+    "round2 to reward3": {
+      "n": 64,
+      "gained": 6,
+      "lost": 1,
+      "net": 5,
+      "delta_pp": 7.812,
+      "bank_net": [
+        3,
+        2
+      ],
+      "exact_p": 0.125,
+      "ci95_pp": [
+        0.0,
+        15.625
+      ],
+      "passes_rule": false
+    },
+    "reward3 to reward4": {
+      "n": 64,
+      "gained": 2,
+      "lost": 1,
+      "net": 1,
+      "delta_pp": 1.562,
+      "bank_net": [
+        0,
+        1
+      ],
+      "exact_p": 1.0,
+      "ci95_pp": [
+        -3.125,
+        7.812
+      ],
+      "passes_rule": false
+    },
+    "round2 to reward4": {
+      "n": 64,
+      "gained": 6,
+      "lost": 0,
+      "net": 6,
+      "delta_pp": 9.375,
+      "bank_net": [
+        3,
+        3
+      ],
+      "exact_p": 0.03125,
+      "ci95_pp": [
+        3.125,
+        17.188
+      ],
+      "passes_rule": true
+    },
+    "public-default to round2": {
+      "n": 64,
+      "gained": 40,
+      "lost": 0,
+      "net": 40,
+      "delta_pp": 62.5,
+      "bank_net": [
+        19,
+        21
+      ],
+      "exact_p": 1.8189894035458565e-12,
+      "ci95_pp": [
+        50.0,
+        73.438
+      ],
+      "passes_rule": true
+    },
+    "public-matched to round2": {
+      "n": 64,
+      "gained": 40,
+      "lost": 0,
+      "net": 40,
+      "delta_pp": 62.5,
+      "bank_net": [
+        19,
+        21
+      ],
+      "exact_p": 1.8189894035458565e-12,
+      "ci95_pp": [
+        50.0,
+        73.438
+      ],
+      "passes_rule": true
+    },
+    "public-default to round4": {
+      "n": 64,
+      "gained": 41,
+      "lost": 0,
+      "net": 41,
+      "delta_pp": 64.062,
+      "bank_net": [
+        20,
+        21
+      ],
+      "exact_p": 9.094947017729282e-13,
+      "ci95_pp": [
+        51.562,
+        75.0
+      ],
+      "passes_rule": true
+    },
+    "public-default to reward4": {
+      "n": 64,
+      "gained": 46,
+      "lost": 0,
+      "net": 46,
+      "delta_pp": 71.875,
+      "bank_net": [
+        22,
+        24
+      ],
+      "exact_p": 2.842170943040401e-14,
+      "ci95_pp": [
+        60.938,
+        82.812
+      ],
+      "passes_rule": true
+    }
+  },
+  "training": {
+    "3": {
+      "starting_picks": 33,
+      "attempts": 48,
+      "verified_corrections": 15,
+      "training_knots": 600,
+      "revisits": {
+        "round3": {
+          "picked": 31,
+          "rescued_misses": 7,
+          "lost_picks": 9
+        },
+        "round4": {
+          "picked": 35,
+          "rescued_misses": 8,
+          "lost_picks": 6
+        }
+      }
+    },
+    "4": {
+      "starting_picks": 30,
+      "attempts": 48,
+      "verified_corrections": 18,
+      "training_knots": 720,
+      "revisits": {
+        "round4": {
+          "picked": 36,
+          "rescued_misses": 11,
+          "lost_picks": 5
+        }
+      }
+    }
+  },
+  "checkpoints": {
+    "round1": "fab8f29a652712e70d6ee25e4412103e665ccad775681398598070e5f2b73e63",
+    "round2": "97d8346d3c940a9e2d1f4085c2e6437c8c8b5f598699ac4428869c3896053e8a",
+    "round3": "adefa0a97d45209e1b2fccd276c41b95af1b17b4132e9aa748068bf8e3683040",
+    "round4": "0510fd7b1b03831ab98ac3dee4c6d1c4845440c5aee35c442d4dde756eb6de54",
+    "replay4": "40bad93a7d3ae9182bf3ad888725574ad19dbee8b2b83262868b6eca396d024b",
+    "reward3": "d2a8f739c6782fc42a88a3a99b7227d524f6670a993bee2d46c42cf8bf354903",
+    "reward4": "f7803d754110b820ce6dee0656870f44d5642c41b9ea745047f89a18521d8c5d",
+    "public-default": "9ef04e1949fa2a2283a10d1dfaf2981c6c981bb634ccc96f61bdbfa7b446c3b4",
+    "public-matched": "9ef04e1949fa2a2283a10d1dfaf2981c6c981bb634ccc96f61bdbfa7b446c3b4"
+  },
+  "replayed_episodes": 816,
+  "exports": {
+    "round4": {
+      "weights_sha256": "9134c3e6934a19be27786b68f77d435eaab94f9e95d73460607fbe1ddcbd85ad",
+      "delta_sha256": "0510fd7b1b03831ab98ac3dee4c6d1c4845440c5aee35c442d4dde756eb6de54",
+      "layout": 252003,
+      "ticks": 161,
+      "reason": "lifted_and_held",
+      "max_lift_m": 0.047262446791845734,
+      "hold_s": 0.3999999999999915,
+      "applied_actions_sha256": "40a99ea47881f2be46a467e916c8bcc0483f91e21a8219f2f702e895808ee87d",
+      "matching_native_queries": 2,
+      "previously_missed_by_round2": true
+    },
+    "reward4": {
+      "weights_sha256": "d890280684f894eb9f01ece992bf2b2e4720856f26153602d0ef8c027fd0d720",
+      "delta_sha256": "f7803d754110b820ce6dee0656870f44d5642c41b9ea745047f89a18521d8c5d",
+      "layout": 252016,
+      "ticks": 160,
+      "reason": "lifted_and_held",
+      "max_lift_m": 0.05134611891848136,
+      "hold_s": 0.3999999999999915,
+      "applied_actions_sha256": "26dc4bd07052fa44879ffbbfe7cfc7d3cf7471d39c57e23102421946ffdd2210",
+      "matching_native_queries": 2,
+      "previously_missed_by_round2": true
+    }
+  }
+}

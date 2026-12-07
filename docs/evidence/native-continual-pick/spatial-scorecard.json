@@ -1,0 +1,101 @@
+{
+  "counts": {
+    "round2": {
+      "spatial_a": 18,
+      "spatial_b": 21
+    },
+    "round4": {
+      "spatial_a": 22,
+      "spatial_b": 25
+    },
+    "spatial": {
+      "spatial_a": 20,
+      "spatial_b": 27
+    }
+  },
+  "pairs": {
+    "round4 to spatial": {
+      "n": 64,
+      "gained": 5,
+      "lost": 5,
+      "net": 0,
+      "delta_pp": 0.0,
+      "bank_net": [
+        -2,
+        2
+      ],
+      "exact_p": 1.0,
+      "ci95_pp": [
+        -9.375,
+        9.375
+      ],
+      "passes_rule": false
+    },
+    "round2 to spatial": {
+      "n": 64,
+      "gained": 14,
+      "lost": 6,
+      "net": 8,
+      "delta_pp": 12.5,
+      "bank_net": [
+        2,
+        6
+      ],
+      "exact_p": 0.11531829833984375,
+      "ci95_pp": [
+        0.0,
+        26.562
+      ],
+      "passes_rule": false
+    },
+    "round2 to round4": {
+      "n": 64,
+      "gained": 13,
+      "lost": 5,
+      "net": 8,
+      "delta_pp": 12.5,
+      "bank_net": [
+        4,
+        4
+      ],
+      "exact_p": 0.09625244140625,
+      "ci95_pp": [
+        0.0,
+        25.0
+      ],
+      "passes_rule": false
+    }
+  },
+  "replayed_episodes": 192,
+  "model": {
+    "parent": "0510fd7b1b03831ab98ac3dee4c6d1c4845440c5aee35c442d4dde756eb6de54",
+    "checkpoint": "ced28e4066ded46d836598c2eed462145e2e194a421c5996f44a815224cded51",
+    "training_windows": 149,
+    "validation_windows": 24,
+    "validation": [
+      {
+        "alpha": null,
+        "validation_mse": 0.00011647131759673357
+      },
+      {
+        "alpha": 0.001,
+        "validation_mse": 0.00010726176697062328
+      },
+      {
+        "alpha": 0.01,
+        "validation_mse": 0.00010873583960346878
+      },
+      {
+        "alpha": 0.1,
+        "validation_mse": 0.00011160026770085096
+      },
+      {
+        "alpha": 1.0,
+        "validation_mse": 0.00011240688763791695
+      }
+    ],
+    "baseline_mse": 0.00011647131759673357,
+    "selected_mse": 0.00010726176697062328,
+    "used_new_units": true
+  }
+}

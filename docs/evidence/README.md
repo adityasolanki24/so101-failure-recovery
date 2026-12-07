@@ -8,6 +8,7 @@ Each row links an experimental question to its recorded outcomes. The videos sho
 
 | Question | Records |
 | --- | --- |
+| What happened after two further native pick updates and independent confirmation? | [Main scorecard](native-continual-pick/scorecard.json) · [Reward confirmation](native-continual-pick/reward-confirmation.json) · [Spatial test](native-continual-pick/spatial-scorecard.json) · [Method](../native-continual-pick.md) |
 | What happens when only the motion after a native pickup is retrained? | [Paired placements](native-transport/scorecard.json) · [Camera intervention](native-transport/bowl-cue.json) · [Side-by-side replay](native-transport/comparison.mp4) · [Study](../native-transport.md) |
 | Did the native pick checkpoint learn placement and retain picking? | [Paired outcomes](native-retention/scorecard.json) · [Same-scene replay](native-retention/comparison.mp4) · [Method](../native-retention.md) |
 | Why did the second stage fail, and did corrections beat fresh teaching after an earlier handoff? | [Paired placements and full chains](placement-feedback/scorecard.json) · [Video](placement-feedback/comparison.mp4) · [Study](../placement-feedback.md) |
