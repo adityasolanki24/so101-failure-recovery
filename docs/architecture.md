@@ -6,7 +6,7 @@ The learning experiment tests one instruction, “pick up the red block.” VoLo
 
 The teacher-off evaluation produced **0/7 original and 2/7 fine-tuned V3 picks** on the seven development starts. After moving the block 3–6 mm around the two successful starts, the original scored **0/16** and V3 scored **6/16** on the identical nearby positions. Both checkpoints scored **0/32** on the broader blind set. [Shifted pick video](evidence/groot-local-tolerance-first-pick.mp4) · [16 Alloy trial receipts](evidence/groot-local-tolerance-v3-alloy.json)
 
-In the measured experiment, Codex authored the teacher programs. The pinned NVIDIA ASPIRE executor ran those programs, using RGB-D localization and inverse-kinematics tools to control the simulated arm. The coordinated stages ran as separate jobs. The learned-policy evaluation uses Aryan’s VoLo proxy in passthrough mode, with planning and recovery disabled on purpose. The wider runtime design also supports handing a live miss to Leo and Aniela's coding-agent service; connecting that service is still pending. Hosted Alloy contains the student MCAPs, both camera views, the applied commands and the independently measured outcomes. [Teacher implementation](../teacher/README.md) · [Evaluation path](../src/so101_recovery/volo/teacher_off_eval.py) · [Hosted Alloy trial verification](evidence/groot-v3-alloy.json)
+In the measured experiment, Codex authored the teacher programs. The pinned NVIDIA ASPIRE executor ran those programs, using RGB-D localization and inverse-kinematics tools to control the simulated arm. The coordinated stages ran as separate jobs. The learned-policy evaluation uses the VoLo proxy in passthrough mode, with planning and recovery disabled on purpose. The wider runtime design also supports handing a live miss to the hosted coding-agent service; connecting that service is still pending. Hosted Alloy contains the student MCAPs, both camera views, the applied commands and the independently measured outcomes. [Teacher implementation](../teacher/README.md) · [Evaluation path](../src/so101_recovery/volo/teacher_off_eval.py) · [Hosted Alloy trial verification](evidence/groot-v3-alloy.json)
 
 A separate trial tested the model-driven teacher directly. GR00T V3 reopened its jaws on development layout 2 with zero block lift. GPT-6.2 Astra received the failure views and an ASPIRE grasp skill, then wrote a recovery program. Its first program lifted 12.0 mm before the object slipped. The model received that feedback and wrote a revision. Executed from the same failed state, the revision achieved 47.0 mm lift and 0.4 seconds of bilateral hold. This fresh trial supplies a teacher example and stays outside the frozen V4 training mix. [Model-authoring and execution path](../teacher/live_candidate.py) · [NVIDIA ASPIRE's coding-agent interface](https://github.com/NVlabs/ASPIRE#run-with-a-coding-agent)
 
@@ -17,7 +17,7 @@ Hosted Alloy records 187 actions for the first model-authored attempt and 178 fo
 ```mermaid
 flowchart TB
     subgraph Runtime["Online control and recording"]
-        V["VoLo orchestrator · Aditya and Aryan<br/>subgoal, controller selection and failure monitoring"]
+        V["VoLo orchestrator<br/>subgoal, controller selection and failure monitoring"]
         P["Student VLA · Singapore GPU<br/>GR00T N1.7 · overhead RGB, wrist RGB and six joint positions"]
         E["Execution host · MuJoCo for this experiment<br/>apply six joint targets and capture synchronized observations"]
         J["Pick judge · MuJoCo physics<br/>intended block rises ≥30 mm with bilateral contact for ≥0.4 s"]
@@ -27,7 +27,7 @@ flowchart TB
         E -->|"block height and jaw contacts"| J
     end
     subgraph Teaching["Collecting training demonstrations"]
-        A["ASPIRE harness · coding agent and robot tools<br/>intended team owners Leo and Aniela"]
+        A["ASPIRE harness · coding agent and robot tools"]
         D["Restore original reset or exact near-miss snapshot<br/>check source state hash"]
         N["Additional synthetic training scenes<br/>sample block positions and rotations from frozen training seeds"]
         V -->|"failed subgoal, trace and images"| A
@@ -74,15 +74,15 @@ This view follows C4 labeling conventions. A filled circle identifies a componen
 
 ## During a task
 
-Aditya and Aryan own VoLo. Given “put the red block in the bowl,” VoLo plans a pick and a place. For each step it asks the student VLA for movements. The Windows laptop reads the SO-101 cameras and joints, applies the commands and records what actually happened. In MuJoCo the simulator plays that role and can run on a cloud CPU. VoLo can run in the cloud when its observation and execution interfaces are reachable. The physical arm's USB and camera connections stay on the laptop.
+Given “put the red block in the bowl,” VoLo plans a pick and a place. For each step it asks the student VLA for movements. The Windows laptop reads the SO-101 cameras and joints, applies the commands and records what actually happened. In MuJoCo the simulator plays that role and can run on a cloud CPU. VoLo can run in the cloud when its observation and execution interfaces are reachable. The physical arm's USB and camera connections stay on the laptop.
 
 VoLo checks each subgoal against the scene. A closed gripper by itself is weak evidence. For a pick, check that the intended block rises and stays held. For a place, check that the released block stays inside the bowl. MuJoCo supplies object state for these checks. The physical version needs observable evidence from the cameras and gripper, with uncertain outcomes sent for review.
 
-If the student misses, VoLo pauses it. In the proposed design, Leo and Aniela's ASPIRE receives the failed subgoal, latest observation and trace. It retrieves relevant skills, writes or adapts a recovery program and calls robot tools through the executor. The laptop or simulator applies those commands to the same scene. VoLo checks again. A pass lets the VLA resume with a fresh observation. A failed recovery returns the trace to ASPIRE for a bounded retry or ends the episode. ASPIRE can keep a validated skill for another recovery.
+If the student misses, VoLo pauses it. In the proposed design, ASPIRE receives the failed subgoal, latest observation and trace. It retrieves relevant skills, writes or adapts a recovery program and calls robot tools through the executor. The laptop or simulator applies those commands to the same scene. VoLo checks again. A pass lets the VLA resume with a fresh observation. A failed recovery returns the trace to ASPIRE for a bounded retry or ends the episode. ASPIRE can keep a validated skill for another recovery.
 
 ## After a task
 
-The recorder captures both camera streams, joint positions, applied commands, timestamps, active controller and outcome from the start of the attempt. Aditya's Alloy workflow keeps the whole episode available for replay and query. A reviewer or explicit rule uses that evidence to accept a particular teacher-controlled interval. For example, a later successful place does not qualify the student's earlier empty grasp as a successful pick.
+The recorder captures both camera streams, joint positions, applied commands, timestamps, active controller and outcome from the start of the attempt. The Alloy workflow keeps the whole episode available for replay and query. A reviewer or explicit rule uses that evidence to accept a particular teacher-controlled interval. For example, a later successful place does not qualify the student's earlier empty grasp as a successful pick.
 
 The dataset exporter pairs each observation with the next applied teacher command. It saves the selected interval as a LeRobot episode, with its instruction, units and link to the original recording. A reusable ASPIRE skill is code. A LeRobot episode is a demonstration of what the robot saw and did.
 
@@ -90,14 +90,14 @@ Offline cloud GPU training combines many accepted examples and earlier demonstra
 
 ## What the seeded demo exercises
 
-The earlier seed-0 MuJoCo demo ran Aryan’s NVIDIA VoLo WebSocket proxy, a deliberately faulty simulated student, a scripted recovery and a simulator-state outcome check. It recorded a miss, recovery and final placement. The subsequent experiment used learned GR00T inference, upstream ASPIRE demonstrations, cloud fine-tuning and a teacher-off comparison. All measured outcomes here are in simulation. [Seeded proxy pick](reproduction.md#which-volo-is-running) · [Learned-policy experiment](learned-pick.md)
+The earlier seed-0 MuJoCo demo ran the NVIDIA VoLo WebSocket proxy, a deliberately faulty simulated student, a scripted recovery and a simulator-state outcome check. It recorded a miss, recovery and final placement. The subsequent experiment used learned GR00T inference, upstream ASPIRE demonstrations, cloud fine-tuning and a teacher-off comparison. All measured outcomes here are in simulation. [Seeded proxy pick](reproduction.md#which-volo-is-running) · [Learned-policy experiment](learned-pick.md)
 
 ## Interface contracts
 
 | Interface | Payload and behavior | Verification or handoff |
 | --- | --- | --- |
 | VoLo ↔ student | VoLo sends the current subgoal, overhead and wrist images and six joint positions. The student returns a chunk of six-channel absolute joint targets. | The Singapore GR00T service uses LeRobot remote inference over Zenoh. The client sends two 640×480 RGB frames per query, converts to the checkpoint's native joint frame and consumes a 40-action chunk at 30 Hz. |
-| VoLo → recovery | Pause student commands and pass the failed subgoal, scene, trace and evidence. For inline recovery, continue the failed scene. For first-attempt teaching, restore the original start. | Seed 0 used the fork’s grasp-tool dispatch. The learned experiment replayed hash-matched states and ran Codex-generated programs through the pinned ASPIRE executor. Leo and Aniela own the intended hosted coding-agent service. |
+| VoLo → recovery | Pause student commands and pass the failed subgoal, scene, trace and evidence. For inline recovery, continue the failed scene. For first-attempt teaching, restore the original start. | Seed 0 used the fork’s grasp-tool dispatch. The learned experiment replayed hash-matched states and ran Codex-generated programs through the pinned ASPIRE executor. The hosted coding-agent service is an intended integration. |
 | Controller → execution host | Apply six commanded joint targets. On hardware the Windows laptop owns the USB arm and cameras. The existing robot-tool adapter supports home, pick, place and release through Model Context Protocol (MCP) over standard I/O. | In the learned experiment, GR00T commands reach MuJoCo through the VoLo proxy. ASPIRE's teacher calls simulator tools directly through its executor. A physical deployment would connect the hosted agent to the laptop-side executor. |
 | Execution host and VoLo → recorder | Timestamp both RGB views, joint state, applied command, active controller, subgoal and verdict. Keep the initial student failure and the final task outcome. | The 30 Hz teacher captures both images at each control tick. The student evaluator records both images at each model query and all applied actions between queries. The physics judge samples block height and jaw contacts every 5 ms. |
 | Alloy and recorder → dataset export | Store the MCAP and JSON verdict in Alloy. The exported source includes its hash, the teacher interval and the gate criteria. Pair each observation with the applied teacher command. | The V3 dataset contains 3,050 synchronized transitions. The V4 mix adds 5,632 transitions from 32 approved scenes. The exporter verifies the lossless images and joint values from the source recording and publishes the versioned LeRobot dataset in private GCS. |

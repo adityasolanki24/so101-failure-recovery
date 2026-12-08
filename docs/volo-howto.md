@@ -107,8 +107,8 @@ Keys, by env var name only (never commit values):
 
 ```bash
 python -m so101_recovery.volo push outputs/volo/episodes/<run_id>        # every episode in a run
-python -m so101_recovery.volo approve <episode_id> --reviewer aditya --reason "clean grasp, good demo"
-python -m so101_recovery.volo reject  <episode_id> --reviewer aditya --reason "operator bumped the table"
+python -m so101_recovery.volo approve <episode_id> --reviewer reviewer --reason "clean grasp, good demo"
+python -m so101_recovery.volo reject  <episode_id> --reviewer reviewer --reason "operator bumped the table"
 python -m so101_recovery.volo approved                                    # what the trainer will read
 ```
 

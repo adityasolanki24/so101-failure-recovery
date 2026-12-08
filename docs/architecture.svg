@@ -16,7 +16,7 @@
   <text x="68" y="199" fill="#122F3B" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="700" text-anchor="start">Live task execution</text>
   <text x="68" y="224" fill="#526974" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">The simulator runs on the execution host. GR00T inference and training run in Singapore.</text>
   <rect x="68" y="259" width="361" height="188" rx="9" fill="#F2F7F6" stroke="#7FA79F" stroke-width="1.5" />
-  <text x="87" y="286" fill="#526974" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start">INFERENCE SERVICE  /  ARYAN</text>
+  <text x="87" y="286" fill="#526974" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start">INFERENCE SERVICE</text>
   <text x="86" y="319" fill="#122F3B" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700" text-anchor="start">Student VLA</text>
   <circle cx="91" cy="343" r="4.5" fill="#0A7060" />
   <text x="104" y="348" fill="#304852" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">GR00T N1.7 on the Singapore A100.</text>
@@ -24,17 +24,17 @@
   <text x="87" y="398" fill="#304852" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">joint positions and a task instruction.</text>
   <text x="87" y="423" fill="#304852" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">Returns 40 joint targets at 30 Hz.</text>
   <rect x="636" y="259" width="408" height="188" rx="9" fill="#F2F7F6" stroke="#7FA79F" stroke-width="1.5" />
-  <text x="655" y="286" fill="#526974" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start">ORCHESTRATOR  /  ADITYA + ARYAN</text>
+  <text x="655" y="286" fill="#526974" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start">ORCHESTRATOR</text>
   <text x="654" y="319" fill="#122F3B" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700" text-anchor="start">VoLo planner and monitor</text>
   <circle cx="659" cy="343" r="4.5" fill="#0A7060" />
-  <text x="672" y="348" fill="#304852" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">Aryan’s NVIDIA proxy · OpenPI WebSocket</text>
+  <text x="672" y="348" fill="#304852" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">NVIDIA proxy · OpenPI WebSocket</text>
   <text x="655" y="373" fill="#304852" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">The teacher-off test relays student actions.</text>
   <circle cx="659" cy="393" r="4.5" fill="#0A7060" />
   <text x="672" y="398" fill="#304852" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">A recorded miss can start a teaching job.</text>
   <path d="M659,412.5 l5.5,5.5 -5.5,5.5 -5.5,-5.5 z" fill="white" stroke="#65548C" stroke-width="1.7" />
   <text x="672" y="423" fill="#304852" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">Live monitoring and agent handoff.</text>
   <rect x="1251" y="259" width="361" height="188" rx="9" fill="#F5F2F9" stroke="#A398B9" stroke-width="1.5" />
-  <text x="1270" y="286" fill="#526974" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start">TEACHING  /  LIVE AGENT OWNERS LEO + ANIELA</text>
+  <text x="1270" y="286" fill="#526974" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start">TEACHING</text>
   <text x="1269" y="319" fill="#122F3B" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700" text-anchor="start">ASPIRE teacher</text>
   <circle cx="1274" cy="343" r="4.5" fill="#0A7060" />
   <text x="1287" y="348" fill="#304852" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">Codex authors recovery programs.</text>
@@ -42,9 +42,9 @@
   <text x="1287" y="373" fill="#304852" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">ASPIRE runs RGB-D and IK tools.</text>
   <text x="1270" y="398" fill="#304852" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">Uses a reset or saved failure state.</text>
   <path d="M1274,412.5 l5.5,5.5 -5.5,5.5 -5.5,-5.5 z" fill="white" stroke="#65548C" stroke-width="1.7" />
-  <text x="1287" y="423" fill="#304852" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">Leo and Aniela’s live agent service.</text>
+  <text x="1287" y="423" fill="#304852" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">Hosted coding-agent service.</text>
   <rect x="68" y="588" width="361" height="180" rx="9" fill="#F2F7F6" stroke="#7FA79F" stroke-width="1.5" />
-  <text x="87" y="615" fill="#526974" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start">RECORDER  /  ADITYA</text>
+  <text x="87" y="615" fill="#526974" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start">RECORDER</text>
   <text x="86" y="648" fill="#122F3B" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700" text-anchor="start">Episode recorder</text>
   <circle cx="91" cy="672" r="4.5" fill="#0A7060" />
   <text x="104" y="677" fill="#304852" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">Logs from the first student attempt.</text>
@@ -73,7 +73,7 @@
   <text x="68" y="849" fill="#122F3B" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="700" text-anchor="start">Offline learning</text>
   <text x="68" y="875" fill="#526974" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">Review, train and evaluate.</text>
   <rect x="68" y="907" width="312" height="184" rx="9" fill="#EDF3F7" stroke="#87A3B1" stroke-width="1.5" />
-  <text x="87" y="934" fill="#526974" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start">EVIDENCE STORE  /  ADITYA</text>
+  <text x="87" y="934" fill="#526974" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start">EVIDENCE STORE</text>
   <text x="86" y="967" fill="#122F3B" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700" text-anchor="start">Alloy</text>
   <circle cx="91" cy="991" r="4.5" fill="#0A7060" />
   <text x="104" y="996" fill="#304852" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">Stores the full episode and verdict.</text>

@@ -25,7 +25,7 @@ $env:PYTHONPATH='.;src;antioch;upstream/volo-agent;teacher'
 
 Open the loopback address printed by the command and choose **Run in MuJoCo** for the ASPIRE-to-Alloy lesson. Choose **Replay original vs V3** to run both sets of recorded motor commands from the identical 3 mm shift. MuJoCo regenerates both camera views at every policy query and checks the measured outcome. For this comparison the experiment checkout needs the [archived recordings](evidence/groot-local-tolerance-archive.json) extracted into `outputs/teacher-off/groot-local-tolerance`. The offline diagram and [paired video](evidence/groot-local-tolerance-paired-pick.mp4) also open directly.
 
-The learned GR00T student runs through Aryan’s VoLo proxy in MuJoCo. On development layout 2 it reopened its gripper with zero lift. GPT-6.2 Astra wrote two recovery programs in succession. NVIDIA ASPIRE ran each from the same failed state. The revised program lifted the cube 47 mm and held it between both jaws for 0.4 seconds. The 217-frame LeRobot episode contains both cameras, observed joints and the teacher’s actual actions. Cloud training and teacher-off evaluation use separate processes. [Inspect the verified recovery in Alloy](https://aus.usealloy.ai/storage/data?modal=inspect&files=sdk-uploads%252Fso101%252Fteacher-off%252Fso101-teach-20261205%252Flive-aspire-v3%252Flayout-2%252Fattempt-2%252Freview.mcap&size=45323955) · [Live lesson and GPU training recipe](../teacher/live_aspire.md)
+The learned GR00T student runs through the VoLo proxy in MuJoCo. On development layout 2 it reopened its gripper with zero lift. GPT-6.2 Astra wrote two recovery programs in succession. NVIDIA ASPIRE ran each from the same failed state. The revised program lifted the cube 47 mm and held it between both jaws for 0.4 seconds. The 217-frame LeRobot episode contains both cameras, observed joints and the teacher’s actual actions. Cloud training and teacher-off evaluation use separate processes. [Inspect the verified recovery in Alloy](https://aus.usealloy.ai/storage/data?modal=inspect&files=sdk-uploads%252Fso101%252Fteacher-off%252Fso101-teach-20261205%252Flive-aspire-v3%252Flayout-2%252Fattempt-2%252Freview.mcap&size=45323955) · [Live lesson and GPU training recipe](../teacher/live_aspire.md)
 
 From a recursive checkout in the activated Python 3.12 simulation environment, run:
 
@@ -90,9 +90,9 @@ Set `PHYSICAL_AI_TEST_RENDER=1` to include the MCAP/camera regression test. The 
 
 | Entry point | Implementation | What it exercises |
 | --- | --- | --- |
-| `so101-recovery run-sim` | Aryan’s SO-101 runner, maintained in [the team package](../src/so101_recovery/volo/) | MuJoCo, a simulated VLA, step monitoring, a scripted rescue and the episode recorder. |
-| `python -m so101_recovery.volo.proxy_pick` | The SO-101 runner connected over WebSocket to Aryan’s pinned NVIDIA `OrchestratorProxy` | Direct, passthrough and supervised trials from the same seed. The supervisor dispatches the teacher using the proxy’s grasp-tool interface. |
-| `vlm-orchestrator` | [Aryan’s fork of NVIDIA VoLoAgent](https://github.com/AryanRai/VoLoAgent/tree/a082e528c188a92119a5b1fefcc9a21170232844), pinned under `upstream/volo-agent` | The upstream proxy between an evaluation client and a policy server. This revision includes Aryan’s Azure Astra changes and Molmo2 decoder offload. |
+| `so101-recovery run-sim` | The SO-101 runner, maintained in [the team package](../src/so101_recovery/volo/) | MuJoCo, a simulated VLA, step monitoring, a scripted rescue and the episode recorder. |
+| `python -m so101_recovery.volo.proxy_pick` | The SO-101 runner connected over WebSocket to the pinned NVIDIA `OrchestratorProxy` | Direct, passthrough and supervised trials from the same seed. The supervisor dispatches the teacher using the proxy’s grasp-tool interface. |
+| `vlm-orchestrator` | [the fork of NVIDIA VoLoAgent](https://github.com/AryanRai/VoLoAgent/tree/a082e528c188a92119a5b1fefcc9a21170232844), pinned under `upstream/volo-agent` | The upstream proxy between an evaluation client and a policy server. This revision includes Azure Astra changes and Molmo2 decoder offload. |
 
 The integrated MuJoCo trial sends overhead RGB, wrist RGB, five arm-joint positions and one gripper position through the proxy. It executes six absolute joint targets in radians. The simulated student deliberately misses the red block. The SO-101 monitor reports the miss, a deterministic team strategy inside the NVIDIA proxy decides the handoff, and its grasp tool returns the scripted teacher's movements. The student resumes to place the block. The physical LeRobot policy endpoint is a separate integration. [SO-101 proxy bridge](../src/so101_recovery/volo/proxy_pick.py) · [Proxy protocols](https://github.com/AryanRai/VoLoAgent/tree/a082e528c188a92119a5b1fefcc9a21170232844/vlm_orchestrator/protocols)
 
@@ -132,16 +132,16 @@ Choose a new destination for each upload. To query the recording from Claude Cod
 
 | Area | Owner | Code or handoff |
 | --- | --- | --- |
-| VoLo planner, monitor, VLA client, simulated rescue | Aditya and Aryan | [Runtime](../src/so101_recovery/volo/) |
-| Windows arm laptop and live Alloy workflow | Aditya | [Recording and upload examples](../examples/) |
-| Singapore cloud VLA endpoint | Aryan | [Cloud setup and service boundaries](../cloud/README.md) |
-| Coding agent for the real recovery | Leo and Aniela | [Teacher interface](../teacher/README.md) |
+| VoLo planner, monitor, VLA client, simulated rescue | Team | [Runtime](../src/so101_recovery/volo/) |
+| Windows arm laptop and live Alloy workflow | Team | [Recording and upload examples](../examples/) |
+| Singapore cloud VLA endpoint | Team | [Cloud setup and service boundaries](../cloud/README.md) |
+| Coding agent for the real recovery | Team | [Teacher interface](../teacher/README.md) |
 | Post-training and checkpoint evaluation | Owner to confirm | [Training handoff](../training/README.md) |
 
-The examples above include the original scripted demo and the learned-policy MuJoCo experiment. The Singapore worker serves learned student checkpoints. The simulation workstation executes and records actions, and the cloud training job consumes verified demonstrations. Leo and Aniela’s hosted recovery service and a full physical SO-101 trial remain open integration steps. The optional Antioch project provides an Isaac scene, a simulated arm server and fixed-layout evaluation tools.
+The examples above include the original scripted demo and the learned-policy MuJoCo experiment. The Singapore worker serves learned student checkpoints. The simulation workstation executes and records actions, and the cloud training job consumes verified demonstrations. The hosted recovery service and a full physical SO-101 trial remain open integration steps. The optional Antioch project provides an Isaac scene, a simulated arm server and fixed-layout evaluation tools.
 
 ## Sources
 
 This repository started on 5 December 2026. The shared simulator, robot models and earlier prep remain an explicitly pinned dependency under `upstream/simulator`. That checkout includes upstream copies of VoLo. Edit and run this team's version under `src/so101_recovery/volo`. The robot assets retain the licenses and provenance supplied with the dependency. [Simulator revision](https://github.com/AryanRai/physical-ai-hackathon/tree/51000db6100f6f4e3770ebc567a2f4ab3d760a97) · [Public VoLo](https://github.com/AryanRai/VoLoAgent)
 
-Aryan authored the SO-101 VoLo and Antioch branches imported here. The original branch commits credit Claude as a co-author. Aditya's day-of workflow supplied the live Alloy example and evidence. AI tools used include Claude Code for Alloy analysis and Codex for the recording workflow, repository integration and verification. [VoLo source](https://github.com/AryanRai/physical-ai-hackathon/tree/51000db6100f6f4e3770ebc567a2f4ab3d760a97) · [Antioch source](https://github.com/AryanRai/physical-ai-hackathon/tree/28404bbb012de55b63605f9afd3710b5ceca7af6)
+The SO-101 VoLo and Antioch branches are imported here. AI tools used include Claude Code for Alloy analysis and Codex for the recording workflow, repository integration and verification. [VoLo source](https://github.com/AryanRai/physical-ai-hackathon/tree/51000db6100f6f4e3770ebc567a2f4ab3d760a97) · [Antioch source](https://github.com/AryanRai/physical-ai-hackathon/tree/28404bbb012de55b63605f9afd3710b5ceca7af6)

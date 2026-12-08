@@ -3,8 +3,8 @@
 | Job | Where it runs | Interface |
 | --- | --- | --- |
 | MuJoCo simulation | A workstation with OpenGL or a Linux worker with EGL/OSMesa | Run the root simulation quick start with the pinned simulator. |
-| Physical SO-101 | Aditya's Windows laptop | USB and cameras stay with the laptop. VoLo sends observations to the cloud VLA and executes the returned action chunk. |
-| VLA inference | Aryan's planned Singapore GPU service | The client reads `VOLO_VLA_ENDPOINT` and `VOLO_VLA_DEPLOYMENT`. Get the current endpoint and deployment from Aryan. |
+| Physical SO-101 | Windows laptop | USB and cameras stay with the laptop. VoLo sends observations to the cloud VLA and executes the returned action chunk. |
+| VLA inference | Planned Singapore GPU service | The client reads `VOLO_VLA_ENDPOINT` and `VOLO_VLA_DEPLOYMENT`. Obtain the current endpoint and deployment from the team. |
 | VLA post-training | Cloud GPU, allocated separately from an inference run | Read verified teacher segments, produce a checkpoint and evaluate it before deployment. |
 | Optional Isaac simulation | Antioch | Use its isolated environment and the relay documented in the Antioch guide. |
 

@@ -1,4 +1,4 @@
-"""Run a seeded SO-101 recovery through the pinned NVIDIA/Aryan VoLo WebSocket proxy."""
+"""Run a seeded SO-101 recovery through the pinned NVIDIA VoLo WebSocket proxy."""
 import argparse
 import asyncio
 from contextlib import nullcontext

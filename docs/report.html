@@ -20,7 +20,6 @@
     <p class="publication-venue">RecoverArm · Alloy × OpenAI Physical AI Hackathon · Sydney, 5 December 2026</p>
     <h1 class="title is-1 publication-title">Teach the <span class="accent">Miss</span></h1>
     <p class="subtitle">Failure-triggered distillation from a coding-agent teacher into robot policies</p>
-    <p class="publication-authors"><a href="https://github.com/adityasolanki24">Aditya Solanki</a> · <a href="https://github.com/AryanRai">Aryan Rai</a> · <a href="https://github.com/LeoZFG">Leo</a> · <a href="https://github.com/Aniela13">Aniela Ubillus</a></p>
     <nav aria-label="Report resources" class="report-links">
       <a href="transfer-benchmark.html#native-retention">Native pick retention and placement learning</a> ·
       <a href="transfer-benchmark.html#placement-feedback">Push–place–pick follow-up and replay</a> ·
@@ -110,7 +109,7 @@
       </figure>
       <ul>
         <li><b>Student, GR00T N1.7</b> <a class="cite" href="#ref-groot">[3]</a>. The SO-100/101 checkpoint is served over LeRobot <a class="cite" href="#ref-lerobot">[7]</a> remote inference on a cloud A100. Fine-tuning updates the action head (projectors and diffusion transformer). The vision-language backbone stays frozen.</li>
-        <li><b>Supervisor, VoLo</b> <a class="cite" href="#ref-volo">[1]</a>. We use Aryan Rai’s fork of NVIDIA’s VoLoAgent orchestrator. It decomposes the task, calls the student, monitors each sub-goal and dispatches the teacher on failure. All student commands pass through its WebSocket proxy.</li>
+        <li><b>Supervisor, VoLo</b> <a class="cite" href="#ref-volo">[1]</a>. We use A fork of NVIDIA’s VoLoAgent orchestrator. It decomposes the task, calls the student, monitors each sub-goal and dispatches the teacher on failure. All student commands pass through its WebSocket proxy.</li>
         <li><b>Teacher, GPT-6.2 Astra + ASPIRE</b> <a class="cite" href="#ref-aspire">[2]</a>. The coding model writes a recovery program from the failed sub-goal, images and trace. ASPIRE executes it with its robot tools. Accepted programs are kept as reusable skills.</li>
         <li><b>Judge, MuJoCo physics</b> <a class="cite" href="#ref-mujoco">[8]</a>. A pick passes only if the target block rises ≥ 30 mm above its start with positive force from <i>both</i> jaws continuously for 0.4 s, sampled every 5 ms, within 8 s. The judge is independent of every controller.</li>
         <li><b>Evidence, Alloy</b> <a class="cite" href="#ref-alloy">[15]</a>. The recorder captures cameras, joints, applied commands and verdicts in MCAP. Hosted Alloy receipts identify the uploaded trials with queryable SQL verdicts. Claude reads it through Alloy’s MCP server to diagnose failures. Only verified teacher intervals are exported to LeRobot episodes.</li>
@@ -427,7 +426,7 @@ python teacher/visual_imitation.py evaluate docs/evidence/visual-imitation-stude
 <section class="section" style="padding-top:0">
   <div class="container is-max-desktop content">
     <h2 class="title is-3">Acknowledgements</h2>
-    <p>Built in one day at the Alloy Robotics × OpenAI Physical AI Hackathon, co-hosted with Cloudflare and Antioch as gold sponsors and Stone &amp; Chalk as ecosystem partner. We thank the organisers and mentors. AI tools used: OpenAI Codex (GPT-6.2 Astra) for teacher programs, integration and verification, and Claude Code for Alloy analysis over MCP. Ownership: VoLo integration by Aditya Solanki and Aryan Rai, cloud VLA serving by Aryan Rai, the Alloy workflow by Aditya Solanki, and the coding-agent teacher service by Leo and Aniela.</p>
+    <p>Built in one day at the Alloy Robotics × OpenAI Physical AI Hackathon, co-hosted with Cloudflare and Antioch as gold sponsors and Stone &amp; Chalk as ecosystem partner. We thank the organisers and mentors. AI tools used: OpenAI Codex (GPT-6.2 Astra) for teacher programs, integration and verification, and Claude Code for Alloy analysis over MCP.</p>
   </div>
 </section>
 
@@ -437,7 +436,6 @@ python teacher/visual_imitation.py evaluate docs/evidence/visual-imitation-stude
     <pre class="bib"><code id="bib">@misc{teachthemiss2026,
   title  = {Teach the Miss: Failure-Triggered Distillation from a
             Coding-Agent Teacher into Robot Policies},
-  author = {Solanki, Aditya and Rai, Aryan and {Leo (LeoZFG)} and Ubillus, Aniela},
   year   = {2026},
   note   = {Alloy x OpenAI Physical AI Hackathon, Sydney},
   url    = {https://github.com/adityasolanki24/so101-failure-recovery}

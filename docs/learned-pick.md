@@ -1,6 +1,6 @@
 # Can a taught VLA pick the block on its own?
 
-The original student is GR00T N1.7, served in Singapore by LeRobot 0.7.0 under the deployment name `groot`. Its SO-101 weights are pinned to `hqfang/groot-so100_101` revision `f5e17af8948a647e4c23186a27927bf73d6d784e`. The client maps the overhead and wrist cameras to the two deployed views, converts five arm joints to degrees and the native gripper range to 0–100%, and applies the returned chunks through Aryan’s VoLo proxy. [Source checkpoint](https://huggingface.co/hqfang/groot-so100_101/tree/f5e17af8948a647e4c23186a27927bf73d6d784e)
+The original student is GR00T N1.7, served in Singapore by LeRobot 0.7.0 under the deployment name `groot`. Its SO-101 weights are pinned to `hqfang/groot-so100_101` revision `f5e17af8948a647e4c23186a27927bf73d6d784e`. The client maps the overhead and wrist cameras to the two deployed views, converts five arm joints to degrees and the native gripper range to 0–100%, and applies the returned chunks through the VoLo proxy. [Source checkpoint](https://huggingface.co/hqfang/groot-so100_101/tree/f5e17af8948a647e4c23186a27927bf73d6d784e)
 
 ## Teacher-off results
 

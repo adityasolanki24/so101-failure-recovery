@@ -44,7 +44,7 @@
         <mxCell id="vla" value="" style="rounded=1;absoluteArcSize=1;arcSize=18;whiteSpace=wrap;html=0;fillColor=#F2F7F6;strokeColor=#7FA79F;strokeWidth=1.5;container=1;recursiveResize=0;collapsible=0;" vertex="1" parent="1" connectable="1">
           <mxGeometry as="geometry" x="68" y="259" width="361" height="188" />
         </mxCell>
-        <mxCell id="text23" value="INFERENCE SERVICE  /  ARYAN" style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=13;fontColor=#526974;fontStyle=1;spacing=0;pointerEvents=0;" vertex="1" parent="vla" connectable="0">
+        <mxCell id="text23" value="INFERENCE SERVICE" style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=13;fontColor=#526974;fontStyle=1;spacing=0;pointerEvents=0;" vertex="1" parent="vla" connectable="0">
           <mxGeometry as="geometry" x="17" y="13.350000000000023" width="192.73046875" height="18.849999999999998" />
         </mxCell>
         <mxCell id="text25" value="Student VLA" style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=25;fontColor=#122F3B;fontStyle=1;spacing=0;pointerEvents=0;" vertex="1" parent="vla" connectable="0">
@@ -68,7 +68,7 @@
         <mxCell id="volo" value="" style="rounded=1;absoluteArcSize=1;arcSize=18;whiteSpace=wrap;html=0;fillColor=#F2F7F6;strokeColor=#7FA79F;strokeWidth=1.5;container=1;recursiveResize=0;collapsible=0;" vertex="1" parent="1" connectable="1">
           <mxGeometry as="geometry" x="636" y="259" width="408" height="188" />
         </mxCell>
-        <mxCell id="text36" value="ORCHESTRATOR  /  ADITYA + ARYAN" style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=13;fontColor=#526974;fontStyle=1;spacing=0;pointerEvents=0;" vertex="1" parent="volo" connectable="0">
+        <mxCell id="text36" value="ORCHESTRATOR" style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=13;fontColor=#526974;fontStyle=1;spacing=0;pointerEvents=0;" vertex="1" parent="volo" connectable="0">
           <mxGeometry as="geometry" x="17" y="13.350000000000023" width="235.19140625" height="18.849999999999998" />
         </mxCell>
         <mxCell id="text38" value="VoLo planner and monitor" style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=25;fontColor=#122F3B;fontStyle=1;spacing=0;pointerEvents=0;" vertex="1" parent="volo" connectable="0">
@@ -77,7 +77,7 @@
         <mxCell id="verified39" value="" style="ellipse;fillColor=#0A7060;strokeColor=none;" vertex="1" parent="volo" connectable="0">
           <mxGeometry as="geometry" x="18.5" y="79.5" width="9" height="9" />
         </mxCell>
-        <mxCell id="text41" value="Aryan’s NVIDIA proxy · OpenPI WebSocket" style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=16;fontColor=#304852;fontStyle=0;spacing=0;pointerEvents=0;" vertex="1" parent="volo" connectable="0">
+        <mxCell id="text41" value="NVIDIA proxy · OpenPI WebSocket" style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=16;fontColor=#304852;fontStyle=0;spacing=0;pointerEvents=0;" vertex="1" parent="volo" connectable="0">
           <mxGeometry as="geometry" x="34" y="72.19999999999999" width="305.7265625" height="23.2" />
         </mxCell>
         <mxCell id="text43" value="The teacher-off test relays student actions." style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=16;fontColor=#304852;fontStyle=0;spacing=0;pointerEvents=0;" vertex="1" parent="volo" connectable="0">
@@ -98,7 +98,7 @@
         <mxCell id="aspire" value="" style="rounded=1;absoluteArcSize=1;arcSize=18;whiteSpace=wrap;html=0;fillColor=#F5F2F9;strokeColor=#A398B9;strokeWidth=1.5;container=1;recursiveResize=0;collapsible=0;" vertex="1" parent="1" connectable="1">
           <mxGeometry as="geometry" x="1251" y="259" width="361" height="188" />
         </mxCell>
-        <mxCell id="text51" value="TEACHING  /  LIVE AGENT OWNERS LEO + ANIELA" style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=13;fontColor=#526974;fontStyle=1;spacing=0;pointerEvents=0;" vertex="1" parent="aspire" connectable="0">
+        <mxCell id="text51" value="TEACHING" style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=13;fontColor=#526974;fontStyle=1;spacing=0;pointerEvents=0;" vertex="1" parent="aspire" connectable="0">
           <mxGeometry as="geometry" x="17" y="13.350000000000023" width="312.25" height="18.849999999999998" />
         </mxCell>
         <mxCell id="text53" value="ASPIRE teacher" style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=25;fontColor=#122F3B;fontStyle=1;spacing=0;pointerEvents=0;" vertex="1" parent="aspire" connectable="0">
@@ -122,13 +122,13 @@
         <mxCell id="target62" value="" style="rhombus;fillColor=#FFFFFF;strokeColor=#65548C;strokeWidth=1.7;" vertex="1" parent="aspire" connectable="0">
           <mxGeometry as="geometry" x="17.5" y="153.5" width="11" height="11" />
         </mxCell>
-        <mxCell id="text64" value="Leo and Aniela’s live agent service." style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=16;fontColor=#304852;fontStyle=0;spacing=0;pointerEvents=0;" vertex="1" parent="aspire" connectable="0">
+        <mxCell id="text64" value="Hosted coding-agent service." style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=16;fontColor=#304852;fontStyle=0;spacing=0;pointerEvents=0;" vertex="1" parent="aspire" connectable="0">
           <mxGeometry as="geometry" x="34" y="147.2" width="249.74609375" height="23.2" />
         </mxCell>
         <mxCell id="recorder" value="" style="rounded=1;absoluteArcSize=1;arcSize=18;whiteSpace=wrap;html=0;fillColor=#F2F7F6;strokeColor=#7FA79F;strokeWidth=1.5;container=1;recursiveResize=0;collapsible=0;" vertex="1" parent="1" connectable="1">
           <mxGeometry as="geometry" x="68" y="588" width="361" height="180" />
         </mxCell>
-        <mxCell id="text66" value="RECORDER  /  ADITYA" style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=13;fontColor=#526974;fontStyle=1;spacing=0;pointerEvents=0;" vertex="1" parent="recorder" connectable="0">
+        <mxCell id="text66" value="RECORDER" style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=13;fontColor=#526974;fontStyle=1;spacing=0;pointerEvents=0;" vertex="1" parent="recorder" connectable="0">
           <mxGeometry as="geometry" x="17" y="13.350000000000023" width="138.984375" height="18.849999999999998" />
         </mxCell>
         <mxCell id="text68" value="Episode recorder" style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=25;fontColor=#122F3B;fontStyle=1;spacing=0;pointerEvents=0;" vertex="1" parent="recorder" connectable="0">
@@ -215,7 +215,7 @@
         <mxCell id="alloy" value="" style="rounded=1;absoluteArcSize=1;arcSize=18;whiteSpace=wrap;html=0;fillColor=#EDF3F7;strokeColor=#87A3B1;strokeWidth=1.5;container=1;recursiveResize=0;collapsible=0;" vertex="1" parent="1" connectable="1">
           <mxGeometry as="geometry" x="68" y="907" width="312" height="184" />
         </mxCell>
-        <mxCell id="text111" value="EVIDENCE STORE  /  ADITYA" style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=13;fontColor=#526974;fontStyle=1;spacing=0;pointerEvents=0;" vertex="1" parent="alloy" connectable="0">
+        <mxCell id="text111" value="EVIDENCE STORE" style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=13;fontColor=#526974;fontStyle=1;spacing=0;pointerEvents=0;" vertex="1" parent="alloy" connectable="0">
           <mxGeometry as="geometry" x="17" y="13.350000000000023" width="177.23046875" height="18.849999999999998" />
         </mxCell>
         <mxCell id="text113" value="Alloy" style="text;html=0;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;fontSize=25;fontColor=#122F3B;fontStyle=1;spacing=0;pointerEvents=0;" vertex="1" parent="alloy" connectable="0">
